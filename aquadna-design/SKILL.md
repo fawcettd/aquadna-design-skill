@@ -1,13 +1,13 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "Aqua", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 1.1.0
+version: 1.2.0
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 
 # AquaDNA UI/UX Design System
 
-A senior product designer's toolkit for a water utility platform. The users are network engineers, wastewater analysts, and compliance officers. They read evidence and then defend a decision to a regulator. The interface is an instrument, not a brochure.
+A senior product designer's toolkit for a regulated water-utilities platform. The users are network engineers, wastewater analysts, and compliance officers. They read evidence and then defend a decision to a regulator. The interface is an instrument, not a brochure.
 
 **Before you start any design work, declare two things:** the target platform (see `references/platform-mapping.md`) and the fonts (IBM Plex Sans and IBM Plex Mono). Never assume that tokens or fonts are already loaded. Emit the token block or link `tokens.css`.
 
@@ -18,7 +18,7 @@ A senior product designer's toolkit for a water utility platform. The users are 
 - **Evidence before assertion.** Show the value, the source, and the time. A number with no provenance is an opinion.
 - **Absence is data.** "No value" has four different meanings. Never collapse them into a blank cell. See Section 2.6.
 - **Every decision is defensible.** If the user changes a state, record who, when, and why. Show that record in the same view.
-- **Tokens are the only colour.** No hex value in a component. Ever.
+- **Tokens are the only colour.** No hex value in a component. Ever. And no primitive either: a component uses a semantic token, because `--state-breach` states a meaning and `--ui-red-700` does not.
 - **Structure comes from lines and space.** Use 1px borders and 2px radius. Shadows are for elements that truly float.
 - **Density with calm.** The user scans 500 rows. Make density possible, but let the primary answer stay obvious.
 
@@ -166,7 +166,7 @@ Never use a silent auto-save for these actions. Confirm and record.
 3. **Name the primary layer** — write one sentence: "This screen answers ___".
 4. **Sketch the three layers** — before you write any code.
 5. **Compose** — apply Sections 2.1 to 2.9.
-6. **Get exact values** — read `references/tokens.md`.
+6. **Get exact values** — read `references/tokens.md`. Copy `assets/tokens.css` if the output must stand alone.
 7. **Build the parts** — read `references/components.md`.
 8. **Check** — run the checklist in Section 5 of `references/components.md`.
 
@@ -176,4 +176,5 @@ Never use a silent auto-save for these actions. Confirm and record.
 
 - **`references/tokens.md`** — fonts, type scale, neutral and chromatic ramps, brand tokens, spacing, radius, borders, motion, chart palettes.
 - **`references/components.md`** — buttons, forms, tables, cards, modals, status badges, sensor popovers, asset selectors, audit blocks, absence states, charts, and the final checklist.
-- **`references/platform-mapping.md`** — Bootstrap 5, Bootstrap 4.6, React with Tailwind v4 and shadcn/ui, and plain HTML/CSS conventions.
+- **`references/platform-mapping.md`** — Bootstrap 5, legacy Bootstrap 4.6, React with Tailwind v4 and shadcn/ui, and plain HTML/CSS conventions.
+- **`assets/tokens.css`** — the complete token file: brand and UI primitives, the semantic layer for both themes, and the data visualisation ramps. Copy this file into a prototype. Read it only when you need an exact value.
