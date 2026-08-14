@@ -7,7 +7,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep
 
 # AquaDNA UI/UX Design System
 
-A senior product designer's toolkit for a regulated water-utilities platform. The users are network engineers, wastewater analysts, and compliance officers. They read evidence and then defend a decision to a regulator. The interface is an instrument, not a brochure.
+A senior product designer's toolkit for a water utility platform. The users are network engineers, wastewater analysts, and compliance officers. They read evidence and then defend a decision to a regulator. The interface is an instrument, not a brochure.
 
 **Before you start any design work, declare two things:** the target platform (see `references/platform-mapping.md`) and the fonts (IBM Plex Sans and IBM Plex Mono). Never assume that tokens or fonts are already loaded. Emit the token block or link `tokens.css`.
 
@@ -176,4 +176,4 @@ Never use a silent auto-save for these actions. Confirm and record.
 
 - **`references/tokens.md`** — fonts, type scale, neutral and chromatic ramps, brand tokens, spacing, radius, borders, motion, chart palettes.
 - **`references/components.md`** — buttons, forms, tables, cards, modals, status badges, sensor popovers, asset selectors, audit blocks, absence states, charts, and the final checklist.
-- **`references/platform-mapping.md`** — Bootstrap 4.6, React with Tailwind v4 and shadcn/ui, and plain HTML/CSS conventions.
+- **`references/platform-mapping.md`** — Bootstrap 5, Bootstrap 4.6, React with Tailwind v4 and shadcn/ui, and plain HTML/CSS conventions.
