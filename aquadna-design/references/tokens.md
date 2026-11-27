@@ -1,208 +1,196 @@
 # Tokens
 
-Exact values for the AquaDNA design system. Read this file before you write any CSS.
+Exact values for the AquaDNA design system. All values are defined in `assets/tokens.css`. This file explains how to select them. Do not copy a value from this file into a component. Use the token name.
 
 **The token architecture has three layers.**
 
-| Layer | Example | Where |
+| Layer | Example | File |
 | --- | --- | --- |
-| 1. Primitive | `--ui-green-700: #27B17B` | `assets/tokens.css` |
-| 2. Semantic | `--state-compliant: var(--brand-green-p1)` | `assets/tokens.css`, second block |
-| 3. Component | `--bs-body-color: var(--text-primary)` | `references/platform-mapping.md` |
+| 1. Primitive | `--ui-green-700: #27B17B` | `assets/tokens.css`, first block (from the Figma export) |
+| 1b. Foundation | `--space-4: 16px`, `--radius: 2px` | `assets/tokens.css`, FOUNDATION block |
+| 2. Semantic | `--state-compliant: var(--brand-green-p1)` | `assets/tokens.css`, LAYER 2 blocks (one per theme) |
+| 3. Component | `--bs-body-color: var(--text-primary)` | `assets/aquadna-bs5.css` |
 
-**A component references Layer 2 or Layer 3. A component never references Layer 1.**
+**A component references Layer 1b, 2, or 3. A component never references a colour primitive (AQ-TOK-02).**
 
-A primitive is a value. A semantic token is a decision. If you use `--ui-red-700` in a badge, the next person cannot tell if that red means "breach" or "delete". Use `--state-breach`.
-
-Copy `assets/tokens.css` into any prototype. This file lists only the parts you must decide with.
+A primitive is a value. A semantic token is a decision. If you use `--ui-red-700` in a badge, the next person cannot tell if that red means "breach" or "delete".
 
 ---
 
-## 1. Fonts
-
-Load from Google Fonts, or use the local copies if the project has them.
+## 1. Fonts and icons
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
 ```
 
-```css
---bs-font-sans-serif: "IBM Plex Sans", system-ui, sans-serif;
---bs-font-monospace: "IBM Plex Mono", "SFMono-Regular", monospace;
-```
+| Token | Value |
+| --- | --- |
+| `--font-sans` | IBM Plex Sans, then system fonts |
+| `--font-mono` | IBM Plex Mono, then system monospace |
+| `--font-icon` | Material Symbols Outlined |
 
-Use Mono for every value that a user can compare, copy, sort, or cite.
+Use `display=block` for the icon font. With `swap`, the icon name shows as text while the font loads.
 
 ---
 
-## 2. Type scale
+## 2. Type scale (AQ-TYP-02)
 
-| Role | Size | Line height | Weight | Family |
-| --- | --- | --- | --- | --- |
-| Display | 32px | 40px | 600 | Sans |
-| Heading 1 | 24px | 32px | 600 | Sans |
-| Heading 2 | 18px | 26px | 600 | Sans |
-| Body | 14px | 22px | 400 | Sans |
-| Data | 14px | 22px | 400 | Mono |
-| Caption | 12px | 18px | 400 | Sans or Mono |
-| Label | 12px | 16px | 600 | Sans |
+| Role | Class | Size / line | Weight | Family | Use |
+| --- | --- | --- | --- | --- | --- |
+| Display | `.aq-display`, `.aq-stat-value` | 32 / 40 | 600 | Sans or Mono | The primary answer only. One per screen. |
+| Heading 1 | `.aq-h1`, `h1`, `.aq-page-title` | 24 / 32 | 600 | Sans | Page title |
+| Heading 2 | `.aq-h2`, `h2`, `.modal-title` | 18 / 26 | 600 | Sans | Section title |
+| Body | `.aq-body`, `h3`-`h6`, card titles | 14 / 22 | 400 or 600 | Sans | Text, card titles (600) |
+| Data | `.aq-data`, `.aq-num`, `.font-monospace` | 14 / 22 | 400 | Mono | Values in tables and lists |
+| Caption | `.aq-caption`, `.aq-provenance` | 12 / 18 | 400 | Sans or Mono | Help text, provenance |
+| Label | `.aq-label`, `.form-label`, `th` | 12 / 16 | 600 | Sans | Field labels, table headers |
 
-Table cells use Body or Data. Never go below 12px.
+There are five sizes (32, 24, 18, 14, 12). **A screen uses a maximum of four.** Most screens use 24, 18, 14, and 12. A screen with a primary stat uses 32, 24, 14, and 12, and replaces section titles with card titles at 14/600.
+
+Never go below 12px (AQ-TYP-05).
 
 ---
 
 ## 3. Colour tokens
 
-**Rule: components use these variables only. No hex value goes into a component.**
+### 3.1 Primitive namespaces — read only
 
-### 3.1 Primitive namespaces
+Two families. They come from the Figma export. Do not edit them by hand.
 
-Two families. Do not mix them.
+**Brand** — `--brand-core-*`, `--brand-neutral-n1` to `n6`, and six hues at `p1` to `p4`. **The brand blues are not on the UI blue ramp.** `--brand-blue-p1` (#231EDC) is the action colour.
 
-**Brand** — `--brand-core-*`, `--brand-neutral-n1` to `n6`, and six hues at `p1` to `p4`. Use for the logo, for marketing, and for the six brand action colours in Section 3.3. **The brand blues are not on the UI blue ramp.** `--brand-blue-p1` (#231EDC) is the action colour. `--ui-blue-*` is a different, cooler ramp for the interface.
+**UI** — 12-stop ramps for interface work. Low stops are light. High stops are dark. **Exception:** the yellow ramp ends in orange-brown (`--ui-yellow-1200` is #C05C27), not in a dark colour. Do not use yellow 1100-1200 as a dark-theme fill.
 
-**UI** — 12-stop ramps for interface work.
+| Namespace | Stops |
+| --- | --- |
+| `--ui-light-neutral-*` | 100-1200 |
+| `--ui-dark-neutral-*` | n100, 0, 100-1200 |
+| `--ui-blue-*`, `green`, `red`, `orange`, `yellow`, `purple` | 100-1200 |
 
-| Namespace | Stops | Use |
-| --- | --- | --- |
-| `--ui-light-neutral-*` | 100-1200 | Light theme surfaces, borders, text |
-| `--ui-dark-neutral-*` | n100, 0, 100-1200 | Dark theme equivalents |
-| `--ui-blue-*` | 100-1200 | Selection, information, in progress |
-| `--ui-green-*` | 100-1200 | Compliant, in service, validated |
-| `--ui-red-*` | 100-1200 | Breach, alarm, failed validation |
-| `--ui-orange-*` | 100-1200 | Warning, degraded, excluded |
-| `--ui-yellow-*` | 100-1200 | Caution, low-severity flag |
-| `--ui-purple-*` | 100-1200 | Modelled or derived data |
-
-Low stops are light. High stops are dark.
-
-**Alpha ramps — read this carefully.** The name states the surface the alpha sits on, not the colour of the alpha itself.
+**Alpha ramps.** The name states the surface the alpha sits on, not the colour of the alpha.
 
 | Namespace | Contains | Put it on |
 | --- | --- | --- |
 | `--ui-light-neutral-alpha-*` | White at 4% to 72% | A **dark** surface |
 | `--ui-dark-neutral-alpha-*` | Black at 4% to 72% | A **light** surface |
 
-### 3.1.1 Stop bands
+### 3.2 Semantic roles — use these
 
-Use this table to pick a stop when you extend the semantic layer.
-
-| Band | Job | Light theme | Dark theme |
-| --- | --- | --- | --- |
-| 100-200 | Page and raised surfaces, state fills | `light-neutral` | `dark-neutral n100-100` |
-| 300-500 | Sunken surfaces, disabled fills | `light-neutral` | `dark-neutral` |
-| 600-800 | Borders and dividers | `light-neutral` | `dark-neutral` |
-| 900-1000 | Tertiary text, icons, chart marks | `light-neutral` | `dark-neutral` |
-| 1100-1200 | Primary and secondary text | `light-neutral` | `dark-neutral` |
-
-For a chromatic ramp: 100-200 for a fill, 500-700 for a chart series or a dark-theme state, 700-900 for a state colour on a light theme, 1000-1200 for text on a light fill.
-
-### 3.2 Semantic roles
-
-The full list is in `assets/tokens.css`. Five groups:
+Every role has a value for the light theme and for the dark theme. A component that uses only these names needs no dark-theme code.
 
 | Group | Tokens |
 | --- | --- |
-| Text | `--text-primary`, `--text-secondary`, `--text-tertiary`, `--text-disabled`, `--text-inverse` |
-| Surface | `--surface-page`, `--surface-raised`, `--surface-sunken`, `--surface-hover`, `--surface-active` |
+| Text | `--text-primary`, `--text-secondary`, `--text-tertiary`, `--text-disabled`, `--text-inverse`, `--text-on-action` |
+| Surface | `--surface-page`, `--surface-raised`, `--surface-sunken`, `--surface-hover`, `--surface-active`, `--surface-inverse` |
 | Border | `--border-subtle`, `--border-strong`, `--border-focus` |
-| Action | `--action-primary`, `--action-info` |
-| State | `--state-compliant`, `--state-warning`, `--state-breach`, `--state-modelled`, `--state-excluded`, `--state-unknown`, plus a `-bg` fill for each |
+| Action | `--action-primary` (+ `-hover`, `-active`, `-text`, `-mark`, `-bg`), `--action-danger` (+ `-hover`, `-active`), `--action-info` |
+| State | `--state-X`, `--state-X-text`, `--state-X-bg` for X = `compliant`, `warning`, `breach`, `info`, `modelled`, `excluded`, `missing`, `unknown`, `inactive` |
+| Chart | `--chart-grid`, `--chart-axis`, `--chart-label`, `--chart-threshold`, `--chart-modelled`, `--chart-excluded`, `--chart-gap-band`, `--dataviz-series-1` to `6`, `--dataviz-midpoint` |
+| Pattern | `--pattern-missing` |
+| Elevation | `--shadow-overlay` |
 
-The dark theme redefines every one of these under `[data-bs-theme="dark"]`. A component that uses the semantic names needs no dark-theme code.
+### 3.3 The three state suffixes
 
-### 3.3 Brand tokens
-
-| Token | Value | Use |
+| Suffix | Use for | Contrast target |
 | --- | --- | --- |
-| `--bs-primary` | `#231edc` | Primary action, selection, focus |
-| `--bs-secondary` | `#666666` | Secondary action |
-| `--bs-success` | `#007D55` | Compliant, validated |
-| `--bs-danger` | `#D72850` | Breach, alarm |
-| `--bs-warning` | `#FF6100` | Warning, review required |
-| `--bs-info` | `#0A7DFF` | Information |
+| `--state-X` | A mark: an icon, a badge border, a left rule, a chart mark | 3:1 on `--surface-raised` |
+| `--state-X-text` | Text in the state colour: a value, a badge label | 4.5:1 on the page, on raised, and on `--state-X-bg` |
+| `--state-X-bg` | A fill behind `--state-X-text`: a badge, an alert | — |
 
-### 3.4 Where the brand tokens come from
+**Example.** A breach value in a table: `class="aq-num aq-value-breach"` (uses `--state-breach-text`). A breach badge: `aq-badge aq-badge-breach` (fill `-bg`, text `-text`, border and icon `--state-breach`).
 
-Each Bootstrap brand colour is a `p1` or `p2` brand primitive, not a UI ramp stop.
+### 3.4 `-text`, `-mark`, and the fill of an action
 
-```css
---bs-primary: var(--brand-blue-p1);     /* #231EDC */
---bs-info:    var(--brand-blue-p2);     /* #0A7DFF */
---bs-success: var(--brand-green-p1);    /* #007D55 */
---bs-danger:  var(--brand-red-p1);      /* #D72850 */
---bs-warning: var(--brand-orange-p1);   /* #FF6100 */
-```
+`--action-primary` is a fill (a button). White text on it passes 4.5:1. Do not use it as text. Use `--action-primary-text` for a link, and `--action-primary-mark` for a thin rule (active tab, selected row, active navigation item). In the dark theme the three values are different.
 
-On a dark theme, the brand `p1` colours are too dark. The semantic layer switches to the UI ramps at stops 600-700. This is already done in `assets/tokens.css`.
+### 3.5 Brand colours in Bootstrap
+
+`assets/aquadna-bs5.css` maps the Bootstrap theme colours to the semantic roles, in both themes:
+
+| Bootstrap | Semantic role | Light value |
+| --- | --- | --- |
+| `--bs-primary` | `--action-primary` | brand blue p1 |
+| `--bs-success` | `--state-compliant` | brand green p1 |
+| `--bs-danger` | `--state-breach` | brand red p1 |
+| `--bs-warning` | `--state-warning` | UI orange 800 |
+| `--bs-info` | `--state-info` | UI blue 900 |
+| `--bs-secondary` | `--text-secondary` | light neutral 1100 |
+
+The `--bs-*-rgb` triplets are generated by `scripts/build_theme.py`. Never edit them by hand.
 
 ---
 
-## 4. Space, radius, and border
+## 4. Space, shape, focus, layers
 
-```css
---space-1: 4px;    --space-2: 8px;    --space-3: 12px;
---space-4: 16px;   --space-6: 24px;   --space-8: 32px;
---space-12: 48px;  --space-16: 64px;
-
---radius: 2px;              /* default for all surfaces and controls */
---radius-pill: 999px;       /* status badges only */
-
---border-width: 1px;
-```
-
-Do not use a radius larger than 4px, except a pill badge.
+| Token | Value | Use |
+| --- | --- | --- |
+| `--space-1` / `-2` | 4px / 8px | One fact: value and unit, icon and label |
+| `--space-3` / `-4` | 12px / 16px | Same group: form fields, rows, stat cards |
+| `--space-6` / `-8` | 24px / 32px | New group: section breaks, panel gaps |
+| `--space-12` / `-16` | 48px / 64px | New context: page header to workspace |
+| `--radius` | 2px | Every surface and control |
+| `--radius-pill` | 999px | Status badge and switch only |
+| `--border-width` | 1px | All borders |
+| `--border-width-emphasis` | 2px | Selected row, excluded cell, active tab and navigation |
+| `--focus-ring-width` / `-offset` | 2px / 2px | Focus outline |
+| `--control-height` / `-sm` | 32px / 24px | Buttons, inputs, selects |
+| `--table-row-height` / `-dense` | 36px / 28px | Table rows |
+| `--z-dropdown` ... `--z-toast` | 1000 ... 1090 | The same order as Bootstrap 5.3 |
 
 ---
 
 ## 5. Elevation and motion
 
-Shadows are permitted for overlays only: modal, dropdown, popover, and a sticky table header.
+`--shadow-overlay` is for a modal, a dropdown, a popover, and a toast. Nothing else (AQ-SHP-02). A sticky table header uses its bottom border, not a shadow.
 
-```css
---shadow-overlay: 0 2px 8px var(--ui-dark-neutral-alpha-400);   /* black 12% on a light surface */
-
---motion-fast:  120ms;
---motion-base:  200ms;
---motion-ease:  cubic-bezier(0.2, 0, 0, 1);
-```
-
-No spring, no bounce, no parallax.
+| Token | Value |
+| --- | --- |
+| `--motion-fast` | 120ms: hover, focus, colour change |
+| `--motion-base` | 200ms: open and close of an overlay or a panel |
+| `--motion-ease` | `cubic-bezier(0.2, 0, 0, 1)` (ease-out) |
 
 ---
 
 ## 6. Data visualisation ramps
 
-All ramps are in `assets/tokens.css`, Section 3. Every value chains to a UI primitive. Never write a chart colour by hand.
+All ramps are in `assets/tokens.css`. Every value chains to a UI primitive. Never write a chart colour by hand.
 
-**Select a ramp by the data type. Do not select by preference.**
+**Select a ramp by the data type. Do not select by preference (AQ-VIZ-01).**
 
-| Data type | Ramp family | Use |
+| Data type | Ramp | Use |
 | --- | --- | --- |
-| Named things, no order | `--dataviz-cat6-*`, `--dataviz-cat8-*` | Assets, sites, channels, storm events |
-| Named things on a dark theme | `--dataviz-cat6light-*` | Same, on a dark surface |
+| Named things, no order | `--dataviz-series-1` to `6` | Assets, sites, channels, storm events. Theme-aware: the dark theme uses the `cat6light` values. |
+| Named things, raw palette | `--dataviz-cat6-*`, `cat8-*`, `cat6light-*` | Only when you need the Figma order. Prefer `series`. |
 | Named things behind a mark | `--dataviz-cat6dark-*`, `--dataviz-pastel6-*` | Dark: text on a fill. Pastel: a background band. |
-| One measure, low to high | `--dataviz-seqBlue*`, `seqGreen*`, `seqPurple*`, `seqOrange*`, `seqRed*` | Rainfall depth, flow rate, spill duration |
-| One measure, wide range | `--dataviz-blueGreen-*`, `yellowBlue-*`, `purpleGold-*`, `greenPurple-*`, `blueOrange-*`, `tealRed-*`, `purpleOrange-*` | Multi-hue. Use when 5 steps do not separate enough. |
-| Difference from a baseline | `--dataviz-divBlueRed-*`, `divGreenRed-*`, `divBlueOrange-*`, `divPurpleGreen-*`, `divOrangeBlue-*` | Above or below a permit limit, year against year |
-| Graded compliance | `--dataviz-rag3-*`, `rag5-*`, `rag7-*`, `rag9-*` | Pass to fail. Match the ramp size to your band count. |
+| One measure, low to high | `--dataviz-seqBlue5-*`, `seqGreen5`, `seqPurple5`, `seqOrange5`, `seqRed5` (and the `9` versions) | Rainfall depth, flow rate, spill duration |
+| One measure, wide range | `--dataviz-blueGreen-*`, `yellowBlue`, `purpleGold`, `greenPurple`, `blueOrange`, `tealRed`, `purpleOrange` | Use when 5 steps do not separate enough |
+| Difference from a baseline | `--dataviz-divBlueRed-*`, `divGreenRed`, `divBlueOrange`, `divPurpleGreen`, `divOrangeBlue` | Above or below a permit limit, year against year |
+| Graded compliance | `--dataviz-rag3-*`, `rag5`, `rag7`, `rag9` | Pass to fail. The ramp size equals the band count of the regulation. |
 
 ### 6.1 Rules
 
-- **Categorical**: 6 series maximum. Above 6, group the rest as "Other". Never use `cat8` because you have 8 series — ask first if 8 series belong on one chart.
-- **Sequential**: pick the 5-step ramp first. Move to 9 steps only if a user must read a value from the colour.
-- **Diverging**: step 5 is the neutral midpoint. Keep the midpoint on the baseline. An off-centre midpoint makes the chart lie.
-- **RAG**: the ramp size must equal the band count of the regulation. Do not map a 5-band standard onto `rag7`.
-- **Never mix families in one chart.** A categorical series next to a sequential series reads as an order that does not exist.
-- Add a shape, a pattern, or a direct label. Colour is never the only signal.
+- **Series:** 6 maximum. Above 6, group the rest as "Other". Do not use `cat8` because you have 8 series. Ask first if 8 series belong on one chart.
+- **Series and state (AQ-VIZ-05):** series 5 is green and series 6 is red. They read as "compliant" and "breach". On a chart with a threshold or a state, use series 1 to 4 only.
+- **Sequential:** pick the 5-step ramp first. Move to 9 steps only if a user must read a value from the colour.
+- **Diverging:** step 5 is the neutral midpoint. In the dark theme, step 5 changes to `--dataviz-midpoint`. Keep the midpoint on the baseline.
+- **RAG:** the ramp size equals the band count. Do not map a 5-band standard onto `rag7`.
+- **Never mix families in one chart.**
+- **Known contrast gap:** series 3 (yellow) and series 5 (green) are below 3:1 on a light surface. Always add a direct label or a shape (GAP-012).
 
-### 6.2 Rules for every chart
+### 6.2 Every chart
 
-- Threshold line: `--state-breach`, dashed, with a text label and the unit.
-- Measured data: solid line. Modelled data: dashed line in `--state-modelled`.
-- Excluded points: hollow marker outlined in `--state-excluded`.
-- Missing data: break the line. Add a hatched band on the time axis.
-- Axis labels, tooltips, and legend values: Mono.
-- Grid lines: `--border-subtle`. The data must sit above the grid, in contrast.
-- Check every adjacent pair in a categorical ramp with APCA. Two series that touch must separate.
+| Element | Token | Pattern |
+| --- | --- | --- |
+| Grid lines | `--chart-grid` | 1px solid, below the data |
+| Axis line | `--chart-axis` | 1px solid |
+| Axis labels, tooltips, legend | `--chart-label`, Mono | — |
+| Measured series | `--dataviz-series-N` | solid, `--chart-stroke-width` |
+| Modelled series | `--chart-modelled` | dash `--chart-dash-modelled` (2 3) |
+| Threshold | `--chart-threshold` | dash `--chart-dash-threshold` (6 3), with a text label and the unit |
+| Excluded point | `--chart-excluded` | hollow circle, fill `--surface-raised` |
+| Missing data | `--chart-gap-band` + `--state-missing` hatch | the line breaks |
+
+The SVG classes for each element are in `assets/aquadna-bs5.css`, Section 15. The library shows a complete hydrograph.

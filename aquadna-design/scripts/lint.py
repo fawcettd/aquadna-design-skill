@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""AquaDNA lint. Finds breaks of the rules in SKILL.md, by rule ID.
+
+Usage:  python3 -I scripts/lint.py <file or folder> [...]
+        python3 -I scripts/lint.py --list         (print the rules it checks)
+
+Checks .html, .htm, .css, .scss, .jsx, .tsx, .js, .ts, .vue, .svelte files.
+The token files (assets/tokens.css, assets/aquadna-bs5.css) are the only files
+that may hold raw colour values, so the lint skips them.
+
+To accept one line on purpose, add the comment  aq-lint-ignore AQ-XXX-00
+on that line, with a reason. A reviewer must agree.
+
+Exit 0 = no errors. Exit 1 = errors. Warnings do not fail the run.
+"""
+import os, re, sys
+
+EXT = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte"}
+SKIP_FILES = {"tokens.css", "aquadna-bs5.css"}
+SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "vendor"}
+
+NAMED = ("red|blue|green|yellow|orange|purple|pink|gray|grey|black|white|navy|teal|"
+         "maroon|olive|lime|aqua|cyan|magenta|fuchsia|silver|gold|indigo|violet|brown|coral|crimson|salmon|tomato")
+COLOR_PROPS = r"(?:color|background(?:-color)?|border(?:-(?:top|right|bottom|left))?(?:-color)?|outline(?:-color)?|fill|stroke|stop-color|box-shadow|text-decoration-color|caret-color|accent-color)"
+
+RULES = []
+def rule(rid, level, desc, pattern, flags=re.I, when=None):
+    RULES.append((rid, level, desc, re.compile(pattern, flags), when))
+
+def is_bs5(text):
+    return not re.search(r"bootstrap@4|bootstrap/4\.|bootstrap-4|bootstrap\.min\.css\?v=4", text)
+
+# AQ-TOK — tokens
+rule("AQ-TOK-01", "error", "Raw colour value. Use a semantic token.",
+     r"(?<![\w&-])#[0-9a-f]{3,8}\b(?![\w-]*\s*[:=]\s*['\"]?\w)|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(\s*[\d.]")
+rule("AQ-TOK-01", "error", "Named colour. Use a semantic token.",
+     COLOR_PROPS + r"\s*:\s*[^;\"'}]*\b(?:" + NAMED + r")\b(?![-\w])")
+rule("AQ-TOK-02", "error", "Primitive token in a component. Use a semantic token (Layer 2).",
+     r"var\(\s*--(?:ui|brand)-")
+rule("AQ-TOK-03", "warning", "Bootstrap colour utility. Prefer an AquaDNA class (aq-badge-*, aq-value-*) that states the meaning.",
+     r"class(?:Name)?\s*=\s*[\"'][^\"']*\b(?:text-bg-(?:success|danger|warning|info|primary)|bg-(?:success|danger|warning|info)|text-(?:success|danger|warning|info))\b")
+
+# AQ-SHP — shape and elevation
+rule("AQ-SHP-01", "error", "Radius is not 2px or a pill. Use var(--radius) or var(--radius-pill).",
+     r"border-radius\s*:(?!\s*(?:0\b|0px|var\(--radius|var\(--bs-border-radius|50%|inherit|unset))[^;]+")
+rule("AQ-SHP-01", "error", "Bootstrap rounded utility changes the radius.",
+     r"(?<![\w-])rounded-(?:[1-5]|circle|top|bottom|start|end)\b")
+rule("AQ-SHP-02", "error", "Shadow on a component. Shadows are for overlays only: var(--shadow-overlay).",
+     r"box-shadow\s*:(?!\s*(?:none|var\(--shadow-overlay\)|inset\b|var\(--bs-))[^;]+")
+rule("AQ-SHP-02", "error", "Bootstrap shadow utility.",
+     r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*\bshadow(?:-sm|-lg)?\b(?!-none)")
+rule("AQ-SHP-03", "error", "Gradient in the UI chrome. Only the missing-data hatch may use a pattern.",
+     r"(?<!repeating-)(?:linear|radial|conic)-gradient\(")
+
+# AQ-TYP — type
+rule("AQ-TYP-01", "error", "Font family is not IBM Plex. Use var(--font-sans) or var(--font-mono).",
+     r"font-family\s*:(?!\s*(?:var\(--font-|var\(--bs-font|inherit|\"?IBM Plex|'IBM Plex))[^;]+")
+rule("AQ-TYP-03", "error", "Bold weight. Use 400 or 600 only.",
+     r"font-weight\s*:\s*(?:bold|bolder|[7-9]00)\b|\bfw-(?:bold|bolder)\b|font-(?:bold|extrabold|black)\b")
+rule("AQ-TYP-05", "error", "Text smaller than 12px.",
+     r"font-size\s*:\s*(?:(?:[0-9]|1[01])(?:\.\d+)?px|0?\.[0-6]\d*rem)\b")
+
+# AQ-CMP — components
+rule("AQ-CMP-04", "error", "Striped or bordered table. Use one horizontal 1px line.",
+     r"(?<![\w-])table-(?:striped|bordered|striped-columns)\b")
+rule("AQ-CMP-06", "warning", "Two modals in one file. Check that no modal opens inside a modal.",
+     r"class(?:Name)?\s*=\s*[\"'][^\"']*\bmodal-dialog\b", when="count>1")
+rule("AQ-CMP-08", "error", "Error in a toast. Errors stay on the screen in an alert.",
+     r"class(?:Name)?\s*=\s*[\"'][^\"']*(?:(?<![\w-])toast\b[^\"']*(?:danger|error|breach)|(?:danger|error|breach)[^\"']*(?<![\w-])toast\b)")
+
+# AQ-ICN — icons
+rule("AQ-ICN-01", "error", "Icon set is not Material Symbols Outlined.",
+     r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*\b(?:bi bi-|fa[srb]? fa-|fa-solid|glyphicon|feather-|lucide-|material-icons\b)")
+rule("AQ-ICN-02", "error", "Emoji in the UI.",
+     r"[\U0001F300-\U0001FAFF☀-➿]", flags=0)
+
+# AQ-MOT — motion
+rule("AQ-MOT-01", "error", "Motion longer than 200 ms. Use var(--motion-fast) or var(--motion-base).",
+     r"(?:transition|animation)(?:-duration)?\s*:[^;]*\b(?:(?:2[0-9][1-9]|2[1-9]\d|[3-9]\d\d|\d{4,})ms|(?:0?\.(?:[3-9]|2[1-9])|[1-9](?:\.\d+)?)s)\b(?![^;]*aq-lint-motion-ok)")
+rule("AQ-MOT-01", "error", "Spring or bounce easing.",
+     r"cubic-bezier\([^)]*(?:-\d|\b1\.[0-9]*[1-9])|ease-in-out-back|bounce|elastic")
+
+# AQ-ABS — absence
+rule("AQ-ABS-01", "warning", "Empty table cell. Type the absence: aq-null, aq-missing, aq-excluded or aq-unknown.",
+     r"<td(?![^>]*\baq-(?:null|missing|excluded|unknown)\b)[^>]*>\s*</td>")
+rule("AQ-ABS-01", "warning", "N/A or a blank placeholder. Type the absence.",
+     r">\s*(?:N/?A|n/a|null|undefined|NaN|--)\s*<")
+
+# AQ-PLT — platform
+BS4_IN_BS5 = (r"(?<![\w-])(?:text-(?:left|right)|[mp][lr]-(?:[0-5]|auto)\b|form-group|form-row|custom-(?:select|control|checkbox|radio|switch|file|range)|"
+              r"sr-only|badge-pill|badge-(?:primary|secondary|success|danger|warning|info|light|dark)|text-monospace|float-(?:left|right)|"
+              r"font-weight-(?:bold|normal|light)|no-gutters|card-deck|jumbotron|media-body)\b")
+rule("AQ-PLT-01", "error", "Bootstrap 4 class in a Bootstrap 5 file.", r"class(?:Name)?\s*=\s*[\"'][^\"']*" + BS4_IN_BS5, when="bs5")
+rule("AQ-PLT-01", "error", "Bootstrap 4 data attribute in a Bootstrap 5 file. Use data-bs-*.",
+     r"\bdata-(?:toggle|target|dismiss|parent|ride|slide)=", when="bs5")
+rule("AQ-PLT-02", "error", "Bootstrap 5 class in a Bootstrap 4.6 file.",
+     r"class(?:Name)?\s*=\s*[\"'][^\"']*(?<![\w-])(?:text-(?:start|end)|[mp][se]-[0-5]|btn-close|visually-hidden|form-select|font-monospace|rounded-pill|text-bg-\w+)\b",
+     when="bs4")
+
+# AQ-A11Y — accessibility (structural; the page-level checks run in the browser)
+rule("AQ-A11Y-03", "error", "Icon-only button with no aria-label.",
+     r"<button(?![^>]*aria-label)[^>]*>\s*<span[^>]*(?:aq-icon|material-symbols)[^>]*>[^<]*</span>\s*</button>")
+rule("AQ-A11Y-04", "warning", "Material Symbol with no aria-hidden. Decorative icons must be hidden from screen readers.",
+     r"<span(?![^>]*aria-hidden)(?![^>]*role=\"img\")[^>]*class=\"[^\"]*(?:aq-icon|material-symbols-outlined)[^\"]*\"[^>]*>")
+rule("AQ-A11Y-05", "error", "Placeholder used as the only label.",
+     r"<input(?![^>]*\bid=)(?![^>]*aria-label)(?![^>]*type=\"(?:hidden|checkbox|radio|submit|button)\")[^>]*placeholder=")
+
+
+def label_check(text):
+    """AQ-A11Y-01: each input, select and textarea with an id needs <label for=id> or aria-label."""
+    out = []
+    labels = set(re.findall(r"<label[^>]*\bfor=\"([^\"]+)\"", text)) | set(re.findall(r"htmlFor=\"([^\"]+)\"", text))
+    for m in re.finditer(r"<(input|select|textarea)\b([^>]*)>", text):
+        attrs = m.group(2)
+        if re.search(r"type=\"(?:hidden|submit|button|reset)\"", attrs):
+            continue
+        if re.search(r"aria-label(?:ledby)?=", attrs):
+            continue
+        idm = re.search(r"\bid=\"([^\"]+)\"", attrs)
+        # an input wrapped in a <label> is labelled
+        before = text[max(0, m.start() - 300):m.start()]
+        wrapped = before.rfind("<label") > before.rfind("</label>")
+        if wrapped or (idm and idm.group(1) in labels):
+            continue
+        out.append((text.count("\n", 0, m.start()) + 1, "AQ-A11Y-01", "error",
+                    f"<{m.group(1)}> has no label. Add <label for> or aria-label."))
+    return out
+
+
+def lint_file(path):
+    text = open(path, encoding="utf-8", errors="replace").read()
+    bs5 = is_bs5(text)
+    is_css = path.endswith((".css", ".scss"))
+    findings = []
+    lines = text.split("\n")
+    for rid, level, desc, rx, when in RULES:
+        if when == "bs5" and not bs5: continue
+        if when == "bs4" and bs5: continue
+        if is_css and rid in ("AQ-PLT-01", "AQ-PLT-02", "AQ-ABS-01", "AQ-A11Y-03", "AQ-A11Y-04", "AQ-A11Y-05"):
+            continue
+        if when == "count>1":
+            hits = list(rx.finditer(text))
+            if len(hits) > 1:
+                ln = text.count("\n", 0, hits[1].start()) + 1
+                if f"aq-lint-ignore {rid}" not in lines[ln - 1]:
+                    findings.append((ln, rid, level, desc))
+            continue
+        for i, line in enumerate(lines, 1):
+            if f"aq-lint-ignore {rid}" in line:
+                continue
+            if rx.search(line):
+                findings.append((i, rid, level, desc))
+    if not is_css:
+        findings += [f for f in label_check(text) if f"aq-lint-ignore {f[1]}" not in lines[f[0] - 1]]
+    return sorted(set(findings))
+
+
+def walk(paths):
+    for p in paths:
+        if os.path.isfile(p):
+            yield p
+            continue
+        for root, dirs, files in os.walk(p):
+            dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+            for f in files:
+                if os.path.splitext(f)[1] in EXT and f not in SKIP_FILES:
+                    yield os.path.join(root, f)
+
+
+def main(argv):
+    if "--list" in argv:
+        seen = set()
+        for rid, level, desc, _, _ in RULES:
+            if (rid, desc) not in seen:
+                print(f"{rid:11} {level:8} {desc}"); seen.add((rid, desc))
+        print("AQ-A11Y-01  error    Form control with no label.")
+        return 0
+    if not argv:
+        print(__doc__); return 2
+    errors = warnings = files = 0
+    for path in walk(argv):
+        if os.path.basename(path) in SKIP_FILES:
+            continue
+        files += 1
+        for line, rid, level, desc in lint_file(path):
+            print(f"{path}:{line}: {level}: {rid} {desc}")
+            if level == "error": errors += 1
+            else: warnings += 1
+    print(f"\nAquaDNA lint: {files} file(s), {errors} error(s), {warnings} warning(s).")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

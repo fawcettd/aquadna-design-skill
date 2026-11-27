@@ -2,10 +2,12 @@
    AquaDNA design tokens
    Layer 1: primitives  (this file — raw values, no meaning)
    Layer 2: semantic    (roles — see the end of this file)
-   Layer 3: component   (framework variables — see platform-mapping.md)
+   Layer 3: component   (framework mapping — assets/aquadna-bs5.css)
 
-   Rule: a component references Layer 2 or Layer 3. Never Layer 1.
-   Source: Figma variable export, collection `color`.
+   Rule AQ-TOK-02: a component references Layer 2 or Layer 3. Never Layer 1.
+   Source: Figma variable export, collection `color`. Do not edit the
+   primitive values by hand. Change them in Figma and export again.
+   After any change here, run:  python3 -I scripts/check_tokens.py
    ============================================================ */
 
 :root {
@@ -489,9 +491,86 @@
 }
 
 /* ============================================================
+   FOUNDATION — type, space, shape, motion, layers, layout
+   These values do not change with the theme.
+   ============================================================ */
+
+:root {
+
+  /* font families (AQ-TYP-01) */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-icon: "Material Symbols Outlined";
+
+  /* font weights — two only (AQ-TYP-03) */
+  --font-weight-regular:  400;
+  --font-weight-semibold: 600;
+
+  /* type scale: size / line height (AQ-TYP-02) */
+  --font-size-display: 2rem;      --line-height-display: 2.5rem;    /* 32 / 40 */
+  --font-size-h1:      1.5rem;    --line-height-h1:      2rem;      /* 24 / 32 */
+  --font-size-h2:      1.125rem;  --line-height-h2:      1.625rem;  /* 18 / 26 */
+  --font-size-body:    0.875rem;  --line-height-body:    1.375rem;  /* 14 / 22 */
+  --font-size-caption: 0.75rem;   --line-height-caption: 1.125rem;  /* 12 / 18 */
+  --font-size-label:   0.75rem;   --line-height-label:   1rem;      /* 12 / 16 */
+  --letter-spacing-tag: 0.04em;   /* system tags: NO DATA, LOADING… */
+
+  /* icon sizes — Material Symbols Outlined (AQ-ICN-01) */
+  --icon-size-sm: 16px;   /* inline with caption text, inside a badge */
+  --icon-size-md: 20px;   /* inline with body text, buttons, table cells */
+  --icon-size-lg: 24px;   /* navigation, page header */
+
+  /* space — 4px base (AQ-LAY-02) */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-6: 24px;  --space-8: 32px;  --space-12: 48px; --space-16: 64px;
+
+  /* shape (AQ-SHP-01) — 2px everywhere, pill for a status badge only */
+  --radius:       2px;
+  --radius-pill:  999px;
+  --border-width: 1px;
+  --border-width-emphasis: 2px;   /* selected row, excluded cell, active nav */
+
+  /* focus (AQ-A11Y-02) */
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+
+  /* motion (AQ-MOT-01) — ease-out, 120 to 200 ms, no spring */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* layers — the same order as Bootstrap 5.3 */
+  --z-dropdown: 1000;  --z-sticky: 1020;  --z-header: 1030;
+  --z-offcanvas: 1045; --z-modal: 1055;   --z-popover: 1070;
+  --z-tooltip: 1080;   --z-toast: 1090;
+
+  /* application shell (references/layouts.md) */
+  --shell-header-height: 48px;
+  --shell-sidebar-width: 240px;
+  --shell-sidebar-width-collapsed: 56px;
+  --shell-content-padding: var(--space-6);
+  --control-height: 32px;         /* buttons, inputs, selects */
+  --control-height-sm: 24px;      /* controls inside a dense table row */
+  --table-row-height: 36px;
+  --table-row-height-dense: 28px;
+
+  /* chart line patterns (AQ-VIZ-03) — stroke-dasharray values */
+  --chart-dash-threshold: 6 3;
+  --chart-dash-modelled:  2 3;
+  --chart-stroke-width:   1.5px;
+}
+
+
+/* ============================================================
    LAYER 2 — SEMANTIC ROLES
-   A component uses these names. This is the only layer a
-   component may reference directly.
+   A component uses these names. This is the only colour layer a
+   component may reference directly (AQ-TOK-02).
+
+   Naming:
+     --state-X        mark: icon, border, chart mark, left rule.  >= 3:1
+     --state-X-text   text in the state colour.                   >= 4.5:1
+     --state-X-bg     fill behind --state-X-text (badge, banner).
+   Contrast targets are checked by scripts/check_tokens.py.
    ============================================================ */
 
 :root,
@@ -500,9 +579,10 @@
   /* text */
   --text-primary:    var(--ui-light-neutral-1200);
   --text-secondary:  var(--ui-light-neutral-1100);
-  --text-tertiary:   var(--ui-light-neutral-1000);
-  --text-disabled:   var(--ui-light-neutral-900);
+  --text-tertiary:   var(--ui-light-neutral-1100);  /* was 1000 (2.7:1). See CHANGELOG 2.0.0 */
+  --text-disabled:   var(--ui-light-neutral-1000);  /* exempt from contrast (WCAG 1.4.3) */
   --text-inverse:    var(--brand-core-white);
+  --text-on-action:  var(--brand-core-white);
 
   /* surface */
   --surface-page:    var(--ui-light-neutral-200);
@@ -510,6 +590,7 @@
   --surface-sunken:  var(--ui-light-neutral-400);
   --surface-hover:   var(--ui-dark-neutral-alpha-200);
   --surface-active:  var(--ui-dark-neutral-alpha-300);
+  --surface-inverse: var(--ui-light-neutral-1200);
 
   /* border */
   --border-subtle:   var(--ui-light-neutral-600);
@@ -517,61 +598,179 @@
   --border-focus:    var(--brand-blue-p1);
 
   /* action */
-  --action-primary:  var(--brand-blue-p1);
-  --action-info:     var(--brand-blue-p2);
+  --action-primary:        var(--brand-blue-p1);
+  --action-primary-hover:  color-mix(in srgb, var(--brand-blue-p1) 84%, var(--brand-core-black));
+  --action-primary-active: color-mix(in srgb, var(--brand-blue-p1) 72%, var(--brand-core-black));
+  --action-primary-text:   var(--brand-blue-p1);
+  --action-primary-mark:   var(--brand-blue-p1);   /* tab rule, selected row, active nav */
+  --action-primary-bg:     var(--ui-blue-100);
+  --action-danger:         var(--brand-red-p1);
+  --action-danger-hover:   color-mix(in srgb, var(--brand-red-p1) 84%, var(--brand-core-black));
+  --action-danger-active:  color-mix(in srgb, var(--brand-red-p1) 72%, var(--brand-core-black));
+  --action-info:           var(--brand-blue-p2);
 
-  /* state */
-  --state-compliant: var(--brand-green-p1);
-  --state-warning:   var(--brand-orange-p1);
-  --state-breach:    var(--brand-red-p1);
-  --state-modelled:  var(--ui-purple-800);
-  --state-excluded:  var(--ui-orange-700);
-  --state-unknown:   var(--ui-light-neutral-1000);
+  /* state — compliant, in service, validated */
+  --state-compliant:      var(--brand-green-p1);
+  --state-compliant-text: var(--ui-green-1000);
+  --state-compliant-bg:   var(--ui-green-100);
 
-  /* state fills — for a badge or a row highlight */
-  --state-compliant-bg: var(--ui-green-100);
-  --state-warning-bg:   var(--ui-orange-100);
-  --state-breach-bg:    var(--ui-red-100);
-  --state-modelled-bg:  var(--ui-purple-100);
-  --state-unknown-bg:   var(--ui-light-neutral-400);
+  /* state — warning, degraded, near a limit, review required */
+  --state-warning:        var(--ui-orange-800);      /* was brand-orange-p1 (2.9:1) */
+  --state-warning-text:   var(--ui-orange-1000);
+  --state-warning-bg:     var(--ui-orange-100);
 
-  /* elevation — overlays only */
+  /* state — breach, alarm, failed validation */
+  --state-breach:         var(--brand-red-p1);
+  --state-breach-text:    var(--ui-red-900);
+  --state-breach-bg:      var(--ui-red-100);
+
+  /* state — information, selected, in progress */
+  --state-info:           var(--ui-blue-900);
+  --state-info-text:      var(--ui-blue-1000);
+  --state-info-bg:        var(--ui-blue-100);
+
+  /* state — modelled or derived (not measured) */
+  --state-modelled:       var(--ui-purple-800);
+  --state-modelled-text:  var(--ui-purple-900);
+  --state-modelled-bg:    var(--ui-purple-100);
+
+  /* absence — excluded: arrived, failed validation. "Amber" = yellow ramp. */
+  --state-excluded:       var(--ui-yellow-1100);     /* was orange-700 (2.9:1) */
+  --state-excluded-text:  var(--text-secondary);     /* the struck-through value */
+  --state-excluded-bg:    var(--ui-yellow-100);
+
+  /* absence — missing: expected, did not arrive. Shown with a hatch. */
+  --state-missing:        var(--ui-light-neutral-1000);
+  --state-missing-text:   var(--ui-light-neutral-1100);
+  --state-missing-bg:     var(--ui-light-neutral-400);
+
+  /* absence — unknown: state not resolved */
+  --state-unknown:        var(--ui-light-neutral-1100);
+  --state-unknown-text:   var(--ui-light-neutral-1100);
+  --state-unknown-bg:     var(--ui-light-neutral-400);
+
+  /* state — out of service. PROVISIONAL: decision open, see the gap log. */
+  --state-inactive:       var(--ui-light-neutral-1100);
+  --state-inactive-text:  var(--ui-light-neutral-1200);
+  --state-inactive-bg:    var(--ui-light-neutral-500);
+
+  /* patterns */
+  --pattern-missing: repeating-linear-gradient(135deg,
+      var(--state-missing) 0 1px, transparent 1px 6px);
+
+  /* chart chrome (AQ-VIZ) */
+  --chart-grid:      var(--border-subtle);
+  --chart-axis:      var(--border-strong);
+  --chart-label:     var(--text-secondary);
+  --chart-threshold: var(--state-breach);
+  --chart-modelled:  var(--state-modelled);
+  --chart-excluded:  var(--state-excluded);
+  --chart-gap-band:  var(--state-missing-bg);
+
+  /* chart series — theme-aware alias of cat6. Use these, not cat6 directly.
+     Order puts green and red last, because they also mean a state (AQ-VIZ-05). */
+  --dataviz-series-1: var(--dataviz-cat6-1);
+  --dataviz-series-2: var(--dataviz-cat6-5);
+  --dataviz-series-3: var(--dataviz-cat6-3);
+  --dataviz-series-4: var(--dataviz-cat6-6);
+  --dataviz-series-5: var(--dataviz-cat6-2);
+  --dataviz-series-6: var(--dataviz-cat6-4);
+  --dataviz-midpoint: var(--ui-light-neutral-600);
+
+  /* elevation — overlays only (AQ-SHP-02) */
   --shadow-overlay: 0 2px 8px var(--ui-dark-neutral-alpha-400);
 }
 
 [data-bs-theme="dark"] {
 
   --text-primary:    var(--ui-dark-neutral-1200);
-  --text-secondary:  var(--ui-dark-neutral-1000);
-  --text-tertiary:   var(--ui-dark-neutral-800);
-  --text-disabled:   var(--ui-dark-neutral-600);
+  --text-secondary:  var(--ui-dark-neutral-1100);   /* was 1000 */
+  --text-tertiary:   var(--ui-dark-neutral-1000);   /* was 800 (3.4:1) */
+  --text-disabled:   var(--ui-dark-neutral-700);
   --text-inverse:    var(--ui-light-neutral-1200);
+  --text-on-action:  var(--brand-core-white);
 
   --surface-page:    var(--ui-dark-neutral-n100);
   --surface-raised:  var(--ui-dark-neutral-100);
   --surface-sunken:  var(--ui-dark-neutral-0);
   --surface-hover:   var(--ui-light-neutral-alpha-200);
   --surface-active:  var(--ui-light-neutral-alpha-300);
+  --surface-inverse: var(--ui-dark-neutral-1200);
 
   --border-subtle:   var(--ui-dark-neutral-300);
   --border-strong:   var(--ui-dark-neutral-500);
   --border-focus:    var(--ui-blue-600);
 
-  --action-primary:  var(--ui-blue-700);
-  --action-info:     var(--ui-blue-600);
+  --action-primary:        var(--ui-blue-800);      /* was blue-700 (white text 3.4:1) */
+  --action-primary-hover:  var(--ui-blue-900);
+  --action-primary-active: var(--ui-blue-1000);
+  --action-primary-text:   var(--ui-blue-500);
+  --action-primary-mark:   var(--ui-blue-600);
+  --action-primary-bg:     var(--ui-blue-1200);
+  --action-danger:         var(--ui-red-900);
+  --action-danger-hover:   var(--ui-red-1000);
+  --action-danger-active:  var(--ui-red-1100);
+  --action-info:           var(--ui-blue-600);
 
-  --state-compliant: var(--ui-green-600);
-  --state-warning:   var(--ui-orange-600);
-  --state-breach:    var(--ui-red-600);
-  --state-modelled:  var(--ui-purple-500);
-  --state-excluded:  var(--ui-orange-500);
-  --state-unknown:   var(--ui-dark-neutral-800);
+  --state-compliant:      var(--ui-green-600);
+  --state-compliant-text: var(--ui-green-500);
+  --state-compliant-bg:   var(--ui-green-1200);
 
-  --state-compliant-bg: var(--ui-green-1200);
-  --state-warning-bg:   var(--ui-orange-1200);
-  --state-breach-bg:    var(--ui-red-1200);
-  --state-modelled-bg:  var(--ui-purple-1200);
-  --state-unknown-bg:   var(--ui-dark-neutral-200);
+  --state-warning:        var(--ui-orange-600);
+  --state-warning-text:   var(--ui-orange-400);
+  --state-warning-bg:     var(--ui-orange-1200);
+
+  --state-breach:         var(--ui-red-600);
+  --state-breach-text:    var(--ui-red-400);
+  --state-breach-bg:      var(--ui-red-1200);
+
+  --state-info:           var(--ui-blue-600);
+  --state-info-text:      var(--ui-blue-400);
+  --state-info-bg:        var(--ui-blue-1200);
+
+  --state-modelled:       var(--ui-purple-500);
+  --state-modelled-text:  var(--ui-purple-400);
+  --state-modelled-bg:    var(--ui-purple-1200);
+
+  --state-excluded:       var(--ui-yellow-600);
+  --state-excluded-text:  var(--text-secondary);
+  --state-excluded-bg:    color-mix(in srgb, var(--ui-yellow-1200) 24%, var(--ui-dark-neutral-100));
+
+  --state-missing:        var(--ui-dark-neutral-700);
+  --state-missing-text:   var(--ui-dark-neutral-1000);
+  --state-missing-bg:     var(--ui-dark-neutral-200);
+
+  --state-unknown:        var(--ui-dark-neutral-800);
+  --state-unknown-text:   var(--ui-dark-neutral-1000);
+  --state-unknown-bg:     var(--ui-dark-neutral-200);
+
+  --state-inactive:       var(--ui-dark-neutral-900);
+  --state-inactive-text:  var(--ui-dark-neutral-1200);
+  --state-inactive-bg:    var(--ui-dark-neutral-300);
+
+  --pattern-missing: repeating-linear-gradient(135deg,
+      var(--state-missing) 0 1px, transparent 1px 6px);
+
+  --chart-grid:      var(--border-subtle);
+  --chart-axis:      var(--border-strong);
+  --chart-label:     var(--text-secondary);
+  --chart-threshold: var(--state-breach);
+  --chart-modelled:  var(--state-modelled);
+  --chart-excluded:  var(--state-excluded);
+  --chart-gap-band:  var(--state-missing-bg);
+
+  --dataviz-series-1: var(--dataviz-cat6light-1);
+  --dataviz-series-2: var(--dataviz-cat6light-5);
+  --dataviz-series-3: var(--dataviz-cat6light-3);
+  --dataviz-series-4: var(--dataviz-cat6light-6);
+  --dataviz-series-5: var(--dataviz-cat6light-2);
+  --dataviz-series-6: var(--dataviz-cat6light-4);
+  --dataviz-midpoint: var(--ui-dark-neutral-500);
+  --dataviz-divBlueRed-5:     var(--dataviz-midpoint);
+  --dataviz-divGreenRed-5:    var(--dataviz-midpoint);
+  --dataviz-divBlueOrange-5:  var(--dataviz-midpoint);
+  --dataviz-divPurpleGreen-5: var(--dataviz-midpoint);
+  --dataviz-divOrangeBlue-5:  var(--dataviz-midpoint);
 
   --shadow-overlay: 0 2px 8px var(--ui-dark-neutral-alpha-700);
 }

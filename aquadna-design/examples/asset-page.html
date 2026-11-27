@@ -1,0 +1,275 @@
+<!doctype html>
+<!--
+  GOLDEN EXAMPLE — Asset page archetype (references/layouts.md, 3.1).
+  Copy the structure of this file for any asset, site, or channel page.
+  Every class here is from assets/aquadna-bs5.css. No local CSS.
+  All data in this file is invented for the example.
+-->
+<html lang="en-GB" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mill Lane CSO · AquaDNA</title>
+
+  <!--
+  SCREEN BRIEF (AQ-BRF-01)
+  Platform:   Bootstrap 5
+  Archetype:  Asset page
+  Answers:    "This screen answers: is Mill Lane CSO compliant now, and why not?"
+  Evidence:   level hydrograph with the spill threshold; channel table; recent decisions
+  Provenance: asset ID, permit, data source (EDM), validated-to time, last update
+  States:     breach, compliant, warning, modelled, excluded, missing, valid null, unknown
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
+  <link rel="stylesheet" href="../vendor/bootstrap-5.3.3.min.css">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/aquadna-bs5.css">
+</head>
+<body>
+  <div class="aq-shell">
+    <header class="aq-shell-header">
+      <a class="aq-shell-brand" href="#"><span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span>AquaDNA</a>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <span class="aq-provenance">Data to 2026-11-27 14:05 GMT</span>
+        <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
+          <span class="aq-icon" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="aq-shell-nav" aria-label="Main">
+      <div class="aq-nav-list">
+      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">dashboard</span><span class="aq-nav-label">Dashboard</span></a>
+      <a class="aq-nav-link" href="#" aria-current="page"><span class="aq-icon" aria-hidden="true">location_on</span><span class="aq-nav-label">Assets</span></a>
+      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">search_insights</span><span class="aq-nav-label">Investigations</span></a>
+      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">download</span><span class="aq-nav-label">Reports</span></a>
+      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">settings</span><span class="aq-nav-label">Settings</span></a>
+      </div>
+    </nav>
+
+    <main class="aq-shell-main" id="main">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">North region</a></li>
+          <li class="breadcrumb-item"><a href="#">Upper Mill catchment</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Mill Lane CSO</li>
+        </ol>
+      </nav>
+
+      <!-- Page header: title + ID (Mono) + state badge, primary action on the right -->
+      <div class="aq-page-header">
+        <div>
+          <h1 class="aq-page-title">Mill Lane CSO</h1>
+          <div class="d-flex align-items-center gap-3 mt-1">
+            <span class="aq-mono text-body-secondary">CSO-00418</span>
+            <span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-secondary"><span class="aq-icon" aria-hidden="true">download</span>Export CSV</button>
+          <button type="button" class="btn btn-primary"><span class="aq-icon" aria-hidden="true">search_insights</span>Start investigation</button>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- PRIMARY LAYER: the one answer. Promoted card. -->
+        <div class="col-12 col-xl-7">
+          <section class="card aq-card-primary h-100" aria-labelledby="statusTitle">
+            <div class="card-header">
+              <h2 id="statusTitle">Permit compliance</h2>
+              <span class="aq-meta">2026 year to date</span>
+            </div>
+            <div class="card-body">
+              <div class="aq-stat mb-4">
+                <span class="aq-stat-label">Spills this year</span>
+                <span class="aq-stat-value aq-value-breach">61<span class="aq-unit">events</span></span>
+                <span class="aq-body">Permit limit is <span class="aq-mono">60</span> events. The limit was passed on <span class="aq-mono">2026-11-27 14:05 GMT</span>.</span>
+              </div>
+              <div class="aq-stat-row">
+                <div class="aq-stat">
+                  <span class="aq-stat-label">Spill duration</span>
+                  <span class="aq-stat-value">412.50<span class="aq-unit">h</span></span>
+                </div>
+                <div class="aq-stat">
+                  <span class="aq-stat-label">Level now</span>
+                  <span class="aq-stat-value aq-value-breach">2.81<span class="aq-unit">m</span></span>
+                </div>
+                <div class="aq-stat">
+                  <span class="aq-stat-label">Monitor uptime</span>
+                  <span class="aq-stat-value aq-value-warning">88.4<span class="aq-unit">%</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer aq-provenance">Source EDM telemetry · validated to 2026-11-26 23:45 GMT · rule EA-EDM-2024</div>
+          </section>
+        </div>
+
+        <!-- TERTIARY LAYER at the edge: asset metadata -->
+        <div class="col-12 col-xl-5">
+          <section class="card h-100" aria-labelledby="detailsTitle">
+            <div class="card-header"><h2 id="detailsTitle">Asset details</h2></div>
+            <div class="card-body">
+              <dl class="aq-dl">
+                <dt>Asset ID</dt><dd class="aq-mono">CSO-00418</dd>
+                <dt>Permit</dt><dd class="aq-mono">EPR/AB1234CD</dd>
+                <dt>Type</dt><dd>Combined sewer overflow</dd>
+                <dt>Receiving water</dt><dd>River Mill</dd>
+                <dt>Monitor</dt><dd>Level <span class="aq-mono">CH-00418-L1</span></dd>
+                <dt>Grid reference</dt><dd class="aq-mono">SE 12345 67890</dd>
+                <dt>Out of service</dt><dd class="aq-null" title="No value expected"></dd>
+              </dl>
+            </div>
+          </section>
+        </div>
+
+        <!-- SECONDARY LAYER: the evidence -->
+        <div class="col-12">
+          <section class="card" aria-labelledby="hgCardTitle">
+            <div class="card-header">
+              <h2 id="hgCardTitle">Level</h2>
+              <span class="aq-meta">2026-11-26 14:00 GMT – 2026-11-27 14:00 GMT</span>
+            </div>
+            <div class="card-body">
+            <svg class="aq-chart" viewBox="0 0 960 260" role="img" aria-labelledby="hgTitle hgDesc">
+              <title id="hgTitle">Level at Mill Lane CSO, channel CH-00418-L1, last 24 hours</title>
+              <desc id="hgDesc">Level rises from 12:30 GMT to 2.81 m at 14:00 GMT, above the 2.50 m spill threshold. No data from 09:30 to 12:00 GMT; a modelled estimate is shown. One reading at 04:15 GMT is excluded.</desc>
+              <defs>
+                <pattern id="hgHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line class="gap-hatch" x1="0" y1="0" x2="0" y2="6"/>
+                </pattern>
+              </defs>
+              <g class="grid"><line x1="56" x2="944" y1="186.0" y2="186.0"/><line x1="56" x2="944" y1="152.0" y2="152.0"/><line x1="56" x2="944" y1="118.0" y2="118.0"/><line x1="56" x2="944" y1="84.0" y2="84.0"/><line x1="56" x2="944" y1="50.0" y2="50.0"/><line x1="56" x2="944" y1="16.0" y2="16.0"/></g>
+              <rect class="gap-band" x="777.5" y="16" width="92.5" height="204"/>
+              <rect x="777.5" y="16" width="92.5" height="204" fill="url(#hgHatch)"/>
+              <text x="823.8" y="30" text-anchor="middle">NO DATA</text>
+              <g class="axis"><line x1="56" x2="944" y1="220" y2="220"/><line x1="56" x2="56" y1="16" y2="220"/></g>
+              <line class="threshold" x1="56" x2="944" y1="50.0" y2="50.0"/>
+              <text class="threshold-label" x="64" y="44.0">Spill threshold 2.50 m</text>
+              <path class="series series-1" d="M56.0,155.4 L65.2,154.1 L74.5,152.8 L83.8,151.5 L93.0,150.3 L102.2,149.1 L111.5,148.0 L120.8,146.9 L130.0,145.9 L139.2,145.0 L148.5,144.2 L157.8,143.6 L167.0,143.0 L176.2,142.5 L185.5,142.1 L194.8,141.9 L204.0,141.8 L213.2,141.8 L222.5,142.0 L231.8,142.2 L241.0,142.6 L250.2,143.1 L259.5,143.8 L268.8,144.5 L278.0,145.3 L287.2,146.3 L296.5,147.3 L305.8,148.3 L315.0,149.5 L324.2,150.7 L333.5,151.9 L342.8,153.2 L352.0,154.5 L361.2,155.8 L370.5,157.1 L379.8,158.4 L389.0,159.7 L398.2,160.9 L407.5,162.1 L416.8,163.2 L426.0,164.2 L435.2,165.2 L444.5,166.0 L453.8,166.8 L463.0,167.5 L472.2,168.0 L481.5,168.4 L490.8,168.7 L500.0,168.9 L509.2,169.0 L518.5,168.9 L527.8,168.8 L537.0,168.4 L546.2,168.0 L555.5,167.5 L564.8,166.8 L574.0,166.0 L583.2,165.2 L592.5,164.2 L601.8,163.2 L611.0,162.1 L620.2,160.9 L629.5,159.7 L638.8,158.4 L648.0,157.2 L657.2,155.9 L666.5,154.5 L675.8,153.2 L685.0,152.0 L694.2,150.7 L703.5,149.5 L712.8,148.3 L722.0,147.2 L731.2,146.1 L740.5,145.1 L749.8,144.1 L759.0,143.1 L768.2,142.0 L777.5,140.8"/>
+              <path class="series series-1" d="M870.0,89.9 L879.2,79.1 L888.5,68.0 L897.8,57.0 L907.0,47.0 L916.2,38.6 L925.5,32.4 L934.8,29.0 L944.0,28.7"/>
+              <path class="series modelled" d="M777.5,138.0 L786.8,136.6 L796.0,134.7 L805.2,132.3 L814.5,129.2 L823.8,125.2 L833.0,120.1 L842.2,113.8 L851.5,106.1 L860.8,97.2 L870.0,87.2"/>
+              <circle class="excluded-point" cx="583.2" cy="104.0" r="4"><title>Excluded: 2.14 m at 2026-11-27 04:15 GMT. Spike rule.</title></circle>
+              <text x="48" y="224.0" text-anchor="end">0.0</text><text x="48" y="156.0" text-anchor="end">1.0</text><text x="48" y="88.0" text-anchor="end">2.0</text><text x="48" y="20.0" text-anchor="end">3.0</text><text x="56.0" y="238" text-anchor="middle">14:00</text><text x="278.0" y="238" text-anchor="middle">20:00</text><text x="426.0" y="238" text-anchor="middle">00:00</text><text x="648.0" y="238" text-anchor="middle">06:00</text><text x="870.0" y="238" text-anchor="middle">12:00</text><text x="426.0" y="253" text-anchor="middle">27 Nov</text>
+              <text x="14" y="118" transform="rotate(-90 14 118)" text-anchor="middle">Level (m)</text>
+            </svg>
+            <ul class="aq-legend">
+              <li><svg class="aq-chart" viewBox="0 0 24 12" aria-hidden="true"><path class="series series-1" d="M2,6 L22,6"/></svg>Measured level (m)</li>
+              <li><svg class="aq-chart" viewBox="0 0 24 12" aria-hidden="true"><path class="series modelled" d="M2,6 L22,6"/></svg>Modelled level (m)</li>
+              <li><svg class="aq-chart" viewBox="0 0 24 12" aria-hidden="true"><line class="threshold" x1="2" x2="22" y1="6" y2="6"/></svg>Spill threshold</li>
+              <li><svg class="aq-chart" viewBox="0 0 24 12" aria-hidden="true"><circle class="excluded-point" cx="12" cy="6" r="4"/></svg>Excluded reading</li>
+              <li><svg class="aq-chart" viewBox="0 0 24 12" aria-hidden="true"><rect class="gap-band" x="2" y="1" width="20" height="10"/><rect x="2" y="1" width="20" height="10" fill="url(#hgHatch)"/></svg>No data</li>
+            </ul>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-12 col-xl-7">
+          <section class="card" aria-labelledby="chTitle">
+            <div class="card-header">
+              <h2 id="chTitle">Channels</h2>
+              <span class="aq-meta">5 channels</span>
+            </div>
+            <div class="aq-table-wrap border-0">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">Channel</th>
+                    <th scope="col">Measure</th>
+                    <th scope="col" class="text-end">Latest</th>
+                    <th scope="col">Quality</th>
+                    <th scope="col">Updated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="aq-mono">CH-00418-L1</td><td>Level <span class="aq-unit">(m)</span></td>
+                    <td class="aq-num aq-value-breach">2.81</td>
+                    <td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td>
+                    <td class="aq-mono">2026-11-27 14:05 GMT</td>
+                  </tr>
+                  <tr>
+                    <td class="aq-mono">CH-00418-L2</td><td>Level, backup <span class="aq-unit">(m)</span></td>
+                    <td class="aq-num aq-excluded"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="Excluded by A. Okafor at 2026-11-27 09:12 GMT. Rule: rate of change above 0.5 m/min.">3.02</button></td>
+                    <td><span class="aq-badge aq-badge-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span></td>
+                    <td class="aq-mono">2026-11-27 14:05 GMT</td>
+                  </tr>
+                  <tr>
+                    <td class="aq-mono">CH-00418-F1</td><td>Flow <span class="aq-unit">(l/s)</span></td>
+                    <td class="aq-missing"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="No reading since 09:30 GMT. Last good value 38.2 l/s at 09:15 GMT.">NO DATA</button></td>
+                    <td><span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Review</span></td>
+                    <td class="aq-mono">2026-11-27 09:15 GMT</td>
+                  </tr>
+                  <tr>
+                    <td class="aq-mono">CH-00418-M1</td><td>Spill volume <span class="aq-unit">(m³)</span></td>
+                    <td class="aq-num aq-value-modelled">1,240</td>
+                    <td><span class="aq-badge aq-badge-modelled"><span class="aq-icon" aria-hidden="true">function</span>Modelled</span></td>
+                    <td class="aq-mono">2026-11-27 14:00 GMT</td>
+                  </tr>
+                  <tr>
+                    <td class="aq-mono">CH-00418-R1</td><td>Rainfall <span class="aq-unit">(mm)</span></td>
+                    <td class="aq-unknown"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="Gauge assignment not confirmed. A catchment analyst must confirm the gauge.">?</button></td>
+                    <td><span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">help</span>Unknown</span></td>
+                    <td class="aq-null" title="No value expected"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-12 col-xl-5">
+          <section class="card" aria-labelledby="auditTitle">
+            <div class="card-header">
+              <h2 id="auditTitle">Recent decisions</h2>
+              <span class="aq-meta">3 entries</span>
+            </div>
+            <div class="card-body">
+              <ol class="aq-audit-log">
+                <li>
+                  <div class="aq-transition"><span>Validated</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Excluded</span><span class="aq-mono text-body-secondary">CH-00418-L2</span></div>
+                  <span class="aq-audit-who">A. Okafor · 2026-11-27 09:12 GMT</span>
+                  <span>Backup sensor fouled. Rate of change is not physical.</span>
+                </li>
+                <li>
+                  <div class="aq-transition"><span>Compliant</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Breach</span></div>
+                  <span class="aq-audit-who">System · 2026-11-27 14:05 GMT</span>
+                  <span>Spill count passed the permit limit of 60.</span>
+                </li>
+                <li>
+                  <div class="aq-transition"><span>Provisional</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Validated</span><span class="aq-mono text-body-secondary">CH-00418-L1</span></div>
+                  <span class="aq-audit-who">J. Patel · 2026-11-26 09:30 GMT</span>
+                  <span>Calibration checked on site.</span>
+                </li>
+              </ol>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Theme toggle. Stores the choice for this viewer only.
+    (function () {
+      const html = document.documentElement, btn = document.getElementById('themeToggle');
+      function apply(t) {
+        html.setAttribute('data-bs-theme', t);
+        btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        btn.querySelector('.aq-icon').textContent = t === 'dark' ? 'light_mode' : 'dark_mode';
+      }
+      try { const s = localStorage.getItem('aq-theme'); if (s) apply(s); } catch (e) {}
+      btn.addEventListener('click', function () {
+        const t = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        apply(t); try { localStorage.setItem('aq-theme', t); } catch (e) {}
+      });
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => bootstrap.Tooltip.getOrCreateInstance(el));
+      document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => bootstrap.Popover.getOrCreateInstance(el));
+    })();
+  </script>
+</body>
+</html>

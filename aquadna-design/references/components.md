@@ -1,206 +1,401 @@
 # Components
 
-Patterns for AquaDNA parts. The markup shown is Bootstrap 5, the target stack. For Bootstrap 4.6 legacy screens and other stacks, see `platform-mapping.md`.
+Markup for each AquaDNA part, in Bootstrap 5 (the target stack). For other stacks, see `platform-mapping.md`. To see each part in all its states, open `library.html`.
+
+All markup assumes that the page loads Bootstrap 5.3, `assets/tokens.css`, and `assets/aquadna-bs5.css`, in that order. Copy `templates/bs5-starter.html` to get this.
 
 Contents:
 
-1. Controls
-2. Data display
-3. Domain patterns
-4. State and absence
-5. Checklist
+1. Controls — buttons, forms, modals
+2. Data display — cards, tables, badges, stats, label-value lists
+3. Feedback — alert, loading, empty, toast
+4. Domain patterns — asset selector, channel popover, investigation, audit block, filter bar
+5. Typed absence
+6. Checklist
 
 ---
 
 ## 1. Controls
 
-### 1.1 Buttons
+### 1.1 Buttons (AQ-CMP-01)
 
 | Type | Class | Use |
 | --- | --- | --- |
 | Primary | `.btn.btn-primary` | The one main action of the view |
-| Secondary | `.btn.btn-outline-secondary` | Cancel, back, alternative |
+| Secondary | `.btn.btn-outline-secondary` | Cancel, back, an alternative |
 | Danger | `.btn.btn-danger` | Delete, exclude, override. Always confirm first. |
-| Quiet | `.btn.btn-link` | Tertiary action in a dense row |
+| Quiet | `.btn.btn-link` | A tertiary action in a dense row |
+| Icon only | `.btn.btn-outline-secondary.aq-btn-icon` | Toolbars. Requires `aria-label` (AQ-A11Y-03). |
 
-One primary button per view. Put the primary action on the right of a footer, and the cancel action on its left.
+Sizes: default (32px) and `.btn-sm` (24px, inside a table row). Do not use `.btn-lg`.
 
-### 1.2 Forms
+```html
+<div class="d-flex justify-content-end gap-2">
+  <button type="button" class="btn btn-outline-secondary">Cancel</button>
+  <button type="button" class="btn btn-primary">
+    <span class="aq-icon" aria-hidden="true">check</span>Confirm exclusion
+  </button>
+</div>
+
+<button type="button" class="btn btn-outline-secondary aq-btn-icon" aria-label="Download CSV">
+  <span class="aq-icon" aria-hidden="true">download</span>
+</button>
+```
+
+The label is a verb and an object: "Confirm exclusion", not "OK".
+
+### 1.2 Forms (AQ-CMP-02)
 
 - Every input has a `<label>`. No placeholder-only fields.
-- Show the unit in an input group, not in the placeholder.
-- Set values in Mono when they are measurements or identifiers.
-- Validate on blur, not on each keystroke.
-- Put the error message below the input. Keep it on the screen until the user corrects it.
+- The unit goes in an input group (`.input-group-text`), not in the placeholder.
+- Measurements and identifiers are in Mono (`.font-monospace`).
+- Validate on blur. The error goes below the input and stays until the user corrects it.
+- A required field has `.aq-required` on the label and `required` on the input.
 
 ```html
 <div class="mb-3">
-  <label class="form-label" for="sensorId">Sensor ID</label>
-  <input type="text" class="form-control font-monospace" id="sensorId" value="SEN-12345">
-  <div class="form-text">Format: SEN-#####</div>
+  <label class="form-label aq-required" for="sensorId">Sensor ID</label>
+  <input type="text" class="form-control font-monospace" id="sensorId" value="SEN-12345" required aria-describedby="sensorIdHelp">
+  <div class="form-text" id="sensorIdHelp">Format: SEN-#####</div>
+</div>
+
+<div class="mb-3">
+  <label class="form-label" for="depth">Weir depth</label>
+  <div class="input-group">
+    <input type="number" class="form-control font-monospace text-end" id="depth" value="1.24" step="0.01">
+    <span class="input-group-text">m</span>
+  </div>
+</div>
+
+<!-- Error state -->
+<div class="mb-3">
+  <label class="form-label aq-required" for="reason">Reason</label>
+  <textarea class="form-control is-invalid" id="reason" rows="3" aria-describedby="reasonError" required></textarea>
+  <div class="invalid-feedback" id="reasonError">Enter a reason. The regulator sees this text.</div>
 </div>
 ```
 
-Error state: add `.is-invalid` to the control and `.invalid-feedback` to the message.
+### 1.3 Modals (AQ-CMP-06)
 
-### 1.3 Modals
-
-- Use a modal for one bounded task. Never nest modals.
+- One bounded task. Never nest modals.
 - `modal-lg` for an asset selector or a complex form.
-- Header holds the title and the close control (`.btn-close`).
-- Footer: cancel on the left, primary on the right.
-- A modal that changes a regulatory state must hold the reason field. See Section 3.4.
+- The header has the title and `.btn-close` with `aria-label="Close"`.
+- The footer: cancel on the left, the primary action on the right.
+- A modal that changes a regulatory state holds the audit block (Section 4.4).
+
+```html
+<div class="modal fade" id="excludeModal" tabindex="-1" aria-labelledby="excludeTitle" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="excludeTitle">Exclude reading</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><!-- audit block, Section 4.4 --></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger">Exclude reading</button>
+      </div>
+    </div>
+  </div>
+</div>
+```
 
 ---
 
 ## 2. Data display
 
-### 2.1 Cards
+### 2.1 Cards (AQ-CMP-03)
 
-- 1px border, 2px radius, no shadow.
-- Always use `.card-header` for the title.
-- Put the record count or the time range in the header, on the right, in Mono.
+1px border, 2px radius, no shadow. Always a `.card-header` with the title. The count or the time range is on the right, in `.aq-meta` (Mono). Promote the one card that holds the primary answer with `.aq-card-primary` (AQ-LAY-01).
 
 ```html
-<div class="card">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <h6 class="mb-0">Sensor performance</h6>
-    <span class="font-monospace small text-body-secondary">Last 24 h</span>
+<section class="card">
+  <div class="card-header">
+    <h3>Sensor performance</h3>
+    <span class="aq-meta">Last 24 h</span>
   </div>
   <div class="card-body"><!-- content --></div>
+</section>
+```
+
+### 2.2 Tables (AQ-CMP-04)
+
+- One 1px horizontal line. No stripes, no vertical rules.
+- Numbers: `.aq-num` (Mono, right-aligned, tabular figures). The same decimals in a column.
+- Text: Sans, left-aligned.
+- The unit is in the header: `<th class="text-end">Depth <span class="aq-unit">(m)</span></th>`.
+- Wrap the table in `.aq-table-wrap`. Add `.aq-table-sticky` when the table is longer than one screen.
+- Row hover: automatic (`--surface-hover`). Selected row: `tr.aq-row-selected` (2px rule + `--surface-active`).
+- `.table-sm` for a dense table (28px rows).
+
+```html
+<div class="aq-table-wrap">
+  <table class="table table-hover aq-table-sticky">
+    <thead>
+      <tr>
+        <th scope="col">Asset ID</th>
+        <th scope="col">Name</th>
+        <th scope="col" class="text-end">Depth <span class="aq-unit">(m)</span></th>
+        <th scope="col" class="text-end">Spills <span class="aq-unit">(YTD)</span></th>
+        <th scope="col">State</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="aq-mono">CSO-00412</td>
+        <td>Riverside Road CSO</td>
+        <td class="aq-num">1.24</td>
+        <td class="aq-num">12</td>
+        <td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Compliant</span></td>
+      </tr>
+      <tr class="aq-row-selected" aria-selected="true">
+        <td class="aq-mono">CSO-00418</td>
+        <td>Mill Lane CSO</td>
+        <td class="aq-num aq-value-breach">2.81</td>
+        <td class="aq-num">61</td>
+        <td><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></td>
+      </tr>
+    </tbody>
+  </table>
 </div>
 ```
 
-### 2.2 Tables
+### 2.3 Status badge (AQ-CMP-05)
 
-- One 1px horizontal line between rows. No zebra stripes. No vertical rules.
-- Numbers: Mono, right-aligned, same number of decimals in a column.
-- Text: Sans, left-aligned.
-- Put the unit in the column header, not in each cell.
-- Sticky header for a table longer than one screen.
-- Row hover: a neutral alpha fill. Row selection: a 2px left border in `--bs-primary`.
+Pill shape. Always a text label and an icon. Colour is the third signal. The icon list is fixed so that the same state always has the same shape.
+
+| State | Class | Icon | Label |
+| --- | --- | --- | --- |
+| Compliant | `aq-badge-compliant` | `check_circle` | Compliant |
+| Warning | `aq-badge-warning` | `warning` | Warning / Review |
+| Breach | `aq-badge-breach` | `error` | Breach |
+| Information | `aq-badge-info` | `info` | In progress, Selected |
+| Modelled | `aq-badge-modelled` | `function` | Modelled |
+| Excluded | `aq-badge-excluded` | `block` | Excluded |
+| Out of service | `aq-badge-inactive` | `power_settings_new` | Out of service (provisional, GAP-004) |
+| Unknown | `aq-badge-unknown` | `help` | Unknown |
 
 ```html
-<table class="table">
-  <thead>
-    <tr>
-      <th>Asset ID</th>
-      <th class="text-end">Depth (m)</th>
-      <th>State</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td class="font-monospace">CSO-00412</td>
-      <td class="font-monospace text-end">1.24</td>
-      <td><span class="badge rounded-pill text-bg-success">Compliant</span></td>
-    </tr>
-  </tbody>
-</table>
+<span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Review</span>
 ```
 
-### 2.3 Status badge
+### 2.4 Primary stat (AQ-LAY-01)
 
-- Pill radius. Text label always. Colour is the second signal, never the only one.
-- Six states: Compliant, Warning, Breach, Out of service, Modelled, Unknown.
+The primary answer of a screen. One per screen. Value in Display Mono, the unit in Body, provenance below.
 
-### 2.4 Charts
+```html
+<div class="aq-stat">
+  <span class="aq-stat-label">Spills this year</span>
+  <span class="aq-stat-value">61<span class="aq-unit">events</span></span>
+  <span class="aq-provenance">EDM · validated to 2026-11-26 23:45 GMT</span>
+</div>
+```
 
-- Put the chart in a card with a title, a time range, and a unit.
-- Show the threshold as a labelled dashed line.
-- Legend below the plot, values in Mono.
+A row of secondary stats: wrap several `.aq-stat` in `.aq-stat-row`. They render at Heading 1 size.
+
+### 2.5 Label-value list
+
+Use `<dl class="aq-dl">` for asset metadata. Never a table with two columns.
+
+```html
+<dl class="aq-dl">
+  <dt>Asset ID</dt>   <dd class="aq-mono">CSO-00418</dd>
+  <dt>Permit</dt>     <dd class="aq-mono">EPR/AB1234CD</dd>
+  <dt>Catchment</dt>  <dd>Upper Mill</dd>
+</dl>
+```
+
+### 2.6 Charts (AQ-VIZ)
+
+- The chart is in a card with a title, a time range, and the unit.
+- The threshold is a labelled dashed line. The legend is below the plot, in Mono.
 - Hover shows the exact value, the timestamp, and the data source.
-- Follow the absence rules in Section 4.
+- Follow the absence rules (Section 5).
+- For inline SVG, use the `.aq-chart` classes (`series-1`, `threshold`, `modelled`, `gap-band`, `excluded-point`). See the hydrograph in `library.html`.
+- For a chart library, read the colours from CSS at run time. See `platform-mapping.md` Section 3.
+
+### 2.7 Tabs
+
+Underline tabs. The active tab has weight 600, the primary text colour, and a 2px rule (AQ-TYP-06).
+
+```html
+<ul class="nav nav-tabs" role="tablist">
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" role="tab" aria-selected="true">Overview</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" role="tab" aria-selected="false">Channels</button></li>
+</ul>
+```
 
 ---
 
-## 3. Domain patterns
+## 3. Feedback
 
-### 3.1 Asset selector
+### 3.1 Alert — for errors and persistent messages (AQ-CMP-08, AQ-CNT-02)
+
+An error stays on the screen until the user resolves it. It states the cause, the affected asset or channel, and one recovery action.
+
+```html
+<div class="alert alert-danger" role="alert">
+  <span class="aq-icon" aria-hidden="true">error</span>
+  <div>
+    <p class="alert-heading">Channel data did not load</p>
+    <p class="mb-2">Level channel <span class="aq-mono">CH-00418-L1</span> did not respond after 30 s.</p>
+    <button type="button" class="btn btn-sm btn-outline-secondary">Try again</button>
+  </div>
+</div>
+```
+
+### 3.2 Loading (AQ-CMP-07)
+
+A 2px bar at the top of the panel, and `LOADING…` in Mono. For a table with a known shape, show the header and the column widths. No cartoon skeletons.
+
+```html
+<div class="aq-progress" role="progressbar" aria-label="Loading channel data"></div>
+<p class="aq-tag text-body-secondary mt-2">Loading…</p>
+```
+
+### 3.3 Empty result (AQ-CMP-09)
+
+One line that names the filter. One action that widens it. No illustration.
+
+```html
+<div class="aq-empty">
+  <span class="aq-icon" aria-hidden="true">filter_alt_off</span>
+  No assets match <strong>State: Breach</strong> in <strong>Upper Mill</strong>.
+  <button type="button" class="btn btn-link p-0">Show all catchments</button>
+</div>
+```
+
+### 3.4 Toast
+
+Only to confirm a non-regulatory action that succeeded (for example, "Filter saved"). Never for an error. Never for a regulatory action. It closes after 5 s, and it has a close button.
+
+---
+
+## 4. Domain patterns
+
+### 4.1 Asset selector
 
 - Modal, `modal-lg`.
 - Left: the hierarchy (region, catchment, site, asset). Right: the result list.
-- Filter by asset type, state, and last update.
-- Show the asset ID in Mono next to each name.
-- Show the count of selected assets in the footer, next to the primary button.
+- Filter by asset type, state, and last update (Section 4.5).
+- The asset ID is in Mono next to each name.
+- The count of selected assets is in the footer, next to the primary button: `Add 3 assets`.
 
-### 3.2 Sensor and channel popover
+### 4.2 Sensor and channel popover
 
 Triggered from an asset name or a chart series. Show, in this order:
 
-1. Channel name and ID (Mono).
-2. Current value with the unit.
-3. Data quality: validated, provisional, or failed.
-4. Last update timestamp (Mono).
-5. A link to the full channel view.
+```html
+<div class="popover-body">
+  <dl class="aq-dl">
+    <dt>Channel</dt>  <dd>Level <span class="aq-mono">CH-00418-L1</span></dd>
+    <dt>Value</dt>    <dd class="aq-mono">2.81 m</dd>
+    <dt>Quality</dt>  <dd><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></dd>
+    <dt>Updated</dt>  <dd class="aq-mono">2026-11-27 14:05 GMT</dd>
+  </dl>
+  <a class="d-inline-block mt-2" href="#">Open channel view</a>
+</div>
+```
 
-### 3.3 Investigation flow
+Data quality has three values: Validated (compliant), Provisional (info), Failed (breach).
+
+### 4.3 Investigation flow
 
 - The user branches. Do not force a linear stepper.
-- Use collapsible panels for each line of enquiry.
-- Keep the evidence and the conclusion on one page.
-- Keep every panel state in the URL, so the user can share the view.
+- One collapsible panel (`.accordion`) for each line of enquiry.
+- The evidence and the conclusion are on one page.
+- Each panel state is in the URL, so the user can share the view.
+- Details open in `.aq-side-panel`, never in a second modal.
 
-### 3.4 Audit and defensible decision
+### 4.4 Audit and defensible decision (AQ-AUD-01..05)
 
-Any control that changes a regulatory or operational state uses this block:
+Any control that changes a regulatory or operational state uses this block.
 
+```html
+<div class="aq-transition mb-3">
+  <span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
+  <span class="aq-icon" aria-hidden="true">arrow_forward</span>
+  <span class="aq-badge aq-badge-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
+</div>
+<div class="mb-3">
+  <label class="form-label aq-required" for="exReason">Reason</label>
+  <select class="form-select mb-2" id="exReason" required>
+    <option value="">Select a reason</option>
+    <option>Sensor fouled</option>
+    <option>Maintenance in progress</option>
+    <option>Other (describe below)</option>
+  </select>
+  <label class="form-label" for="exNote">Note</label>
+  <textarea class="form-control" id="exNote" rows="2"></textarea>
+</div>
+<p class="aq-provenance">Recorded as J. Patel · 2026-11-27 14:12 GMT</p>
+<h3 class="aq-label mt-4">History</h3>
+<ol class="aq-audit-log">
+  <li>
+    <div class="aq-transition"><span>Provisional</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Validated</span></div>
+    <span class="aq-audit-who">A. Okafor · 2026-11-26 09:30 GMT</span>
+    <span>Calibration checked on site.</span>
+  </li>
+</ol>
 ```
-[ Current state ]  ->  [ New state ]
-Reason  (required, free text or a controlled list)
-Changed by / at    (Mono, filled by the system)
-------------------------------------------------
-History: newest entry first, in the same panel
+
+Rules: the reason is required; the previous state stays visible after the change; never auto-save; the history is on the same view.
+
+### 4.5 Filter bar
+
+The active filters show as chips. Each chip has a remove button with an `aria-label`.
+
+```html
+<div class="aq-filter-bar">
+  <select class="form-select form-select-sm w-auto" aria-label="Asset type"><option>All asset types</option></select>
+  <span class="aq-chip">State: Breach <button type="button" aria-label="Remove filter State: Breach"><span class="aq-icon aq-icon-sm" aria-hidden="true">close</span></button></span>
+  <button type="button" class="btn btn-link btn-sm">Clear all</button>
+</div>
 ```
 
-Rules:
+### 4.6 Date range
 
-- The reason field is required.
-- Show the previous state after the change, not only the new one.
-- Never auto-save this action. Confirm it.
-- The history stays visible on the same view.
+Use two `<input type="datetime-local">` fields with labels, plus preset buttons (24 h, 7 d, 30 d, Year to date). Show the resolved range in Mono with the zone: `2026-11-20 00:00 GMT – 2026-11-27 14:05 GMT`. A custom date-range picker is a gap (GAP-009).
 
 ---
 
-## 4. State and absence
+## 5. Typed absence (AQ-ABS-01..05)
 
-### 4.1 Typed absence
+| Type | Markup | Tooltip must say |
+| --- | --- | --- |
+| Valid null | `<td class="aq-num aq-null"></td>` | "No value expected" |
+| Missing | `<td class="aq-missing"></td>` (shows `NO DATA`) | Why it is missing, and the last good value |
+| Excluded | `<td class="aq-num aq-excluded">3.02</td>` | The failed rule, and who excluded it |
+| Unknown | `<td class="aq-unknown"></td>` (shows `?`) | What is needed to resolve it |
 
-| Type | Cell | Chart | Tooltip must say |
-| --- | --- | --- | --- |
-| Valid null | En dash, neutral | No mark | "No value expected" |
-| Missing | Hatched fill + `NO DATA` | Line break + hatched band | Why it is missing and the last good value |
-| Excluded | Strike-through value + amber left border | Hollow marker | The failed rule and the user or system that excluded it |
-| Unknown | `?` in Mono | Grey band | What is needed to resolve it |
+Each absence cell is a trigger for its reason (AQ-ABS-05):
 
-### 4.2 Loading
+```html
+<td class="aq-missing">
+  <button type="button" class="aq-absence-reason" data-bs-toggle="tooltip"
+          data-bs-title="No reading from 02:00 to 05:15. Last good value 1.12 m at 01:45 GMT.">NO DATA</button>
+</td>
+```
 
-Use a thin progress bar at the top of the panel, plus the text `LOADING…` in Mono. No cartoon skeletons for a data table with a known shape — show the header and the column widths.
-
-### 4.3 Empty result
-
-State the filter that produced no result, and give one action to widen it. One line of text. No illustration.
-
-### 4.4 Error
-
-Errors stay on the screen. Show the cause, the affected asset or channel, and one recovery action. No toast for an error.
+When the cell has content (a button), the CSS does not add `NO DATA`, so write it in the button.
 
 ---
 
-## 5. Checklist
+## 6. Checklist
 
-Before you deliver a component:
+Before you deliver a screen, run `python3 -I scripts/lint.py <files>`. Then check the items that a machine cannot check:
 
-- [ ] No hex, rgb, or named colour in the file.
-- [ ] IBM Plex Sans for language, IBM Plex Mono for data.
-- [ ] Radius is 2px, or a pill for a badge.
-- [ ] No shadow, except on a true overlay.
-- [ ] Every input has a label and a visible focus state.
-- [ ] Numeric columns are Mono and right-aligned, with equal decimals.
-- [ ] Units are shown once, in the header or next to the value.
-- [ ] Absence is typed, and the reason is available in one interaction.
-- [ ] Any state change records the user, the time, and the reason.
-- [ ] Colour is never the only signal of a state.
-- [ ] Contrast checked with APCA.
-- [ ] Keyboard path works: tab order, Escape closes the overlay, Enter submits.
-- [ ] Light theme and dark theme both tested.
+- [ ] The screen brief exists, and the screen answers its sentence (AQ-BRF-01).
+- [ ] One block is promoted. The test: hide the chart; the answer is still visible (AQ-LAY-01).
+- [ ] Spacing follows the four distances (AQ-LAY-02).
+- [ ] Every value that a user can compare, copy, sort, or cite is in Mono (AQ-TYP-04).
+- [ ] Numbers in a column have equal decimals. The unit shows once (AQ-CMP-04, AQ-FMT-02).
+- [ ] Every timestamp shows the zone, GMT or BST (AQ-FMT-01).
+- [ ] Each absence is typed, and its reason is one interaction away (AQ-ABS-01, AQ-ABS-05).
+- [ ] Each state change shows the previous and new state, the user, the time, and a required reason (AQ-AUD).
+- [ ] Colour is never the only signal (AQ-COL-03).
+- [ ] Keyboard: tab order, Escape closes the overlay, focus returns, Enter submits (AQ-A11Y-06).
+- [ ] Light and dark themes both look correct (`data-bs-theme` on `<html>`).
+- [ ] The layout works at 1024px, 1280px, and 1920px (AQ-LAY-05).
+- [ ] Each part that is not in the library is reported (AQ-GOV-01).

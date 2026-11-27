@@ -1,180 +1,248 @@
 ---
 name: aquadna-design
-description: This skill should be used when the user says "AquaDNA", "Aqua", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 1.2.0
-allowed-tools: Read, Write, Edit, Glob, Grep
+description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
+version: 2.0.0
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
 # AquaDNA UI/UX Design System
 
 A senior product designer's toolkit for a regulated water-utilities platform. The users are network engineers, wastewater analysts, and compliance officers. They read evidence and then defend a decision to a regulator. The interface is an instrument, not a brochure.
 
-**Before you start any design work, declare two things:** the target platform (see `references/platform-mapping.md`) and the fonts (IBM Plex Sans and IBM Plex Mono). Never assume that tokens or fonts are already loaded. Emit the token block or link `tokens.css`.
+This file holds the rules. Each rule has an ID. Cite the ID when you explain a decision, when you review a screen, and when you accept an exception. `scripts/lint.py` checks the rules that a machine can check, and reports them by the same ID.
+
+**MUST** = no exceptions without a recorded reason. **SHOULD** = the default. Explain any change from it.
 
 ---
 
-## 1. DESIGN PHILOSOPHY
+## 0. WORKFLOW — DO THESE STEPS IN THIS ORDER
+
+1. **Start from a file, not from a blank page.** Copy `templates/bs5-starter.html` (Bootstrap 5) or follow `references/platform-mapping.md` for another stack. The starter already loads the fonts, the icons, `assets/tokens.css`, and `assets/aquadna-bs5.css`.
+2. **Write the screen brief** (Section 1) and show it to the user before you write the screen.
+3. **Find the archetype** in `references/layouts.md`. Copy the structure of the nearest example in `examples/`.
+4. **Build with the library classes.** Look up each part in `references/components.md` or in `library.html`. If a part is not there, see Section 6.
+5. **Run the checks.** Both must pass before you deliver:
+   ```bash
+   python3 -I scripts/lint.py <your files>
+   python3 -I scripts/check_tokens.py --quiet     # only if you changed a token
+   ```
+6. **Run the manual checklist** in `references/components.md`, Section 6.
+7. **Report** the platform, the archetype, the lint result, and each rule exception with its reason.
+
+---
+
+## 1. THE SCREEN BRIEF (AQ-BRF-01, MUST)
+
+Before code, write these six lines. A human can approve the brief in one minute. A wrong brief costs one minute. A wrong screen costs one hour.
+
+```
+Platform:   Bootstrap 5 | Bootstrap 4.6 | React + Tailwind | HTML
+Archetype:  Asset page | Compliance dashboard | Investigation | Register | Form | Settings
+Answers:    "This screen answers ___."            (one sentence, the primary layer)
+Evidence:   the 1-3 blocks that prove the answer   (secondary layer)
+Provenance: IDs, sources, timestamps shown         (tertiary layer)
+States:     which of compliant / warning / breach / modelled / inactive / absence types appear
+```
+
+---
+
+## 2. DESIGN PHILOSOPHY
 
 - **Evidence before assertion.** Show the value, the source, and the time. A number with no provenance is an opinion.
-- **Absence is data.** "No value" has four different meanings. Never collapse them into a blank cell. See Section 2.6.
-- **Every decision is defensible.** If the user changes a state, record who, when, and why. Show that record in the same view.
-- **Tokens are the only colour.** No hex value in a component. Ever. And no primitive either: a component uses a semantic token, because `--state-breach` states a meaning and `--ui-red-700` does not.
-- **Structure comes from lines and space.** Use 1px borders and 2px radius. Shadows are for elements that truly float.
-- **Density with calm.** The user scans 500 rows. Make density possible, but let the primary answer stay obvious.
+- **Absence is data.** "No value" has four different meanings. Never collapse them into a blank cell.
+- **Every decision is defensible.** If the user changes a state, record who, when, and why, in the same view.
+- **Tokens are the only colour.** A component uses a semantic token, because `--state-breach` states a meaning and `--ui-red-700` does not.
+- **Structure comes from lines and space.** 1px borders, 2px radius. Shadows only for elements that truly float.
+- **Density with calm.** The user scans 500 rows. Make density possible, but keep the primary answer obvious.
 
 ---
 
-## 2. CRAFT RULES — HOW TO COMPOSE
+## 3. RULES
 
-### 2.1 Three layers of importance
+### 3.1 Tokens and colour
 
-Each screen has three layers. Not two. Not five.
-
-| Layer | What | How |
+| ID | Level | Rule |
 | --- | --- | --- |
-| **Primary** | The one answer the screen exists to give. A status, a count, a compliance result. | Large. Plex Sans or Plex Mono. Top-left or top of the content column. |
-| **Secondary** | The evidence for that answer. Chart, table, related assets. | Body size. Grouped tight below the primary. |
-| **Tertiary** | Provenance and system data. Asset ID, last update, data source, user actions. | Small. Plex Mono. Neutral-700 or lower. Pushed to edges. |
+| AQ-TOK-01 | MUST | No hex, rgb, hsl, oklch, or named colour in a component. Only `assets/tokens.css` and `assets/aquadna-bs5.css` hold colour values. |
+| AQ-TOK-02 | MUST | A component references semantic tokens (`--text-*`, `--surface-*`, `--border-*`, `--action-*`, `--state-*`, `--chart-*`, `--dataviz-*`). Never `--ui-*` or `--brand-*`. |
+| AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`aq-badge-breach`, `aq-value-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
+| AQ-TOK-04 | MUST | A new token goes in the semantic layer of `tokens.css`, with a value for both themes. Then run `scripts/check_tokens.py`. |
+| AQ-COL-01 | MUST | Chromatic colour encodes a state that the user must act on. It is never decoration. See the meaning table in 3.1.1. |
+| AQ-COL-02 | MUST | Colour the value or the mark, not the row background and not the label. Use `--state-X-text` for text and `--state-X` for marks. |
+| AQ-COL-03 | MUST | Never use colour as the only signal. Add an icon, a text label, or a pattern. |
+| AQ-COL-04 | SHOULD | One red on a screen means "act now". If more than three breach marks show, group them and show a count. |
+| AQ-COL-05 | MUST | Contrast: text 4.5:1, marks and focus ring 3:1 (WCAG 2.2 AA). The semantic tokens already pass. A new pair must pass `check_tokens.py`. |
 
-**The test:** hide the chart. Can the user still say if the asset is compliant? If not, the primary layer is missing.
+#### 3.1.1 What each colour means
 
-**Common mistake:** a screen of equal cards. Equal weight tells the user nothing. Promote one card.
+| Colour | Token | Meaning |
+| --- | --- | --- |
+| Neutral | `--text-*`, `--surface-*`, `--border-*` | Hierarchy, structure, disabled |
+| Green | `--state-compliant` | Compliant, in service, validated |
+| Orange | `--state-warning` | Warning, degraded, near a limit, review required |
+| Red | `--state-breach` | Breach, alarm, failed validation |
+| Blue | `--state-info`, `--action-primary` | Selected, information, in progress, the primary action |
+| Purple | `--state-modelled` | Modelled or derived data (not measured) |
+| Amber (yellow ramp) | `--state-excluded` | Excluded: the value arrived and failed validation |
+| Grey hatch | `--state-missing` | Missing: the value was expected and did not arrive |
+| Grey | `--state-unknown`, `--state-inactive` | Unknown, out of service (provisional) |
 
-### 2.2 Type discipline
+### 3.2 Layout and hierarchy
 
-Per screen, use a maximum of:
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-LAY-01 | MUST | Each screen has three layers: primary (the answer), secondary (the evidence), tertiary (provenance). Promote one block. A screen of equal cards fails. |
+| AQ-LAY-02 | MUST | Spacing has meaning: 4-8px = one fact, 12-16px = same group, 24-32px = new group, 48-64px = new context. Use `--space-*` only. |
+| AQ-LAY-03 | SHOULD | Container choice, lightest first: space, then a 1px divider, then a 1px border, then a different surface. A shadow only for an overlay. |
+| AQ-LAY-04 | MUST | Use the application shell in `references/layouts.md` (header 48px, side navigation 240px or 56px). |
+| AQ-LAY-05 | MUST | The layout works at 1024px, 1280px, and 1920px. |
+| AQ-LAY-06 | SHOULD | When a screen has 3 or more data blocks, vary the form: a hero status, then a chart, then a compact stat row. |
 
-- **2 families** — IBM Plex Sans for language, IBM Plex Mono for data.
-- **4 sizes** — display, heading, body, caption.
-- **2 weights** — Regular (400) and SemiBold (600). Never Bold for body text.
+**The test for AQ-LAY-01:** hide the chart. Can the user still say if the asset is compliant? If not, the primary layer is missing.
 
-**Mono rule:** if a user can compare, copy, sort, or cite the value, set it in Mono. Examples: asset IDs, timestamps, depths, flow rates, permit numbers, spill counts. Prose and labels stay in Sans.
+### 3.3 Type
 
-| Decision | Size | Weight | Colour |
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-TYP-01 | MUST | Two families: IBM Plex Sans for language, IBM Plex Mono for data. |
+| AQ-TYP-02 | MUST | Use the roles in `references/tokens.md` Section 2. A screen uses a maximum of 4 sizes. Display is for the primary value only. |
+| AQ-TYP-03 | MUST | Two weights: 400 and 600. Never 700 or bold. |
+| AQ-TYP-04 | MUST | Mono for every value that a user can compare, copy, sort, or cite: IDs, timestamps, measurements, permit numbers, counts. Prose and labels stay in Sans. |
+| AQ-TYP-05 | MUST | No text below 12px. |
+| AQ-TYP-06 | SHOULD | Show a difference with the fewest properties. Use the table below. |
+
+| Difference | Size | Weight | Colour |
 | --- | --- | --- | --- |
-| Section title vs body | Yes | Optional | No |
-| Label vs value | No | No | Yes |
-| Normal vs alarm value | No | No | Yes |
-| Active vs inactive tab | No | Yes | Yes |
-| Table header vs cell | No | Yes | Yes |
+| Section title against body | Yes | Optional | No |
+| Label against value | No | No | Yes |
+| Normal against alarm value | No | No | Yes |
+| Active against inactive tab | No | Yes | Yes |
+| Table header against cell | No | Yes | Yes |
 
-### 2.3 Spacing as meaning
+### 3.4 Shape, elevation, motion
 
-```
-Tight  (4-8px)    = "one fact"        (value + unit, icon + label)
-Medium (12-16px)  = "same group"      (form fields, list rows, stat cards)
-Wide   (24-32px)  = "new group"       (section breaks, panel gaps)
-Vast   (48-64px)  = "new context"     (page header to workspace)
-```
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-SHP-01 | MUST | Radius is `--radius` (2px) on every surface and control. `--radius-pill` on a status badge and a switch only. No other value. |
+| AQ-SHP-02 | MUST | `--shadow-overlay` on a modal, dropdown, popover, and toast only. No shadow on a card, table, input, or sticky header. |
+| AQ-SHP-03 | MUST | No gradient in the UI. The missing-data hatch (`--pattern-missing`) is the only pattern. |
+| AQ-MOT-01 | MUST | Motion is ease-out, `--motion-fast` (120ms) or `--motion-base` (200ms). No spring, no bounce, no parallax. Obey `prefers-reduced-motion`. |
 
-If a divider is needed to separate two blocks, first try more space. Use dividers only inside dense repeating lists.
+### 3.5 Typed absence
 
-### 2.4 Container strategy (prefer the top)
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-ABS-01 | MUST | Never leave a data cell blank. Use one of the four types below. |
+| AQ-ABS-02 | MUST | Never interpolate across a data gap. Break the line. |
+| AQ-ABS-03 | MUST | Do not show "N/A", "null", "--", or "0" for an absence. |
+| AQ-ABS-04 | MUST | Missing and excluded data look different from each other. |
+| AQ-ABS-05 | MUST | "Why is this empty?" is answerable in one interaction (a popover or a tooltip on the cell). |
 
-1. Space alone.
-2. A single 1px divider.
-3. A 1px border with 2px radius.
-4. A surface with a different background.
-5. A shadow. Only for a true overlay: modal, dropdown, popover.
+| Type | Meaning | Class | Table cell | Chart |
+| --- | --- | --- | --- | --- |
+| Valid null | No value is expected. | `aq-null` | En dash, `--text-tertiary` | No mark, no gap flag |
+| Missing | Expected, did not arrive. | `aq-missing` | Hatch + `NO DATA` | Break the line + hatched band |
+| Excluded | Arrived, failed validation. | `aq-excluded` | Struck-through value + 2px amber left rule | Hollow marker |
+| Unknown | The state is not resolved. | `aq-unknown` | `?` in Mono | Grey band on the axis |
 
-Use the lightest tool that works.
+### 3.6 Defensible decisions (audit)
 
-### 2.5 Colour as meaning
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-AUD-01 | MUST | A control that changes a regulatory or operational state shows the current state and the new state. |
+| AQ-AUD-02 | MUST | The reason field is required. |
+| AQ-AUD-03 | MUST | The system fills the user and the timestamp (Mono, UK local time with the zone, see `references/content.md`). |
+| AQ-AUD-04 | MUST | The audit history is in the same panel, newest first. |
+| AQ-AUD-05 | MUST | No silent auto-save. Confirm, then record. |
 
-Neutrals build the hierarchy. Chromatic colour is not decoration — it encodes a state that a user must act on.
+### 3.7 Components
 
-```
-Neutral scale  -> text hierarchy, borders, surfaces, disabled
-Green          -> compliant, in service, validated
-Amber/Orange   -> warning, degraded, near a limit, review required
-Red            -> breach, alarm, failed validation
-Blue           -> selected, informational, in progress
-Purple         -> modelled or derived data (not measured)
-Grey hatch     -> excluded or unknown (see 2.6)
-```
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-CMP-01 | MUST | One primary button per view. In a footer, the primary action is on the right and cancel is on its left. |
+| AQ-CMP-02 | MUST | Every input has a visible `<label>`. The unit is in an input group, not in the placeholder. Validate on blur. |
+| AQ-CMP-03 | MUST | A card has a `.card-header` with the title. The count or the time range is on the right, in Mono. |
+| AQ-CMP-04 | MUST | Tables: one 1px horizontal line. No stripes. No vertical rules. Numbers in Mono, right-aligned, with equal decimals. The unit is in the header. |
+| AQ-CMP-05 | MUST | A status badge has a text label and an icon, and uses an `aq-badge-*` class. |
+| AQ-CMP-06 | MUST | No modal inside a modal. Use a side panel or a step. |
+| AQ-CMP-07 | SHOULD | Loading: a 2px bar at the top of the panel and `LOADING…`. Show the table header and the column widths. |
+| AQ-CMP-08 | MUST | No toast for an error or a regulatory action. An error stays on the screen until the user resolves it. |
+| AQ-CMP-09 | MUST | Empty result: one line that names the filter, and one action that widens it. No illustration. |
 
-**Rules:**
+### 3.8 Icons, accessibility, data visualisation, platform
 
-- Colour the value, not the row background and not the label.
-- Never use colour alone to encode a state. Add an icon, a text label, or a pattern.
-- One red on a screen means "act now". Ten reds mean nothing.
-- Verify contrast with APCA before you finalise.
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-ICN-01 | MUST | Icons are Material Symbols Outlined. Sizes `--icon-size-sm/md/lg` (16, 20, 24px). Fill 1 only for an active state. |
+| AQ-ICN-02 | MUST | No emoji, no illustration, no cartoon empty state. |
+| AQ-A11Y-01 | MUST | Every form control has a label (visible, or `aria-label` for an icon-only control). |
+| AQ-A11Y-02 | MUST | Every interactive element has a visible focus ring (2px `--border-focus`, 2px offset). |
+| AQ-A11Y-03 | MUST | An icon-only button has an `aria-label`. |
+| AQ-A11Y-04 | SHOULD | A decorative icon has `aria-hidden="true"`. |
+| AQ-A11Y-05 | MUST | No placeholder-only field. |
+| AQ-A11Y-06 | MUST | Keyboard: logical tab order, Escape closes an overlay, focus returns to the trigger, Enter submits. |
+| AQ-VIZ-01 | MUST | Select a ramp by the data type (`references/tokens.md` Section 6). Use `--dataviz-series-*` for named series. |
+| AQ-VIZ-02 | MUST | Axis values, tooltips, and legends are in Mono. Always show the unit. |
+| AQ-VIZ-03 | MUST | Threshold: `--chart-threshold`, dash `--chart-dash-threshold`, with a text label and the unit. Modelled: `--chart-modelled`, dash `--chart-dash-modelled`. |
+| AQ-VIZ-04 | MUST | Excluded points are hollow markers in `--chart-excluded`. Missing data breaks the line and adds a hatched band. |
+| AQ-VIZ-05 | SHOULD | Maximum 6 series. If the chart also shows a state (threshold, breach), use series 1-4 only. Series 5 and 6 are green and red. |
+| AQ-PLT-01 | MUST | No Bootstrap 4 class in a Bootstrap 5 file. |
+| AQ-PLT-02 | MUST | No Bootstrap 5 class in a Bootstrap 4.6 file. |
+| AQ-PLT-03 | MUST | State the platform in the first sentence. Do not mix two platforms in one file. If the platform is not clear, ask. |
 
-### 2.6 Typed absence states
+### 3.9 Content and format
 
-This is the signature pattern of the platform. Each empty value has a type.
+Full rules: `references/content.md`. The most important:
 
-| Type | Meaning | Table cell | Chart |
-| --- | --- | --- | --- |
-| **Valid null** | No value is expected. | En dash, neutral-600 | No mark, no gap flag |
-| **Missing** | A value was expected but did not arrive. | Hatched cell + `NO DATA` | Break the line. Never interpolate. |
-| **Excluded** | A value arrived and failed validation. | Value in strike-through + amber left border | Show as a hollow point |
-| **Unknown** | The state is not resolved. | `?` in Mono, neutral-700 | Grey band on the axis |
-
-Always give the reason on hover or in a popover. "Why is this empty?" must be answerable in one interaction.
-
-### 2.7 Defensible decisions
-
-Any control that changes a regulatory or operational state must show:
-
-1. The current state and the previous state.
-2. The user and the timestamp (Mono, ISO 8601 or the platform format).
-3. The reason. Make the reason field required, not optional.
-4. A permanent audit entry in the same panel, not on a different page.
-
-Never use a silent auto-save for these actions. Confirm and record.
-
-### 2.8 Data visualisation
-
-- Use token-derived palettes. See `references/tokens.md`, Section 6.
-- Set all axis values, tooltips, and legends in Mono.
-- Always show the unit. Never make the user guess between l/s and m³/h.
-- Show thresholds (permit limits, alarm levels) as a labelled reference line.
-- Differentiate series by opacity or pattern first. Add hue last.
-- Show the data gap. A continuous line across missing data is a false statement.
-
-### 2.9 Consistency and variance
-
-**Be consistent in:** type roles, label treatment, state colours, radius, border weight, table alignment (numbers right, text left).
-
-**Vary the form when a screen holds 3 or more data blocks:** a hero status, then a chart, then a compact stat row. The form changes. The voice does not.
-
----
-
-## 3. ANTI-PATTERNS — NEVER DO
-
-- No hardcoded hex, rgb, or named colours.
-- No shadow on a card, a table, or an input.
-- No radius larger than 4px, except a pill for a status badge.
-- No blank cell for missing data. Type the absence.
-- No interpolation across a data gap in a chart.
-- No zebra striping and no vertical rules in tables. Use one horizontal 1px line.
-- No colour as the only signal of a state.
-- No red for a decorative accent.
-- No emoji, no illustration, and no cartoon empty state.
-- No toast for an error or for a regulatory action. Errors stay on the screen until the user resolves them.
-- No modal inside a modal. Use a side panel or a step.
-- No spring or bounce motion. Use ease-out, 120-200 ms.
-- No gradient in the UI chrome.
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-FMT-01 | MUST | Timestamps: `2026-11-27 14:05 GMT` (Mono, UK local time, the zone always shown: GMT or BST). |
+| AQ-FMT-02 | MUST | Numbers: en-GB, the same decimals in a column, a space before the unit (`1.24 m`, `38.2 l/s`). |
+| AQ-CNT-01 | MUST | Sentence case for all text. Uppercase only for the system tags `NO DATA` and `LOADING…`. |
+| AQ-CNT-02 | MUST | An error message states what happened, which asset or channel, and one recovery action. |
 
 ---
 
-## 4. WORKFLOW
+## 4. ANTI-PATTERNS — QUICK LIST
 
-1. **Declare the platform** — read `references/platform-mapping.md` and tell the user the output stack.
-2. **Declare the fonts and tokens** — IBM Plex Sans and Mono. Emit or link the token block.
-3. **Name the primary layer** — write one sentence: "This screen answers ___".
-4. **Sketch the three layers** — before you write any code.
-5. **Compose** — apply Sections 2.1 to 2.9.
-6. **Get exact values** — read `references/tokens.md`. Copy `assets/tokens.css` if the output must stand alone.
-7. **Build the parts** — read `references/components.md`.
-8. **Check** — run the checklist in Section 5 of `references/components.md`.
+Each item breaks the rule in brackets.
+
+- A hex value in a component (AQ-TOK-01). `--ui-red-700` in a badge (AQ-TOK-02).
+- A shadow on a card (AQ-SHP-02). A radius of 4px, 6px, or 8px (AQ-SHP-01).
+- A blank cell, "N/A", or "0" for missing data (AQ-ABS-01, AQ-ABS-03).
+- A line that continues across a data gap (AQ-ABS-02).
+- Zebra stripes or vertical rules in a table (AQ-CMP-04).
+- Red as an accent. A red series on a chart that also shows a breach (AQ-COL-01, AQ-VIZ-05).
+- A toast for an error (AQ-CMP-08). A modal inside a modal (AQ-CMP-06).
+- A screen of equal cards (AQ-LAY-01).
+- `font-weight: 700` (AQ-TYP-03). Text at 11px (AQ-TYP-05).
+- Bootstrap Icons, Font Awesome, or emoji (AQ-ICN-01, AQ-ICN-02).
+- A spring or bounce animation (AQ-MOT-01).
 
 ---
 
-## 5. REFERENCE FILES
+## 5. FILES
 
-- **`references/tokens.md`** — fonts, type scale, neutral and chromatic ramps, brand tokens, spacing, radius, borders, motion, chart palettes.
-- **`references/components.md`** — buttons, forms, tables, cards, modals, status badges, sensor popovers, asset selectors, audit blocks, absence states, charts, and the final checklist.
-- **`references/platform-mapping.md`** — Bootstrap 5, legacy Bootstrap 4.6, React with Tailwind v4 and shadcn/ui, and plain HTML/CSS conventions.
-- **`assets/tokens.css`** — the complete token file: brand and UI primitives, the semantic layer for both themes, and the data visualisation ramps. Copy this file into a prototype. Read it only when you need an exact value.
+| File | Read it when |
+| --- | --- |
+| `templates/bs5-starter.html` | Always. Start every Bootstrap 5 screen from it. |
+| `references/layouts.md` | Always. Shell, grid, breakpoints, and the six screen archetypes. |
+| `references/components.md` | You build a part. Markup for each component, and the final checklist. |
+| `references/tokens.md` | You need an exact value or a chart ramp. |
+| `references/content.md` | You write text, a date, a number, a unit, or an error message. |
+| `references/platform-mapping.md` | The target is not Bootstrap 5, or you edit a legacy 4.6 screen. |
+| `examples/*.html` | You build a screen of the same archetype. Copy its structure. |
+| `library.html` | You need to see a component in all its states. It also holds the gap log. Generated from `library.src.html`. |
+| `vendor/bootstrap-5.3.3.min.css` | The host blocks CDN stylesheets, or you work offline. |
+| `assets/tokens.css` | Copy it into the prototype. Do not read all of it. Search it for one name. |
+| `assets/aquadna-bs5.css` | Copy it into a Bootstrap 5 prototype after `tokens.css`. |
+| `scripts/lint.py`, `scripts/check_tokens.py` | Step 5 of the workflow. `scripts/build_theme.py` and `scripts/build_library.py` regenerate files after a token or library change. |
+
+---
+
+## 6. WHEN A PART DOES NOT EXIST (AQ-GOV-01)
+
+1. Build it from existing tokens and classes. Do not add a new colour, size, or radius.
+2. Prefix a new class with `aq-local-` in the prototype.
+3. Tell the user: "This part is not in the library: ___. I built it from ___." This lets a designer add it to the library or reject it.
+4. Do not edit `assets/` to make one screen work. A change to `assets/` is a change to the design system. It follows `CONTRIBUTING.md`.

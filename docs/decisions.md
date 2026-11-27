@@ -1,0 +1,62 @@
+# Design decisions
+
+Short records of why a rule exists. People follow a rule better when they know the reason. Add a record when a rule is not obvious, or when a reviewer asks "why?" twice.
+
+Format: the decision, the reason, the rejected options, and the rule IDs.
+
+---
+
+## D-001 Radius is 2px
+
+**Decision.** Every surface and control has a 2px radius. A status badge and a switch are pills.
+**Reason.** The interface is an instrument. A sharp edge reads as precise and dense. A large radius reads as consumer software and wastes space at table density. The pill is kept for badges so that a state stands out from structure.
+**Rejected.** 4px (no visible difference at 2px borders, and it invited 6px and 8px). 0px (looks unfinished in Bootstrap controls).
+**Rules.** AQ-SHP-01.
+
+## D-002 No toast for an error
+
+**Decision.** An error is an alert in place. It stays until the user resolves it.
+**Reason.** Users defend decisions to a regulator. An error that disappears after 5 seconds cannot be read again, and the user cannot prove that they saw it. A toast also appears far from the cause.
+**Rules.** AQ-CMP-08, AQ-CNT-02.
+
+## D-003 Four types of absence
+
+**Decision.** Valid null, missing, excluded, and unknown look different. Never a blank cell.
+**Reason.** For a regulator, "no spill was recorded" and "the monitor was offline" are opposite statements. A blank cell lets the reader assume the better one.
+**Rules.** AQ-ABS-01 to 05.
+
+## D-004 Semantic tokens only
+
+**Decision.** A component uses `--state-breach`, never `--ui-red-700`.
+**Reason.** A primitive states a value. A semantic token states a decision. With semantic tokens, a theme change or a contrast fix changes one line, and a reviewer can see the meaning in the code.
+**Rules.** AQ-TOK-01, AQ-TOK-02.
+
+## D-005 Three suffixes for each state
+
+**Decision.** `--state-X` (mark), `--state-X-text` (text), `--state-X-bg` (fill).
+**Reason.** A colour that passes 3:1 as an icon often fails 4.5:1 as text. One token for both uses forces a failure in one of them. Version 1.2.0 had this defect for warning, excluded, and unknown.
+**Rules.** AQ-COL-02, AQ-COL-05.
+
+## D-006 WCAG 2.2 AA is the gate, APCA is information
+
+**Decision.** `check_tokens.py` fails a pair below 4.5:1 (text) or 3:1 (marks). It reports APCA Lc values but does not fail on them.
+**Reason.** WCAG 2.2 AA is the standard that UK public-sector and utility procurement refers to. APCA is a better model of perception but is not yet a standard. Version 1.2.0 said "verify with APCA" with no target, so nothing was verified.
+**Rules.** AQ-COL-05.
+
+## D-007 Times in UK local time, with the zone
+
+**Decision.** Display Europe/London time, and always show GMT or BST. Store UTC.
+**Reason.** The users work in UK local time. A local time without a zone is ambiguous for one hour each October, and spill durations cross clock changes.
+**Rules.** AQ-FMT-01. Open: GAP-019.
+
+## D-008 The theme file, not a mapping in each screen
+
+**Decision.** `assets/aquadna-bs5.css` holds the only Bootstrap mapping.
+**Reason.** Bootstrap 5.3 resolves custom properties where they are declared, compiles button colours from Sass, and needs `-rgb` triplets for utilities. A mapping in each screen got all three wrong in version 1.2.0. One tested file gets them right once.
+**Rules.** AQ-PLT-03.
+
+## D-009 Golden examples over prose
+
+**Decision.** Each archetype has one complete example screen. The workflow tells agents to copy its structure.
+**Reason.** Agents copy examples far more reliably than they apply prose rules. An example also shows a human reviewer what "correct" looks like.
+**Rules.** AQ-BRF-01, AQ-GOV-01. Open: GAP-007.
