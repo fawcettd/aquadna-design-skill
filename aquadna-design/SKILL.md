@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.6.0
+version: 2.7.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -20,7 +20,7 @@ This file holds the rules. Each rule has an ID. Cite the ID when you explain a d
 1. **Start from a file, not from a blank page.** Copy `templates/bs5-starter.html` (Bootstrap 5) or follow `references/platform-mapping.md` for another stack. The starter already loads the fonts, the icons, `assets/tokens.css`, and `assets/aquadna-bs5.css`.
 2. **Write the screen brief** (Section 1) and show it to the user before you write the screen.
 3. **Find the archetype** in `references/layouts.md`. Copy the structure of the nearest example in `examples/`.
-4. **Build with the library classes.** Look up each part in `references/components.md` or in `library.html`. If a part is not there, see Section 6.
+4. **Build with the library classes.** Look up each part in `references/components.md` or in `library.html`. If a part is not there, see Section 7.
 5. **Run the checks.** Both must pass before you deliver:
    ```bash
    python3 -I scripts/lint.py <your files>
@@ -63,7 +63,7 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 
 **When principles conflict** (owner-approved): trust over everything; defensibility over speed for a state change, speed over ceremony for everything else; calm in the primary layer, density in the secondary layer; consistency over a better local solution (propose it to the system instead); the rules over the prototype where they protect users, the prototype over the rules for the look.
 
-**The family.** AquaDNA follows the Jacobs brand where it makes sense: monochrome chrome, sharp corners, structural lines, informative data visualisation, sentence case. It shares its primitives with Flood Intelligence, its sibling product: a user of one must recognise the other. References: Linear (care and speed), Flood Intelligence (family and icon precision), IBM Carbon (structure, Plex, writing).
+**The family.** AquaDNA follows the Jacobs brand where it makes sense: monochrome chrome, sharp corners, structural lines, informative data visualisation, sentence case. Its primitives come from the Jacobs Experience Library (AQ-GOV-02).
 
 **The voice** is expert to expert, and composed (`references/voice.md`).
 
@@ -274,7 +274,11 @@ Each item breaks the rule in brackets.
 
 ---
 
-## 6. WHEN A PART DOES NOT EXIST (AQ-GOV-01)
+## 6. LINEAGE AND GOVERNANCE
+
+**AQ-GOV-02 (MUST).** AquaDNA inherits from the Jacobs brand and the Jacobs Experience Library (the shared UI primitives), and may only narrow them. If a rule here conflicts with a parent, the parent wins: record the conflict in the gap log, do not diverge. Primitives change in the Experience Library first, then come to `tokens.css` by the Figma export.
+
+## 7. WHEN A PART DOES NOT EXIST (AQ-GOV-01)
 
 1. Build it from existing tokens and classes. Do not add a new colour, size, or radius.
 2. Prefix a new class with `aq-local-` in the prototype.

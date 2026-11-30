@@ -78,3 +78,15 @@ Format: the decision, the reason, the rejected options, and the rule IDs.
 **Decision.** Jacobs Chronos loads only from an installed copy or a git-ignored local folder. Every brand layout must work with IBM Plex Sans.
 **Reason.** The font is proprietary (Dalton Maag EULA) and this repository is public. A published artifact or a CDN is a distribution. The fallback rule means a page never depends on a file that most viewers do not have.
 **Rules.** AQ-BRD-01 to AQ-BRD-04. Open: GAP-048.
+
+## D-013 The philosophy stands on its own
+
+**Decision.** The design philosophy and the voice guide do not compare AquaDNA with other products or systems. They name only the Jacobs brand and the Jacobs Experience Library, which are its parents.
+**Reason.** Owner direction. A comparison ties the rules to another product's choices, and agents copy the comparison rather than the reason.
+**Record.** The first version (2.6.0) was written with input from the owner's answers, the Jacobs Brand Guidelines v8.3, a sibling Jacobs product's design skill, and the IBM Carbon content guidelines (writing style, common actions, empty states, notifications). Those sources are recorded here only.
+
+## D-014 Lineage: the parent wins
+
+**Decision.** AquaDNA inherits from the Jacobs brand and the Jacobs Experience Library, and may only narrow them. A conflict is recorded in the gap log; AquaDNA does not diverge.
+**Reason.** The Experience Library is shared by Jacobs digital products, and is owned by the AquaDNA design owner together with the design lead of a sibling product. Divergence in one product would break the family.
+**Rules.** AQ-GOV-02.

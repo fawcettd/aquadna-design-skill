@@ -2,7 +2,7 @@
 
 Read this file when a rule does not decide the question, when two rules conflict, or when you design a new pattern. `SKILL.md` Section 2 has the short form with the IDs. This file has the reasons.
 
-Sources: the AquaDNA owner's answers (2026-11-30), the Jacobs Brand Guidelines v8.3 (September 2024), the Flood Intelligence design skill (the sibling product), and the IBM Carbon content guidelines.
+Sources: the AquaDNA owner's answers (2026-11-30) and the Jacobs Brand Guidelines v8.3 (September 2024).
 
 ---
 
@@ -103,7 +103,7 @@ It means:
 - Every surface is finished: every state is designed (loading, empty, error, no permission, dense, sparse), in light and dark.
 - It is quick: immediate feedback, no layout shift, fast keyboard paths, motion of 120-200ms that explains cause and effect (AQ-MOT).
 - It is exact: on the grid, tokens only, the same part looks and behaves the same everywhere.
-- The code is part of the craft. Smart implementation choices show in the UI (Linear is the reference).
+- The code is part of the craft. Smart implementation choices show in the UI.
 
 **Test:** run the lint and the checklist. Then look for: a state that is not designed, a value that moves when data loads, a misaligned edge, a part that differs from the library. Each one fails the test.
 
@@ -148,12 +148,12 @@ Pick the higher one, and say why (owner-approved order):
 ```
 Jacobs brand (v8.3)              black and white, neutrals, six colour families,
  │                               Chronos, voice, sentence case, structure
- └─ Shared UI primitives         neutral and chromatic ramps, Plex, spacing, radius
-     ├─ AquaDNA                  THIS SKILL — regulated water utilities
-     └─ Flood Intelligence       sibling — flood modelling, forecasting, alerting
+ └─ Jacobs Experience Library    shared UI primitives for Jacobs digital products:
+     │                           neutral and chromatic ramps, Plex, spacing, radius
+     └─ AquaDNA                  THIS SKILL — regulated water utilities
 ```
 
-AquaDNA and Flood Intelligence share the same primitives and serve the same industry. A user who knows one must recognise the other. If AquaDNA needs a pattern that Flood Intelligence already has (provenance, typed absence, the suite shell, map controls), align with it before you invent one, and record the difference in the gap log.
+AquaDNA inherits from the two layers above it, and may only narrow them. **If a rule here conflicts with the Jacobs brand or the Experience Library, the parent wins: record the conflict in the gap log, do not diverge** (AQ-GOV-02). A pattern that other Jacobs products could use belongs in the Experience Library, not only here.
 
 ### 6.1 What AquaDNA takes from the Jacobs brand
 
@@ -172,11 +172,3 @@ The Jacobs brand is monochrome, with sharp corners and structural lines. AquaDNA
 | Motion: easing with finesse, never playful; never take away from what the user wants to do | AQ-MOT-01, AQ-MOT-02. |
 | Brand voice: human, knowledgeable, driven, optimistic — modulated for context | Expert to expert, composed (`references/voice.md`). Knowledgeable and driven are dialled up; warmth and optimism are dialled down for operational software. |
 | Chronos for the brand | Brand pages only. Not in working UI (AQ-BRD-01). |
-
-### 6.2 What AquaDNA takes from the references
-
-| Reference | What AquaDNA takes |
-| --- | --- |
-| **Linear** | Real care in every surface. Speed and keyboard paths. Implementation quality that shows in the UI. Restraint. |
-| **Flood Intelligence** | The family: shared primitives, the provenance and absence grammar, and the precision of its iconography. |
-| **IBM Carbon** | IBM Plex, a structured and productive look, sentence case, and its content guidelines (adapted in `references/voice.md`). |

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.7.0 — 2026-11-30
+
+- The philosophy and the voice guide no longer compare AquaDNA with other products or systems (owner direction). The sources are recorded in `docs/decisions.md` (D-013).
+- Lineage: the Jacobs brand, then the Jacobs Experience Library, then AquaDNA. New rule AQ-GOV-02: the parent wins; record a conflict in the gap log, do not diverge (GAP-051, D-014). The Experience Library owns the primitives.
+- Confirmed AQ-CNT-10 and AQ-CNT-13 (GAP-054).
+- Icons stay Material Symbols Sharp (GAP-050 deferred). Purple stays "modelled" (GAP-053 decided).
+- The glossary now records how the prototype mixes terms (GAP-052).
+- Gap-log status "Decided" (closed).
+
+
 ## 2.6.0 — 2026-11-30
 
 The design philosophy, from the owner's answers, the Jacobs Brand Guidelines v8.3, the Flood Intelligence skill, and the IBM Carbon content guidelines.

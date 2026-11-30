@@ -6,7 +6,7 @@ Exact values for the AquaDNA design system. All values are defined in `assets/to
 
 | Layer | Example | File |
 | --- | --- | --- |
-| 1. Primitive | `--ui-green-700: #27B17B` | `assets/tokens.css`, first block (from the Figma export) |
+| 1. Primitive | `--ui-green-700: #27B17B` | `assets/tokens.css`, first block (from the Jacobs Experience Library, by the Figma export) |
 | 1b. Foundation | `--space-4: 16px`, `--radius: 2px` | `assets/tokens.css`, FOUNDATION block |
 | 2. Semantic | `--state-compliant: var(--brand-green-p1)` | `assets/tokens.css`, LAYER 2 blocks (one per theme) |
 | 3. Component | `--bs-body-color: var(--text-primary)` | `assets/aquadna-bs5.css` |

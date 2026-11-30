@@ -8,7 +8,7 @@ The skill is a product. Agents obey it exactly, so a small error in it becomes t
 | --- | --- | --- |
 | A rule in `SKILL.md` (add, remove, change level) | Design lead | `CHANGELOG.md`, `docs/decisions.md` if the reason is not obvious, `scripts/lint.py` if a machine can check it |
 | A token in `assets/tokens.css` | Design lead | Run `scripts/build_theme.py` and `scripts/check_tokens.py`. The library. |
-| A primitive value | Change it in Figma first, then export | — |
+| A primitive value | The Jacobs Experience Library owners: the AquaDNA design owner and the Flood Intelligence design lead. Change it in the Experience Library first, then export (AQ-GOV-02). | `tokens.css` by the export; the gap log if a product needs to differ |
 | A component class in `assets/aquadna-bs5.css` | Design lead + one developer | `references/components.md`, `library.src.html` |
 | A gap-log entry | Anyone | `library.src.html` (`GAPS`) |
 | An example screen | Design lead | `references/layouts.md` |
