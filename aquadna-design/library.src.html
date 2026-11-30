@@ -1,6 +1,6 @@
 <title>AquaDNA Component Library</title>
 <!--
-  AquaDNA component library. Version 2.4.0.
+  AquaDNA component library. Version 2.5.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -73,7 +73,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.4.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.5.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -636,8 +636,8 @@
       </div>
 
       <div class="lib-block" id="quality-options">
-        <h3>Data quality "Failed" — options <span class="lib-pill" data-status="provisional">Decision: GAP-023</span></h3>
-        <p class="lib-lede">The same asset in breach, with two channels whose data failed validation. Compare how much red each option puts on the screen. AQ-COL-04 says one red means "act now".</p>
+        <h3>Data quality "Failed" — options <span class="lib-pill" data-status="built">Decided: B (warning)</span></h3>
+        <p class="lib-lede">The owner chose <strong>B</strong> (AQ-COL-06). The other two are kept as the record of the decision. The same asset in breach, with two channels whose data failed validation. AQ-COL-04 says one red means "act now".</p>
         <div class="row g-4">
           <div class="col-12 col-xxl-4">
             <section class="card h-100">
@@ -653,7 +653,7 @@
           </div>
           <div class="col-12 col-xxl-4">
             <section class="card h-100">
-              <div class="card-header"><h4>B. Failed = warning</h4></div>
+              <div class="card-header"><h4>B. Failed = warning (chosen)</h4></div>
               <div class="card-body pb-2">
                 <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
               </div>
@@ -762,7 +762,7 @@
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.4.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.5.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -792,12 +792,10 @@ const GAPS = [
   { id: "GAP-016", type: "Gap", area: "Colour", status: "Open", text: "Light primary and danger hover/active colours use color-mix() with black, because the brand blue and red have no darker stops.", next: "Add hover and pressed primitives in Figma, then replace color-mix()." },
   { id: "GAP-017", type: "Inconsistency", area: "Governance", status: "Open", text: "A second skill, aquadna-ui, triggers on the same words and defaults to Bootstrap 4.6. An agent can load the wrong skill.", next: "Review aquadna-ui. Remove it, or make it point to aquadna-design." },
   { id: "GAP-022", type: "Gap", area: "Accessibility", status: "Open", text: "Absence reasons use a tooltip. On a tablet (1024px, touch) a tooltip needs a tap. The touch behaviour is not specified.", next: "Specify tap-to-open popovers for touch." },
-  { id: "GAP-023", type: "Decision", area: "States", status: "Needs decision", text: "Data quality 'Failed' uses the breach badge. This adds red to screens and weakens AQ-COL-04 (one red means act now).", next: "See the three options in the library: Domain patterns, 'Data quality Failed — options'. Choose A, B, or C." },
   { id: "GAP-024", type: "Gap", area: "Domain", status: "Open", text: "No rule says which numeric thresholds turn a value warning or breach. The example uses invented limits.", next: "Link each value colour to a permit or alarm rule." },
   { id: "GAP-025", type: "Gap", area: "Tooling", status: "Open", text: "lint.py reads the source text. It does not see computed styles or run an accessibility audit in a browser.", next: "Add a browser check (for example axe-core with Playwright) to CI." },
   { id: "GAP-029", type: "Discrepancy", area: "Shape", status: "Open", text: "Decided: the skill keeps the pill badge (weight 500 from the new type scale). The prototype uses a 4px radius, and also defines radius sm 4px, lg 8px, xl 16px against the skill's 2px.", next: "Change the prototype's .status-badge to a pill. Decide if the larger radius values are allowed." },
   { id: "GAP-030", type: "Inconsistency", area: "Data visualisation", status: "Open", text: "Series 3's dash in the prototype (2 3) is the same as the skill's modelled-data dash.", next: "Change the modelled dash, or skip dash 3 on charts with modelled data." },
-  { id: "GAP-031", type: "Decision", area: "Tokens", status: "Needs decision", text: "Same 152 primitive values, different names. Prototype: --color-ui-blue-1100, --color-brand-blue-p1-blue, --color-ui-dark-neutral--100. Skill: --ui-blue-1100, --brand-blue-p1, --ui-dark-neutral-n100. The prototype's guideline also says to use Bootstrap tokens directly, with no semantic layer such as --state-breach.", next: "Proposal in docs/token-adoption.md: Bootstrap as the contract, the semantic layer behind it, canonical --ui-*/--brand-* names, compat-prototype.css aliases, a rename script, and a lint baseline. Approve or change." },
   { id: "GAP-032", type: "Discrepancy", area: "Content", status: "Open", text: "The prototype's asset metadata strip and admin section headings use uppercase labels at 9.6px. This breaks AQ-TYP-05 (12px minimum) and AQ-CNT-01 (sentence case).", next: "Fix in the prototype, or change the rules." },
   { id: "GAP-033", type: "Discrepancy", area: "Colour", status: "Open", text: "In the prototype, light warning text is brand orange p1 on its fill, about 2.7:1. The prototype's own guideline asks for WCAG AA. The skill uses orange 1000 (4.8:1).", next: "Fix in the prototype with the skill's --state-warning-text." },
   { id: "GAP-034", type: "Discrepancy", area: "Feedback", status: "Open", text: "The prototype shows errors in toasts (toast.error, 3 places, for example 'Failed to copy to clipboard'). AQ-CMP-08 forbids error toasts.", next: "Decide if small, non-regulatory errors may use a toast. Then fix the code or the rule." },
@@ -830,9 +828,11 @@ const GAPS = [
   { id: "GAP-019", type: "Decision", area: "Content", status: "Fixed 2.4.0", text: "The timestamp format was not decided (skill: date, time, and zone name; prototype: ISO 8601 with an offset).", next: "Decided: ISO 8601 with the offset, in UK local time: 2026-11-27T14:05Z, or +01:00 in summer. The prototype still uses the device time zone, not Europe/London: see GAP-049." },
   { id: "GAP-020", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "Sequential, multi-hue, and RAG ramps had no dark-theme values.", next: "136 dark values copied from the prototype (dataviz.css, .dark) and mapped to primitives." },
   { id: "GAP-021", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "No chart library was chosen.", next: "Highcharts, as in the prototype, with the ChartSlot sizing rule (AQ-VIZ-07)." },
+  { id: "GAP-023", type: "Decision", area: "States", status: "Fixed 2.5.0", text: "Data quality 'Failed' uses the breach badge. This adds red to screens and weakens AQ-COL-04 (one red means act now).", next: "Decided: option B. Failed uses the warning badge (AQ-COL-06). The prototype's quality badges must follow." },
   { id: "GAP-026", type: "Decision", area: "Type", status: "Fixed 2.2.0", text: "Type weights and scale differed (skill 400/600 and 32/24/18/14/12; prototype adds 500 and uses 12/14/16/20/24/30).", next: "Decided: adopt the prototype. Roles from its --type-* tokens. Rendering differences are GAP-044." },
   { id: "GAP-027", type: "Decision", area: "Tables", status: "Fixed 2.2.0", text: "Table text differed (skill: Sans names, Mono numbers, 14px, 36px rows; prototype: all Mono 13px, 49px rows).", next: "Decided: all Mono, header 600, 48px rows. In 2.3.0 the size moved from a fixed 13px to --font-size-small (--step--1 with a 12px floor)." },
   { id: "GAP-028", type: "Decision", area: "Icons", status: "Fixed 2.2.0", text: "Sharp or Outlined was not decided.", next: "Decided: Sharp." },
+  { id: "GAP-031", type: "Decision", area: "Tokens", status: "Fixed 2.5.0", text: "Same 152 primitive values, different names. Prototype: --color-ui-blue-1100, --color-brand-blue-p1-blue, --color-ui-dark-neutral--100. Skill: --ui-blue-1100, --brand-blue-p1, --ui-dark-neutral-n100. The prototype's guideline also says to use Bootstrap tokens directly, with no semantic layer such as --state-breach.", next: "Approved: Bootstrap as the contract (AQ-TOK-05), canonical --ui-*/--brand-* names, compat-prototype.css for migration. Production starts Phase 1 of docs/token-adoption.md when a team is ready." },
   { id: "GAP-048", type: "Decision", area: "Brand", status: "Accepted risk", text: "The Dalton Maag EULA terms for web use are not known to this skill. The skill allows the files only from an installed copy or a git-ignored local folder, and never on a web host. A production sign-in page needs a web licence.", next: "Understood by the owner: confirm the web licence before a brand page goes live." },
   { id: "FIX-001", type: "Inconsistency", area: "Tokens", status: "Fixed 2.0.0", text: "platform-mapping.md and tokens.md wrote --bs-primary as a hex value, against the no-hex rule.", next: "Mapping moved to assets/aquadna-bs5.css, with semantic tokens only." },
   { id: "FIX-002", type: "Issue", area: "Platform", status: "Fixed 2.0.0", text: "The Bootstrap mapping was on :root only, so a [data-bs-theme=dark] panel kept light values, and Bootstrap's own dark rule overrode it.", next: "Mapping declared on every theme selector, loaded after Bootstrap." },
@@ -858,7 +858,7 @@ const GAPS = [
 const PARTS = [
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
-  ["Token naming and adoption", "Foundations", "provisional", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],
+  ["Token naming and adoption", "Foundations", "built", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],
   ["Type scale (fluid)", "Foundations", "built", "--step-*, .aq-h1 ... .aq-caption", "AQ-TYP-01..06", "GAP-047"],
   ["Brand typeface (Jacobs Chronos)", "Foundations", "provisional", "brand.css, .aq-brand-*", "AQ-BRD-01..04", "GAP-046"],
   ["Space, radius, elevation", "Foundations", "built", "--space-*, --radius", "AQ-LAY-02, AQ-SHP-01..03", ""],

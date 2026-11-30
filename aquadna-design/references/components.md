@@ -303,7 +303,7 @@ Triggered from an asset name or a chart series. Show, in this order:
 </div>
 ```
 
-Data quality has three values: Validated (compliant), Provisional (info), Failed (breach).
+Data quality has three values, each with a fixed badge: Validated (`aq-badge-compliant`, `check_circle`), Provisional (`aq-badge-info`, `info`), Failed (`aq-badge-warning`, `warning`). Failed is never red: red is kept for a compliance breach (AQ-COL-04, decision GAP-023).
 
 ### 4.3 Investigation flow
 

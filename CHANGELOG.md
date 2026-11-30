@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.0 — 2026-11-30
+
+- Data quality "Failed" uses the warning badge, never red (GAP-023, option B). New rule AQ-COL-06.
+- The token adoption plan is approved (GAP-031). New rule AQ-TOK-05: Bootstrap is the contract; then `.aq-*` classes; then semantic tokens.
+
+
 ## 2.4.0 — 2026-11-30
 
 Owner decisions on the gap log.

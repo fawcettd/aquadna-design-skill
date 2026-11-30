@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.4.0
+version: 2.5.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -67,6 +67,8 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | AQ-TOK-02 | MUST | A component references semantic tokens (`--text-*`, `--surface-*`, `--border-*`, `--action-*`, `--state-*`, `--chart-*`, `--dataviz-*`). Never `--ui-*` or `--brand-*`. |
 | AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`aq-badge-breach`, `aq-value-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
 | AQ-TOK-04 | MUST | A new token goes in the semantic layer of `tokens.css`, with a value for both themes. Then run `scripts/check_tokens.py`. |
+| AQ-TOK-05 | MUST | Bootstrap is the contract. Use, in this order: a Bootstrap class or `--bs-*` variable, then an `.aq-*` class, then a semantic token. New code uses the canonical names (`--ui-*`, `--brand-*` in `tokens.css` only); the old `--color-*` names are for migration only (`docs/token-adoption.md`). |
+| AQ-COL-06 | MUST | Data quality "Failed" uses the warning badge, never red. Red is for a compliance breach only. |
 | AQ-COL-01 | MUST | Chromatic colour encodes a state that the user must act on. It is never decoration. See the meaning table in 3.1.1. |
 | AQ-COL-02 | MUST | Colour the value or the mark, not the row background and not the label. Use `--state-X-text` for text and `--state-X` for marks. |
 | AQ-COL-03 | MUST | Never use colour as the only signal. Add an icon, a text label, or a pattern. |

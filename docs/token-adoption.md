@@ -1,6 +1,6 @@
 # Token adoption plan for production (GAP-031)
 
-**Status:** proposal for the owner. No production code is changed by this plan until a team starts a phase.
+**Status:** approved by the owner on 2026-11-30 (GAP-031). No production code changes until a team starts Phase 1.
 
 ## The problem
 
