@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.1.0
+version: 2.2.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -105,9 +105,9 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | ID | Level | Rule |
 | --- | --- | --- |
 | AQ-TYP-01 | MUST | Two families: IBM Plex Sans for language, IBM Plex Mono for data. |
-| AQ-TYP-02 | MUST | Use the roles in `references/tokens.md` Section 2. A screen uses a maximum of 4 sizes. Display is for the primary value only. |
-| AQ-TYP-03 | MUST | Two weights: 400 and 600. Never 700 or bold. |
-| AQ-TYP-04 | MUST | Mono for every value that a user can compare, copy, sort, or cite: IDs, timestamps, measurements, permit numbers, counts. Prose and labels stay in Sans. |
+| AQ-TYP-02 | MUST | Use the roles in `references/tokens.md` Section 2. The scale is 12, 13 (tables only), 14, 16, 20, 24, 30px, as in the prototype. No other size. |
+| AQ-TYP-03 | MUST | Three weights: 400 (body, data), 500 (labels, buttons, badges, meta text), 600 (titles, table headers). Never 700 or bold. |
+| AQ-TYP-04 | MUST | Mono for every value that a user can compare, copy, sort, or cite: IDs, timestamps, measurements, permit numbers, counts. Every table cell is Mono (AQ-CMP-04). Prose and labels outside tables stay in Sans. |
 | AQ-TYP-05 | MUST | No text below 12px. |
 | AQ-TYP-06 | SHOULD | Show a difference with the fewest properties. Use the table below. |
 
@@ -164,7 +164,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | AQ-CMP-01 | MUST | One primary button per view. In a footer, the primary action is on the right and cancel is on its left. |
 | AQ-CMP-02 | MUST | Every input has a visible `<label>`. The unit is in an input group, not in the placeholder. Validate on blur. |
 | AQ-CMP-03 | MUST | A card has a `.card-header` with the title. The count or the time range is on the right, in Mono. |
-| AQ-CMP-04 | MUST | Tables: one 1px horizontal line. No stripes. No vertical rules. Numbers in Mono, right-aligned, with equal decimals. The unit is in the header. |
+| AQ-CMP-04 | MUST | Tables: every cell in Mono 13px, names included, as in the prototype. Header 13px/600. Rows 48px. One 1px horizontal line. No stripes. No vertical rules. Numbers right-aligned, with equal decimals. The unit is in the header. |
 | AQ-CMP-05 | MUST | A status badge has a text label and an icon, and uses an `aq-badge-*` class. |
 | AQ-CMP-06 | MUST | No modal inside a modal. Use a side panel or a step. |
 | AQ-CMP-07 | SHOULD | Loading: a 2px bar at the top of the panel and `LOADING…`. Show the table header and the column widths. |
@@ -175,7 +175,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 
 | ID | Level | Rule |
 | --- | --- | --- |
-| AQ-ICN-01 | MUST | Icons are Material Symbols Outlined. Sizes `--icon-size-sm/md/lg` (16, 20, 24px). Fill 1 only for an active state. |
+| AQ-ICN-01 | MUST | Icons are Material Symbols Sharp (the prototype's planned set). Sizes `--icon-size-sm/md/lg` (16, 20, 24px). Fill 1 only for an active state. No Lucide in new work. |
 | AQ-ICN-02 | MUST | No emoji, no illustration, no cartoon empty state. |
 | AQ-A11Y-01 | MUST | Every form control has a label (visible, or `aria-label` for an icon-only control). |
 | AQ-A11Y-02 | MUST | Every interactive element has a visible focus ring (2px `--border-focus`, 2px offset). |
@@ -220,7 +220,7 @@ Each item breaks the rule in brackets.
 - A toast for an error (AQ-CMP-08). A modal inside a modal (AQ-CMP-06).
 - A screen of equal cards (AQ-LAY-01).
 - `font-weight: 700` (AQ-TYP-03). Text at 11px (AQ-TYP-05).
-- Bootstrap Icons, Font Awesome, or emoji (AQ-ICN-01, AQ-ICN-02).
+- Lucide, Bootstrap Icons, Font Awesome, Material Symbols Outlined or Rounded, or emoji (AQ-ICN-01, AQ-ICN-02).
 - A spring or bounce animation (AQ-MOT-01).
 
 ---

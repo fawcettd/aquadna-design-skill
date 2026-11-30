@@ -29,7 +29,7 @@
   --bs-body-font-family: var(--font-sans);
   --bs-body-font-size:   var(--font-size-body);
   --bs-body-font-weight: var(--font-weight-regular);
-  --bs-body-line-height: 1.5714;              /* 22 / 14 */
+  --bs-body-line-height: 1.5;                 /* 21 / 14, as in the prototype */
 
   /* text and surfaces */
   --bs-body-color:      var(--text-primary);
@@ -164,6 +164,7 @@ body {
 
 /* Never bold (AQ-TYP-03). Bootstrap uses 700 in several places. */
 b, strong, th, .fw-bold, .fw-bolder { font-weight: var(--font-weight-semibold) !important; }
+.fw-medium { font-weight: var(--font-weight-medium) !important; }
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
   font-weight: var(--font-weight-semibold);
   color: var(--text-primary);
@@ -171,7 +172,8 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
 }
 h1, .h1 { font-size: var(--font-size-h1);   line-height: var(--line-height-h1); }
 h2, .h2 { font-size: var(--font-size-h2);   line-height: var(--line-height-h2); }
-h3, .h3, h4, .h4, h5, .h5, h6, .h6 { font-size: var(--font-size-body); line-height: var(--line-height-body); }
+h3, .h3 { font-size: var(--font-size-h3);   line-height: var(--line-height-h3); }
+h4, .h4, h5, .h5, h6, .h6 { font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); }
 small, .small { font-size: var(--font-size-caption); line-height: var(--line-height-caption); }
 code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important; }
 
@@ -179,10 +181,13 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 .aq-display { font-size: var(--font-size-display); line-height: var(--line-height-display); font-weight: var(--font-weight-semibold); }
 .aq-h1      { font-size: var(--font-size-h1);      line-height: var(--line-height-h1);      font-weight: var(--font-weight-semibold); }
 .aq-h2      { font-size: var(--font-size-h2);      line-height: var(--line-height-h2);      font-weight: var(--font-weight-semibold); }
+.aq-h3      { font-size: var(--font-size-h3);      line-height: var(--line-height-h3);      font-weight: var(--font-weight-semibold); }
+.aq-card-title { font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold); }
+.aq-meta-text  { font-size: var(--font-size-caption); line-height: var(--line-height-caption); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
 .aq-body    { font-size: var(--font-size-body);    line-height: var(--line-height-body); }
 .aq-data    { font-family: var(--font-mono); font-size: var(--font-size-body); line-height: var(--line-height-body); font-variant-numeric: tabular-nums; }
 .aq-caption { font-size: var(--font-size-caption); line-height: var(--line-height-caption); color: var(--text-secondary); }
-.aq-label   { font-size: var(--font-size-label);   line-height: var(--line-height-label);   font-weight: var(--font-weight-semibold); color: var(--text-secondary); }
+.aq-label   { font-size: var(--font-size-label);   line-height: var(--line-height-label);   font-weight: var(--font-weight-medium); color: var(--text-secondary); }
 .aq-mono    { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }  /* IDs and timestamps never wrap */
 .aq-num     { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .aq-unit    { color: var(--text-secondary); margin-left: 0.25em; }
@@ -208,9 +213,9 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 }
 
 
-/* ---------- 3. Icons — Material Symbols Outlined (AQ-ICN-01) ---------- */
+/* ---------- 3. Icons — Material Symbols Sharp (AQ-ICN-01) ---------- */
 
-.aq-icon, .material-symbols-outlined {
+.aq-icon, .material-symbols-sharp {
   font-family: var(--font-icon);
   font-weight: normal; font-style: normal;
   font-size: var(--icon-size-md);
@@ -231,7 +236,7 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 .btn {
   --bs-btn-font-family: var(--font-sans);
   --bs-btn-font-size: var(--font-size-body);
-  --bs-btn-font-weight: var(--font-weight-semibold);
+  --bs-btn-font-weight: var(--font-weight-medium);
   --bs-btn-line-height: var(--line-height-body);
   --bs-btn-padding-y: 4px;
   --bs-btn-padding-x: var(--space-3);
@@ -320,7 +325,7 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 
 .form-label, .col-form-label {
   font-size: var(--font-size-label); line-height: var(--line-height-label);
-  font-weight: var(--font-weight-semibold); color: var(--text-secondary);
+  font-weight: var(--font-weight-medium); color: var(--text-secondary);
   margin-bottom: var(--space-1);
 }
 .form-text { font-size: var(--font-size-caption); color: var(--text-secondary); margin-top: var(--space-1); }
@@ -377,7 +382,7 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
   border-bottom-color: var(--border-subtle);
 }
 .card-header > :is(h1, h2, h3, h4, h5, h6, .card-title) {
-  margin: 0; font-size: var(--font-size-body); line-height: var(--line-height-body); font-weight: var(--font-weight-semibold);
+  margin: 0; font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold);
 }
 .card-header .aq-meta { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); }
 .card-footer { background-color: var(--surface-raised); border-top-color: var(--border-subtle); }
@@ -396,18 +401,22 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
   --bs-table-active-bg: var(--surface-active);
   --bs-table-active-color: var(--text-primary);
   --bs-table-striped-bg: transparent;   /* AQ-CMP-04: never striped */
-  font-size: var(--font-size-body);
+  /* Every cell in Mono 13px, names included, as in the prototype (AQ-CMP-04) */
+  font-family: var(--font-mono);
+  font-size: var(--font-size-table);
+  line-height: var(--line-height-table);
+  font-variant-numeric: tabular-nums;
   margin-bottom: 0;
 }
 .table > :not(caption) > * > * {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
   height: var(--table-row-height);
   vertical-align: middle;
 }
 .table-sm > :not(caption) > * > * { padding: var(--space-1) var(--space-2); height: var(--table-row-height-dense); }
 .table > thead > tr > th {
-  font-size: var(--font-size-label); line-height: var(--line-height-label);
-  font-weight: var(--font-weight-semibold); color: var(--text-secondary);
+  font-size: var(--font-size-table); line-height: var(--line-height-table);
+  font-weight: var(--font-weight-semibold); color: var(--text-primary);
   background-color: var(--surface-raised);
   border-bottom-color: var(--border-strong);
   white-space: nowrap;
@@ -427,15 +436,15 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
    Text label + icon + colour. Never colour alone.
    <span class="aq-badge aq-badge-breach"><span class="aq-icon aq-icon-sm" aria-hidden="true">error</span>Breach</span> */
 
-.badge { --bs-badge-font-weight: var(--font-weight-semibold); --bs-badge-border-radius: var(--radius-pill); }
+.badge { --bs-badge-font-weight: var(--font-weight-medium); --bs-badge-border-radius: var(--radius-pill); }
 .aq-badge {
   --aq-badge-color: var(--text-secondary);
   --aq-badge-bg: var(--surface-sunken);
   --aq-badge-mark: var(--border-strong);
   display: inline-flex; align-items: center; gap: var(--space-1);
   height: 22px; padding: 0 var(--space-2) 0 6px;
-  font-family: var(--font-sans); font-size: var(--font-size-caption); line-height: 1;
-  font-weight: var(--font-weight-semibold); white-space: nowrap;
+  font-family: inherit; font-size: var(--font-size-caption); line-height: 1;
+  font-weight: var(--font-weight-medium); white-space: nowrap;
   color: var(--aq-badge-color); background-color: var(--aq-badge-bg);
   border: var(--border-width) solid var(--aq-badge-mark);
   border-radius: var(--radius-pill);
@@ -503,7 +512,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
   --bs-modal-footer-gap: var(--space-2);
 }
 .modal-content { box-shadow: var(--shadow-overlay); }
-.modal-title { font-size: var(--font-size-h2); line-height: var(--line-height-h2); font-weight: var(--font-weight-semibold); }
+.modal-title { font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold); }
 .modal-footer { padding: var(--space-3) var(--space-6); }
 .modal-backdrop { --bs-backdrop-bg: var(--surface-inverse); --bs-backdrop-opacity: 0.4; }
 .modal.fade .modal-dialog { transition: transform var(--motion-base) var(--motion-ease); }
@@ -667,7 +676,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 
 /* Primary stat (AQ-LAY-01) */
 .aq-stat { display: flex; flex-direction: column; gap: var(--space-1); }
-.aq-stat-label { font-size: var(--font-size-label); line-height: var(--line-height-label); font-weight: var(--font-weight-semibold); color: var(--text-secondary); }
+.aq-stat-label { font-size: var(--font-size-caption); line-height: var(--line-height-caption); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
 .aq-stat-value {
   font-family: var(--font-mono); font-variant-numeric: tabular-nums;
   font-size: var(--font-size-display); line-height: var(--line-height-display);
@@ -675,11 +684,11 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 }
 .aq-stat-value .aq-unit { font-size: var(--font-size-body); font-weight: var(--font-weight-regular); }
 .aq-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
-.aq-stat-row .aq-stat-value { font-size: var(--font-size-h1); line-height: var(--line-height-h1); }
+.aq-stat-row .aq-stat-value { font-size: var(--font-size-h2); line-height: var(--line-height-h2); }
 
 /* Label-value list (<dl>) */
 .aq-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; }
-.aq-dl > dt { font-size: var(--font-size-label); line-height: var(--line-height-body); font-weight: var(--font-weight-semibold); color: var(--text-secondary); }
+.aq-dl > dt { font-size: var(--font-size-caption); line-height: var(--line-height-body); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
 .aq-dl > dd { margin: 0; }
 
 /* Audit and defensible decision (AQ-AUD-01..05) */
@@ -753,6 +762,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 /* Page header: the step from header to workspace is "vast" space (AQ-LAY-02) */
 .aq-page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8); }
 .aq-page-title { font-size: var(--font-size-h1); line-height: var(--line-height-h1); font-weight: var(--font-weight-semibold); margin: 0; }
+.aq-page-subtitle { font-size: var(--font-size-body); color: var(--text-secondary); margin: var(--space-1) 0 0; }
 
 /* Investigation side panel: use instead of a nested modal (AQ-CMP-06) */
 .aq-side-panel { border-left: var(--border-width) solid var(--border-subtle); background: var(--surface-raised); padding: var(--space-4); }

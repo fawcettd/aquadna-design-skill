@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.1.0.
+  AquaDNA component library. Version 2.2.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
 <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/aquadna-bs5.css">
@@ -80,7 +80,7 @@
 <div class="aq-shell">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.1.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.2.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -188,17 +188,21 @@
 
     <!-- ================= TYPE ================= -->
     <section class="lib-section" id="type" aria-labelledby="typeH">
-      <header><h2 id="typeH">Type</h2><span class="lib-pill" data-status="provisional">Prototype differs: GAP-026</span></header>
-      <p class="lib-lede">Two families, five sizes, two weights. A screen uses a maximum of four sizes (AQ-TYP-02). Mono for every value that a user can compare, copy, sort, or cite (AQ-TYP-04).</p>
+      <header><h2 id="typeH">Type</h2><span class="lib-pill" data-status="built">Built</span></header>
+      <p class="lib-lede">The prototype's scale: 12, 14, 16, 20, 24, 30px, and 13px for tables. Three weights: 400, 500, 600 (AQ-TYP-02, AQ-TYP-03). Mono for every value that a user can compare, copy, sort, or cite, and for every table cell (AQ-TYP-04).</p>
       <div class="lib-stage">
-        <div class="lib-type-sample"><span class="lib-caption">Display 32/40 600<br>.aq-display</span><span class="aq-display aq-mono">61<span class="aq-unit">events</span></span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Heading 1 24/32 600<br>.aq-h1</span><span class="aq-h1">Mill Lane CSO</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Heading 2 18/26 600<br>.aq-h2</span><span class="aq-h2">Permit compliance</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Body 14/22 400<br>.aq-body</span><span class="aq-body">The spill count passed the permit limit of 60 events. The asset is in breach until the end of the reporting year.</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Data 14/22 400 Mono<br>.aq-data</span><span class="aq-data">CSO-00418 · 2.81 m · 2026-11-27 14:05 GMT</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Caption 12/18 400<br>.aq-caption</span><span class="aq-caption">Format: SEN-#####. The regulator sees this text.</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Label 12/16 600<br>.aq-label</span><span class="aq-label">Receiving water</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Provenance 12/18 Mono<br>.aq-provenance</span><span class="aq-provenance">Source EDM telemetry · validated to 2026-11-26 23:45 GMT</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Page title 30/36 600<br>.aq-h1</span><span class="aq-h1">Mill Lane CSO</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Display 30/36 600 Mono<br>.aq-display</span><span class="aq-display aq-mono">61<span class="aq-unit">events</span></span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Section title 24/31 600<br>.aq-h2</span><span class="aq-h2">Permit compliance</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Subsection 20/26 600<br>.aq-h3</span><span class="aq-h3">Spill history</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Card title 16/22 600<br>.aq-card-title</span><span class="aq-card-title">Sensor telemetry</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Body 14/21 400<br>.aq-body</span><span class="aq-body">The spill count passed the permit limit of 60 events. The asset is in breach until the end of the reporting year.</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Label 14/20 500<br>.aq-label</span><span class="aq-label">Receiving water</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Data 14/21 400 Mono<br>.aq-data</span><span class="aq-data">CSO-00418 · 2.81 m · 2026-11-27 14:05 GMT</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Table 13/20 Mono<br>.table</span><span class="aq-mono" style="font-size:var(--font-size-table);line-height:var(--line-height-table)">1 High Street, Keswick · 02507-NP1 · 18 mm</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Meta 12/17 500<br>.aq-meta-text</span><span class="aq-meta-text">Current level</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Caption 12/17 400<br>.aq-caption</span><span class="aq-caption">Format: SEN-#####. The regulator sees this text.</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Provenance 12/17 Mono<br>.aq-provenance</span><span class="aq-provenance">Source EDM telemetry · validated to 2026-11-26 23:45 GMT</span></div>
         <div class="lib-type-sample"><span class="lib-caption">System tag<br>.aq-tag</span><span class="aq-tag">No data</span></div>
       </div>
     </section>
@@ -241,8 +245,8 @@
 
     <!-- ================= ICONS ================= -->
     <section class="lib-section" id="icons" aria-labelledby="iconsH">
-      <header><h2 id="iconsH">Icons</h2><span class="lib-pill" data-status="provisional">Lucide or Material Symbols: GAP-018</span></header>
-      <p class="lib-lede">Material Symbols Outlined, weight 400, fill 0 (AQ-ICN-01). Each concept has one fixed icon (<span class="aq-mono">references/content.md</span>). Fill 1 only for an active item.</p>
+      <header><h2 id="iconsH">Icons</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Prototype still on Lucide: GAP-045</span></header>
+      <p class="lib-lede">Material Symbols Sharp, weight 400, fill 0 (AQ-ICN-01). Each concept has one fixed icon (<span class="aq-mono">references/content.md</span>). Fill 1 only for an active item.</p>
       <div class="lib-stage">
         <div class="lib-grid" id="iconGrid"></div>
         <div class="lib-row mt-4">
@@ -362,8 +366,8 @@
 
     <!-- ================= BADGES ================= -->
     <section class="lib-section" id="badges" aria-labelledby="badgesH">
-      <header><h2 id="badgesH">Status badges</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Out of service: GAP-004</span><span class="lib-pill" data-status="provisional">Shape: GAP-029</span></header>
-      <p class="lib-lede">Text label, icon, and colour: three signals, never colour alone (AQ-CMP-05, AQ-COL-03). Each state has a fixed icon.</p>
+      <header><h2 id="badgesH">Status badges</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Out of service: GAP-004</span><span class="lib-pill" data-status="provisional">Prototype uses 4px: GAP-029</span></header>
+      <p class="lib-lede">Pill, weight 500. Text label, icon, and colour: three signals, never colour alone (AQ-CMP-05, AQ-COL-03). Each state has a fixed icon.</p>
       <div class="lib-stage">
         <div class="lib-row mb-4">
           <span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Compliant</span>
@@ -385,7 +389,7 @@
     <!-- ================= CARDS AND TABLES ================= -->
     <section class="lib-section" id="display" aria-labelledby="displayH">
       <header><h2 id="displayH">Cards, stats, and tables</h2><span class="lib-pill" data-status="built">Built</span></header>
-      <p class="lib-lede">Cards: 1px border, 2px radius, no shadow, a header with the title (AQ-CMP-03). One card per screen is promoted (AQ-LAY-01). Tables: one horizontal line, numbers right-aligned in Mono, the unit in the header (AQ-CMP-04).</p>
+      <p class="lib-lede">Cards: 1px border, 2px radius, no shadow, a header with the title (AQ-CMP-03). One card per screen is promoted (AQ-LAY-01). Tables: every cell in Mono 13px, 48px rows, one horizontal line, numbers right-aligned, the unit in the header (AQ-CMP-04).</p>
       <div class="lib-stage lib-stage-sunken">
         <div class="row g-4 mb-4">
           <div class="col-12 col-lg-6">
@@ -436,7 +440,7 @@
             </tbody>
           </table>
         </div>
-        <p class="lib-caption mt-2">.table-sm — dense, 28px rows</p>
+        <p class="lib-caption mt-2">.table-sm — dense, 32px rows</p>
       </div>
     </section>
 
@@ -709,7 +713,7 @@
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.1.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.2.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -744,16 +748,12 @@ const GAPS = [
   { id: "GAP-014", type: "Decision", area: "Colour", status: "Needs decision", text: "Excluded changed from orange 700 to amber (yellow 1100), because the rules said 'amber' and orange 700 failed 3:1. Excluded and warning are now different hues.", next: "Design confirms." },
   { id: "GAP-016", type: "Gap", area: "Colour", status: "Open", text: "Light primary and danger hover/active colours use color-mix() with black, because the brand blue and red have no darker stops.", next: "Add hover and pressed primitives in Figma, then replace color-mix()." },
   { id: "GAP-017", type: "Inconsistency", area: "Governance", status: "Open", text: "A second skill, aquadna-ui, triggers on the same words and defaults to Bootstrap 4.6. An agent can load the wrong skill.", next: "Review aquadna-ui. Remove it, or make it point to aquadna-design." },
-  { id: "GAP-018", type: "Decision", area: "Icons", status: "Needs decision", text: "The skill says Material Symbols Outlined. The prototype uses Lucide (172 files import it) and plans a later move to Material Symbols Sharp.", next: "Choose: Lucide now, Material Symbols Outlined, or Material Symbols Sharp. Then update AQ-ICN-01 and the fixed icon list." },
   { id: "GAP-019", type: "Decision", area: "Content", status: "Needs decision", text: "The skill shows 2026-11-27 14:05 GMT (UK local, zone always shown). The prototype shows ISO with an offset (2026-11-27T14:05Z) in the device time zone, and dd MMM yyyy · HH:mm for display dates.", next: "Confirm one format for both. Also confirm the export format (UTC or local)." },
   { id: "GAP-022", type: "Gap", area: "Accessibility", status: "Open", text: "Absence reasons use a tooltip. On a tablet (1024px, touch) a tooltip needs a tap. The touch behaviour is not specified.", next: "Specify tap-to-open popovers for touch." },
   { id: "GAP-023", type: "Decision", area: "States", status: "Needs decision", text: "Data quality 'Failed' uses the breach badge. This adds red to screens and weakens AQ-COL-04 (one red means act now).", next: "Decide if 'Failed' needs its own treatment." },
   { id: "GAP-024", type: "Gap", area: "Domain", status: "Open", text: "No rule says which numeric thresholds turn a value warning or breach. The example uses invented limits.", next: "Link each value colour to a permit or alarm rule." },
   { id: "GAP-025", type: "Gap", area: "Tooling", status: "Open", text: "lint.py reads the source text. It does not see computed styles or run an accessibility audit in a browser.", next: "Add a browser check (for example axe-core with Playwright) to CI." },
-  { id: "GAP-026", type: "Decision", area: "Type", status: "Needs decision", text: "The prototype uses weight 500 (medium) for labels, buttons, badges, and the page title, and a 12/14/16/20/24/30 px scale. The skill allows 400 and 600 only, and 32/24/18/14/12. The prototype's own tokens (page title 30px) also differ from what it renders (h1 24px/500).", next: "Choose one scale and one weight set. Then update AQ-TYP-02, AQ-TYP-03, and the lint." },
-  { id: "GAP-027", type: "Decision", area: "Tables", status: "Needs decision", text: "The prototype sets the whole table in Mono 13px, names included, with 49px rows and a black header. The skill sets text in Sans and numbers in Mono, at 14px, with 36px rows.", next: "Choose. Mono for every column reads as data; Sans for names is easier to scan." },
-  { id: "GAP-028", type: "Decision", area: "Icons", status: "Needs decision", text: "If Material Symbols is chosen: the prototype's plan names the Sharp style. The skill uses Outlined.", next: "Choose Sharp or Outlined, together with GAP-018." },
-  { id: "GAP-029", type: "Decision", area: "Shape", status: "Needs decision", text: "Badges in the prototype have a 4px radius (the small rounded utility) and weight 500. The skill uses a pill and weight 600. The prototype also defines radius sm 4px, lg 8px, xl 16px, against the skill's 2px only.", next: "Choose the badge shape. Decide if the larger radius values are allowed." },
+  { id: "GAP-029", type: "Discrepancy", area: "Shape", status: "Open", text: "Decided: the skill keeps the pill badge (weight 500 from the new type scale). The prototype uses a 4px radius, and also defines radius sm 4px, lg 8px, xl 16px against the skill's 2px.", next: "Change the prototype's .status-badge to a pill. Decide if the larger radius values are allowed." },
   { id: "GAP-030", type: "Inconsistency", area: "Data visualisation", status: "Open", text: "Series 3's dash in the prototype (2 3) is the same as the skill's modelled-data dash.", next: "Change the modelled dash, or skip dash 3 on charts with modelled data." },
   { id: "GAP-031", type: "Decision", area: "Tokens", status: "Needs decision", text: "Same 152 primitive values, different names. Prototype: --color-ui-blue-1100, --color-brand-blue-p1-blue, --color-ui-dark-neutral--100. Skill: --ui-blue-1100, --brand-blue-p1, --ui-dark-neutral-n100. The prototype's guideline also says to use Bootstrap tokens directly, with no semantic layer such as --state-breach.", next: "Choose one naming. Decide if the prototype adopts the semantic layer. Until then, code cannot move between the two without renaming." },
   { id: "GAP-032", type: "Discrepancy", area: "Content", status: "Open", text: "The prototype's asset metadata strip and admin section headings use uppercase labels at 9.6px. This breaks AQ-TYP-05 (12px minimum) and AQ-CNT-01 (sentence case).", next: "Fix in the prototype, or change the rules." },
@@ -768,13 +768,19 @@ const GAPS = [
   { id: "GAP-041", type: "Inconsistency", area: "Governance", status: "Needs decision", text: "The prototype has its own Component Library, Design Tokens (live editable), and Iconography pages. Two libraries will drift.", next: "Choose the canonical library. Generate one from the other, or link them." },
   { id: "GAP-042", type: "Issue", area: "Tooling", status: "Open", text: "lint.py on the prototype source: 3,771 errors and 1,274 warnings in 505 files. The largest: 2,371 raw colour values, 426 radius values, 172 Lucide imports, 172 texts below 12px, 160 shadows (some are allowed overlays). The prototype calls old values a cleanup backlog. The label check is not tuned for JSX.", next: "Use the counts as a baseline. Tune the lint for JSX (htmlFor, aria-label props)." },
   { id: "GAP-043", type: "Discrepancy", area: "Feedback", status: "Open", text: "The prototype shows loading with TableSkeleton and a logo spinner. AQ-CMP-07 asks for a thin bar and LOADING… with the real table header.", next: "Compare the two, and choose." },
+  { id: "GAP-044", type: "Inconsistency", area: "Type", status: "Open", text: "Inside the prototype, the type tokens and the rendering differ: tokens set the page title at 30/600 and card titles at 16/600, but some pages render h1 at 24/500 (system-ui on the asset list) and card titles at 14/600. Form labels render at 9.6px.", next: "Fix the prototype to use its own --type-* tokens. The skill follows the tokens." },
+  { id: "GAP-045", type: "Discrepancy", area: "Icons", status: "Open", text: "The skill now uses Material Symbols Sharp. The prototype still imports Lucide in 172 files, through lib/appIcons.ts and direct imports.", next: "Migrate the prototype in a separate branch, as its guideline says. Start with appIcons.ts." },
   // Fixed — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
   { id: "GAP-003", type: "Discrepancy", area: "Navigation", status: "Fixed 2.1.0", text: "Tab style (underline) was a default.", next: "Now folder tabs, as in the prototype: 2px top rule, page fill, side borders, weight 400 in both states." },
   { id: "GAP-015", type: "Decision", area: "Colour", status: "Fixed 2.1.0", text: "Dark-theme primary was blue 800 in 2.0.0. The prototype uses UI purple 500 with dark text.", next: "Now follows the prototype: --action-primary purple 500, --text-on-primary dark. Hover and active are lighter (see GAP-040)." },
+  { id: "GAP-018", type: "Decision", area: "Icons", status: "Fixed 2.2.0", text: "The icon set was not decided (skill: Material Symbols Outlined; prototype: Lucide, with a plan for Material Symbols Sharp).", next: "Decided: Material Symbols Sharp. AQ-ICN-01, the lint, and all files changed. The prototype migration is GAP-045." },
   { id: "GAP-020", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "Sequential, multi-hue, and RAG ramps had no dark-theme values.", next: "136 dark values copied from the prototype (dataviz.css, .dark) and mapped to primitives." },
   { id: "GAP-021", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "No chart library was chosen.", next: "Highcharts, as in the prototype, with the ChartSlot sizing rule (AQ-VIZ-07)." },
+  { id: "GAP-026", type: "Decision", area: "Type", status: "Fixed 2.2.0", text: "Type weights and scale differed (skill 400/600 and 32/24/18/14/12; prototype adds 500 and uses 12/14/16/20/24/30).", next: "Decided: adopt the prototype. Roles from its --type-* tokens. Rendering differences are GAP-044." },
+  { id: "GAP-027", type: "Decision", area: "Tables", status: "Fixed 2.2.0", text: "Table text differed (skill: Sans names, Mono numbers, 14px, 36px rows; prototype: all Mono 13px, 49px rows).", next: "Decided: adopt the prototype. Every cell Mono 13px, header 600, 48px rows." },
+  { id: "GAP-028", type: "Decision", area: "Icons", status: "Fixed 2.2.0", text: "Sharp or Outlined was not decided.", next: "Decided: Sharp." },
   { id: "FIX-001", type: "Inconsistency", area: "Tokens", status: "Fixed 2.0.0", text: "platform-mapping.md and tokens.md wrote --bs-primary as a hex value, against the no-hex rule.", next: "Mapping moved to assets/aquadna-bs5.css, with semantic tokens only." },
   { id: "FIX-002", type: "Issue", area: "Platform", status: "Fixed 2.0.0", text: "The Bootstrap mapping was on :root only, so a [data-bs-theme=dark] panel kept light values, and Bootstrap's own dark rule overrode it.", next: "Mapping declared on every theme selector, loaded after Bootstrap." },
   { id: "FIX-003", type: "Inconsistency", area: "Platform", status: "Fixed 2.0.0", text: "The dark-mode example used primitives and different values from tokens.css (border 400 against 300, page 100 against n100).", next: "Removed. One mapping, from the semantic layer." },
@@ -800,14 +806,14 @@ const PARTS = [
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
   ["Token naming (skill against prototype)", "Foundations", "provisional", "--ui-*, --brand-*", "AQ-TOK-02", "GAP-031"],
-  ["Type scale", "Foundations", "provisional", ".aq-display ... .aq-label", "AQ-TYP-01..06", "GAP-026"],
+  ["Type scale", "Foundations", "built", ".aq-h1 ... .aq-caption", "AQ-TYP-01..06", "GAP-044"],
   ["Space, radius, elevation", "Foundations", "built", "--space-*, --radius", "AQ-LAY-02, AQ-SHP-01..03", ""],
-  ["Icons", "Foundations", "provisional", ".aq-icon", "AQ-ICN-01..02", "GAP-018"],
+  ["Icons", "Foundations", "built", ".aq-icon (Sharp)", "AQ-ICN-01..02", "GAP-045"],
   ["Buttons", "Components", "built", ".btn-*", "AQ-CMP-01", "GAP-016"],
   ["Forms", "Components", "provisional", ".form-*, .aq-required", "AQ-CMP-02", "GAP-006"],
   ["Status badges", "Components", "provisional", ".aq-badge-*", "AQ-CMP-05", "GAP-029"],
   ["Cards and stats", "Components", "built", ".card, .aq-stat", "AQ-CMP-03, AQ-LAY-01", ""],
-  ["Tables", "Components", "provisional", ".table, .aq-num, .aq-row-selected", "AQ-CMP-04", "GAP-027"],
+  ["Tables", "Components", "built", ".table, .aq-num, .aq-row-selected", "AQ-CMP-04", ""],
   ["Typed absence", "Components", "built", ".aq-null/-missing/-excluded/-unknown", "AQ-ABS-01..05", "GAP-022"],
   ["Tabs", "Components", "built", ".nav-tabs", "AQ-TYP-06", ""],
   ["Breadcrumb, pagination", "Components", "built", ".breadcrumb, .pagination", "", ""],

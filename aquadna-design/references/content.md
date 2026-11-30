@@ -68,9 +68,9 @@ Never mix l/s and m³/h on one screen (AQ-VIZ-02).
 
 ## 5. Icons (AQ-ICN-01)
 
-Material Symbols Outlined. Weight 400, grade 0, fill 0. Fill 1 only for the active navigation item or a selected toggle.
+Material Symbols Sharp. Weight 400, grade 0, fill 0. Fill 1 only for the active navigation item or a selected toggle.
 
-> **Prototype difference (GAP-018, GAP-028).** The prototype uses Lucide today (size 18, stroke 1.5), and its guidelines plan a later move to Material Symbols **Sharp**, not Outlined. Until a decision, use Material Symbols in skill output, and keep the fixed meanings below when you work in the prototype with Lucide.
+> **Prototype difference (GAP-045).** The prototype uses Lucide today (size 18, stroke 1.5) and plans to move to Material Symbols Sharp. New work uses Sharp. When you edit an existing prototype file that uses Lucide, keep the fixed meanings below, and do not mix the two sets in one component.
 
 ```html
 <span class="aq-icon" aria-hidden="true">sensors</span>

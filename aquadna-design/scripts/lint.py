@@ -69,9 +69,9 @@ rule("AQ-CMP-08", "error", "Error in a toast. Errors stay on the screen in an al
      r"class(?:Name)?\s*=\s*[\"'][^\"']*(?:(?<![\w-])toast\b[^\"']*(?:danger|error|breach)|(?:danger|error|breach)[^\"']*(?<![\w-])toast\b)")
 
 # AQ-ICN — icons
-rule("AQ-ICN-01", "error", "Icon set is not Material Symbols Outlined.",
-     r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*\b(?:bi bi-|fa[srb]? fa-|fa-solid|glyphicon|feather-|lucide-|material-icons\b)")
-rule("AQ-ICN-01", "error", "Icon set is not Material Symbols. lucide-react is imported.",
+rule("AQ-ICN-01", "error", "Icon set is not Material Symbols Sharp.",
+     r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*\b(?:bi bi-|fa[srb]? fa-|fa-solid|glyphicon|feather-|lucide-|material-icons\b|material-symbols-(?:outlined|rounded)\b)")
+rule("AQ-ICN-01", "error", "Icon set is not Material Symbols Sharp. lucide-react is imported.",
      r"from\s+['\"]lucide-react['\"]")
 rule("AQ-ICN-02", "error", "Emoji in the UI.",
      r"[\U0001F300-\U0001FAFF☀-➿]", flags=0)
@@ -107,7 +107,7 @@ rule("AQ-PLT-02", "error", "Bootstrap 5 class in a Bootstrap 4.6 file.",
 rule("AQ-A11Y-03", "error", "Icon-only button with no aria-label.",
      r"<button(?![^>]*aria-label)[^>]*>\s*<span[^>]*(?:aq-icon|material-symbols)[^>]*>[^<]*</span>\s*</button>")
 rule("AQ-A11Y-04", "warning", "Material Symbol with no aria-hidden. Decorative icons must be hidden from screen readers.",
-     r"<span(?![^>]*aria-hidden)(?![^>]*role=\"img\")[^>]*class=\"[^\"]*(?:aq-icon|material-symbols-outlined)[^\"]*\"[^>]*>")
+     r"<span(?![^>]*aria-hidden)(?![^>]*role=\"img\")[^>]*class=\"[^\"]*(?:aq-icon|material-symbols-sharp|material-symbols-outlined)[^\"]*\"[^>]*>")
 rule("AQ-A11Y-05", "error", "Placeholder used as the only label.",
      r"<input(?![^>]*\bid=)(?![^>]*aria-label)(?![^>]*type=\"(?:hidden|checkbox|radio|submit|button)\")[^>]*placeholder=")
 

@@ -121,13 +121,14 @@ The label is a verb and an object: "Confirm exclusion", not "OK".
 
 ### 2.2 Tables (AQ-CMP-04)
 
+- Every cell is Mono 13px, names included, as in the prototype. The header is Mono 13px/600 in the primary text colour. Rows are 48px.
 - One 1px horizontal line. No stripes, no vertical rules.
-- Numbers: `.aq-num` (Mono, right-aligned, tabular figures). The same decimals in a column.
-- Text: Sans, left-aligned.
+- Numbers: `.aq-num` (right-aligned, tabular figures). The same decimals in a column.
+- Text: left-aligned.
 - The unit is in the header: `<th class="text-end">Depth <span class="aq-unit">(m)</span></th>`.
 - Wrap the table in `.aq-table-wrap`. Add `.aq-table-sticky` when the table is longer than one screen.
 - Row hover: automatic (`--surface-hover`). Selected row: `tr.aq-row-selected` (2px rule + `--surface-active`).
-- `.table-sm` for a dense table (28px rows).
+- `.table-sm` for a dense table (32px rows).
 
 ```html
 <div class="aq-table-wrap">
@@ -163,7 +164,7 @@ The label is a verb and an object: "Confirm exclusion", not "OK".
 
 ### 2.3 Status badge (AQ-CMP-05)
 
-Pill shape. Always a text label and an icon. Colour is the third signal. The icon list is fixed so that the same state always has the same shape.
+Pill shape (a decision: the prototype uses a 4px radius, GAP-029). Weight 500. The font follows its context, so a badge in a table is Mono. Always a text label and an icon. Colour is the third signal. The icon list is fixed so that the same state always has the same shape.
 
 | State | Class | Icon | Label |
 | --- | --- | --- | --- |

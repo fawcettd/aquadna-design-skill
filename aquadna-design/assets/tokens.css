@@ -500,24 +500,29 @@
   /* font families (AQ-TYP-01) */
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-icon: "Material Symbols Outlined";
+  --font-icon: "Material Symbols Sharp";
 
-  /* font weights — two only (AQ-TYP-03) */
-  --font-weight-regular:  400;
-  --font-weight-semibold: 600;
+  /* font weights — three, as in the prototype (AQ-TYP-03). Never 700. */
+  --font-weight-regular:  400;   /* body, input, data */
+  --font-weight-medium:   500;   /* label, button, badge, meta */
+  --font-weight-semibold: 600;   /* titles, table header */
 
   /* type scale: size / line height (AQ-TYP-02).
      In px, not rem: the product sets the root font size to 14px, so rem
      values would render 12.5% small there. */
-  --font-size-display: 32px;      --line-height-display: 40px;    /* 32 / 40 */
-  --font-size-h1:      24px;      --line-height-h1:      32px;      /* 24 / 32 */
-  --font-size-h2:      18px;      --line-height-h2:      26px;  /* 18 / 26 */
-  --font-size-body:    14px;      --line-height-body:    22px;  /* 14 / 22 */
-  --font-size-caption: 12px;      --line-height-caption: 18px;  /* 12 / 18 */
-  --font-size-label:   12px;      --line-height-label:   16px;      /* 12 / 16 */
+  /* Scale and roles from the prototype's theme.css (--type-*): 12/14/16/20/24/30 */
+  --font-size-display:    30px;  --line-height-display:    36px;  /* primary value (Mono)  30 / 1.2 */
+  --font-size-h1:         30px;  --line-height-h1:         36px;  /* page title           30 / 1.2 */
+  --font-size-h2:         24px;  --line-height-h2:         31px;  /* section title        24 / 1.3 */
+  --font-size-h3:         20px;  --line-height-h3:         26px;  /* subsection title     20 / 1.3 */
+  --font-size-card-title: 16px;  --line-height-card-title: 22px;  /* card and modal title 16 / 1.4 */
+  --font-size-body:       14px;  --line-height-body:       21px;  /* body, input, button  14 / 1.5 */
+  --font-size-label:      14px;  --line-height-label:      20px;  /* label (500)          14 / 1.4 */
+  --font-size-table:      13px;  --line-height-table:      20px;  /* every table cell, Mono */
+  --font-size-caption:    12px;  --line-height-caption:    17px;  /* meta, help, badge    12 / 1.4 */
   --letter-spacing-tag: 0.04em;   /* system tags: NO DATA, LOADING… */
 
-  /* icon sizes — Material Symbols Outlined (AQ-ICN-01) */
+  /* icon sizes — Material Symbols Sharp (AQ-ICN-01) */
   --icon-size-sm: 16px;   /* inline with caption text, inside a badge */
   --icon-size-md: 20px;   /* inline with body text, buttons, table cells */
   --icon-size-lg: 24px;   /* navigation, page header */
@@ -554,8 +559,10 @@
   --shell-content-padding: var(--space-6);
   --control-height: 32px;         /* buttons, inputs, selects */
   --control-height-sm: 24px;      /* controls inside a dense table row */
-  --table-row-height: 36px;
-  --table-row-height-dense: 28px;
+  --table-row-height: 48px;          /* measured in the prototype asset list */
+  --table-row-height-dense: 32px;
+  --table-cell-padding-y: 7px;
+  --table-cell-padding-x: 14px;
 
   /* chart line patterns (AQ-VIZ-03) — stroke-dasharray values */
   --chart-dash-threshold: 6 3;

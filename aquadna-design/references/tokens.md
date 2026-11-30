@@ -23,14 +23,14 @@ A primitive is a value. A semantic token is a decision. If you use `--ui-red-700
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
 ```
 
 | Token | Value |
 | --- | --- |
 | `--font-sans` | IBM Plex Sans, then system fonts |
 | `--font-mono` | IBM Plex Mono, then system monospace |
-| `--font-icon` | Material Symbols Outlined |
+| `--font-icon` | Material Symbols Sharp |
 
 Use `display=block` for the icon font. With `swap`, the icon name shows as text while the font loads.
 
@@ -40,17 +40,29 @@ Use `display=block` for the icon font. With `swap`, the icon name shows as text 
 
 | Role | Class | Size / line | Weight | Family | Use |
 | --- | --- | --- | --- | --- | --- |
-| Display | `.aq-display`, `.aq-stat-value` | 32 / 40 | 600 | Sans or Mono | The primary answer only. One per screen. |
-| Heading 1 | `.aq-h1`, `h1`, `.aq-page-title` | 24 / 32 | 600 | Sans | Page title |
-| Heading 2 | `.aq-h2`, `h2`, `.modal-title` | 18 / 26 | 600 | Sans | Section title |
-| Body | `.aq-body`, `h3`-`h6`, card titles | 14 / 22 | 400 or 600 | Sans | Text, card titles (600) |
-| Data | `.aq-data`, `.aq-num`, `.font-monospace` | 14 / 22 | 400 | Mono | Values in tables and lists |
-| Caption | `.aq-caption`, `.aq-provenance` | 12 / 18 | 400 | Sans or Mono | Help text, provenance |
-| Label | `.aq-label`, `.form-label`, `th` | 12 / 16 | 600 | Sans | Field labels, table headers |
+The roles come from the prototype (`src/styles/theme.css`, the `--type-*` tokens).
+
+| Role | Class | Size / line | Weight | Family | Use |
+| --- | --- | --- | --- | --- | --- |
+| Page title | `.aq-h1`, `h1`, `.aq-page-title` | 30 / 36 | 600 | Sans | One per page |
+| Display | `.aq-display`, `.aq-stat-value` | 30 / 36 | 600 | Mono | The primary value only. One per screen. |
+| Section title | `.aq-h2`, `h2` | 24 / 31 | 600 | Sans | A section of the page |
+| Subsection title | `.aq-h3`, `h3` | 20 / 26 | 600 | Sans | A group inside a section |
+| Card title | `.aq-card-title`, `h4`-`h6`, card header titles, `.modal-title` | 16 / 22 | 600 | Sans | Card, modal, and panel titles |
+| Body | `.aq-body` | 14 / 21 | 400 | Sans | Text, inputs |
+| Label | `.aq-label`, `.form-label` | 14 / 20 | 500 | Sans | Field labels |
+| Button | `.btn` | 14 / 21 | 500 | Sans | Button text |
+| Data | `.aq-data`, `.aq-num`, `.font-monospace` | 14 / 21 | 400 | Mono | Values outside a table |
+| Table | `.table` (every cell) | 13 / 20 | 400 (header 600) | Mono | All table text |
+| Meta | `.aq-meta-text`, `.aq-stat-label`, `dt` | 12 / 17 | 500 | Sans | Small labels, stat labels |
+| Caption | `.aq-caption`, `.aq-provenance`, `.form-text` | 12 / 17 | 400 | Sans or Mono | Help text, provenance |
+| Badge | `.aq-badge` | 12 / 1 | 500 | inherits | Status badges (pill) |
 
 All sizes are in px. The prototype sets the root font size to 14px, so a `rem` value would be 12.5% too small there.
 
-There are five sizes (32, 24, 18, 14, 12). **A screen uses a maximum of four.** Most screens use 24, 18, 14, and 12. A screen with a primary stat uses 32, 24, 14, and 12, and replaces section titles with card titles at 14/600.
+The scale is 12, 14, 16, 20, 24, and 30px, plus 13px for table cells. Use no other size (AQ-TYP-02). Weights are 400, 500, and 600 (AQ-TYP-03).
+
+**Known difference (GAP-044):** the prototype's tokens set the page title at 30/600, but some pages render `h1` at 24/500 and card titles at 14/600. The skill follows the tokens.
 
 Never go below 12px (AQ-TYP-05).
 

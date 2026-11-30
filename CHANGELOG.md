@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0 — 2026-11-30
+
+Decisions by the owner on four differences with the prototype.
+
+| Decision | Change |
+| --- | --- |
+| Type (GAP-026): adopt the prototype | Scale 12/14/16/20/24/30px (13px for tables). Weights 400, 500, 600. New roles: page title 30/600, section 24/600, subsection 20/600, card title 16/600, label 14/500, button 14/500, meta 12/500. New tokens `--font-weight-medium`, `--font-size-h3`, `--font-size-card-title`, `--font-size-table`. Body line height 21px. |
+| Tables (GAP-027): adopt the prototype | Every cell in Mono 13px, header 13px/600 in the primary text colour, 48px rows (`--table-row-height`), cell padding 7px 14px. Dense rows 32px. |
+| Icons (GAP-018, GAP-028): Material Symbols Sharp | `--font-icon`, the font link, the `.material-symbols-sharp` class, the rule, and the lint. Lucide and Material Symbols Outlined or Rounded are now lint errors. |
+| Badges (GAP-029): keep the pill | No shape change. The badge weight is 500 (from the type decision), and its font follows the context (Mono in a table). |
+
+New gap-log entries: GAP-044 (the prototype renders some type differently from its own tokens) and GAP-045 (the prototype still uses Lucide).
+
+
 ## 2.1.0 — 2026-11-30
 
 Aligned with the product prototype (`fawcettd/krakenproto`, Kraken 0.7). The prototype is the source of truth for the UI. Each remaining difference is a gap-log entry (GAP-026 to GAP-043).
