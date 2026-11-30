@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.5.0.
+  AquaDNA component library. Version 2.6.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -82,7 +82,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.5.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.6.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -95,6 +95,7 @@
     <div class="aq-nav-list">
       <a class="aq-shell-brand" href="#top"><span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span><span class="aq-nav-label">AquaDNA</span></a>
       <div class="lib-toc-group">Overview</div>
+      <a class="aq-nav-link" href="#philosophy"><span class="aq-icon" aria-hidden="true">explore</span><span class="aq-nav-label">Philosophy</span></a>
       <a class="aq-nav-link" href="#status"><span class="aq-icon" aria-hidden="true">fact_check</span><span class="aq-nav-label">Status</span></a>
       <a class="aq-nav-link" href="#gaps"><span class="aq-icon" aria-hidden="true">report</span><span class="aq-nav-label">Gap log</span></a>
       <div class="lib-toc-group">Foundations</div>
@@ -121,6 +122,88 @@
   </nav>
 
   <main class="aq-shell-main" id="top">
+
+    <!-- ================= PHILOSOPHY ================= -->
+    <section class="lib-section" id="philosophy" aria-labelledby="philH">
+      <header><h2 id="philH">Design philosophy</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Glossary to review: GAP-052</span></header>
+      <p class="lib-lede">AquaDNA brings real-time telemetry, operational intelligence, proactive interventions, network visualisation, and alert context into <strong>one decision surface</strong>. The outcome: fewer pollution events, targeted maintenance, and evidence for stakeholders and regulators. Full text: <span class="aq-mono">references/philosophy.md</span>.</p>
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-lg-6">
+          <section class="card aq-card-primary h-100">
+            <div class="card-header"><h3>It feels</h3></div>
+            <div class="card-body"><p class="aq-h2 mb-1">Precise. Quick. Expertly built.</p><p class="aq-caption mb-0">References: Linear (care and speed), Flood Intelligence (the family, icon precision), IBM Carbon (structure, Plex, writing).</p></div>
+          </section>
+        </div>
+        <div class="col-12 col-lg-6">
+          <section class="card h-100">
+            <div class="card-header"><h3>It never is</h3></div>
+            <div class="card-body"><p class="mb-1">Sluggish, generic, or simplistic.</p><p class="aq-caption mb-0">Never a generic Power BI dashboard, vibe-coded slop, a dodgy front end, sloppy implementation, or a glorified alarm interface.</p></div>
+          </section>
+        </div>
+      </div>
+      <div class="aq-table-wrap mb-4">
+        <table class="table">
+          <thead><tr><th scope="col">ID</th><th scope="col">Principle</th><th scope="col">The test</th></tr></thead>
+          <tbody>
+            <tr><td class="aq-mono">AQ-PHI-01</td><td>Trust is paramount. Evidence before assertion; absence is data.</td><td>Point at any number: source, time, and quality in one interaction?</td></tr>
+            <tr><td class="aq-mono">AQ-PHI-02</td><td>Every decision is defensible.</td><td>Could a regulator reconstruct each state without leaving the view?</td></tr>
+            <tr><td class="aq-mono">AQ-PHI-03</td><td>Density with calm.</td><td>Hide the chart: is the answer still there? Blur: is the brightest area the action?</td></tr>
+            <tr><td class="aq-mono">AQ-PHI-04</td><td>Serve the moment.</td><td>Name the user and the moment: can they decide and act here?</td></tr>
+            <tr><td class="aq-mono">AQ-PHI-05</td><td>Precision you can see.</td><td>Any undesigned state, layout shift, misaligned edge, or off-library part?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lib-block">
+        <h3>When principles conflict</h3>
+        <ol class="mb-0">
+          <li>Trust over everything.</li>
+          <li>Defensibility over speed for a state change; speed over ceremony for everything else.</li>
+          <li>Calm in the primary layer; density in the secondary layer.</li>
+          <li>Consistency over a better local solution. Propose the better solution to the system.</li>
+          <li>The rules over the prototype where they protect users; the prototype over the rules for the look.</li>
+        </ol>
+      </div>
+      <div class="lib-block">
+        <h3>The users and their moments</h3>
+        <div class="aq-table-wrap">
+          <table class="table table-sm">
+            <thead><tr><th scope="col">User</th><th scope="col">The moment</th><th scope="col">They must decide</th></tr></thead>
+            <tbody>
+              <tr><td>Control-room operator</td><td>A new alert comes in</td><td>Is it real, and is action necessary?</td></tr>
+              <tr><td>Network engineer</td><td>A fault occurs again</td><td>What is the cause, and where?</td></tr>
+              <tr><td>Wastewater analyst</td><td>The data shows an unusual pattern</td><td>Network event or sensor fault?</td></tr>
+              <tr><td>Compliance officer</td><td>A possible reportable spill occurs</td><td>Is a report necessary? Can I prove it?</td></tr>
+              <tr><td>Manager</td><td>A major incident grows</td><td>How bad is it, and where must help go?</td></tr>
+              <tr><td>Regulator</td><td>An event or a decision is examined</td><td>What occurred, who knew, what did they do?</td></tr>
+              <tr><td>Field staff (tablet)</td><td>Arrival at the site</td><td>Am I at the correct asset, and is it safe?</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="lib-block">
+        <h3>Voice: expert to expert, composed <span class="lib-caption">references/voice.md</span></h3>
+        <div class="aq-table-wrap">
+          <table class="table table-sm">
+            <thead><tr><th scope="col">Do not write</th><th scope="col">Write</th></tr></thead>
+            <tbody>
+              <tr><td class="text-body-secondary">Error loading data.</td><td>Readings for CH-00418-F1 did not load. Try again.</td></tr>
+              <tr><td class="text-body-secondary">Invalid input.</td><td>Enter a depth between 0 and 10 m.</td></tr>
+              <tr><td class="text-body-secondary">Are you sure?</td><td>This reading will not count towards the annual spill total. The change is recorded with your name.</td></tr>
+              <tr><td class="text-body-secondary">Success! Your filter was saved successfully.</td><td>Filter saved.</td></tr><!-- aq-lint-ignore AQ-CNT-08 a "do not write" example -->
+              <tr><td class="text-body-secondary">No data</td><td>No assets match State: Breach in Upper Mill. Show all catchments.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lib-caption mt-2">The left column shows what not to write. AQ-CNT-01 to AQ-CNT-14.</p>
+      </div>
+      <div class="lib-block">
+        <h3>The family</h3>
+        <pre class="lib-code">Jacobs brand (v8.3)        monochrome, sharp corners, structural lines, sentence case
+ └─ Shared UI primitives   ramps, Plex, spacing, radius
+     ├─ AquaDNA            regulated water utilities  (this library)
+     └─ Flood Intelligence flood modelling, forecasting, alerting</pre>
+      </div>
+    </section>
 
     <!-- ================= STATUS ================= -->
     <section class="lib-section" id="status" aria-labelledby="statusH">
@@ -792,7 +875,7 @@
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.5.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.6.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -843,6 +926,11 @@ const GAPS = [
   { id: "GAP-046", type: "Gap", area: "Brand", status: "Open", text: "The Jacobs Chronos files supplied have no Regular upright face (and no Cd Regular): only Bold, Bold Italic, Cd Bold, Cd Bold Italic, and Cd Italic. Brand body copy must stay in IBM Plex Sans.", next: "Ask the brand owner for the Regular faces, if brand pages need Chronos body copy." },
   { id: "GAP-047", type: "Discrepancy", area: "Type", status: "Open", text: "The skill now uses a fluid scale (--step-* clamp values, 14px root). The prototype uses fixed px sizes (12/14/16/20/24/30) and sets html to a fixed 14px. The skill sets html to 87.5%, which keeps the user's browser text-size setting.", next: "Move the prototype's --type-* tokens to the --step-* tokens, and change html to 87.5%." },
   { id: "GAP-049", type: "Discrepancy", area: "Content", status: "Open", text: "The prototype's formatIsoDateTime uses the device time zone (getTimezoneOffset). The skill says UK local time (Europe/London) on every device.", next: "Change the prototype to format with the Europe/London time zone (for example date-fns-tz)." },
+  { id: "GAP-050", type: "Decision", area: "Icons", status: "Needs decision", text: "Flood Intelligence uses its own icon family, Flood Icons (16x16 grid, 1.5px mono line, its own export tool), and forbids Material and Lucide. AquaDNA uses Material Symbols Sharp. The owner wants the Flood precision and one family feel.", next: "Choose: adopt Flood Icons in AquaDNA (one family), or keep Material Symbols Sharp and accept two icon sets in the family." },
+  { id: "GAP-051", type: "Decision", area: "Governance", status: "Needs decision", text: "The Flood Intelligence skill names a shared layer, the 'Jacobs Experience Library', between the Jacobs brand and both products, with the rule 'the parent wins; flag rather than diverge'. The AquaDNA skill only says 'Figma variable export'.", next: "Confirm the name and the owner of the shared layer. Then add the same lineage and rule to AquaDNA." },
+  { id: "GAP-052", type: "Decision", area: "Content", status: "Needs decision", text: "The glossary in references/voice.md is a first draft from this skill's examples (asset or site, alert or alarm, spill or discharge, sensor or device). The terms are assumptions.", next: "Review the glossary with the product team and the compliance team." },
+  { id: "GAP-053", type: "Discrepancy", area: "Family", status: "Open", text: "Flood Intelligence differs from AquaDNA: default UI text 12px (AquaDNA 14px), a floating radius scale 2/4/8px (AquaDNA 2px only), purple for its AI agent (AquaDNA purple = modelled data). Its open questions say to settle purple together with AquaDNA.", next: "Align the two skills on purple first, then on the radius scale. Text size can differ by product." },
+  { id: "GAP-054", type: "Decision", area: "Content", status: "Needs decision", text: "Two voice rules are recommendations, not owner decisions: AQ-CNT-13 (no contractions in errors, alerts, and confirmations; Jacobs says use contractions) and AQ-CNT-10 (prefer no pronoun; 'you' when needed).", next: "Confirm or change." },
   // Closed (fixed, confirmed, or accepted) — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
@@ -886,6 +974,7 @@ const GAPS = [
 
 /* Status of each part. Kept here so that the status table and the gap log agree. */
 const PARTS = [
+  ["Design philosophy and voice", "Foundations", "provisional", "references/philosophy.md, voice.md", "AQ-PHI-01..05, AQ-CNT", "GAP-054"],
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
   ["Token naming and adoption", "Foundations", "built", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],

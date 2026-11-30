@@ -1,6 +1,6 @@
 # Content and format
 
-Rules for text, dates, numbers, units, and icons. The users quote these values to a regulator, so the format must be exact and the same on every screen.
+Rules for dates, numbers, units, identifiers, and icons. For the voice and the text rules, read `references/voice.md`. The users quote these values to a regulator, so the format must be exact and the same on every screen.
 
 ---
 
@@ -33,7 +33,8 @@ Rules:
 
 - Locale en-GB: decimal point `.`, thousands separator `,` (`12,480`). In a Mono column of IDs or counts below 10,000, the separator is optional, but be consistent in the column.
 - The same number of decimals in a column. Decimals follow the measurement precision, not the screen width.
-- A space between the value and the unit: `1.24 m`, `38.2 l/s`. Exception: `%` and `°` take no space.
+- A non-breaking space between the value and the unit, so they never split across lines: `1.24 m`, `38.2 l/s` (Jacobs brand rule). Exception: `%` and `°` take no space (`12°C`).
+- A range of numbers uses an en dash with no spaces: `10–20 m` (Jacobs brand rule). A range of timestamps uses an en dash with spaces, because ISO timestamps are long (Section 1).
 - Negative values use a hyphen-minus (`-0.12`), so that a copy into a spreadsheet works.
 - The unit shows once: in the column header, or next to a single value. Not in every cell.
 
@@ -59,15 +60,7 @@ Never mix l/s and m³/h on one screen (AQ-VIZ-02).
 
 ## 4. Text (AQ-CNT)
 
-| ID | Rule |
-| --- | --- |
-| AQ-CNT-01 | Sentence case everywhere: titles, buttons, labels, tabs, table headers. Uppercase only for the system tags `NO DATA` and `LOADING…` (`.aq-tag`). |
-| AQ-CNT-02 | An error states what happened, which asset or channel, and one recovery action. "Channel CH-00418-L1 did not respond after 30 s. Try again." Not "Something went wrong." |
-| AQ-CNT-03 | A button label is a verb and an object: "Exclude reading", "Export CSV". Not "OK", "Submit", "Yes". |
-| AQ-CNT-04 | Use the domain words that the users use: spill, storm overflow, CSO, permit, EDM, telemetry, catchment. Do not invent synonyms. |
-| AQ-CNT-05 | Use plain words. Short sentences. Active voice. No marketing tone. No exclamation marks. |
-| AQ-CNT-06 | A confirmation names the consequence: "This reading will not count towards the annual spill total. The change is recorded." |
-| AQ-CNT-07 | Do not say "N/A". Type the absence (AQ-ABS-03). |
+The voice, the tone by situation, the text rules (AQ-CNT-01 to AQ-CNT-14), action labels, message patterns, and the glossary are in `references/voice.md`.
 
 ## 5. Icons (AQ-ICN-01)
 
@@ -115,3 +108,11 @@ The same concept always uses the same icon. Add to this list. Do not choose a di
 | Open in a new view | `open_in_new` |
 
 An icon is never the only label for an action, except in a dense toolbar. Then it has an `aria-label` and a tooltip.
+
+From the Jacobs brand (UI iconography, v8.3 pages 153-162):
+
+- Do not use an icon when text will do. An icon must carry meaning; never use one as decoration.
+- Use the familiar icon for a common function (magnifying glass for search, gear for settings).
+- One colour per icon. The icon and its label are one unit, in the same colour.
+- The default is the outline. The active state is the filled form or the colour, where a filled form exists.
+- No containers around icons, no gradients, no effects.

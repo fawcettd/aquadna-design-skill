@@ -1,13 +1,13 @@
 ---
 name: aquadna-design
-description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.5.0
+description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
+version: 2.6.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
 # AquaDNA UI/UX Design System
 
-A senior product designer's toolkit for a regulated water-utilities platform. The users are network engineers, wastewater analysts, and compliance officers. They read evidence and then defend a decision to a regulator. The interface is an instrument, not a brochure.
+A senior product designer's toolkit for AquaDNA, a regulated water-utilities platform. AquaDNA brings real-time telemetry, operational intelligence, proactive interventions, network visualisation, and alert context into **one decision surface**. The outcome: fewer pollution events, targeted maintenance, and evidence for stakeholders and regulators. The users are control-room operators, network engineers, wastewater analysts, compliance officers, managers, regulators, and field staff. The interface is an instrument, not a brochure: precise, quick, and expertly built.
 
 This file holds the rules. Each rule has an ID. Cite the ID when you explain a decision, when you review a screen, and when you accept an exception. `scripts/lint.py` checks the rules that a machine can check, and reports them by the same ID.
 
@@ -33,11 +33,12 @@ This file holds the rules. Each rule has an ID. Cite the ID when you explain a d
 
 ## 1. THE SCREEN BRIEF (AQ-BRF-01, MUST)
 
-Before code, write these six lines. A human can approve the brief in one minute. A wrong brief costs one minute. A wrong screen costs one hour.
+Before code, write these seven lines. A human can approve the brief in one minute. A wrong brief costs one minute. A wrong screen costs one hour.
 
 ```
 Platform:   Bootstrap 5 (HTML) | React + Bootstrap 5 | Bootstrap 4.6 | HTML
 Archetype:  Asset page | Compliance dashboard | Investigation | Register | Form | Settings | Brand page
+Moment:     the user and their moment (references/philosophy.md Section 2), e.g. "Control-room operator: a new alert comes in"
 Answers:    "This screen answers ___."            (one sentence, the primary layer)
 Evidence:   the 1-3 blocks that prove the answer   (secondary layer)
 Provenance: IDs, sources, timestamps shown         (tertiary layer)
@@ -48,12 +49,23 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 
 ## 2. DESIGN PHILOSOPHY
 
-- **Evidence before assertion.** Show the value, the source, and the time. A number with no provenance is an opinion.
-- **Absence is data.** "No value" has four different meanings. Never collapse them into a blank cell.
-- **Every decision is defensible.** If the user changes a state, record who, when, and why, in the same view.
-- **Tokens are the only colour.** A component uses a semantic token, because `--state-breach` states a meaning and `--ui-red-700` does not.
-- **Structure comes from lines and space.** 1px borders, 2px radius. Shadows only for elements that truly float.
-- **Density with calm.** The user scans 500 rows. Make density possible, but keep the primary answer obvious.
+The full text, the reasons, the users' moments, and the sources are in `references/philosophy.md`. Read it when a rule does not decide the question.
+
+**AquaDNA feels precise, quick, and expertly built. It never feels sluggish, generic, or simplistic.** It is never a generic Power BI dashboard, vibe-coded slop, a dodgy front end, sloppy implementation, or a glorified alarm interface.
+
+| ID | Principle | The test |
+| --- | --- | --- |
+| AQ-PHI-01 | **Trust is paramount.** Users must know that what they see is accurate to real life. Evidence before assertion: every value has a source, a time, and a quality. Absence is data. | Point at any number: can the user find its source, time, and quality in one interaction? |
+| AQ-PHI-02 | **Every decision is defensible.** Utilities must show what happened and what they did. Who, when, why, and what it was before, in the same view. | Could a regulator reconstruct each state on the screen without leaving it? |
+| AQ-PHI-03 | **Density with calm.** Expert, technical software: space is at a premium. Make density possible, and keep the primary answer obvious. | Hide the chart: is the answer still there? Blur the screen: is the brightest area the thing that needs action? |
+| AQ-PHI-04 | **Serve the moment.** Each screen exists for one user's decision in one moment. The next action is next to the evidence. | Name the user and the moment: can they decide and act without leaving the screen? |
+| AQ-PHI-05 | **Precision you can see.** Users judge the data by the care in the interface. Every state designed, no layout shift, fast, exact. | Is any state undesigned, any value moving on load, any edge misaligned, any part different from the library? |
+
+**When principles conflict** (owner-approved): trust over everything; defensibility over speed for a state change, speed over ceremony for everything else; calm in the primary layer, density in the secondary layer; consistency over a better local solution (propose it to the system instead); the rules over the prototype where they protect users, the prototype over the rules for the look.
+
+**The family.** AquaDNA follows the Jacobs brand where it makes sense: monochrome chrome, sharp corners, structural lines, informative data visualisation, sentence case. It shares its primitives with Flood Intelligence, its sibling product: a user of one must recognise the other. References: Linear (care and speed), Flood Intelligence (family and icon precision), IBM Carbon (structure, Plex, writing).
+
+**The voice** is expert to expert, and composed (`references/voice.md`).
 
 ---
 
@@ -207,7 +219,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 
 ### 3.10 Content and format
 
-Full rules: `references/content.md`. The most important:
+Formats: `references/content.md`. Voice and text rules (AQ-CNT-01 to AQ-CNT-14): `references/voice.md`. The most important:
 
 | ID | Level | Rule |
 | --- | --- | --- |
@@ -215,6 +227,7 @@ Full rules: `references/content.md`. The most important:
 | AQ-FMT-02 | MUST | Numbers: en-GB, the same decimals in a column, a space before the unit (`1.24 m`, `38.2 l/s`). |
 | AQ-CNT-01 | MUST | Sentence case for all text. Uppercase only for the system tags `NO DATA` and `LOADING…`. |
 | AQ-CNT-02 | MUST | An error message states what happened, which asset or channel, and one recovery action. |
+| AQ-CNT-08 | MUST | Expert to expert, composed: no exclamation marks, humour, emoji, or hedging. |
 
 ---
 
@@ -244,7 +257,9 @@ Each item breaks the rule in brackets.
 | `references/layouts.md` | Always. Shell, grid, breakpoints, and the seven screen archetypes (including the brand page). |
 | `references/components.md` | You build a part. Markup for each component, and the final checklist. |
 | `references/tokens.md` | You need an exact value or a chart ramp. |
-| `references/content.md` | You write text, a date, a number, a unit, or an error message. |
+| `references/philosophy.md` | A rule does not decide the question, two rules conflict, or you design a new pattern. |
+| `references/voice.md` | You write any text: a label, a button, an error, an empty state, a confirmation. |
+| `references/content.md` | You write a date, a number, a unit, or an ID. |
 | `references/platform-mapping.md` | The target is not Bootstrap 5, or you edit a legacy 4.6 screen. |
 | `examples/*.html` | You build a screen of the same archetype. Copy its structure. |
 | `library.html` | You need to see a component in all its states. It also holds the gap log. Generated from `library.src.html`. |

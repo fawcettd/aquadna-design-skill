@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.6.0 — 2026-11-30
+
+The design philosophy, from the owner's answers, the Jacobs Brand Guidelines v8.3, the Flood Intelligence skill, and the IBM Carbon content guidelines.
+
+### Added
+
+- `references/philosophy.md`: the purpose, the seven users and their moments, five principles AQ-PHI-01 to AQ-PHI-05 (each with a reason and a test), the order for conflicts, the character (precise, quick, expertly built; never sluggish, generic, simplistic), what AquaDNA is never, the family (Jacobs, shared primitives, Flood Intelligence), and what it takes from Jacobs, Linear, Flood Intelligence, and Carbon.
+- `references/voice.md`: expert to expert, composed. Tone by situation, rules AQ-CNT-01 to AQ-CNT-14, words to avoid, action labels, deletion by impact, notifications, error structure, empty states, alert text, a glossary, and a checklist.
+- The screen brief has a new line: the user and the moment (AQ-BRF-01).
+- Lint warnings for exclamation marks, casual or vague phrases (AQ-CNT-08), and vague button labels (AQ-CNT-03).
+- Jacobs rules in `content.md`: a non-breaking space between a value and its unit, an en dash without spaces for a numeric range, and the UI icon rules.
+- Library: a design philosophy section.
+- Gap log: GAP-050 (icon family with Flood Intelligence), GAP-051 (the shared layer and lineage), GAP-052 (glossary review), GAP-053 (family differences), GAP-054 (two voice rules to confirm).
+
+### Changed
+
+- `SKILL.md` Section 2 is replaced by the principles with their tests. The intro names the purpose and all seven users. The description says React + Bootstrap, not Tailwind.
+- The text rules move from `content.md` to `voice.md`.
+
+
 ## 2.5.0 — 2026-11-30
 
 - Data quality "Failed" uses the warning badge, never red (GAP-023, option B). New rule AQ-COL-06.

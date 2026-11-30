@@ -114,6 +114,14 @@ rule("AQ-ABS-01", "warning", "N/A or a blank placeholder. Type the absence.",
 rule("AQ-FMT-01", "warning", "Timestamp not in ISO 8601. Use 2026-11-27T14:05Z (or +01:00 in summer).",
      r"\b\d{4}-\d{2}-\d{2} \d{2}:\d{2}|\b\d{2}:\d{2}(?::\d{2})? (?:GMT|BST|UTC)\b")
 
+# AQ-CNT — voice (references/voice.md). Text between tags only.
+rule("AQ-CNT-08", "warning", "Exclamation mark in UI text. AquaDNA is composed.",
+     r">[^<>{}]*[A-Za-z0-9)]![^<>{}=]*<")
+rule("AQ-CNT-08", "warning", "Casual or vague phrase. State what happened, where, and what to do.",
+     r">[^<>{}]*\b(?:Oops|Whoops|Uh oh|Yay|Something went wrong|An error occurred|successfully)\b", flags=re.I)
+rule("AQ-CNT-03", "warning", "Vague button label. Use a verb and an object.",
+     r"<button[^>]*>\s*(?:OK|Ok|Okay|Submit|Yes|No|Continue|Go)\s*</button>")
+
 # AQ-PLT — platform
 BS4_IN_BS5 = (r"(?<![\w-])(?:text-(?:left|right)|[mp][lr]-(?:[0-5]|auto)\b|form-group|form-row|custom-(?:select|control|checkbox|radio|switch|file|range)|"
               r"sr-only|badge-pill|badge-(?:primary|secondary|success|danger|warning|info|light|dark)|text-monospace|float-(?:left|right)|"
