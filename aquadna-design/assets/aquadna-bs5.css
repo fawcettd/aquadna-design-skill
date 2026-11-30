@@ -75,7 +75,7 @@
   --bs-info:      var(--state-info);
   --bs-warning:   var(--state-warning);
   --bs-danger:    var(--state-breach);
-  --bs-light:     var(--surface-sunken);
+  --bs-light:     var(--surface-page);      /* the prototype uses --bs-light as the page and active-tab fill */
   --bs-dark:      var(--surface-inverse);
 
   --bs-primary-text-emphasis:   var(--action-primary-text);
@@ -115,10 +115,10 @@
   --bs-info-rgb: 45, 82, 210;
   --bs-warning-rgb: 225, 90, 0;
   --bs-danger-rgb: 215, 40, 80;
-  --bs-light-rgb: 243, 243, 243;
+  --bs-light-rgb: 247, 247, 247;
   --bs-dark-rgb: 51, 51, 51;
   --bs-body-color-rgb: 51, 51, 51;
-  --bs-body-bg-rgb: 250, 250, 250;
+  --bs-body-bg-rgb: 247, 247, 247;
   --bs-emphasis-color-rgb: 51, 51, 51;
   --bs-secondary-color-rgb: 102, 102, 102;
   --bs-secondary-bg-rgb: 243, 243, 243;
@@ -126,27 +126,27 @@
   --bs-tertiary-bg-rgb: 243, 243, 243;
   --bs-link-color-rgb: 35, 30, 220;
   --bs-link-hover-color-rgb: 35, 30, 220;
-  --aq-raised-rgb: 253, 253, 253;
+  --aq-raised-rgb: 255, 255, 255;
 }
 [data-bs-theme="dark"] {
-  --bs-primary-rgb: 59, 109, 230;
+  --bs-primary-rgb: 206, 139, 228;
   --bs-secondary-rgb: 182, 182, 182;
   --bs-success-rgb: 60, 202, 144;
   --bs-info-rgb: 79, 168, 251;
   --bs-warning-rgb: 254, 126, 0;
   --bs-danger-rgb: 243, 90, 105;
-  --bs-light-rgb: 45, 45, 45;
+  --bs-light-rgb: 39, 39, 39;
   --bs-dark-rgb: 198, 198, 198;
   --bs-body-color-rgb: 198, 198, 198;
   --bs-body-bg-rgb: 39, 39, 39;
   --bs-emphasis-color-rgb: 198, 198, 198;
   --bs-secondary-color-rgb: 182, 182, 182;
-  --bs-secondary-bg-rgb: 45, 45, 45;
+  --bs-secondary-bg-rgb: 59, 59, 59;
   --bs-tertiary-color-rgb: 165, 165, 165;
-  --bs-tertiary-bg-rgb: 45, 45, 45;
-  --bs-link-color-rgb: 85, 199, 255;
-  --bs-link-hover-color-rgb: 85, 199, 255;
-  --aq-raised-rgb: 51, 51, 51;
+  --bs-tertiary-bg-rgb: 59, 59, 59;
+  --bs-link-color-rgb: 217, 166, 236;
+  --bs-link-hover-color-rgb: 217, 166, 236;
+  --aq-raised-rgb: 45, 45, 45;
 }
 /* @generated rgb end */
 
@@ -252,13 +252,13 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 .btn-lg { --bs-btn-font-size: var(--font-size-body); --bs-btn-padding-y: var(--space-2); --bs-btn-padding-x: var(--space-4); }
 
 .btn-primary {
-  --bs-btn-color: var(--text-on-action);
+  --bs-btn-color: var(--text-on-primary);
   --bs-btn-bg: var(--action-primary);
   --bs-btn-border-color: var(--action-primary);
-  --bs-btn-hover-color: var(--text-on-action);
+  --bs-btn-hover-color: var(--text-on-primary);
   --bs-btn-hover-bg: var(--action-primary-hover);
   --bs-btn-hover-border-color: var(--action-primary-hover);
-  --bs-btn-active-color: var(--text-on-action);
+  --bs-btn-active-color: var(--text-on-primary);
   --bs-btn-active-bg: var(--action-primary-active);
   --bs-btn-active-border-color: var(--action-primary-active);
   --bs-btn-active-shadow: none;
@@ -556,24 +556,38 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 
 /* ---------- 11. Navigation: tabs, pagination, breadcrumb ---------- */
 
-/* Tabs: underline style. Active = weight + colour + 2px rule (AQ-TYP-06). */
+/* Tabs: folder style, as in the prototype (bootstrap-custom.scss).
+   Active = 2px top rule in the primary mark + page fill + side borders + text
+   colour. The weight does not change, so the labels do not move (AQ-TYP-06). */
 .nav-tabs {
-  --bs-nav-tabs-border-color: var(--border-subtle);
-  --bs-nav-tabs-border-radius: 0;
+  --bs-nav-tabs-border-width: 0;
+  --bs-nav-tabs-border-radius: var(--radius);
   --bs-nav-tabs-link-hover-border-color: transparent;
   --bs-nav-tabs-link-active-color: var(--text-primary);
-  --bs-nav-tabs-link-active-bg: transparent;
+  --bs-nav-tabs-link-active-bg: var(--surface-page);
   --bs-nav-tabs-link-active-border-color: transparent;
   --bs-nav-link-color: var(--text-secondary);
   --bs-nav-link-hover-color: var(--text-primary);
-  --bs-nav-link-padding-x: var(--space-3);
+  --bs-nav-link-padding-x: var(--space-4);
   --bs-nav-link-padding-y: var(--space-2);
   --bs-nav-link-font-size: var(--font-size-body);
-  gap: var(--space-1);
+  --bs-nav-link-font-weight: var(--font-weight-regular);
+  border-bottom: var(--border-width) solid var(--border-subtle);
 }
-.nav-tabs .nav-link { border: 0; border-bottom: var(--border-width-emphasis) solid transparent; margin-bottom: -1px; }
-.nav-tabs .nav-link.active { font-weight: var(--font-weight-semibold); border-bottom-color: var(--action-primary-mark); }
-.nav-tabs .nav-link:hover:not(.active) { border-bottom-color: var(--border-strong); }
+.nav-tabs .nav-link {
+  border-top: var(--border-width-emphasis) solid transparent;
+  border-right: var(--border-width) solid transparent;
+  border-left: var(--border-width) solid transparent;
+  border-bottom: 0;
+  margin-bottom: -1px;
+  transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.nav-tabs .nav-link.active {
+  background-color: var(--surface-page);
+  border-top-color: var(--action-primary-mark);
+  border-right-color: var(--border-subtle);
+  border-left-color: var(--border-subtle);
+}
 
 .pagination {
   --bs-pagination-font-size: var(--font-size-body);
@@ -589,7 +603,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
   --bs-pagination-focus-color: var(--text-primary);
   --bs-pagination-focus-bg: var(--surface-raised);
   --bs-pagination-focus-box-shadow: none;
-  --bs-pagination-active-color: var(--text-on-action);
+  --bs-pagination-active-color: var(--text-on-primary);
   --bs-pagination-active-bg: var(--action-primary);
   --bs-pagination-active-border-color: var(--action-primary);
   --bs-pagination-disabled-color: var(--text-disabled);
@@ -694,35 +708,44 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 .aq-shell {
   display: grid; min-height: 100vh;
   grid-template-columns: var(--shell-sidebar-width) minmax(0, 1fr);
-  grid-template-rows: var(--shell-header-height) minmax(0, 1fr);
-  grid-template-areas: "header header" "nav main";
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "nav header" "nav main";   /* the navigation runs the full height, as in the prototype */
 }
 .aq-shell.is-collapsed { grid-template-columns: var(--shell-sidebar-width-collapsed) minmax(0, 1fr); }
 .aq-shell-header {
   grid-area: header; position: sticky; top: 0; z-index: var(--z-header);
-  display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-4);
+  display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-6);
+  height: calc(var(--shell-header-height) + var(--border-width));
   background: var(--surface-raised); border-bottom: var(--border-width) solid var(--border-subtle);
 }
-.aq-shell-brand { font-weight: var(--font-weight-semibold); color: var(--text-primary); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); }
-.aq-shell-nav { grid-area: nav; background: var(--surface-raised); border-right: var(--border-width) solid var(--border-subtle); }
+/* The brand sits at the top of the navigation, in the header row */
+.aq-shell-brand {
+  display: flex; align-items: center; gap: var(--space-2);
+  height: calc(var(--shell-header-height) + var(--border-width)); padding: 0 var(--space-4);
+  font-weight: var(--font-weight-semibold); color: var(--text-on-nav); text-decoration: none; white-space: nowrap;
+}
+.aq-shell-brand:hover { color: var(--text-on-nav); }
+.aq-shell.is-collapsed .aq-shell-brand { justify-content: center; padding: 0; }
+.aq-shell-header .breadcrumb { margin: 0; --bs-breadcrumb-font-size: var(--font-size-body); }
+.aq-shell-nav { grid-area: nav; background: var(--surface-nav); color: var(--text-on-nav); }
 .aq-nav-list {
-  position: sticky; top: var(--shell-header-height);
-  max-height: calc(100vh - var(--shell-header-height)); overflow-y: auto;
-  padding: var(--space-2) 0;
+  position: sticky; top: 0;
+  max-height: 100vh; overflow-y: auto;
+  padding: 0 0 var(--space-2);
 }
 .aq-nav-link {
   display: flex; align-items: center; gap: var(--space-3);
-  height: 40px; padding: 0 var(--space-4);
-  color: var(--text-secondary); text-decoration: none; white-space: nowrap;
-  box-shadow: inset 0 0 0 transparent;
+  height: var(--shell-nav-item-height); margin: 0 var(--space-2) var(--space-1); padding: 0 var(--space-3);
+  color: var(--text-on-nav); text-decoration: none; white-space: nowrap;
+  border-radius: var(--radius);
 }
-.aq-nav-link:hover { background: var(--surface-hover); color: var(--text-primary); }
+.aq-nav-link:hover { background: var(--surface-nav-hover); color: var(--text-on-nav); }
 .aq-nav-link.active, .aq-nav-link[aria-current="page"] {
-  color: var(--text-primary); font-weight: var(--font-weight-semibold);
-  background: var(--surface-active);
-  box-shadow: inset var(--border-width-emphasis) 0 0 var(--action-primary-mark);
+  color: var(--text-on-primary);
+  background: var(--action-primary);
 }
 .aq-nav-link.active .aq-icon, .aq-nav-link[aria-current="page"] .aq-icon { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.aq-shell.is-collapsed .aq-nav-link, .aq-nav-collapsed .aq-nav-link { justify-content: center; padding: 0; }
 .aq-nav-link .aq-icon { font-size: var(--icon-size-lg); }
 .aq-shell.is-collapsed .aq-nav-label { display: none; }
 .aq-shell-main { grid-area: main; padding: var(--shell-content-padding); min-width: 0; }
@@ -737,6 +760,9 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 @media (max-width: 1279.98px) {
   .aq-shell { grid-template-columns: var(--shell-sidebar-width-collapsed) minmax(0, 1fr); }
   .aq-shell .aq-nav-label { display: none; }
+  .aq-shell .aq-nav-link { justify-content: center; padding: 0; }
+  .aq-shell .aq-shell-brand { justify-content: center; padding: 0; }
+  .aq-shell .aq-shell-brand .aq-nav-label { display: none; }
 }
 
 
@@ -751,6 +777,9 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 .aq-chart .series-1 { stroke: var(--dataviz-series-1); }
 .aq-chart .series-2 { stroke: var(--dataviz-series-2); }
 .aq-chart .series-3 { stroke: var(--dataviz-series-3); }
+/* Non-colour encoding (AQ-VIZ-06): add .dashed to give series N its own dash. */
+.aq-chart .series-2.dashed { stroke-dasharray: var(--chart-dash-series-2); }
+.aq-chart .series-3.dashed { stroke-dasharray: var(--chart-dash-series-3); }
 .aq-chart .modelled { stroke: var(--chart-modelled); stroke-dasharray: var(--chart-dash-modelled); }
 .aq-chart .threshold { stroke: var(--chart-threshold); stroke-width: 1; stroke-dasharray: var(--chart-dash-threshold); }
 .aq-chart .threshold-label { fill: var(--state-breach-text); }

@@ -6,7 +6,8 @@ The design system is one system. The output changes with the target. Ask the use
 | --- | --- | --- |
 | **Bootstrap 5.3** | New AquaDNA work. This is the target stack. | Yes, unless the user names a legacy screen |
 | **Bootstrap 4.6** | Legacy production screens, until the migration is complete | Only when the user says 4.6, or the file already loads 4.6 |
-| **React + Tailwind v4 + shadcn/ui** | Prototypes for research and demonstration | Yes, if the user says "React prototype" |
+| **React + Bootstrap 5.3** | The product prototype (`fawcettd/krakenproto`) and new React screens | Yes, if the user says "prototype" or works in a React codebase |
+| **React + Tailwind v4 + shadcn/ui** | Legacy only. The prototype keeps Tailwind for old shadcn-era parts. | Only with the owner's sign-off, and only when no Bootstrap part exists |
 | **Plain HTML/CSS** | A single-file example, a pattern demonstration | On request |
 
 State the target in your first sentence (AQ-PLT-03). Do not mix two targets in one file.
@@ -120,48 +121,22 @@ Legacy screens only. Check the file before you edit it. If it loads Bootstrap 4,
 
 ---
 
-## 3. React + Tailwind v4 + shadcn/ui (prototypes)
+## 3. React + Bootstrap 5.3 (the prototype)
 
-**Do not copy the token values into Tailwind.** Point Tailwind at the CSS variables. Then the two themes and the values stay the same as in Bootstrap.
+The prototype (`fawcettd/krakenproto`) is React with Bootstrap 5.3. Its own rules are in `guidelines/Guidelines.md` there. They agree with this skill except where the gap log says otherwise.
 
-```css
-/* app.css */
-@import "tailwindcss";
-@import "./tokens.css";              /* copy of assets/tokens.css */
+- **Markup:** Bootstrap classes in `className`. The same classes as Section 1 and the same `.aq-*` component classes.
+- **Styling order (AQ-CSS-01):** Bootstrap utility, then an existing class, then a new class in the theme file, then a reusable component. `style={{}}` only for values computed at run time (chart geometry, map coordinates, measured sizes, a library that needs a style object).
+- **Bootstrap is compiled from Sass** in the prototype (`src/styles/bootstrap-custom.scss`), because `.btn-*` colours are baked at build time. Load `tokens.css` and `aquadna-bs5.css` after the compiled file, as in 1.1.
+- **Root font size is 14px** in the prototype. The skill's type tokens are in px, so they render the same there. Do not use `rem` for a fixed size.
+- **Icons:** the prototype uses Lucide today, and plans to move to Material Symbols Sharp. See GAP-018 and GAP-028.
+- **Charts (AQ-VIZ-07):** Highcharts. Apply the global palette (`highchartsDatavizTheme.ts`), and read state colours from the tokens. A chart never sets its own height: wrap it in `ChartSlot` with a floor class (`.chart-slot-min-<px>`). A test fails the build on a fixed chart height.
+- **Tables:** TanStack Table for sorting and column visibility, with the `.table` markup and classes of Section 1.
+- **Maps:** Leaflet and MapLibre. Marker and popup HTML is built only in central helper functions. Inline styles are allowed there and nowhere else in map code.
+- **Toasts:** Sonner. For a success confirmation only (AQ-CMP-08).
+- **Dark mode:** set `data-bs-theme="dark"` on `<html>`. The prototype also toggles the class `dark` for Tailwind and the chart palette. The skill tokens need only `data-bs-theme`.
 
-@custom-variant dark (&:where([data-bs-theme="dark"], [data-bs-theme="dark"] *));
-
-@theme inline {
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --radius-sm: var(--radius);  --radius-md: var(--radius);  --radius-lg: var(--radius);
-
-  --color-text-primary:   var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-tertiary:  var(--text-tertiary);
-  --color-surface-page:   var(--surface-page);
-  --color-surface-raised: var(--surface-raised);
-  --color-surface-sunken: var(--surface-sunken);
-  --color-border-subtle:  var(--border-subtle);
-  --color-border-strong:  var(--border-strong);
-  --color-action-primary: var(--action-primary);
-  --color-state-breach:       var(--state-breach);
-  --color-state-breach-text:  var(--state-breach-text);
-  --color-state-breach-bg:    var(--state-breach-bg);
-  /* ...the same for each state */
-}
-```
-
-Then use the semantic class: `bg-surface-raised text-text-primary border-border-subtle`. Never `bg-neutral-100` or `text-red-600` (AQ-TOK-02).
-
-shadcn/ui needs these changes:
-
-1. `--radius` is already 2px through the theme.
-2. Remove `shadow-*` from Card, Input, Select, and Table. Keep a shadow on Popover, DropdownMenu, Dialog: `shadow-[var(--shadow-overlay)]`.
-3. Map the shadcn variables (`--background`, `--foreground`, `--primary`, `--border`, `--ring`, `--destructive`) to the AquaDNA semantic tokens, in the same file.
-4. Icons: use Material Symbols, not lucide-react (AQ-ICN-01).
-
-Charts (Recharts): read the colours at run time, so that they follow the theme.
+Read the colours for a chart at run time, so that they follow the theme:
 
 ```js
 const css = getComputedStyle(document.documentElement);
@@ -169,9 +144,11 @@ const series = [1, 2, 3, 4].map(i => css.getPropertyValue(`--dataviz-series-${i}
 const threshold = css.getPropertyValue('--chart-threshold').trim();
 ```
 
-Re-read the values when `data-bs-theme` changes. Use `connectNulls={false}` so that a gap breaks the line (AQ-ABS-02).
+Re-read the values when `data-bs-theme` changes. Never connect a line across a gap: in Highcharts, keep `connectNulls: false` (the default) and send `null` for a missing value (AQ-ABS-02).
 
-Keep one route per screen, so a research session can jump directly to a task.
+### 3.1 React + Tailwind (legacy)
+
+Only for an existing Tailwind part. Point Tailwind at the CSS variables with `@theme inline` (for example `--color-surface-raised: var(--surface-raised);`). Never copy token values into Tailwind, and never use a raw palette class such as `bg-neutral-100` (AQ-TOK-02).
 
 ---
 

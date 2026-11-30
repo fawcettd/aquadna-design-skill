@@ -25,7 +25,7 @@ MAP = [
     ("--bs-info-rgb", "--state-info"),
     ("--bs-warning-rgb", "--state-warning"),
     ("--bs-danger-rgb", "--state-breach"),
-    ("--bs-light-rgb", "--surface-sunken"),
+    ("--bs-light-rgb", "--surface-page"),
     ("--bs-dark-rgb", "--surface-inverse"),
     ("--bs-body-color-rgb", "--text-primary"),
     ("--bs-body-bg-rgb", "--surface-page"),

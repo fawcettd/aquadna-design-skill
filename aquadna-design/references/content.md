@@ -10,7 +10,7 @@ Rules for text, dates, numbers, units, and icons. The users quote these values t
 
 | Context | Format | Example |
 | --- | --- | --- |
-| Timestamp in a table, an audit entry, a tooltip | `YYYY-MM-DD HH:mm ZZZ` in Mono | `2026-11-27 14:05 GMT` |
+| Timestamp in a table, an audit entry, a tooltip | `YYYY-MM-DD HH:mm ZZZ` in Mono | `2026-11-27 14:05 GMT` (the prototype shows `2026-11-27T14:05Z`, see GAP-019) |
 | Timestamp with seconds (sensor readings) | `YYYY-MM-DD HH:mm:ss ZZZ` | `2026-07-14 03:15:00 BST` |
 | Date only, in a table | `YYYY-MM-DD` in Mono | `2026-11-27` |
 | Date in prose | `D MMM YYYY` in Sans | `27 Nov 2026` |
@@ -69,6 +69,8 @@ Never mix l/s and m³/h on one screen (AQ-VIZ-02).
 ## 5. Icons (AQ-ICN-01)
 
 Material Symbols Outlined. Weight 400, grade 0, fill 0. Fill 1 only for the active navigation item or a selected toggle.
+
+> **Prototype difference (GAP-018, GAP-028).** The prototype uses Lucide today (size 18, stroke 1.5), and its guidelines plan a later move to Material Symbols **Sharp**, not Outlined. Until a decision, use Material Symbols in skill output, and keep the fixed meanings below when you work in the prototype with Lucide.
 
 ```html
 <span class="aq-icon" aria-hidden="true">sensors</span>

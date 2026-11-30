@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.0.0
+version: 2.1.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -36,7 +36,7 @@ This file holds the rules. Each rule has an ID. Cite the ID when you explain a d
 Before code, write these six lines. A human can approve the brief in one minute. A wrong brief costs one minute. A wrong screen costs one hour.
 
 ```
-Platform:   Bootstrap 5 | Bootstrap 4.6 | React + Tailwind | HTML
+Platform:   Bootstrap 5 (HTML) | React + Bootstrap 5 | Bootstrap 4.6 | HTML
 Archetype:  Asset page | Compliance dashboard | Investigation | Register | Form | Settings
 Answers:    "This screen answers ___."            (one sentence, the primary layer)
 Evidence:   the 1-3 blocks that prove the answer   (secondary layer)
@@ -94,7 +94,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | AQ-LAY-01 | MUST | Each screen has three layers: primary (the answer), secondary (the evidence), tertiary (provenance). Promote one block. A screen of equal cards fails. |
 | AQ-LAY-02 | MUST | Spacing has meaning: 4-8px = one fact, 12-16px = same group, 24-32px = new group, 48-64px = new context. Use `--space-*` only. |
 | AQ-LAY-03 | SHOULD | Container choice, lightest first: space, then a 1px divider, then a 1px border, then a different surface. A shadow only for an overlay. |
-| AQ-LAY-04 | MUST | Use the application shell in `references/layouts.md` (header 48px, side navigation 240px or 56px). |
+| AQ-LAY-04 | MUST | Use the application shell in `references/layouts.md`: header 40px + 1px border, a dark side navigation 280px open or 80px collapsed. These values come from the prototype. |
 | AQ-LAY-05 | MUST | The layout works at 1024px, 1280px, and 1920px. |
 | AQ-LAY-06 | SHOULD | When a screen has 3 or more data blocks, vary the form: a hero status, then a chart, then a compact stat row. |
 
@@ -116,7 +116,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | Section title against body | Yes | Optional | No |
 | Label against value | No | No | Yes |
 | Normal against alarm value | No | No | Yes |
-| Active against inactive tab | No | Yes | Yes |
+| Active against inactive tab | No | No (it stays 400, so labels do not move) | Yes, plus a 2px top rule and the page fill |
 | Table header against cell | No | Yes | Yes |
 
 ### 3.4 Shape, elevation, motion
@@ -124,9 +124,11 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | ID | Level | Rule |
 | --- | --- | --- |
 | AQ-SHP-01 | MUST | Radius is `--radius` (2px) on every surface and control. `--radius-pill` on a status badge and a switch only. No other value. |
-| AQ-SHP-02 | MUST | `--shadow-overlay` on a modal, dropdown, popover, and toast only. No shadow on a card, table, input, or sticky header. |
+| AQ-SHP-02 | MUST | `--shadow-overlay` on a modal, dropdown, popover, toast, map overlay, and command palette only. No shadow on a card, table, input, or sticky header. |
 | AQ-SHP-03 | MUST | No gradient in the UI. The missing-data hatch (`--pattern-missing`) is the only pattern. |
 | AQ-MOT-01 | MUST | Motion is ease-out, `--motion-fast` (120ms) or `--motion-base` (200ms). No spring, no bounce, no parallax. Obey `prefers-reduced-motion`. |
+| AQ-MOT-02 | MUST | Never `transition: all`. Name the properties. Animate `opacity` and `transform` where you can. |
+| AQ-CSS-01 | SHOULD | In React, no `style={{}}` for a constant value. Use a Bootstrap utility, then a library class, then a new class. Inline style only for values computed at run time (chart geometry, map coordinates). |
 
 ### 3.5 Typed absence
 
@@ -186,6 +188,8 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | AQ-VIZ-03 | MUST | Threshold: `--chart-threshold`, dash `--chart-dash-threshold`, with a text label and the unit. Modelled: `--chart-modelled`, dash `--chart-dash-modelled`. |
 | AQ-VIZ-04 | MUST | Excluded points are hollow markers in `--chart-excluded`. Missing data breaks the line and adds a hatched band. |
 | AQ-VIZ-05 | SHOULD | Maximum 6 series. If the chart also shows a state (threshold, breach), use series 1-4 only. Series 5 and 6 are green and red. |
+| AQ-VIZ-06 | MUST | Each series has a second, non-colour signal: a dash (`--chart-dash-series-N`), a marker shape, or a fill pattern, in the fixed order of `references/tokens.md` 6.3. |
+| AQ-VIZ-07 | MUST | Production charts use Highcharts. A chart never sets its own height: its slot decides (`ChartSlot` in the prototype). |
 | AQ-PLT-01 | MUST | No Bootstrap 4 class in a Bootstrap 5 file. |
 | AQ-PLT-02 | MUST | No Bootstrap 5 class in a Bootstrap 4.6 file. |
 | AQ-PLT-03 | MUST | State the platform in the first sentence. Do not mix two platforms in one file. If the platform is not clear, ask. |

@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.1.0 — 2026-11-30
+
+Aligned with the product prototype (`fawcettd/krakenproto`, Kraken 0.7). The prototype is the source of truth for the UI. Each remaining difference is a gap-log entry (GAP-026 to GAP-043).
+
+### Changed — to match the prototype
+
+| Item | Was | Now |
+| --- | --- | --- |
+| Shell | header 48px, light navigation 240px / 56px, brand in the header | header 40px + 1px border, always-dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header |
+| Tabs | underline, weight 600 when active | folder tabs: 2px top rule, page fill, side borders, weight 400 in both states |
+| Light surfaces | page #FAFAFA, card #FDFDFD | page light neutral 300 (#F7F7F7), card white |
+| Dark surfaces | card dark neutral 100, sunken 0 | card dark neutral 0, sunken 200 |
+| Dark primary | UI blue 800, white text | UI purple 500, dark text (`--text-on-primary`); focus ring purple 500 |
+| Dark chart ramps | categorical and diverging midpoint only | all ramps, from the prototype's dark values |
+| Dark series | `cat6light` | `cat6` dark values (as in the prototype) |
+| `--bs-light` | `--surface-sunken` | `--surface-page` |
+| Type tokens | rem | px (the prototype root font size is 14px) |
+| React platform | Tailwind + shadcn/ui | React + Bootstrap 5.3; Tailwind legacy only |
+
+### Added
+
+- `--text-on-primary`, `--text-on-nav`, `--surface-nav`, `--surface-nav-hover`, `--shell-nav-item-height`, `--chart-dash-series-1..6`.
+- Rules AQ-MOT-02 (no `transition: all`), AQ-CSS-01 (no constant inline styles in React), AQ-VIZ-06 (non-colour series encoding), AQ-VIZ-07 (Highcharts, slot-sized charts).
+- AQ-SHP-02 allows a shadow on a map overlay and a command palette.
+- Lint checks for AQ-MOT-02, AQ-CSS-01, and Lucide imports (AQ-ICN-01).
+- The "Add data" dialog specification, from the prototype (GAP-008 stays open for markup).
+
+### Not changed — decisions needed
+
+Type weights and scale (GAP-026), table font (GAP-027), icon set (GAP-018, GAP-028), badge shape (GAP-029), token naming and the semantic layer (GAP-031), timestamp format (GAP-019).
+
+
 ## 2.0.0 — 2026-11-27
 
 A major release. Some tokens change value, and the Bootstrap mapping moves to a file. Screens built on 1.2.0 must load `assets/aquadna-bs5.css` and must replace removed class patterns.

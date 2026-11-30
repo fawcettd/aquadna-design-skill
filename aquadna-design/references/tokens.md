@@ -48,6 +48,8 @@ Use `display=block` for the icon font. With `swap`, the icon name shows as text 
 | Caption | `.aq-caption`, `.aq-provenance` | 12 / 18 | 400 | Sans or Mono | Help text, provenance |
 | Label | `.aq-label`, `.form-label`, `th` | 12 / 16 | 600 | Sans | Field labels, table headers |
 
+All sizes are in px. The prototype sets the root font size to 14px, so a `rem` value would be 12.5% too small there.
+
 There are five sizes (32, 24, 18, 14, 12). **A screen uses a maximum of four.** Most screens use 24, 18, 14, and 12. A screen with a primary stat uses 32, 24, 14, and 12, and replaces section titles with card titles at 14/600.
 
 Never go below 12px (AQ-TYP-05).
@@ -83,8 +85,8 @@ Every role has a value for the light theme and for the dark theme. A component t
 
 | Group | Tokens |
 | --- | --- |
-| Text | `--text-primary`, `--text-secondary`, `--text-tertiary`, `--text-disabled`, `--text-inverse`, `--text-on-action` |
-| Surface | `--surface-page`, `--surface-raised`, `--surface-sunken`, `--surface-hover`, `--surface-active`, `--surface-inverse` |
+| Text | `--text-primary`, `--text-secondary`, `--text-tertiary`, `--text-disabled`, `--text-inverse`, `--text-on-action` (on danger), `--text-on-primary` (on the primary fill), `--text-on-nav` |
+| Surface | `--surface-page`, `--surface-raised`, `--surface-sunken`, `--surface-hover`, `--surface-active`, `--surface-inverse`, `--surface-nav`, `--surface-nav-hover` |
 | Border | `--border-subtle`, `--border-strong`, `--border-focus` |
 | Action | `--action-primary` (+ `-hover`, `-active`, `-text`, `-mark`, `-bg`), `--action-danger` (+ `-hover`, `-active`), `--action-info` |
 | State | `--state-X`, `--state-X-text`, `--state-X-bg` for X = `compliant`, `warning`, `breach`, `info`, `modelled`, `excluded`, `missing`, `unknown`, `inactive` |
@@ -104,7 +106,7 @@ Every role has a value for the light theme and for the dark theme. A component t
 
 ### 3.4 `-text`, `-mark`, and the fill of an action
 
-`--action-primary` is a fill (a button). White text on it passes 4.5:1. Do not use it as text. Use `--action-primary-text` for a link, and `--action-primary-mark` for a thin rule (active tab, selected row, active navigation item). In the dark theme the three values are different.
+`--action-primary` is a fill (a button, the active navigation item). Put `--text-on-primary` on it: white in the light theme, dark in the dark theme, because **the dark-theme primary is purple** (`--ui-purple-500`), as in the prototype. Do not use the fill as text. Use `--action-primary-text` for a link, and `--action-primary-mark` for a thin rule (active tab, selected row, active navigation item). In the dark theme the three values are different.
 
 ### 3.5 Brand colours in Bootstrap
 
@@ -112,7 +114,7 @@ Every role has a value for the light theme and for the dark theme. A component t
 
 | Bootstrap | Semantic role | Light value |
 | --- | --- | --- |
-| `--bs-primary` | `--action-primary` | brand blue p1 |
+| `--bs-primary` | `--action-primary` | brand blue p1 (dark theme: UI purple 500) |
 | `--bs-success` | `--state-compliant` | brand green p1 |
 | `--bs-danger` | `--state-breach` | brand red p1 |
 | `--bs-warning` | `--state-warning` | UI orange 800 |
@@ -170,6 +172,10 @@ All ramps are in `assets/tokens.css`. Every value chains to a UI primitive. Neve
 | Difference from a baseline | `--dataviz-divBlueRed-*`, `divGreenRed`, `divBlueOrange`, `divPurpleGreen`, `divOrangeBlue` | Above or below a permit limit, year against year |
 | Graded compliance | `--dataviz-rag3-*`, `rag5`, `rag7`, `rag9` | Pass to fail. The ramp size equals the band count of the regulation. |
 
+### 6.0 Dark theme
+
+Every ramp has dark-theme values in `tokens.css`, copied from the prototype (`src/styles/dataviz.css`, `.dark` block) and mapped back to the primitives. Use the same token names in both themes.
+
 ### 6.1 Rules
 
 - **Series:** 6 maximum. Above 6, group the rest as "Other". Do not use `cat8` because you have 8 series. Ask first if 8 series belong on one chart.
@@ -192,5 +198,20 @@ All ramps are in `assets/tokens.css`. Every value chains to a UI primitive. Neve
 | Threshold | `--chart-threshold` | dash `--chart-dash-threshold` (6 3), with a text label and the unit |
 | Excluded point | `--chart-excluded` | hollow circle, fill `--surface-raised` |
 | Missing data | `--chart-gap-band` + `--state-missing` hatch | the line breaks |
+
+### 6.3 Non-colour encoding (AQ-VIZ-06)
+
+From the prototype (`src/app/lib/datavizAccessibility.ts`). Series N always gets item N of each list, so a series stays the same in greyscale and for colour-blind users.
+
+| Series | Dash token | Dash | Marker | Fill pattern |
+| --- | --- | --- | --- | --- |
+| 1 | `--chart-dash-series-1` | solid | circle | solid |
+| 2 | `--chart-dash-series-2` | 8 4 | square | diagonal |
+| 3 | `--chart-dash-series-3` | 2 3 | triangle | dots |
+| 4 | `--chart-dash-series-4` | 10 3 2 3 | diamond | horizontal |
+| 5 | `--chart-dash-series-5` | 14 4 | cross | crosshatch |
+| 6 | `--chart-dash-series-6` | 4 4 | star | reverse diagonal |
+
+**Known conflict (GAP-030):** series 3's dash (2 3) is the same as the modelled-data dash. On a chart that shows modelled data, give series 3 its marker, not its dash.
 
 The SVG classes for each element are in `assets/aquadna-bs5.css`, Section 15. The library shows a complete hydrograph.

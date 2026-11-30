@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.0.0.
+  AquaDNA component library. Version 2.1.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -60,7 +60,7 @@
   .lib-force-hover.btn-primary { background-color: var(--action-primary-hover); border-color: var(--action-primary-hover); }
   .lib-force-hover.btn-outline-secondary { background-color: var(--surface-sunken); }
   .lib-type-sample { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border-subtle); }
-  .lib-toc-group { font-size: var(--font-size-label); font-weight: var(--font-weight-semibold); color: var(--text-tertiary); padding: var(--space-4) var(--space-4) var(--space-1); text-transform: none; }
+  .lib-toc-group { font-size: var(--font-size-label); font-weight: var(--font-weight-semibold); color: var(--text-on-nav); opacity: 0.8; padding: var(--space-4) var(--space-4) var(--space-1); text-transform: none; }
   .aq-shell.is-collapsed .lib-toc-group, .lib-narrow .lib-toc-group { display: none; }
   @media (max-width: 1279.98px) { .lib-toc-group { display: none; } }
   .lib-filter .btn-group { flex-wrap: wrap; }
@@ -79,8 +79,8 @@
 
 <div class="aq-shell">
   <header class="aq-shell-header">
-    <a class="aq-shell-brand" href="#top"><span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span>AquaDNA library</a>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.0.0</span>
+    <span class="fw-semibold">Component library</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.1.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -91,6 +91,7 @@
 
   <nav class="aq-shell-nav" aria-label="Library sections">
     <div class="aq-nav-list">
+      <a class="aq-shell-brand" href="#top"><span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span><span class="aq-nav-label">AquaDNA</span></a>
       <div class="lib-toc-group">Overview</div>
       <a class="aq-nav-link" href="#status"><span class="aq-icon" aria-hidden="true">fact_check</span><span class="aq-nav-label">Status</span></a>
       <a class="aq-nav-link" href="#gaps"><span class="aq-icon" aria-hidden="true">report</span><span class="aq-nav-label">Gap log</span></a>
@@ -187,7 +188,7 @@
 
     <!-- ================= TYPE ================= -->
     <section class="lib-section" id="type" aria-labelledby="typeH">
-      <header><h2 id="typeH">Type</h2><span class="lib-pill" data-status="built">Built</span></header>
+      <header><h2 id="typeH">Type</h2><span class="lib-pill" data-status="provisional">Prototype differs: GAP-026</span></header>
       <p class="lib-lede">Two families, five sizes, two weights. A screen uses a maximum of four sizes (AQ-TYP-02). Mono for every value that a user can compare, copy, sort, or cite (AQ-TYP-04).</p>
       <div class="lib-stage">
         <div class="lib-type-sample"><span class="lib-caption">Display 32/40 600<br>.aq-display</span><span class="aq-display aq-mono">61<span class="aq-unit">events</span></span></div>
@@ -240,7 +241,7 @@
 
     <!-- ================= ICONS ================= -->
     <section class="lib-section" id="icons" aria-labelledby="iconsH">
-      <header><h2 id="iconsH">Icons</h2><span class="lib-pill" data-status="built">Built</span></header>
+      <header><h2 id="iconsH">Icons</h2><span class="lib-pill" data-status="provisional">Lucide or Material Symbols: GAP-018</span></header>
       <p class="lib-lede">Material Symbols Outlined, weight 400, fill 0 (AQ-ICN-01). Each concept has one fixed icon (<span class="aq-mono">references/content.md</span>). Fill 1 only for an active item.</p>
       <div class="lib-stage">
         <div class="lib-grid" id="iconGrid"></div>
@@ -361,7 +362,7 @@
 
     <!-- ================= BADGES ================= -->
     <section class="lib-section" id="badges" aria-labelledby="badgesH">
-      <header><h2 id="badgesH">Status badges</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Out of service: GAP-004</span></header>
+      <header><h2 id="badgesH">Status badges</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Out of service: GAP-004</span><span class="lib-pill" data-status="provisional">Shape: GAP-029</span></header>
       <p class="lib-lede">Text label, icon, and colour: three signals, never colour alone (AQ-CMP-05, AQ-COL-03). Each state has a fixed icon.</p>
       <div class="lib-stage">
         <div class="lib-row mb-4">
@@ -461,8 +462,8 @@
 
     <!-- ================= NAVIGATION ================= -->
     <section class="lib-section" id="navigation" aria-labelledby="navH">
-      <header><h2 id="navH">Navigation</h2><span class="lib-pill" data-status="unverified">Not verified: GAP-003</span></header>
-      <p class="lib-lede">Underline tabs, breadcrumb, pagination, and the side navigation item. The tab style is the design-system default and is not yet compared with the prototype.</p>
+      <header><h2 id="navH">Navigation</h2><span class="lib-pill" data-status="built">Built</span></header>
+      <p class="lib-lede">Folder tabs, breadcrumb, pagination, and the side navigation item, as in the prototype. The navigation is dark in both themes.</p>
       <div class="lib-stage d-grid gap-4">
         <div>
           <ul class="nav nav-tabs" role="tablist">
@@ -478,7 +479,7 @@
         </div>
         <nav aria-label="Breadcrumb example"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#navigation">North region</a></li><li class="breadcrumb-item"><a href="#navigation">Upper Mill catchment</a></li><li class="breadcrumb-item active" aria-current="page">Mill Lane CSO</li></ol></nav>
         <nav aria-label="Pagination example"><ul class="pagination mb-0"><li class="page-item disabled"><span class="page-link">Previous</span></li><li class="page-item active" aria-current="page"><span class="page-link">1</span></li><li class="page-item"><a class="page-link" href="#navigation">2</a></li><li class="page-item"><a class="page-link" href="#navigation">3</a></li><li class="page-item"><a class="page-link" href="#navigation">Next</a></li></ul></nav>
-        <div style="max-width: 260px; border: var(--border-width) solid var(--border-subtle); background: var(--surface-raised)">
+        <div style="max-width: 280px; padding-block: var(--space-2); background: var(--surface-nav)">
           <a class="aq-nav-link" href="#navigation"><span class="aq-icon" aria-hidden="true">dashboard</span>Dashboard</a>
           <a class="aq-nav-link active" href="#navigation"><span class="aq-icon" aria-hidden="true">location_on</span>Assets (active)</a>
           <a class="aq-nav-link" href="#navigation"><span class="aq-icon" aria-hidden="true">search_insights</span>Investigations</a>
@@ -618,8 +619,8 @@
       </div>
 
       <div class="lib-block">
-        <h3>Asset selector <span class="lib-pill" data-status="spec">Specified only: GAP-008</span></h3>
-        <p class="lib-lede mb-0">Modal, <span class="aq-mono">modal-lg</span>. Hierarchy on the left (region, catchment, site, asset), results on the right, the selected count next to the primary button. Rules in <span class="aq-mono">references/components.md</span> 4.1. No markup yet.</p>
+        <h3>Add data dialog <span class="lib-pill" data-status="spec">Specified only: GAP-008</span></h3>
+        <p class="lib-lede mb-0">Modal, <span class="aq-mono">modal-lg</span>, from the prototype's <span class="aq-mono">AddDataDialog.tsx</span>: tabs for each source, an Active tab, search, selectable rows, and an "Add to …" footer with the count. Rules in <span class="aq-mono">references/components.md</span> 4.1. No markup yet.</p>
       </div>
       <div class="lib-block">
         <h3>Investigation flow <span class="lib-pill" data-status="spec">Specified only: GAP-007</span></h3>
@@ -645,7 +646,7 @@
 
     <!-- ================= CHARTS ================= -->
     <section class="lib-section" id="charts" aria-labelledby="chartsH">
-      <header><h2 id="chartsH">Charts</h2><span class="lib-pill" data-status="built">Built (inline SVG)</span><span class="lib-pill" data-status="gap">Chart library: GAP-021</span></header>
+      <header><h2 id="chartsH">Charts</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Dash conflict: GAP-030</span></header>
       <p class="lib-lede">The threshold is a labelled dashed line. A gap breaks the line and shows a hatched band. Modelled data is a dotted purple line. Excluded points are hollow (AQ-VIZ-03, AQ-VIZ-04, AQ-ABS-02).</p>
       <div class="lib-block">
         <section class="card">
@@ -691,8 +692,8 @@
 
     <!-- ================= LAYOUTS ================= -->
     <section class="lib-section" id="layouts" aria-labelledby="layoutsH">
-      <header><h2 id="layoutsH">Layouts and archetypes</h2><span class="lib-pill" data-status="unverified">Shell not verified: GAP-002</span></header>
-      <p class="lib-lede">This page uses the application shell: header 48px, navigation 240px (56px below 1280px). Each screen is one of six archetypes (<span class="aq-mono">references/layouts.md</span>).</p>
+      <header><h2 id="layoutsH">Layouts and archetypes</h2><span class="lib-pill" data-status="built">Built</span></header>
+      <p class="lib-lede">This page uses the application shell, measured from the prototype: header 40px, dark navigation 280px (80px below 1280px). Each screen is one of six archetypes (<span class="aq-mono">references/layouts.md</span>).</p>
       <div class="aq-table-wrap">
         <table class="table">
           <thead><tr><th scope="col">Archetype</th><th scope="col">Answers</th><th scope="col">Example</th><th scope="col">Status</th></tr></thead>
@@ -708,7 +709,7 @@
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.0.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.1.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -727,35 +728,53 @@
 <script>
 /* ---------- Data: the gap log. Edit here, in a pull request. ----------
    type:   Gap | Issue | Inconsistency | Discrepancy | Decision
-   status: Open | Needs decision | Needs access | Fixed 2.0.0                     */
+   status: Open | Needs decision | Needs access | Fixed <version>                 */
 const GAPS = [
   // Open
-  { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Needs access", text: "The skill is not yet compared with the current prototype (Krakenproto). The Figma file is older than the prototype. Every 'Not verified' part depends on this.", next: "Give a session read access to the prototype repository, then compare tokens, shell, tabs, tables, and badges." },
-  { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Open", text: "Shell dimensions (header 48px, navigation 240px / 56px, 40px items) are design-system defaults, not measured from the product.", next: "Measure the prototype shell. Update --shell-* tokens." },
-  { id: "GAP-003", type: "Discrepancy", area: "Navigation", status: "Open", text: "Tab style (underline, 2px rule) is a default. The product may use a different tab style.", next: "Compare with the prototype." },
   { id: "GAP-004", type: "Decision", area: "States", status: "Needs decision", text: "'Out of service' has a provisional neutral token (--state-inactive) and the icon power_settings_new. It is not known if it is a state, if it counts towards compliance, or if it needs a colour.", next: "Product and compliance decide. Then make the token final or remove it." },
   { id: "GAP-005", type: "Issue", area: "Colour", status: "Needs decision", text: "In the light theme, --text-secondary and --text-tertiary have the same value (light-neutral-1100). The ramp has no stop between 1000 (2.7:1, fails) and 1100 (5.5:1).", next: "Add a primitive near 4.6:1 in Figma, or accept one value for two roles." },
   { id: "GAP-006", type: "Issue", area: "Forms", status: "Needs decision", text: "Input border (--border-strong) is 1.6:1 against the surface. WCAG 1.4.11 asks for 3:1 for the boundary of a control.", next: "Add a control-border primitive in Figma, or record the accepted risk." },
   { id: "GAP-007", type: "Gap", area: "Examples", status: "Open", text: "Golden examples exist only for the asset page. Missing: compliance dashboard, investigation, register, form, settings.", next: "Build one example for each archetype from the prototype." },
-  { id: "GAP-008", type: "Gap", area: "Domain", status: "Open", text: "Asset selector is specified (rules) but has no markup or classes.", next: "Build in the library, then add to components.md." },
+  { id: "GAP-008", type: "Gap", area: "Domain", status: "Open", text: "The 'Add data' dialog (asset and sensor selector) is specified from the prototype (AddDataDialog.tsx), but the skill has no markup or classes.", next: "Build it in the library from the prototype component." },
   { id: "GAP-009", type: "Gap", area: "Forms", status: "Open", text: "No date-range picker pattern. The interim pattern uses native inputs and presets.", next: "Design the picker, including the GMT/BST change." },
   { id: "GAP-010", type: "Gap", area: "Platform", status: "Open", text: "No theme file for Bootstrap 4.6. Legacy screens need per-component overrides.", next: "Decide if 4.6 screens need a theme file before migration." },
-  { id: "GAP-011", type: "Gap", area: "Domain", status: "Open", text: "No map view pattern (asset markers, states, clusters, layers, legend).", next: "Specify from the prototype." },
+  { id: "GAP-011", type: "Gap", area: "Domain", status: "Open", text: "No map pattern in the skill. The prototype uses Leaflet and MapLibre, with marker and popup HTML in central helpers.", next: "Specify markers, states, clusters, layers, and the legend from the prototype map pages." },
   { id: "GAP-012", type: "Issue", area: "Data visualisation", status: "Needs decision", text: "cat6 yellow-700 (2.0:1) and green-700 (2.7:1) are below 3:1 on a light surface. check_tokens.py reports them as warnings.", next: "Change the Figma categorical palette, or keep the direct-label rule as the control." },
   { id: "GAP-013", type: "Decision", area: "Colour", status: "Needs decision", text: "Light --state-warning changed from brand orange p1 (2.9:1) to UI orange 800 (3.6:1), so that a warning mark passes 3:1. --bs-warning follows it.", next: "Brand owner confirms." },
   { id: "GAP-014", type: "Decision", area: "Colour", status: "Needs decision", text: "Excluded changed from orange 700 to amber (yellow 1100), because the rules said 'amber' and orange 700 failed 3:1. Excluded and warning are now different hues.", next: "Design confirms." },
-  { id: "GAP-015", type: "Decision", area: "Colour", status: "Needs decision", text: "Dark theme: --action-primary changed blue 700 to blue 800 (white text 4.7:1). New --action-primary-text (blue 500) and --action-primary-mark (blue 600).", next: "Design confirms." },
   { id: "GAP-016", type: "Gap", area: "Colour", status: "Open", text: "Light primary and danger hover/active colours use color-mix() with black, because the brand blue and red have no darker stops.", next: "Add hover and pressed primitives in Figma, then replace color-mix()." },
   { id: "GAP-017", type: "Inconsistency", area: "Governance", status: "Open", text: "A second skill, aquadna-ui, triggers on the same words and defaults to Bootstrap 4.6. An agent can load the wrong skill.", next: "Review aquadna-ui. Remove it, or make it point to aquadna-design." },
-  { id: "GAP-018", type: "Discrepancy", area: "Icons", status: "Open", text: "Material Symbols is the chosen set. The fixed icon list (content.md 5.1) is not compared with the product.", next: "Compare with the prototype." },
-  { id: "GAP-019", type: "Decision", area: "Content", status: "Needs decision", text: "Timestamp format is 2026-11-27 14:05 GMT (UK local time, zone always shown). Not yet confirmed by product or compliance.", next: "Confirm. Also confirm export format (UTC or local)." },
-  { id: "GAP-020", type: "Gap", area: "Data visualisation", status: "Open", text: "Sequential, multi-hue, and RAG ramps have no dark-theme values. Only the series and the diverging midpoints change.", next: "Check each ramp on --surface-raised in the dark theme." },
-  { id: "GAP-021", type: "Gap", area: "Data visualisation", status: "Open", text: "No chart library is chosen for Bootstrap 5 production screens. Examples use inline SVG.", next: "Choose a library. Add a theme adapter that reads the tokens." },
+  { id: "GAP-018", type: "Decision", area: "Icons", status: "Needs decision", text: "The skill says Material Symbols Outlined. The prototype uses Lucide (172 files import it) and plans a later move to Material Symbols Sharp.", next: "Choose: Lucide now, Material Symbols Outlined, or Material Symbols Sharp. Then update AQ-ICN-01 and the fixed icon list." },
+  { id: "GAP-019", type: "Decision", area: "Content", status: "Needs decision", text: "The skill shows 2026-11-27 14:05 GMT (UK local, zone always shown). The prototype shows ISO with an offset (2026-11-27T14:05Z) in the device time zone, and dd MMM yyyy · HH:mm for display dates.", next: "Confirm one format for both. Also confirm the export format (UTC or local)." },
   { id: "GAP-022", type: "Gap", area: "Accessibility", status: "Open", text: "Absence reasons use a tooltip. On a tablet (1024px, touch) a tooltip needs a tap. The touch behaviour is not specified.", next: "Specify tap-to-open popovers for touch." },
   { id: "GAP-023", type: "Decision", area: "States", status: "Needs decision", text: "Data quality 'Failed' uses the breach badge. This adds red to screens and weakens AQ-COL-04 (one red means act now).", next: "Decide if 'Failed' needs its own treatment." },
   { id: "GAP-024", type: "Gap", area: "Domain", status: "Open", text: "No rule says which numeric thresholds turn a value warning or breach. The example uses invented limits.", next: "Link each value colour to a permit or alarm rule." },
   { id: "GAP-025", type: "Gap", area: "Tooling", status: "Open", text: "lint.py reads the source text. It does not see computed styles or run an accessibility audit in a browser.", next: "Add a browser check (for example axe-core with Playwright) to CI." },
-  // Fixed in 2.0.0 — kept as a record of the review
+  { id: "GAP-026", type: "Decision", area: "Type", status: "Needs decision", text: "The prototype uses weight 500 (medium) for labels, buttons, badges, and the page title, and a 12/14/16/20/24/30 px scale. The skill allows 400 and 600 only, and 32/24/18/14/12. The prototype's own tokens (page title 30px) also differ from what it renders (h1 24px/500).", next: "Choose one scale and one weight set. Then update AQ-TYP-02, AQ-TYP-03, and the lint." },
+  { id: "GAP-027", type: "Decision", area: "Tables", status: "Needs decision", text: "The prototype sets the whole table in Mono 13px, names included, with 49px rows and a black header. The skill sets text in Sans and numbers in Mono, at 14px, with 36px rows.", next: "Choose. Mono for every column reads as data; Sans for names is easier to scan." },
+  { id: "GAP-028", type: "Decision", area: "Icons", status: "Needs decision", text: "If Material Symbols is chosen: the prototype's plan names the Sharp style. The skill uses Outlined.", next: "Choose Sharp or Outlined, together with GAP-018." },
+  { id: "GAP-029", type: "Decision", area: "Shape", status: "Needs decision", text: "Badges in the prototype have a 4px radius (the small rounded utility) and weight 500. The skill uses a pill and weight 600. The prototype also defines radius sm 4px, lg 8px, xl 16px, against the skill's 2px only.", next: "Choose the badge shape. Decide if the larger radius values are allowed." },
+  { id: "GAP-030", type: "Inconsistency", area: "Data visualisation", status: "Open", text: "Series 3's dash in the prototype (2 3) is the same as the skill's modelled-data dash.", next: "Change the modelled dash, or skip dash 3 on charts with modelled data." },
+  { id: "GAP-031", type: "Decision", area: "Tokens", status: "Needs decision", text: "Same 152 primitive values, different names. Prototype: --color-ui-blue-1100, --color-brand-blue-p1-blue, --color-ui-dark-neutral--100. Skill: --ui-blue-1100, --brand-blue-p1, --ui-dark-neutral-n100. The prototype's guideline also says to use Bootstrap tokens directly, with no semantic layer such as --state-breach.", next: "Choose one naming. Decide if the prototype adopts the semantic layer. Until then, code cannot move between the two without renaming." },
+  { id: "GAP-032", type: "Discrepancy", area: "Content", status: "Open", text: "The prototype's asset metadata strip and admin section headings use uppercase labels at 9.6px. This breaks AQ-TYP-05 (12px minimum) and AQ-CNT-01 (sentence case).", next: "Fix in the prototype, or change the rules." },
+  { id: "GAP-033", type: "Discrepancy", area: "Colour", status: "Open", text: "In the prototype, light warning text is brand orange p1 on its fill, about 2.7:1. The prototype's own guideline asks for WCAG AA. The skill uses orange 1000 (4.8:1).", next: "Fix in the prototype with the skill's --state-warning-text." },
+  { id: "GAP-034", type: "Discrepancy", area: "Feedback", status: "Open", text: "The prototype shows errors in toasts (toast.error, 3 places, for example 'Failed to copy to clipboard'). AQ-CMP-08 forbids error toasts.", next: "Decide if small, non-regulatory errors may use a toast. Then fix the code or the rule." },
+  { id: "GAP-035", type: "Discrepancy", area: "Absence", status: "Open", text: "connectNulls: true in the prototype's LongitudinalProfile.tsx joins a line across missing data. This breaks AQ-ABS-02.", next: "Fix in the prototype." },
+  { id: "GAP-036", type: "Inconsistency", area: "Layout", status: "Open", text: "The prototype's guideline says 'prefer a light sidebar', but its code paints an always-dark navigation. The skill follows the code.", next: "Correct the prototype guideline, or change the code." },
+  { id: "GAP-037", type: "Discrepancy", area: "Tokens", status: "Open", text: "The prototype's navigation link colour is a hard-coded slate value at 90% opacity, not a palette token. The skill uses --text-on-nav (light neutral 700).", next: "Replace the value in the prototype." },
+  { id: "GAP-038", type: "Discrepancy", area: "Colour", status: "Open", text: "Dark theme text: the prototype uses dark neutral 900 / 700 for secondary and tertiary text. Tertiary 700 on the card is about 3.2:1. The skill uses 1100 / 1000.", next: "Fix in the prototype, or accept." },
+  { id: "GAP-039", type: "Gap", area: "States", status: "Open", text: "The prototype has badge tones that the skill does not: Priority 1-5 (sequential blue), Loss of comms, Impact event, a lighter amber tier, and purple for pollution.", next: "Add them to the skill states with meanings and icons, or retire them in the prototype." },
+  { id: "GAP-040", type: "Discrepancy", area: "Colour", status: "Open", text: "The prototype darkens a button on hover (filter: brightness 0.9). With dark text on the dark-theme purple, a darker hover falls below 4.5:1. The skill makes the dark-theme hover lighter.", next: "Fix in the prototype, or accept." },
+  { id: "GAP-041", type: "Inconsistency", area: "Governance", status: "Needs decision", text: "The prototype has its own Component Library, Design Tokens (live editable), and Iconography pages. Two libraries will drift.", next: "Choose the canonical library. Generate one from the other, or link them." },
+  { id: "GAP-042", type: "Issue", area: "Tooling", status: "Open", text: "lint.py on the prototype source: 3,771 errors and 1,274 warnings in 505 files. The largest: 2,371 raw colour values, 426 radius values, 172 Lucide imports, 172 texts below 12px, 160 shadows (some are allowed overlays). The prototype calls old values a cleanup backlog. The label check is not tuned for JSX.", next: "Use the counts as a baseline. Tune the lint for JSX (htmlFor, aria-label props)." },
+  { id: "GAP-043", type: "Discrepancy", area: "Feedback", status: "Open", text: "The prototype shows loading with TableSkeleton and a logo spinner. AQ-CMP-07 asks for a thin bar and LOADING… with the real table header.", next: "Compare the two, and choose." },
+  // Fixed — kept as a record
+  { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
+  { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
+  { id: "GAP-003", type: "Discrepancy", area: "Navigation", status: "Fixed 2.1.0", text: "Tab style (underline) was a default.", next: "Now folder tabs, as in the prototype: 2px top rule, page fill, side borders, weight 400 in both states." },
+  { id: "GAP-015", type: "Decision", area: "Colour", status: "Fixed 2.1.0", text: "Dark-theme primary was blue 800 in 2.0.0. The prototype uses UI purple 500 with dark text.", next: "Now follows the prototype: --action-primary purple 500, --text-on-primary dark. Hover and active are lighter (see GAP-040)." },
+  { id: "GAP-020", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "Sequential, multi-hue, and RAG ramps had no dark-theme values.", next: "136 dark values copied from the prototype (dataviz.css, .dark) and mapped to primitives." },
+  { id: "GAP-021", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "No chart library was chosen.", next: "Highcharts, as in the prototype, with the ChartSlot sizing rule (AQ-VIZ-07)." },
   { id: "FIX-001", type: "Inconsistency", area: "Tokens", status: "Fixed 2.0.0", text: "platform-mapping.md and tokens.md wrote --bs-primary as a hex value, against the no-hex rule.", next: "Mapping moved to assets/aquadna-bs5.css, with semantic tokens only." },
   { id: "FIX-002", type: "Issue", area: "Platform", status: "Fixed 2.0.0", text: "The Bootstrap mapping was on :root only, so a [data-bs-theme=dark] panel kept light values, and Bootstrap's own dark rule overrode it.", next: "Mapping declared on every theme selector, loaded after Bootstrap." },
   { id: "FIX-003", type: "Inconsistency", area: "Platform", status: "Fixed 2.0.0", text: "The dark-mode example used primitives and different values from tokens.css (border 400 against 300, page 100 against n100).", next: "Removed. One mapping, from the semantic layer." },
@@ -768,23 +787,29 @@ const GAPS = [
   { id: "FIX-010", type: "Inconsistency", area: "Data visualisation", status: "Fixed 2.0.0", text: "Red and green were series 2 and 4 of the categorical palette, against 'red means breach'.", next: "--dataviz-series-* reorders them to 5 and 6. Rule AQ-VIZ-05." },
   { id: "FIX-011", type: "Inconsistency", area: "Rules", status: "Fixed 2.0.0", text: "Rules disagreed: sticky-header shadow, 'radius 2px' and 'max 4px', 4 sizes against 5, 'amber' with no token, threshold and modelled both dashed.", next: "One rule each, with an ID. Dash patterns are tokens." },
   { id: "FIX-012", type: "Issue", area: "Platform", status: "Fixed 2.0.0", text: "The Sass utilities example produced meaningless values, and CDN prototypes cannot use Sass.", next: "Removed. .aq-* classes in the theme file." },
-  { id: "FIX-013", type: "Issue", area: "Governance", status: "Fixed 2.0.0", text: "The trigger word 'Aqua' was too broad (it also names a colour). The checklist was manual only.", next: "Trigger removed. lint.py and check_tokens.py added." }
+  { id: "FIX-013", type: "Issue", area: "Governance", status: "Fixed 2.0.0", text: "The trigger word 'Aqua' was too broad (it also names a colour). The checklist was manual only.", next: "Trigger removed. lint.py and check_tokens.py added." },
+  { id: "FIX-014", type: "Discrepancy", area: "Tokens", status: "Fixed 2.1.0", text: "Light page and card surfaces were light neutral 200 and 100. Dark card was dark neutral 100.", next: "Now as in the prototype: light page light neutral 300, card white; dark card dark neutral 0." },
+  { id: "FIX-015", type: "Issue", area: "Type", status: "Fixed 2.1.0", text: "Type tokens were in rem. The prototype's root font size is 14px, so they rendered 12.5% small there.", next: "Type tokens are in px." },
+  { id: "FIX-016", type: "Discrepancy", area: "Platform", status: "Fixed 2.1.0", text: "The skill said React prototypes use Tailwind and shadcn/ui. The prototype is React with Bootstrap 5.3, and Tailwind is legacy only.", next: "platform-mapping.md Section 3 rewritten for React + Bootstrap." },
+  { id: "FIX-017", type: "Discrepancy", area: "Rules", status: "Fixed 2.1.0", text: "The prototype allows shadows on map overlays and command surfaces, bans a transition on all properties, and bans constant inline styles. The skill had none of these.", next: "AQ-SHP-02 extended; AQ-MOT-02 and AQ-CSS-01 added, with lint checks." },
+  { id: "FIX-018", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "No non-colour encoding order for series.", next: "Dash, marker, and pattern order from the prototype (AQ-VIZ-06, --chart-dash-series-*)." }
 ];
 
 /* Status of each part. Kept here so that the status table and the gap log agree. */
 const PARTS = [
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
-  ["Type scale", "Foundations", "built", ".aq-display ... .aq-label", "AQ-TYP-01..05", ""],
+  ["Token naming (skill against prototype)", "Foundations", "provisional", "--ui-*, --brand-*", "AQ-TOK-02", "GAP-031"],
+  ["Type scale", "Foundations", "provisional", ".aq-display ... .aq-label", "AQ-TYP-01..06", "GAP-026"],
   ["Space, radius, elevation", "Foundations", "built", "--space-*, --radius", "AQ-LAY-02, AQ-SHP-01..03", ""],
-  ["Icons", "Foundations", "unverified", ".aq-icon", "AQ-ICN-01..02", "GAP-018"],
+  ["Icons", "Foundations", "provisional", ".aq-icon", "AQ-ICN-01..02", "GAP-018"],
   ["Buttons", "Components", "built", ".btn-*", "AQ-CMP-01", "GAP-016"],
   ["Forms", "Components", "provisional", ".form-*, .aq-required", "AQ-CMP-02", "GAP-006"],
-  ["Status badges", "Components", "provisional", ".aq-badge-*", "AQ-CMP-05", "GAP-004"],
+  ["Status badges", "Components", "provisional", ".aq-badge-*", "AQ-CMP-05", "GAP-029"],
   ["Cards and stats", "Components", "built", ".card, .aq-stat", "AQ-CMP-03, AQ-LAY-01", ""],
-  ["Tables", "Components", "built", ".table, .aq-num, .aq-row-selected", "AQ-CMP-04", ""],
+  ["Tables", "Components", "provisional", ".table, .aq-num, .aq-row-selected", "AQ-CMP-04", "GAP-027"],
   ["Typed absence", "Components", "built", ".aq-null/-missing/-excluded/-unknown", "AQ-ABS-01..05", "GAP-022"],
-  ["Tabs", "Components", "unverified", ".nav-tabs", "AQ-TYP-06", "GAP-003"],
+  ["Tabs", "Components", "built", ".nav-tabs", "AQ-TYP-06", ""],
   ["Breadcrumb, pagination", "Components", "built", ".breadcrumb, .pagination", "", ""],
   ["Alerts and errors", "Components", "built", ".alert-*", "AQ-CMP-08, AQ-CNT-02", ""],
   ["Loading and empty", "Components", "built", ".aq-progress, .aq-empty", "AQ-CMP-07, AQ-CMP-09", ""],
@@ -792,12 +817,12 @@ const PARTS = [
   ["Audit block", "Domain", "built", ".aq-transition, .aq-audit-log", "AQ-AUD-01..05", ""],
   ["Filter bar", "Domain", "built", ".aq-filter-bar, .aq-chip", "", ""],
   ["Channel popover", "Domain", "built", ".popover + .aq-dl", "", ""],
-  ["Asset selector", "Domain", "spec", "", "", "GAP-008"],
+  ["Add data dialog", "Domain", "spec", "", "", "GAP-008"],
   ["Investigation flow", "Domain", "spec", ".aq-side-panel", "AQ-CMP-06", "GAP-007"],
   ["Date range", "Domain", "gap", "", "AQ-FMT-01", "GAP-009"],
   ["Map view", "Domain", "gap", "", "", "GAP-011"],
-  ["Hydrograph (inline SVG)", "Charts", "built", ".aq-chart", "AQ-VIZ-01..05", "GAP-021"],
-  ["Application shell", "Layout", "unverified", ".aq-shell", "AQ-LAY-04", "GAP-002"],
+  ["Charts", "Charts", "built", ".aq-chart (SVG), Highcharts in React", "AQ-VIZ-01..07", "GAP-030"],
+  ["Application shell", "Layout", "built", ".aq-shell", "AQ-LAY-04", "GAP-036"],
   ["Screen archetypes", "Layout", "spec", "examples/", "AQ-BRF-01", "GAP-007"],
   ["Bootstrap 4.6 theme", "Platform", "gap", "", "AQ-PLT-02", "GAP-010"]
 ];
@@ -966,17 +991,17 @@ function renderStatus() {
   const open = GAPS.filter(g => !g.status.startsWith("Fixed")).length, decide = GAPS.filter(g => g.status === "Needs decision").length, fixed = GAPS.length - open;
   $("#statusSummary").innerHTML = [
     ["Parts", PARTS.length, ""], ["Built", counts.built || 0, "aq-value-compliant"], ["Not complete", PARTS.length - (counts.built || 0), "aq-value-warning"],
-    ["Open gaps", open, "aq-value-breach"], ["Need a decision", decide, "aq-value-warning"], ["Fixed in 2.0.0", fixed, ""]
+    ["Open gaps", open, "aq-value-breach"], ["Need a decision", decide, "aq-value-warning"], ["Fixed", fixed, ""]
   ].map(([l, v, c]) => `<div class="aq-stat"><span class="aq-stat-label">${l}</span><span class="aq-stat-value ${c}" style="font-size:var(--font-size-h1);line-height:var(--line-height-h1)">${v}</span></div>`).join("");
   $("#statusTable tbody").innerHTML = PARTS.map(([n, a, s, c, r, g]) =>
     `<tr><td>${n}</td><td>${a}</td><td><span class="lib-pill" data-status="${s}">${STATUS_LABEL[s]}</span></td><td class="aq-mono">${esc(c) || ""}</td><td class="aq-mono">${r}</td>${g ? `<td class="aq-mono"><a href="#gaps" data-gap="${g}">${g}</a></td>` : `<td class="aq-null"></td>`}</tr>`).join("");
 }
 let typeF = "All", statusF = "Open items";
 function renderGaps() {
-  const types = ["All", "Gap", "Issue", "Inconsistency", "Discrepancy", "Decision"], statuses = ["Open items", "Needs decision", "Fixed 2.0.0", "All"];
+  const types = ["All", "Gap", "Issue", "Inconsistency", "Discrepancy", "Decision"], statuses = ["Open items", "Needs decision", "Fixed", "All"];
   $("#gapTypeFilter").innerHTML = types.map(t => `<button type="button" class="btn btn-outline-secondary${t === typeF ? " active" : ""}" aria-pressed="${t === typeF}" data-t="${t}">${t}</button>`).join("");
   $("#gapStatusFilter").innerHTML = statuses.map(t => `<button type="button" class="btn btn-outline-secondary${t === statusF ? " active" : ""}" aria-pressed="${t === statusF}" data-s="${t}">${t}</button>`).join("");
-  const rows = GAPS.filter(g => (typeF === "All" || g.type === typeF) && (statusF === "All" || (statusF === "Open items" ? !g.status.startsWith("Fixed") : g.status === statusF)));
+  const rows = GAPS.filter(g => (typeF === "All" || g.type === typeF) && (statusF === "All" || (statusF === "Open items" ? !g.status.startsWith("Fixed") : statusF === "Fixed" ? g.status.startsWith("Fixed") : g.status === statusF)));
   const badge = s => s.startsWith("Fixed") ? `<span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>${s}</span>`
     : s === "Needs decision" ? `<span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>${s}</span>`
     : s === "Needs access" ? `<span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>${s}</span>`

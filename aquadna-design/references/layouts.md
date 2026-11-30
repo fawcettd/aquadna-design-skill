@@ -2,34 +2,35 @@
 
 Every AquaDNA screen sits in one shell, and each screen is one of six archetypes. Find the archetype first. Then copy the structure of its example.
 
-> **Source of truth.** The shell dimensions below are the design-system default. They are not yet compared with the current prototype (GAP-001). When the prototype and this file disagree, the prototype wins, and the gap log gets an entry.
+> **Source of truth.** The shell values below are measured from the prototype (`fawcettd/krakenproto`, Kraken 0.7, `Sidebar.tsx` and `Header.tsx`). When the prototype and this file disagree, the prototype wins, and the gap log gets an entry.
 
 ---
 
 ## 1. Application shell (AQ-LAY-04)
 
 ```
-+--------------------------------------------------------------+
-| header 48px: brand · global search · environment · user      |
 +-----------+--------------------------------------------------+
-| nav 240px | main  (padding 24px)                             |
-| (56px     |  breadcrumb                                      |
-| collapsed)|  page header: title + primary action  --48px-->  |
+| nav 280px | header 40px + 1px border: breadcrumb · client ·  |
+| (80px     | version · help                                   |
+| collapsed)+--------------------------------------------------+
+| always    | main  (padding 24px)                             |
+| dark      |  page header: title + primary action             |
 |           |  workspace                                       |
 +-----------+--------------------------------------------------+
 ```
 
 | Part | Class | Size |
 | --- | --- | --- |
-| Shell grid | `.aq-shell` (`.is-collapsed` for 56px nav) | full viewport |
-| Header | `.aq-shell-header` | `--shell-header-height` 48px, sticky |
-| Side navigation | `.aq-shell-nav` with `.aq-nav-link` items | `--shell-sidebar-width` 240px, 40px items, 24px icons |
+| Shell grid | `.aq-shell` (`.is-collapsed` for the 80px nav). The navigation runs the full height; the header sits to its right. | full viewport |
+| Header | `.aq-shell-header` | `--shell-header-height` 40px + 1px border, sticky, `--surface-raised` |
+| Side navigation | `.aq-shell-nav` with `.aq-nav-link` items | `--shell-sidebar-width` 280px (80px collapsed), 34px items, `--surface-nav` (dark in both themes). The active item is filled with `--action-primary`. |
 | Main | `.aq-shell-main` | padding `--shell-content-padding` 24px |
 | Page header | `.aq-page-header` + `.aq-page-title` | 32px gap below |
 
-- Below 1280px, the navigation collapses to 56px (icons only, labels hidden). Each link then needs `aria-label` or a tooltip.
+- Below 1280px, the navigation collapses to 80px (icons only, labels hidden). In the prototype, the user can also collapse it with a toggle bar on its right edge. Each link then needs `aria-label` or a tooltip.
 - The active navigation item uses `aria-current="page"`.
 - The page title is the only `h1`.
+- In the prototype, the breadcrumb is in the header, not above the title. The skill example follows the product. (Differs from earlier skill versions.)
 - Use the Bootstrap grid (`.row.g-4`) inside the main area. The shell itself is CSS Grid.
 
 ## 2. Breakpoints (AQ-LAY-05)

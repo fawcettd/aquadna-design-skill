@@ -60,3 +60,9 @@ Format: the decision, the reason, the rejected options, and the rule IDs.
 **Decision.** Each archetype has one complete example screen. The workflow tells agents to copy its structure.
 **Reason.** Agents copy examples far more reliably than they apply prose rules. An example also shows a human reviewer what "correct" looks like.
 **Rules.** AQ-BRF-01, AQ-GOV-01. Open: GAP-007.
+
+## D-010 The prototype is the source of truth for the UI
+
+**Decision.** When the skill and the prototype (`fawcettd/krakenproto`) disagree on how the UI looks, the prototype wins, and the skill changes. When the prototype breaks a rule that protects users (contrast, typed absence, errors that stay on the screen), the skill keeps the rule, and the gap log records the prototype issue.
+**Reason.** The Figma file is behind the prototype. Agents must build what the product looks like now. But a prototype is also where shortcuts happen, so accessibility and regulatory rules do not follow it automatically.
+**Rules.** AQ-GOV-01. Entries GAP-026 to GAP-043.

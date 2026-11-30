@@ -71,12 +71,18 @@ rule("AQ-CMP-08", "error", "Error in a toast. Errors stay on the screen in an al
 # AQ-ICN — icons
 rule("AQ-ICN-01", "error", "Icon set is not Material Symbols Outlined.",
      r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*\b(?:bi bi-|fa[srb]? fa-|fa-solid|glyphicon|feather-|lucide-|material-icons\b)")
+rule("AQ-ICN-01", "error", "Icon set is not Material Symbols. lucide-react is imported.",
+     r"from\s+['\"]lucide-react['\"]")
 rule("AQ-ICN-02", "error", "Emoji in the UI.",
      r"[\U0001F300-\U0001FAFF☀-➿]", flags=0)
 
 # AQ-MOT — motion
 rule("AQ-MOT-01", "error", "Motion longer than 200 ms. Use var(--motion-fast) or var(--motion-base).",
      r"(?:transition|animation)(?:-duration)?\s*:[^;]*\b(?:(?:2[0-9][1-9]|2[1-9]\d|[3-9]\d\d|\d{4,})ms|(?:0?\.(?:[3-9]|2[1-9])|[1-9](?:\.\d+)?)s)\b(?![^;]*aq-lint-motion-ok)")
+rule("AQ-MOT-02", "error", "transition: all. Name the properties. Animate opacity and transform where you can.",
+     r"transition(?:-property)?\s*:\s*all\b")
+rule("AQ-CSS-01", "warning", "Inline style object. A constant value belongs in a class or a token.",
+     r"style=\{\{(?![^}]*(?:\$\{|width:\s*[a-zA-Z_]|height:\s*[a-zA-Z_]|left:\s*[a-zA-Z_]|top:\s*[a-zA-Z_]))", when="jsx")
 rule("AQ-MOT-01", "error", "Spring or bounce easing.",
      r"cubic-bezier\([^)]*(?:-\d|\b1\.[0-9]*[1-9])|ease-in-out-back|bounce|elastic")
 
@@ -136,6 +142,7 @@ def lint_file(path):
     for rid, level, desc, rx, when in RULES:
         if when == "bs5" and not bs5: continue
         if when == "bs4" and bs5: continue
+        if when == "jsx" and not path.endswith((".jsx", ".tsx")): continue
         if is_css and rid in ("AQ-PLT-01", "AQ-PLT-02", "AQ-ABS-01", "AQ-A11Y-03", "AQ-A11Y-04", "AQ-A11Y-05"):
             continue
         if when == "count>1":

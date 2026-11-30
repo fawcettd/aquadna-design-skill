@@ -32,7 +32,13 @@
 <body>
   <div class="aq-shell">
     <header class="aq-shell-header">
-      <a class="aq-shell-brand" href="#"><span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span>AquaDNA</a>
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">North region</a></li>
+          <li class="breadcrumb-item"><a href="#">Upper Mill catchment</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Mill Lane CSO</li>
+        </ol>
+      </nav>
       <div class="ms-auto d-flex align-items-center gap-2">
         <span class="aq-provenance">Data to 2026-11-27 14:05 GMT</span>
         <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -43,6 +49,7 @@
 
     <nav class="aq-shell-nav" aria-label="Main">
       <div class="aq-nav-list">
+      <a class="aq-shell-brand" href="#"><span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span><span class="aq-nav-label">AquaDNA</span></a>
       <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">dashboard</span><span class="aq-nav-label">Dashboard</span></a>
       <a class="aq-nav-link" href="#" aria-current="page"><span class="aq-icon" aria-hidden="true">location_on</span><span class="aq-nav-label">Assets</span></a>
       <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">search_insights</span><span class="aq-nav-label">Investigations</span></a>
@@ -52,14 +59,6 @@
     </nav>
 
     <main class="aq-shell-main" id="main">
-      <nav aria-label="Breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="#">North region</a></li>
-          <li class="breadcrumb-item"><a href="#">Upper Mill catchment</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Mill Lane CSO</li>
-        </ol>
-      </nav>
-
       <!-- Page header: title + ID (Mono) + state badge, primary action on the right -->
       <div class="aq-page-header">
         <div>

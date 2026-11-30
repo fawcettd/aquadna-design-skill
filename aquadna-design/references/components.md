@@ -217,12 +217,12 @@ Use `<dl class="aq-dl">` for asset metadata. Never a table with two columns.
 
 ### 2.7 Tabs
 
-Underline tabs. The active tab has weight 600, the primary text colour, and a 2px rule (AQ-TYP-06).
+Folder tabs, as in the prototype. The active tab has a 2px top rule in `--action-primary-mark`, the page fill, side borders, and the primary text colour. The weight stays 400 in both states, so the labels do not move (AQ-TYP-06).
 
 ```html
 <ul class="nav nav-tabs" role="tablist">
-  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" role="tab" aria-selected="true">Overview</button></li>
-  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" role="tab" aria-selected="false">Channels</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" role="tab" aria-selected="true">Asset</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" role="tab" aria-selected="false">Sensor data</button></li>
 </ul>
 ```
 
@@ -274,13 +274,17 @@ Only to confirm a non-regulatory action that succeeded (for example, "Filter sav
 
 ## 4. Domain patterns
 
-### 4.1 Asset selector
+### 4.1 Add data dialog (asset and sensor selector)
+
+The prototype has one pattern for adding assets or data to a chart, a canvas, or a list: the "Add data" dialog (`AddDataDialog.tsx`; the chart version is `AddSensorModal.tsx`). Do not build a different tray or picker.
 
 - Modal, `modal-lg`.
-- Left: the hierarchy (region, catchment, site, asset). Right: the result list.
-- Filter by asset type, state, and last update (Section 4.5).
-- The asset ID is in Mono next to each name.
-- The count of selected assets is in the footer, next to the primary button: `Add 3 assets`.
+- Tabs across the top for each source type, and an **Active** tab that lists what is already added.
+- A search field above a list of selectable rows. Each row shows the name and the ID in Mono.
+- The footer has the count and the primary action: `Add to chart (3)`. Cancel is on its left.
+- Empty search: one line that names the search, and one action (AQ-CMP-09).
+
+The skill has no markup for it yet (GAP-008). Copy the structure from the prototype file.
 
 ### 4.2 Sensor and channel popover
 
