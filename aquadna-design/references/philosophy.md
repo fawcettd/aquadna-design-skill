@@ -41,7 +41,7 @@ The users, roughly in order of importance. Each has one moment that the product 
 
 Five principles. Each has the reason, what it means for design, and a test. The tests are first drafts: an agent can run them on a screen, and a designer can refine them.
 
-### AQ-PHI-01 Trust is paramount
+### Trust is paramount
 
 **Users must know that what they see is accurate to what is happening in real life.** A wrong number, a stale reading shown as current, or a gap drawn as a line can cause a spill to go unreported or a crew to go to the wrong place.
 
@@ -55,7 +55,7 @@ It means:
 
 Rules: AQ-ABS-01..05, AQ-VIZ-02..04, AQ-FMT-01, AQ-COL-06, AQ-TYP-04.
 
-### AQ-PHI-02 Every decision is defensible
+### Every decision is defensible
 
 **Utilities must constantly show what happened and what they did.** The product is often the only record. A decision without a reason, or a change without a name, fails the user at the worst moment: an investigation.
 
@@ -68,7 +68,7 @@ It means:
 
 Rules: AQ-AUD-01..05, AQ-CMP-08.
 
-### AQ-PHI-03 Density with calm
+### Density with calm
 
 **This is highly technical software for wastewater professionals, and space is at a premium.** Users scan hundreds of assets and long time series. A sparse, padded interface wastes their time. A dense interface without hierarchy wastes their attention.
 
@@ -82,7 +82,7 @@ It means:
 
 Rules: AQ-LAY-01..06, AQ-COL-01..04, AQ-TYP-02..05.
 
-### AQ-PHI-04 Serve the moment
+### Serve the moment
 
 **Each screen exists for one user's decision in one moment** (Section 2). The control room at 03:00 and a quarterly compliance review need different things, even when the data is the same.
 
@@ -95,7 +95,7 @@ It means:
 
 Rules: AQ-BRF-01, AQ-LAY-01, AQ-CMP-01.
 
-### AQ-PHI-05 Precision you can see
+### Precision you can see
 
 **AquaDNA must feel precise, quick, and expertly built.** Users judge the accuracy of the data by the care in the interface. Sloppy alignment, layout shift, or a broken dark mode make people doubt the numbers.
 
@@ -116,30 +116,35 @@ Rules: AQ-TOK, AQ-SHP, AQ-MOT, AQ-A11Y, AQ-GOV-01.
 Pick the higher one, and say why (owner-approved order):
 
 1. **Trust over everything.** Never trade accuracy for speed, density, or looks.
-2. **Defensibility over speed** for a regulatory or operational change. **Speed over ceremony** for everything else: do not add a confirm step or a reason field to an action that changes no state.
+   *Example:* a level reading arrives 40 minutes late. It is cleaner to show the last value as if it were current. Instead, show it with its time and a stale state, even if the screen looks less tidy.
+2. **Defensibility over speed** for a regulatory or operational change. **Speed over ceremony** for everything else.
+   *Example:* during a busy incident, excluding a reading still needs a reason and a confirmation, because the exclusion changes the spill total. Saving a filter or changing a chart's time range happens at once, with no confirmation and no reason.
 3. **Calm over density in the primary layer. Density over calm in the secondary layer.**
+   *Example:* on an asset page, the compliance status is one large value with space around it. The channel table below it is dense: Mono, 48px rows, many columns.
 4. **Consistency over a better local solution.** If the local solution is better, propose it to the design system (AQ-GOV-01), then use it everywhere.
+   *Example:* a team wants a faster custom date picker on one report page. They use the library pattern on that page, and propose the faster picker for the library, so that every page gets it at the same time.
 5. **The rules over the prototype** where a rule protects users (contrast, typed absence, errors that stay on screen). **The prototype over the rules** for how the UI looks (decision D-010).
+   *Example:* the prototype shows warning text in brand orange at 2.7:1. The skill keeps the darker warning text, because it protects readability. But the skill uses the prototype's folder tabs, because tabs are a question of look.
 
 ---
 
 ## 5. Character
 
-| AquaDNA feels | AquaDNA must never feel |
+| AquaDNA is | AquaDNA avoids |
 | --- | --- |
-| **Precise** — exact values, exact alignment, exact words | **Sluggish** — waits, spinners without reason, layout shift |
-| **Quick** — fast to read, fast to act, fast to respond | **Generic** — a template that could be any product |
-| **Expertly built** — every detail considered, in code and in design | **Simple(-istic)** — hiding the detail experts need |
+| **Precise** — exact values, exact alignment, exact words | **Slow responses** — waits without a reason, layout that moves while data loads |
+| **Quick** — fast to read, fast to act, fast to respond | **Generic styling** — patterns that do not come from the data or the domain |
+| **Expertly built** — every detail considered, in code and in design | **Oversimplification** — hiding the detail that experts need |
 
-**AquaDNA is never:**
+**Patterns to avoid, and what to do instead:**
 
-| Never | What it looks like | Instead |
+| Pattern | What it looks like | Instead |
 | --- | --- | --- |
-| A generic Power BI dashboard | A grid of equal tiles, KPI numbers with no source or time, decorative charts, a donut for everything | One promoted answer, evidence with provenance, the chart type chosen by the data type |
-| Vibe-coded slop | Template look, gradients, emoji, rounded cards with shadows, lorem ipsum, invented icons, inconsistent spacing | The library parts, tokens only, real domain content |
-| A dodgy front end | Layout shift, broken dark mode, unlabelled inputs, controls that look interactive but are not | Every state designed, lint clean, keyboard paths |
-| Sloppy implementation | Misaligned columns, mixed decimals, timestamps in three formats, truncated IDs | The grid, the format rules (AQ-FMT), Mono for data |
-| A glorified alarm interface | Everything red, flashing, sounds, alert counts with no context, alarm fatigue | One red per action, context with every alert, a clear "is it real?" path |
+| Equal-tile dashboards | A grid of tiles with the same weight, numbers with no source or time, charts that decorate | One promoted answer, evidence with provenance, the chart type chosen by the data type |
+| Template styling | Gradients, emoji, rounded cards with shadows, placeholder text, invented icons, uneven spacing | The library parts, tokens only, real domain content |
+| Unfinished behaviour | Layout shift, an incomplete dark theme, unlabelled inputs, controls that look interactive but are not | Every state designed, lint clean, keyboard paths |
+| Inconsistent detail | Misaligned columns, mixed decimals, timestamps in several formats, cut-off IDs | The grid, the format rules (AQ-FMT), Mono for data |
+| Alert overload | Many reds, flashing, sounds, alert counts with no context | One red per action, context with every alert, a clear path to decide if an alert is real |
 
 ---
 

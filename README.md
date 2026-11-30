@@ -20,6 +20,10 @@ The skill is in [`aquadna-design/`](aquadna-design/). An agent loads [`aquadna-d
 | `docs/decisions.md` | Why the less obvious rules exist |
 | `docs/token-adoption.md` | The plan to bring production code onto the tokens (proposal) |
 
+## Shared foundations
+
+**Where these foundations come from.** The AquaDNA and Flood Intelligence design teams devised these foundations together, to give both products a strong shared foundation built on the Jacobs brand: the same primitive colour ramps, taken from the Jacobs brand colours, and the same typefaces, IBM Plex Sans and IBM Plex Mono. Each product then builds its own semantic layer and components on these shared primitives. The two teams continue to develop them together, through the Jacobs Experience Library (AQ-GOV-02). A change to a shared foundation is agreed by both teams; a product-only need is recorded in the gap log.
+
 ## Use it
 
 Open `aquadna-design/library.html` in a browser to see the system. Start a screen from the starter template. Before you share a screen, run:

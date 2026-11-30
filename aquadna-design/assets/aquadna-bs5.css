@@ -242,21 +242,21 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
   --bs-btn-font-size: var(--font-size-body);
   --bs-btn-font-weight: var(--font-weight-medium);
   --bs-btn-line-height: var(--line-height-body);
-  --bs-btn-padding-y: 4px;
-  --bs-btn-padding-x: var(--space-3);
+  /* Sizes from the AquaDNA component library (Button): regular 0.25rem 0.5rem */
+  --bs-btn-padding-y: 0.25rem;
+  --bs-btn-padding-x: 0.5rem;
   --bs-btn-border-radius: var(--radius);
   --bs-btn-box-shadow: none;
   --bs-btn-disabled-opacity: 1;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
-  min-height: var(--control-height);
   transition: background-color var(--motion-fast) var(--motion-ease),
               border-color var(--motion-fast) var(--motion-ease),
               color var(--motion-fast) var(--motion-ease);
 }
+/* Small: 0.125rem 0.25rem */
 .btn-sm {
-  --bs-btn-padding-y: 0; --bs-btn-padding-x: var(--space-2);
+  --bs-btn-padding-y: 0.125rem; --bs-btn-padding-x: 0.25rem;
   --bs-btn-font-size: var(--font-size-caption);
-  min-height: var(--control-height-sm);
 }
 .btn-lg { --bs-btn-font-size: var(--font-size-body); --bs-btn-padding-y: var(--space-2); --bs-btn-padding-x: var(--space-4); }
 
@@ -315,8 +315,26 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 }
 .btn-link:hover { text-decoration: underline; }
 /* Icon-only button. It must have an aria-label. */
-.aq-btn-icon { --bs-btn-padding-x: 0; width: var(--control-height); }
-.aq-btn-icon.btn-sm { width: var(--control-height-sm); }
+/* Icon button: the same padding on every side, so it is square */
+.aq-btn-icon { --bs-btn-padding-x: var(--bs-btn-padding-y); }
+
+/* Ghost: a subordinate action next to the primary (Cancel, Back), or where a
+   subtle button is needed. Bootstrap has no ghost variant; this adds one. */
+.btn-ghost {
+  --bs-btn-color: var(--text-primary);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-bg: var(--surface-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-bg: var(--surface-active);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-active-shadow: none;
+  --bs-btn-disabled-color: var(--text-disabled);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+}
 
 .btn-close {
   --bs-btn-close-opacity: 0.7;
@@ -713,7 +731,22 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 .aq-chip > button { border: 0; background: none; padding: 0; color: var(--text-secondary); display: inline-flex; border-radius: var(--radius); }
 
 /* Empty result (AQ-CMP-09): one line, one action, no illustration */
-.aq-empty { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-6) var(--space-4); color: var(--text-secondary); }
+/* Empty state (AquaDNA component library: Empty State). Title required; icon,
+   body, and actions optional. Default width 480px (6 grid columns); full
+   width inside a card, drawer, or small container. Left-aligned. */
+.aq-empty {
+  display: grid; gap: var(--space-2); justify-items: start;
+  max-width: 480px; padding: var(--space-8) var(--space-6);
+  color: var(--text-secondary);
+}
+:is(.card, .card-body, .aq-side-panel, .offcanvas, .aq-table-wrap) .aq-empty { max-width: none; }
+.aq-empty-icon { font-size: 32px; color: var(--text-secondary); font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24; }
+.aq-empty-title { margin: 0; font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.aq-empty-body { margin: 0; max-width: 60ch; }
+.aq-empty-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+/* A link that leaves AquaDNA (for example to Aquasuite) shows the new-tab icon */
+.aq-link-external { display: inline-flex; align-items: center; gap: var(--space-1); }
+.aq-link-external::after { content: "open_in_new"; font-family: var(--font-icon); font-size: var(--icon-size-sm); line-height: 1; font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20; }
 
 
 /* ---------- 14. Application shell (references/layouts.md) ---------- */
@@ -761,7 +794,16 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 .aq-shell.is-collapsed .aq-nav-link, .aq-nav-collapsed .aq-nav-link { justify-content: center; padding: 0; }
 .aq-nav-link .aq-icon { font-size: var(--icon-size-lg); }
 .aq-shell.is-collapsed .aq-nav-label { display: none; }
+/* The main container has the dot-matrix page background (AQ-LAY-07) */
+.aq-shell-main, .aq-page-dots {
+  background-color: var(--surface-page-dots);
+  background-image: var(--pattern-dots);
+  background-size: var(--pattern-dots-size);
+}
 .aq-shell-main { grid-area: main; padding: var(--shell-content-padding); min-width: 0; }
+/* .aq-page-dots puts the dots on another container, for example a full-page
+   empty state or a solid card that must read as "page". Do not nest it in a
+   container that already shows the dots (AQ-LAY-07). */
 
 /* Page header: the step from header to workspace is "vast" space (AQ-LAY-02) */
 .aq-page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8); }

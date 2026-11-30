@@ -54,7 +54,7 @@ rule("AQ-SHP-02", "error", "Shadow on a component. Shadows are for overlays only
      r"box-shadow\s*:(?!\s*(?:none|var\(--shadow-overlay\)|inset\b|var\(--bs-))[^;]+")
 rule("AQ-SHP-02", "error", "Bootstrap shadow utility.",
      r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*\bshadow(?:-sm|-lg)?\b(?!-none)")
-rule("AQ-SHP-03", "error", "Gradient in the UI chrome. Only the missing-data hatch may use a pattern.",
+rule("AQ-SHP-03", "error", "Gradient in the UI chrome. Only the patterns --pattern-missing and --pattern-dots may be used.",
      r"(?<!repeating-)(?:linear|radial|conic)-gradient\(")
 
 # AQ-TYP — type
@@ -119,6 +119,8 @@ rule("AQ-CNT-08", "warning", "Exclamation mark in UI text. AquaDNA is composed."
      r">[^<>{}]*[A-Za-z0-9)]![^<>{}=]*<")
 rule("AQ-CNT-08", "warning", "Casual or vague phrase. State what happened, where, and what to do.",
      r">[^<>{}]*\b(?:Oops|Whoops|Uh oh|Yay|Something went wrong|An error occurred|successfully)\b", flags=re.I)
+rule("AQ-CNT-15", "warning", "Vague word in UI text. Give the exact value, time, count, or cause where it is known.",
+     r">[^<>{}]*\b(?:recently|a few|a while|some (?:readings|data|assets|issues|errors|problems)|soon|shortly|a problem|an issue)\b", flags=re.I)
 rule("AQ-CNT-03", "warning", "Vague button label. Use a verb and an object.",
      r"<button[^>]*>\s*(?:OK|Ok|Okay|Submit|Yes|No|Continue|Go)\s*</button>")
 

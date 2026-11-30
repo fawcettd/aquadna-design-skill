@@ -20,6 +20,25 @@ AquaDNA speaks like a senior colleague in the control room: it knows the network
 
 ---
 
+### 1.1 Be precise wherever possible
+
+Precision is the first quality of the voice. Users act on the text, and a regulator can read it later. A vague word makes the user look for the fact, or guess it.
+
+| Give the exact… | Instead of | Write |
+| --- | --- | --- |
+| Value and unit | `Level is high.` | `Level 2.81 m, threshold 2.50 m.` |
+| Asset or channel, by name and ID | `A sensor is offline.` | `Level sensor CH-00418-L1 is offline.` |
+| Time, with its offset | `Updated recently.` | `Updated 2026-11-27T14:05Z.` |
+| Count | `Some readings failed.` | `3 readings failed validation.` |
+| Duration or period | `For a while.` | `Since 2026-11-27T09:30Z (4 h 35 min).` |
+| Cause, when it is known | `There was a problem.` | `The logger did not respond after 30 s.` |
+| Consequence | `This may affect results.` | `This reading will not count towards the annual spill total.` |
+| Next step | `Contact support.` | `Ask a compliance officer to restore the reading.` |
+
+When the product does not know, it says exactly what is not known, and what would resolve it: `Cause not yet identified.` `Gauge assignment not confirmed. A catchment analyst must confirm it.` Never fill the gap with a vague word.
+
+Precise does not mean long. Give the fact that the user needs for the decision, not every fact that exists.
+
 ## 2. Tone by situation
 
 | Situation | Tone | Length | Example |
@@ -28,7 +47,7 @@ AquaDNA speaks like a senior colleague in the control room: it knows the network
 | Error | Economical. What happened, where, what to do. | Form: 2 lines max. Page or modal: 3 lines max. | `Channel CH-00418-L1 did not respond after 30 s. Try again, or check the logger status.` |
 | Confirmation of a state change | States the consequence. Never asks "Are you sure?" | One or two sentences | `This reading will not count towards the annual spill total. The change is recorded with your name.` |
 | Success (non-regulatory) | Past tense, a few words. In a toast. | 1-3 words | `Filter saved.` |
-| Empty state | What is empty, why, and one action. | One line | `No assets match State: Breach in Upper Mill. Show all catchments.` |
+| Empty state | Plain and straightforward: what is empty, why (when known), and what to do next. Reassure when the empty state is expected. | A title, and one or two short sentences | Title `No pumps at this site`, body `Pumps appear here when they are added to the asset register.` |
 | Help text | What the user must know to do it right. | One sentence | `The regulator sees this text.` |
 | Onboarding, brand pages | Fuller sentences are fine. Still no hype. | Short paragraphs | `Every spill, every reading, every decision on the record.` |
 
@@ -52,6 +71,7 @@ AquaDNA speaks like a senior colleague in the control room: it knows the network
 | AQ-CNT-12 | SHOULD | "can" for ability, "might" for possibility. Avoid "may". |
 | AQ-CNT-13 | SHOULD | No contractions in errors, alerts, and confirmations, so that the text reads as a record. Contractions are fine on brand pages and in onboarding. |
 | AQ-CNT-14 | MUST | Refer to a UI element by its exact label, in its own case: `Open the Channels tab.` |
+| AQ-CNT-15 | MUST | Be precise wherever possible: the exact value and unit, asset and ID, time, count, cause, consequence, and next step (Section 1.1). No "some", "a few", "recently", "soon", "high", or "a problem" when the exact fact is known. If it is not known, say exactly what is not known. |
 
 ### 3.1 Words to avoid
 
@@ -65,7 +85,7 @@ AquaDNA speaks like a senior colleague in the control room: it knows the network
 | click here, here | Not descriptive; fails screen readers | The destination: `Open the channel view` |
 | abort, kill, execute, hit | Violent or vague | `Cancel`, `Stop`, `Run`, `Select` |
 | alarm and alert (mixed) | Two words for one thing confuse | Use the glossary term (Section 6) |
-| real-time (when it is not) | Trust (AQ-PHI-01) | `Updated every 15 min` |
+| real-time (when it is not) | Trust (see the principle "Trust is paramount") | `Updated every 15 min` |
 
 ---
 
@@ -129,14 +149,23 @@ A regulatory record (a decision, an exclusion, an audit entry) is never deleted.
 
 ### 5.3 Empty states
 
-There are four kinds of empty state. The fourth is not an empty state at all, because empty data is never the same as no data (AQ-ABS).
+An empty state appears when there is no data to show. It tells the user **why** there is no content (when the product can know), **what to do next**, or that **this is expected**. It can also point to the place where the data is held, for example another platform.
 
-| Kind | Example | Pattern |
-| --- | --- | --- |
-| No data yet (first use) | No investigations created | One line that says what will appear, and the action that creates it. No illustration. |
-| No result (from a filter or a search) | No assets match the filter | Name the filter, and offer one action that widens it (AQ-CMP-09). |
-| Error or permission | Data could not load; no access | An inline alert with the cause and the next step. |
-| **Absence in the data** | A sensor sent nothing | Not an empty state: a typed absence (`NO DATA`, `?`, en dash) with its reason (AQ-ABS). |
+| Kind | Example | Title | Body and action |
+| --- | --- | --- | --- |
+| Nothing yet | No pumps, no comments, no images | `No comments yet` | `Comments on this asset appear here.` Action: `Add comment` |
+| No result (from a filter or a search) | No assets match the filter | `No assets match these filters` | Name the filters; one action that widens them: `Show all catchments` |
+| Held elsewhere | Data lives on a third-party platform | `Pump run times are in Aquasuite` | `Open Aquasuite` with the new-tab icon (it leaves AquaDNA) |
+| Error or permission | Data did not load; no access | Use an inline alert, not an empty state | Cause and next step (AQ-CNT-02) |
+| **Absence in the data** | A sensor sent nothing | Not an empty state | A typed absence: `NO DATA`, `?`, en dash, with its reason (AQ-ABS) |
+
+Writing rules for empty states:
+
+- The **title is required**. It says what is empty, in sentence case.
+- Use plain language. Domain terms from the glossary are fine; system jargon (error codes, table names, internal IDs) is not.
+- Straightforward, not short: say why, when the product knows. "No data" alone is not an empty state.
+- Make links describe their destination. A link that leaves AquaDNA shows the new-tab icon.
+- Be precise (AQ-CNT-15): `No spills since 2026-04-01`, not `No recent spills`.
 
 ### 5.4 Alerts and status text
 
@@ -177,4 +206,5 @@ There are four kinds of empty state. The fourth is not an empty state at all, be
 - [ ] No exclamation marks, humour, emoji, or hedging (AQ-CNT-08, AQ-CNT-09).
 - [ ] Glossary terms only (AQ-CNT-04).
 - [ ] Every confirmation names the consequence (AQ-CNT-06).
+- [ ] Every value, asset, time, count, and cause is exact where the product knows it (AQ-CNT-15).
 - [ ] Timestamps, numbers, and units follow `references/content.md`.

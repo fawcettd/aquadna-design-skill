@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.8.0 — 2026-11-30
+
+### Changed
+
+- Philosophy: the principles have no IDs. "It never is" is now a neutral "It avoids" list, and the patterns to avoid have neutral names. Each conflict rule has an example.
+- Buttons follow the AquaDNA component library: variants Primary, Default, Ghost (new `.btn-ghost`), Danger, button with icon, icon button; sizes 0.25rem 0.5rem and 0.125rem 0.25rem; one primary and one danger per container; one type per group; right-aligned. Rules AQ-CMP-01 changed, AQ-CMP-10 to AQ-CMP-13 new. Cancel buttons are ghost buttons.
+- Empty states follow the AquaDNA component library: title required; icon, body, and actions optional; 480px default, full width in a card or panel; off-platform links show the new-tab icon (`.aq-link-external`). Rule AQ-CMP-14 new; AQ-CMP-09 and AQ-ICN-02 changed (no illustrations until they exist, GAP-055).
+- Voice: new Section 1.1 "Be precise wherever possible" and rule AQ-CNT-15, with a lint warning for vague words. The empty-state guidance follows the component library.
+
+### Added
+
+- The dot-matrix page background from the prototype: `--pattern-dots`, `--pattern-dots-size`, `--surface-page-dots`, on `.aq-shell-main` and `.aq-page-dots`. Rule AQ-LAY-07. AQ-SHP-03 allows this second pattern.
+- Named chart colours and the severity heatmap from the prototype: `--dataviz-semantic-*`, `--dataviz-severity-*`.
+- The origin of the foundations: devised with the Flood Intelligence design team, on the Jacobs brand, and developed together through the Jacobs Experience Library (`tokens.md`, README, library).
+- Library: colours shown by family, with each token's value, its source primitive, and its use; click to copy. Every primitive ramp and all 33 chart palette families as strips, with the prototype's colour names.
+- Gap log: GAP-055 (UI illustrations), GAP-056 (dark dot alpha), GAP-057 (no ghost button in the prototype).
+
+
 ## 2.7.0 — 2026-11-30
 
 - The philosophy and the voice guide no longer compare AquaDNA with other products or systems (owner direction). The sources are recorded in `docs/decisions.md` (D-013).

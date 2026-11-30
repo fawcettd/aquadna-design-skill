@@ -49,9 +49,29 @@ def make(idp="hg", W=960, H=260):
             </svg>'''
 
 
+def aliases():
+    """The direct source of each token (the var() it points to), per theme."""
+    import json
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    from aqcolor import _blocks
+    css = open(os.path.join(ROOT, "assets", "tokens.css")).read()
+    out = {"light": {}, "dark": {}}
+    for sel, decls in _blocks(css):
+        parts = [x.strip() for x in sel.split(",")]
+        for theme in ("light", "dark"):
+            if ":root" in parts or f'[data-bs-theme="{theme}"]' in parts:
+                for k, v in decls.items():
+                    m = re.search(r"var\((--[\w-]+)", v)
+                    if m and (k.startswith(("--text", "--surface", "--border", "--action", "--state", "--chart", "--dataviz", "--brand", "--ui"))):
+                        out[theme][k] = m.group(1)
+                    elif k in out[theme] and not m:
+                        out[theme].pop(k, None)
+    return json.dumps(out, separators=(",", ":"))
+
 def main():
     src = open(os.path.join(ROOT, "library.src.html")).read()
     body = src.replace("<!-- @hydrograph -->", make("lib"))
+    body = body.replace("/* @token-aliases */", "const TOKEN_ALIASES = " + aliases() + ";")
     title = re.search(r"<title>.*?</title>", body).group(0)
     rest = body.replace(title, "", 1)
     doc = ("<!doctype html>\n<!-- GENERATED from library.src.html by scripts/build_library.py. Do not edit. -->\n"

@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.7.0
+version: 2.8.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -51,17 +51,23 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 
 The full text, the reasons, the users' moments, and the sources are in `references/philosophy.md`. Read it when a rule does not decide the question.
 
-**AquaDNA feels precise, quick, and expertly built. It never feels sluggish, generic, or simplistic.** It is never a generic Power BI dashboard, vibe-coded slop, a dodgy front end, sloppy implementation, or a glorified alarm interface.
+**AquaDNA is precise, quick, and expertly built.** It avoids slow responses, generic styling, and oversimplification. The patterns to avoid (equal-tile dashboards, template styling, unfinished behaviour, inconsistent detail, alert overload) are in `references/philosophy.md` Section 5.
 
-| ID | Principle | The test |
-| --- | --- | --- |
-| AQ-PHI-01 | **Trust is paramount.** Users must know that what they see is accurate to real life. Evidence before assertion: every value has a source, a time, and a quality. Absence is data. | Point at any number: can the user find its source, time, and quality in one interaction? |
-| AQ-PHI-02 | **Every decision is defensible.** Utilities must show what happened and what they did. Who, when, why, and what it was before, in the same view. | Could a regulator reconstruct each state on the screen without leaving it? |
-| AQ-PHI-03 | **Density with calm.** Expert, technical software: space is at a premium. Make density possible, and keep the primary answer obvious. | Hide the chart: is the answer still there? Blur the screen: is the brightest area the thing that needs action? |
-| AQ-PHI-04 | **Serve the moment.** Each screen exists for one user's decision in one moment. The next action is next to the evidence. | Name the user and the moment: can they decide and act without leaving the screen? |
-| AQ-PHI-05 | **Precision you can see.** Users judge the data by the care in the interface. Every state designed, no layout shift, fast, exact. | Is any state undesigned, any value moving on load, any edge misaligned, any part different from the library? |
+| Principle | The test |
+| --- | --- |
+| **Trust is paramount.** Users must know that what they see is accurate to real life. Evidence before assertion: every value has a source, a time, and a quality. Absence is data. | Point at any number: can the user find its source, time, and quality in one interaction? |
+| **Every decision is defensible.** Utilities must show what happened and what they did. Who, when, why, and what it was before, in the same view. | Could a regulator reconstruct each state on the screen without leaving it? |
+| **Density with calm.** Expert, technical software: space is at a premium. Make density possible, and keep the primary answer obvious. | Hide the chart: is the answer still there? Blur the screen: is the brightest area the thing that needs action? |
+| **Serve the moment.** Each screen exists for one user's decision in one moment. The next action is next to the evidence. | Name the user and the moment: can they decide and act without leaving the screen? |
+| **Precision you can see.** Users judge the data by the care in the interface. Every state designed, no layout shift, fast, exact. | Is any state undesigned, any value moving on load, any edge misaligned, any part different from the library? |
 
-**When principles conflict** (owner-approved): trust over everything; defensibility over speed for a state change, speed over ceremony for everything else; calm in the primary layer, density in the secondary layer; consistency over a better local solution (propose it to the system instead); the rules over the prototype where they protect users, the prototype over the rules for the look.
+**When principles conflict** (owner-approved), in this order:
+
+1. Trust over everything. *A late reading shows its time and a stale state; it never poses as current.*
+2. Defensibility over speed for a state change; speed over ceremony for everything else. *Excluding a reading needs a reason, even in an incident; saving a filter needs no confirmation.*
+3. Calm in the primary layer, density in the secondary layer. *One large compliance status; a dense channel table below it.*
+4. Consistency over a better local solution. *Use the library date picker, and propose the better one to the library.*
+5. The rules over the prototype where they protect users; the prototype over the rules for the look. *Keep the readable warning text; adopt the prototype's tabs.*
 
 **The family.** AquaDNA follows the Jacobs brand where it makes sense: monochrome chrome, sharp corners, structural lines, informative data visualisation, sentence case. Its primitives come from the Jacobs Experience Library (AQ-GOV-02).
 
@@ -111,6 +117,7 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 | AQ-LAY-04 | MUST | Use the application shell in `references/layouts.md`: header 40px + 1px border, a dark side navigation 280px open or 80px collapsed. These values come from the prototype. |
 | AQ-LAY-05 | MUST | The layout works at 1024px, 1280px, and 1920px. |
 | AQ-LAY-06 | SHOULD | When a screen has 3 or more data blocks, vary the form: a hero status, then a chart, then a compact stat row. |
+| AQ-LAY-07 | MUST | The main container of a page has the dot-matrix background (`.aq-shell-main` sets it, from the prototype's `.hub-solid-bg`). Cards and panels on it are solid. Do not repeat the dots inside a container that already has them. |
 
 **The test for AQ-LAY-01:** hide the chart. Can the user still say if the asset is compliant? If not, the primary layer is missing.
 
@@ -139,7 +146,7 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 | --- | --- | --- |
 | AQ-SHP-01 | MUST | Radius is `--radius` (2px) on every surface and control. `--radius-pill` on a status badge and a switch only. No other value. |
 | AQ-SHP-02 | MUST | `--shadow-overlay` on a modal, dropdown, popover, toast, map overlay, and command palette only. No shadow on a card, table, input, or sticky header. |
-| AQ-SHP-03 | MUST | No gradient in the UI. The missing-data hatch (`--pattern-missing`) is the only pattern. |
+| AQ-SHP-03 | MUST | No gradient in the UI. Two patterns only: the missing-data hatch (`--pattern-missing`) and the page dot matrix (`--pattern-dots`). |
 | AQ-MOT-01 | MUST | Motion is ease-out, `--motion-fast` (120ms) or `--motion-base` (200ms). No spring, no bounce, no parallax. Obey `prefers-reduced-motion`. |
 | AQ-MOT-02 | MUST | Never `transition: all`. Name the properties. Animate `opacity` and `transform` where you can. |
 | AQ-CSS-01 | SHOULD | In React, no `style={{}}` for a constant value. Use a Bootstrap utility, then a library class, then a new class. Inline style only for values computed at run time (chart geometry, map coordinates). |
@@ -175,7 +182,11 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 
 | ID | Level | Rule |
 | --- | --- | --- |
-| AQ-CMP-01 | MUST | One primary button per view. In a footer, the primary action is on the right and cancel is on its left. |
+| AQ-CMP-01 | MUST | One primary button per page or container. Not every page needs one. If in doubt, use the default button (`.btn-outline-secondary`). |
+| AQ-CMP-10 | MUST | Right-align buttons. The primary action is rightmost; a ghost button (`.btn-ghost`: Cancel, Back) goes to its left. Never change the order of the primary button in a group. |
+| AQ-CMP-11 | MUST | One danger button per container. No danger icon button. |
+| AQ-CMP-12 | MUST | One button type per button group. |
+| AQ-CMP-13 | SHOULD | Icon buttons only where space is limited, for actions that are easy to recognise from the icon; with an `aria-label`, and a tooltip if needed. |
 | AQ-CMP-02 | MUST | Every input has a visible `<label>`. The unit is in an input group, not in the placeholder. Validate on blur. |
 | AQ-CMP-03 | MUST | A card has a `.card-header` with the title. The count or the time range is on the right, in Mono. |
 | AQ-CMP-04 | MUST | Tables: every cell in Mono at `--font-size-table` (12px floor), names included, as in the prototype. Header weight 600. Rows 48px. One 1px horizontal line. No stripes. No vertical rules. Numbers right-aligned, with equal decimals. The unit is in the header. |
@@ -183,14 +194,15 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 | AQ-CMP-06 | MUST | No modal inside a modal. Use a side panel or a step. |
 | AQ-CMP-07 | SHOULD | Loading: a 2px bar at the top of the panel and `LOADING…`. Show the table header and the column widths. |
 | AQ-CMP-08 | MUST | No toast for an error or a regulatory action. An error stays on the screen until the user resolves it. |
-| AQ-CMP-09 | MUST | Empty result: one line that names the filter, and one action that widens it. No illustration. |
+| AQ-CMP-09 | MUST | An empty result from a filter names the filter, and offers one action that widens it. |
+| AQ-CMP-14 | MUST | An empty state has a title (required), and, where the product knows them, the reason and the next step. 480px wide by default; full width in a card or panel. An off-platform link has the new-tab icon. |
 
 ### 3.8 Icons, accessibility, data visualisation, platform
 
 | ID | Level | Rule |
 | --- | --- | --- |
 | AQ-ICN-01 | MUST | Icons are Material Symbols Sharp (the prototype's planned set). Sizes `--icon-size-sm/md/lg` (16, 20, 24px). Fill 1 only for an active state. No Lucide in new work. |
-| AQ-ICN-02 | MUST | No emoji, no illustration, no cartoon empty state. |
+| AQ-ICN-02 | MUST | No emoji. No illustrations until AquaDNA UI illustrations exist (GAP-055); an icon can take their place in an empty state. |
 | AQ-A11Y-01 | MUST | Every form control has a label (visible, or `aria-label` for an icon-only control). |
 | AQ-A11Y-02 | MUST | Every interactive element has a visible focus ring (2px `--border-focus`, 2px offset). |
 | AQ-A11Y-03 | MUST | An icon-only button has an `aria-label`. |

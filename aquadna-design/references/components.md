@@ -17,32 +17,66 @@ Contents:
 
 ## 1. Controls
 
-### 1.1 Buttons (AQ-CMP-01)
+### 1.1 Buttons (AQ-CMP-01, AQ-CMP-10 to AQ-CMP-13)
 
-| Type | Class | Use |
+Buttons trigger an action. The label describes the action that happens when the user presses it. Source: the AquaDNA component library (Figma, Aqua Component Library, Button; working examples on CodePen).
+
+**Anatomy**
+
+1. **Label** — describes the action. Sentence case, a verb and an object (AQ-CNT-03).
+2. **Icon** (optional) — supports the label. It can be before **or** after the label. In an icon button, the icon alone must show the action.
+3. **Button** — the selectable area.
+
+**Variants**
+
+| Variant | Class | Use |
 | --- | --- | --- |
-| Primary | `.btn.btn-primary` | The one main action of the view |
-| Secondary | `.btn.btn-outline-secondary` | Cancel, back, an alternative |
-| Danger | `.btn.btn-danger` | Delete, exclude, override. Always confirm first. |
-| Quiet | `.btn.btn-link` | A tertiary action in a dense row |
-| Icon only | `.btn.btn-outline-secondary.aq-btn-icon` | Toolbars. Requires `aria-label` (AQ-A11Y-03). |
+| Primary | `.btn.btn-primary` | The most prominent action. **One per container.** Not every page needs one. |
+| Default | `.btn.btn-outline-secondary` | Any action that is not the main action. **If in doubt, use the default button.** |
+| Ghost | `.btn.btn-ghost` | A subordinate action that goes with the primary button, for example Cancel or Back. Also where a subtle button is needed. |
+| Danger | `.btn.btn-danger` | An action that destroys or removes (delete, exclude, override). **Once per container.** Confirm first (`references/voice.md` 4.1). |
+| Button with icon | any variant + `.aq-icon` before or after the label | The icon must be relevant to the action. |
+| Icon button | `.btn.btn-outline-secondary.aq-btn-icon` (or `.btn-ghost`) | Common actions that are easy to recognise from the icon, where space is limited. Requires `aria-label` (AQ-A11Y-03). A tooltip on hover is optional. **Do not use a danger icon button.** |
 
-Sizes: default (32px) and `.btn-sm` (24px, inside a table row). Do not use `.btn-lg`.
+`.btn-link` stays for a link-styled action inside text or a dense row.
+
+**Sizes**
+
+| Size | Class | Padding |
+| --- | --- | --- |
+| Regular | `.btn` | `0.25rem 0.5rem` (3.5px 7px at the 14px root) |
+| Small | `.btn.btn-sm` | `0.125rem 0.25rem` (1.75px 3.5px) |
+
+Content is centred on both axes. Do not use `.btn-lg`.
+
+**Usage**
+
+| Do | Do not |
+| --- | --- |
+| Use one primary button per page or container. | Use more than one primary button in a page or container. |
+| Use one button type consistently in a button group (for example all default buttons in a toolbar). | Mix button types in a button group. |
+| Right-align buttons: in toolbars, card headers, and modal and form footers. Put the primary action rightmost. | Change the order of the primary button in a button group. |
+| Put a ghost button (Cancel, Back) to the left of the primary button. | Put descriptive text or status on the right; it goes on the left. |
 
 ```html
+<!-- Footer: ghost (subordinate) on the left, primary rightmost -->
 <div class="d-flex justify-content-end gap-2">
-  <button type="button" class="btn btn-outline-secondary">Cancel</button>
+  <button type="button" class="btn btn-ghost">Cancel</button>
   <button type="button" class="btn btn-primary">
     <span class="aq-icon" aria-hidden="true">check</span>Confirm exclusion
   </button>
 </div>
 
-<button type="button" class="btn btn-outline-secondary aq-btn-icon" aria-label="Download CSV">
-  <span class="aq-icon" aria-hidden="true">download</span>
-</button>
+<!-- Toolbar: one type in the group -->
+<div class="d-flex justify-content-end gap-2" role="group" aria-label="Table tools">
+  <button type="button" class="btn btn-outline-secondary aq-btn-icon" aria-label="Download CSV" data-bs-toggle="tooltip" data-bs-title="Download CSV">
+    <span class="aq-icon" aria-hidden="true">download</span>
+  </button>
+  <button type="button" class="btn btn-outline-secondary aq-btn-icon" aria-label="Column settings" data-bs-toggle="tooltip" data-bs-title="Column settings">
+    <span class="aq-icon" aria-hidden="true">view_column</span>
+  </button>
+</div>
 ```
-
-The label is a verb and an object: "Confirm exclusion", not "OK".
 
 ### 1.2 Forms (AQ-CMP-02)
 
@@ -93,7 +127,7 @@ The label is a verb and an object: "Confirm exclusion", not "OK".
       </div>
       <div class="modal-body"><!-- audit block, Section 4.4 --></div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button>
         <button type="button" class="btn btn-danger">Exclude reading</button>
       </div>
     </div>
@@ -255,15 +289,55 @@ A 2px bar at the top of the panel, and `LOADING…` in Mono. For a table with a 
 <p class="aq-tag text-body-secondary mt-2">Loading…</p>
 ```
 
-### 3.3 Empty result (AQ-CMP-09)
+### 3.3 Empty state (AQ-CMP-09, AQ-CMP-14)
 
-One line that names the filter. One action that widens it. No illustration.
+An empty state appears when there is no data to show. It gives the reason (when the product can know it), what to do next, or reassurance that this is expected. It can sign-post a third-party platform where the data is held. It can fill a page, or sit inside a card or another container. Source: the AquaDNA component library (Figma, Aqua Component Library, Empty State).
+
+**Anatomy**
+
+| Part | Class | Required |
+| --- | --- | --- |
+| Icon | `.aq-icon.aq-empty-icon` | No. Use an icon only if it relates to the message and reads well at 32px. |
+| Title | `.aq-empty-title` | **Yes.** The only required part. |
+| Body | `.aq-empty-body` | No. Why it is empty, and what to do. |
+| Actions | `.aq-empty-actions` | No. Buttons or links. |
+
+**Behaviour**
+
+- The default width is 480px, which is 6 columns of the grid. `.aq-empty` sets it.
+- In a card, a drawer, or a smaller container, it takes the full width (12 columns). This happens automatically inside `.card`, `.aq-side-panel`, `.offcanvas`, and `.aq-table-wrap`.
+- Left-aligned.
+- No illustrations yet: there are no AquaDNA UI illustrations and no guidance for them (GAP-055). An icon can take their place.
+
+**Accessibility**
+
+- Use simple language. Domain terms are fine; system jargon is not.
+- Make links describe their destination.
+- A link that takes the user off-platform (for example to Aquasuite) has the new-tab icon: add `.aq-link-external`.
+
+**Content:** see `references/voice.md` 5.3.
 
 ```html
+<!-- Nothing yet, in a card -->
 <div class="aq-empty">
-  <span class="aq-icon" aria-hidden="true">filter_alt_off</span>
-  No assets match <strong>State: Breach</strong> in <strong>Upper Mill</strong>.
-  <button type="button" class="btn btn-link p-0">Show all catchments</button>
+  <span class="aq-icon aq-empty-icon" aria-hidden="true">forum</span>
+  <h3 class="aq-empty-title">No comments yet</h3>
+  <p class="aq-empty-body">Comments on this asset appear here, newest first.</p>
+  <div class="aq-empty-actions"><button type="button" class="btn btn-outline-secondary">Add comment</button></div>
+</div>
+
+<!-- No result from a filter -->
+<div class="aq-empty">
+  <h3 class="aq-empty-title">No assets match these filters</h3>
+  <p class="aq-empty-body">State: Breach, in Upper Mill catchment.</p>
+  <div class="aq-empty-actions"><button type="button" class="btn btn-outline-secondary">Show all catchments</button></div>
+</div>
+
+<!-- Held elsewhere: an off-platform link -->
+<div class="aq-empty">
+  <h3 class="aq-empty-title">Pump run times are in Aquasuite</h3>
+  <p class="aq-empty-body">AquaDNA does not store run times for this pumping station.</p>
+  <div class="aq-empty-actions"><a class="aq-link-external" href="#" target="_blank" rel="noopener">Open Aquasuite</a></div>
 </div>
 ```
 
@@ -404,3 +478,5 @@ Before you deliver a screen, run `python3 -I scripts/lint.py <files>`. Then chec
 - [ ] Light and dark themes both look correct (`data-bs-theme` on `<html>`).
 - [ ] The layout works at 1024px, 1280px, and 1920px (AQ-LAY-05).
 - [ ] Each part that is not in the library is reported (AQ-GOV-01).
+- [ ] One primary button per container, one danger button per container, buttons right-aligned (AQ-CMP-01, AQ-CMP-11).
+- [ ] Every empty state has a title, and a reason or next step where the product knows it (AQ-CMP-14).

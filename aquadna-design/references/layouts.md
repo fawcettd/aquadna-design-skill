@@ -24,7 +24,7 @@ Every AquaDNA screen sits in one shell, and each screen is one of seven archetyp
 | Shell grid | `.aq-shell` (`.is-collapsed` for the 80px nav). The navigation runs the full height; the header sits to its right. | full viewport |
 | Header | `.aq-shell-header` | `--shell-header-height` 40px + 1px border, sticky, `--surface-raised` |
 | Side navigation | `.aq-shell-nav` with `.aq-nav-link` items | `--shell-sidebar-width` 280px (80px collapsed), 34px items, `--surface-nav` (dark in both themes). The active item is filled with `--action-primary`. |
-| Main | `.aq-shell-main` | padding `--shell-content-padding` 24px |
+| Main | `.aq-shell-main` | padding `--shell-content-padding` 24px. The dot-matrix page background (`--pattern-dots` on `--surface-page-dots`, AQ-LAY-07). |
 | Page header | `.aq-page-header` + `.aq-page-title` | 32px gap below |
 
 - Below 1280px, the navigation collapses to 80px (icons only, labels hidden). In the prototype, the user can also collapse it with a toggle bar on its right edge. Each link then needs `aria-label` or a tooltip.
