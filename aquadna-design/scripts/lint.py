@@ -12,11 +12,16 @@ To accept one line on purpose, add the comment  aq-lint-ignore AQ-XXX-00
 on that line, with a reason. A reviewer must agree.
 
 Exit 0 = no errors. Exit 1 = errors. Warnings do not fail the run.
+
+For an existing codebase with old findings (a ratchet, as in the prototype):
+  python3 -I scripts/lint.py src --write-baseline aq-lint-baseline.json
+  python3 -I scripts/lint.py src --baseline aq-lint-baseline.json
+The second command fails only when a file gets a new finding for a rule.
 """
 import os, re, sys
 
 EXT = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte"}
-SKIP_FILES = {"tokens.css", "aquadna-bs5.css", "brand.css"}
+SKIP_FILES = {"tokens.css", "aquadna-bs5.css", "brand.css", "compat-prototype.css"}
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "vendor"}
 
 NAMED = ("red|blue|green|yellow|orange|purple|pink|gray|grey|black|white|navy|teal|"
@@ -104,6 +109,10 @@ rule("AQ-ABS-01", "warning", "Empty table cell. Type the absence: aq-null, aq-mi
      r"<td(?![^>]*\baq-(?:null|missing|excluded|unknown)\b)[^>]*>\s*</td>")
 rule("AQ-ABS-01", "warning", "N/A or a blank placeholder. Type the absence.",
      r">\s*(?:N/?A|n/a|null|undefined|NaN|--)\s*<")
+
+# AQ-FMT — format
+rule("AQ-FMT-01", "warning", "Timestamp not in ISO 8601. Use 2026-11-27T14:05Z (or +01:00 in summer).",
+     r"\b\d{4}-\d{2}-\d{2} \d{2}:\d{2}|\b\d{2}:\d{2}(?::\d{2})? (?:GMT|BST|UTC)\b")
 
 # AQ-PLT — platform
 BS4_IN_BS5 = (r"(?<![\w-])(?:text-(?:left|right)|[mp][lr]-(?:[0-5]|auto)\b|form-group|form-row|custom-(?:select|control|checkbox|radio|switch|file|range)|"
@@ -215,20 +224,48 @@ def main(argv):
                 print(f"{rid:11} {level:8} {desc}"); seen.add((rid, desc))
         print("AQ-A11Y-01  error    Form control with no label.")
         return 0
+    # Ratchet for an existing codebase: --write-baseline FILE records today's
+    # counts per file and rule; --baseline FILE fails only when a count goes up.
+    baseline_out = baseline_in = None
+    if "--write-baseline" in argv:
+        k = argv.index("--write-baseline"); baseline_out = argv[k + 1]; del argv[k:k + 2]
+    if "--baseline" in argv:
+        k = argv.index("--baseline"); baseline_in = argv[k + 1]; del argv[k:k + 2]
     if not argv:
         print(__doc__); return 2
     errors = warnings = files = 0
+    counts = {}
+    report = []
     for path in walk(argv):
         if os.path.basename(path) in SKIP_FILES:
             continue
         files += 1
         for line, rid, level, desc in lint_file(path):
-            print(f"{path}:{line}: {level}: {rid} {desc}")
+            report.append(f"{path}:{line}: {level}: {rid} {desc}")
+            key = f"{os.path.relpath(path)}|{rid}"
+            counts[key] = counts.get(key, 0) + 1
             if level == "error": errors += 1
             else: warnings += 1
     for fp in font_check(argv):
-        print(f"{fp}:1: error: AQ-BRD-02 Proprietary font file is not git-ignored. It must never be committed (public repository, Dalton Maag EULA).")
+        report.append(f"{fp}:1: error: AQ-BRD-02 Proprietary font file is not git-ignored. It must never be committed (public repository, Dalton Maag EULA).")
+        counts[f"{os.path.relpath(fp)}|AQ-BRD-02"] = 1
         errors += 1
+    if baseline_out:
+        import json
+        json.dump(dict(sorted(counts.items())), open(baseline_out, "w"), indent=1)
+        print(f"Baseline written: {baseline_out} ({sum(counts.values())} findings in {len(counts)} file-rule pairs).")
+        return 0
+    if baseline_in:
+        import json
+        base = json.load(open(baseline_in))
+        worse = {k: (base.get(k, 0), v) for k, v in counts.items() if v > base.get(k, 0)}
+        better = sum(base.values()) - sum(min(v, base.get(k, 0)) for k, v in counts.items())
+        for k, (was, now) in sorted(worse.items()):
+            f, rid = k.split("|")
+            print(f"{f}: {rid} went from {was} to {now}.")
+        print(f"\nAquaDNA lint (baseline): {len(worse)} file-rule pair(s) got worse; {better} old finding(s) fixed.")
+        return 1 if worse else 0
+    print("\n".join(report))
     print(f"\nAquaDNA lint: {files} file(s), {errors} error(s), {warnings} warning(s).")
     return 1 if errors else 0
 

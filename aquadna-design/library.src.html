@@ -1,6 +1,6 @@
 <title>AquaDNA Component Library</title>
 <!--
-  AquaDNA component library. Version 2.3.0.
+  AquaDNA component library. Version 2.4.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -30,7 +30,7 @@
   .lib-stage-sunken { background: var(--surface-page); }
   .lib-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
   .lib-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-  .lib-caption { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-tertiary); }
+  .lib-caption { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); }
   .lib-ramp { display: grid; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); gap: 2px; margin-bottom: var(--space-3); }
   .lib-chip { height: 40px; border-radius: var(--radius); border: var(--border-width) solid var(--border-subtle); }
   .lib-ramp figcaption, .lib-swatch-name { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); word-break: break-all; }
@@ -73,7 +73,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.3.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.4.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -192,11 +192,11 @@
         <div class="lib-type-sample"><span class="lib-caption">Card title · --step-1<br>600 · .aq-card-title · <span class="lib-live-size"></span></span><span class="aq-card-title">Sensor telemetry</span></div>
         <div class="lib-type-sample"><span class="lib-caption">Body · --step-0<br>400 · .aq-body · <span class="lib-live-size"></span></span><span class="aq-body">The spill count passed the permit limit of 60 events. The asset is in breach until the end of the reporting year.</span></div>
         <div class="lib-type-sample"><span class="lib-caption">Label · --step-0<br>500 · .aq-label · <span class="lib-live-size"></span></span><span class="aq-label">Receiving water</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Data · --step-0<br>400 Mono · .aq-data · <span class="lib-live-size"></span></span><span class="aq-data">CSO-00418 · 2.81 m · 2026-11-27 14:05 GMT</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Data · --step-0<br>400 Mono · .aq-data · <span class="lib-live-size"></span></span><span class="aq-data">CSO-00418 · 2.81 m · 2026-11-27T14:05Z</span></div>
         <div class="lib-type-sample"><span class="lib-caption">Table · --font-size-small<br>400 Mono · .table · <span class="lib-live-size"></span></span><span class="aq-mono lib-table-sample">1 High Street, Keswick · 02507-NP1 · 18 mm</span></div>
         <div class="lib-type-sample"><span class="lib-caption">Meta · --font-size-small<br>500 · .aq-meta-text · <span class="lib-live-size"></span></span><span class="aq-meta-text">Current level</span></div>
         <div class="lib-type-sample"><span class="lib-caption">Caption · --font-size-small<br>400 · .aq-caption · <span class="lib-live-size"></span></span><span class="aq-caption">Format: SEN-#####. The regulator sees this text.</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Provenance · --font-size-small<br>400 Mono · .aq-provenance · <span class="lib-live-size"></span></span><span class="aq-provenance">Source EDM telemetry · validated to 2026-11-26 23:45 GMT</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Provenance · --font-size-small<br>400 Mono · .aq-provenance · <span class="lib-live-size"></span></span><span class="aq-provenance">Source EDM telemetry · validated to 2026-11-26T23:45Z</span></div>
         <div class="lib-type-sample"><span class="lib-caption">System tag<br>.aq-tag</span><span class="aq-tag">No data</span></div>
       </div>
       <div class="aq-table-wrap mt-4">
@@ -336,7 +336,7 @@
 
     <!-- ================= FORMS ================= -->
     <section class="lib-section" id="forms" aria-labelledby="formsH">
-      <header><h2 id="formsH">Forms</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Input border contrast: GAP-006</span></header>
+      <header><h2 id="formsH">Forms</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="built">Input border contrast: accepted risk (GAP-006)</span></header>
       <p class="lib-lede">Every input has a visible label. The unit is in an input group. Validate on blur. The error stays until the user corrects it (AQ-CMP-02).</p>
       <div class="lib-stage">
         <div class="row g-4">
@@ -392,7 +392,7 @@
 
     <!-- ================= BADGES ================= -->
     <section class="lib-section" id="badges" aria-labelledby="badgesH">
-      <header><h2 id="badgesH">Status badges</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Out of service: GAP-004</span><span class="lib-pill" data-status="provisional">Prototype uses 4px: GAP-029</span></header>
+      <header><h2 id="badgesH">Status badges</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Prototype uses 4px: GAP-029</span></header>
       <p class="lib-lede">Pill, weight 500. Text label, icon, and colour: three signals, never colour alone (AQ-CMP-05, AQ-COL-03). Each state has a fixed icon.</p>
       <div class="lib-stage">
         <div class="lib-row mb-4">
@@ -425,7 +425,7 @@
                 <div class="aq-stat mb-4">
                   <span class="aq-stat-label">Spills this year</span>
                   <span class="aq-stat-value aq-value-breach">61<span class="aq-unit">events</span></span>
-                  <span class="aq-provenance">EDM · validated to 2026-11-26 23:45 GMT</span>
+                  <span class="aq-provenance">EDM · validated to 2026-11-26T23:45Z</span>
                 </div>
                 <div class="aq-stat-row">
                   <div class="aq-stat"><span class="aq-stat-label">Duration</span><span class="aq-stat-value">412.50<span class="aq-unit">h</span></span></div>
@@ -461,8 +461,8 @@
           <table class="table table-sm">
             <thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Updated</th></tr></thead>
             <tbody>
-              <tr><td class="aq-mono">CH-00418-L1</td><td>Level <span class="aq-unit">(m)</span></td><td class="aq-num">2.81</td><td class="aq-mono">2026-11-27 14:05 GMT</td></tr>
-              <tr><td class="aq-mono">CH-00418-F1</td><td>Flow <span class="aq-unit">(l/s)</span></td><td class="aq-num">38.2</td><td class="aq-mono">2026-11-27 14:05 GMT</td></tr>
+              <tr><td class="aq-mono">CH-00418-L1</td><td>Level <span class="aq-unit">(m)</span></td><td class="aq-num">2.81</td><td class="aq-mono">2026-11-27T14:05Z</td></tr>
+              <tr><td class="aq-mono">CH-00418-F1</td><td>Flow <span class="aq-unit">(l/s)</span></td><td class="aq-num">38.2</td><td class="aq-mono">2026-11-27T14:05Z</td></tr>
             </tbody>
           </table>
         </div>
@@ -480,8 +480,8 @@
             <thead><tr><th scope="col">Type</th><th scope="col">Meaning</th><th scope="col" class="text-end">Cell</th><th scope="col">Class</th><th scope="col">Chart</th></tr></thead>
             <tbody>
               <tr><td>Valid null</td><td>No value is expected.</td><td class="aq-num aq-null" title="No value expected"></td><td class="aq-mono">aq-null</td><td>No mark, no gap flag</td></tr>
-              <tr><td>Missing</td><td>Expected, did not arrive.</td><td class="aq-missing text-end"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="No reading from 09:30 GMT. Last good value 38.2 l/s at 09:15 GMT.">NO DATA</button></td><td class="aq-mono">aq-missing</td><td>Break the line, hatched band</td></tr>
-              <tr><td>Excluded</td><td>Arrived, failed validation.</td><td class="aq-num aq-excluded"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="Excluded by A. Okafor at 2026-11-27 09:12 GMT. Rule: rate of change above 0.5 m/min.">3.02</button></td><td class="aq-mono">aq-excluded</td><td>Hollow marker</td></tr>
+              <tr><td>Missing</td><td>Expected, did not arrive.</td><td class="aq-missing text-end"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="No reading from 09:30Z. Last good value 38.2 l/s at 09:15Z.">NO DATA</button></td><td class="aq-mono">aq-missing</td><td>Break the line, hatched band</td></tr>
+              <tr><td>Excluded</td><td>Arrived, failed validation.</td><td class="aq-num aq-excluded"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="Excluded by A. Okafor at 2026-11-27T09:12Z. Rule: rate of change above 0.5 m/min.">3.02</button></td><td class="aq-mono">aq-excluded</td><td>Hollow marker</td></tr>
               <tr><td>Unknown</td><td>The state is not resolved.</td><td class="aq-unknown text-end"><button type="button" class="aq-absence-reason" data-bs-toggle="tooltip" data-bs-title="Gauge assignment not confirmed. A catchment analyst must confirm it.">?</button></td><td class="aq-mono">aq-unknown</td><td>Grey band on the axis</td></tr>
             </tbody>
           </table>
@@ -523,7 +523,7 @@
       <p class="lib-lede">An error stays on the screen until the user resolves it, and it is never a toast (AQ-CMP-08). It names the cause, the asset or channel, and one recovery action (AQ-CNT-02).</p>
       <div class="lib-stage d-grid gap-3">
         <div class="alert alert-danger mb-0" role="alert"><span class="aq-icon" aria-hidden="true">error</span><div><p class="alert-heading">Channel data did not load</p><p class="mb-2">Level channel <span class="aq-mono">CH-00418-L1</span> did not respond after 30 s.</p><button type="button" class="btn btn-sm btn-outline-secondary">Try again</button></div></div>
-        <div class="alert alert-warning mb-0"><span class="aq-icon" aria-hidden="true">warning</span><div><p class="alert-heading">Review required</p>Three readings since <span class="aq-mono">2026-11-27 06:00 GMT</span> are provisional.</div></div>
+        <div class="alert alert-warning mb-0"><span class="aq-icon" aria-hidden="true">warning</span><div><p class="alert-heading">Review required</p>Three readings since <span class="aq-mono">2026-11-27T06:00Z</span> are provisional.</div></div>
         <div class="alert alert-info mb-0"><span class="aq-icon" aria-hidden="true">info</span><div>Validation runs at <span class="aq-mono">23:45</span> each day. Readings after that time are provisional.</div></div>
         <div class="alert alert-success mb-0"><span class="aq-icon" aria-hidden="true">check_circle</span><div>All 12 channels validated for <span class="aq-mono">2026-11-26</span>.</div></div>
         <div>
@@ -564,7 +564,7 @@
                     </div>
                     <label class="form-label aq-required" for="mReason">Reason</label>
                     <select class="form-select" id="mReason" required><option value="">Select a reason</option><option>Sensor fouled</option></select>
-                    <p class="aq-provenance mt-3 mb-0">Recorded as J. Patel · 2026-11-27 14:12 GMT</p>
+                    <p class="aq-provenance mt-3 mb-0">Recorded as J. Patel · 2026-11-27T14:12Z</p>
                   </div>
                   <div class="modal-footer"><button type="button" class="btn btn-outline-secondary">Cancel</button><button type="button" class="btn btn-danger">Exclude reading</button></div>
                 </div>
@@ -579,7 +579,7 @@
                   <dt>Channel</dt><dd class="aq-mono">CH-00418-L1</dd>
                   <dt>Value</dt><dd class="aq-mono">2.81 m</dd>
                   <dt>Quality</dt><dd><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></dd>
-                  <dt>Updated</dt><dd class="aq-mono">2026-11-27 14:05 GMT</dd>
+                  <dt>Updated</dt><dd class="aq-mono">2026-11-27T14:05Z</dd>
                 </dl>
                 <a class="d-inline-block mt-2" href="#overlays">Open channel view</a>
               </div>
@@ -621,16 +621,59 @@
               <select class="form-select mb-2" id="aReason" required><option value="">Select a reason</option><option>Sensor fouled</option><option>Maintenance in progress</option><option>Other (describe below)</option></select>
               <label class="form-label" for="aNote">Note</label>
               <textarea class="form-control" id="aNote" rows="2"></textarea>
-              <p class="aq-provenance mt-2">Recorded as J. Patel · 2026-11-27 14:12 GMT</p>
+              <p class="aq-provenance mt-2">Recorded as J. Patel · 2026-11-27T14:12Z</p>
               <div class="d-flex justify-content-end gap-2"><button type="button" class="btn btn-outline-secondary">Cancel</button><button type="button" class="btn btn-danger">Exclude reading</button></div>
             </div>
             <div class="col-12 col-lg-6">
               <p class="aq-label">History</p>
               <ol class="aq-audit-log">
-                <li><div class="aq-transition"><span>Provisional</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Validated</span></div><span class="aq-audit-who">A. Okafor · 2026-11-26 09:30 GMT</span><span>Calibration checked on site.</span></li>
-                <li><div class="aq-transition"><span>Validated</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Provisional</span></div><span class="aq-audit-who">System · 2026-11-25 23:45 GMT</span><span>New firmware on the logger.</span></li>
+                <li><div class="aq-transition"><span>Provisional</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Validated</span></div><span class="aq-audit-who">A. Okafor · 2026-11-26T09:30Z</span><span>Calibration checked on site.</span></li>
+                <li><div class="aq-transition"><span>Validated</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Provisional</span></div><span class="aq-audit-who">System · 2026-11-25T23:45Z</span><span>New firmware on the logger.</span></li>
               </ol>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lib-block" id="quality-options">
+        <h3>Data quality "Failed" — options <span class="lib-pill" data-status="provisional">Decision: GAP-023</span></h3>
+        <p class="lib-lede">The same asset in breach, with two channels whose data failed validation. Compare how much red each option puts on the screen. AQ-COL-04 says one red means "act now".</p>
+        <div class="row g-4">
+          <div class="col-12 col-xxl-4">
+            <section class="card h-100">
+              <div class="card-header"><h4>A. Failed = breach (today)</h4></div>
+              <div class="card-body pb-2">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
+              </div>
+              <div class="aq-table-wrap border-0 border-top">
+                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr></tbody></table>
+              </div>
+              <div class="card-footer aq-caption">Red for a compliance breach and for bad data. Three reds compete: the user cannot see which one is the regulatory problem.</div>
+            </section>
+          </div>
+          <div class="col-12 col-xxl-4">
+            <section class="card h-100">
+              <div class="card-header"><h4>B. Failed = warning</h4></div>
+              <div class="card-body pb-2">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
+              </div>
+              <div class="aq-table-wrap border-0 border-top">
+                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Failed</span></td></tr></tbody></table>
+              </div>
+              <div class="card-footer aq-caption">Orange: "needs attention, not a breach". Red stays for the compliance state. But orange also means "near a limit".</div>
+            </section>
+          </div>
+          <div class="col-12 col-xxl-4">
+            <section class="card h-100">
+              <div class="card-header"><h4>C. Failed = neutral + error icon</h4></div>
+              <div class="card-body pb-2">
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
+              </div>
+              <div class="aq-table-wrap border-0 border-top">
+                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr></tbody></table>
+              </div>
+              <div class="card-footer aq-caption">Grey with the error icon. Red and orange stay for compliance. Failed data reads as "not usable", like an absence type. Weakest visual pull.</div>
+            </section>
           </div>
         </div>
       </div>
@@ -664,7 +707,7 @@
             <div class="col-12 col-md-4"><label class="form-label" for="d2">To</label><input type="datetime-local" class="form-control font-monospace" id="d2" value="2026-11-27T14:05"></div>
             <div class="col-12 col-md-4"><div class="btn-group btn-group-sm" role="group" aria-label="Preset ranges"><button type="button" class="btn btn-outline-secondary">24 h</button><button type="button" class="btn btn-outline-secondary active">7 d</button><button type="button" class="btn btn-outline-secondary">30 d</button><button type="button" class="btn btn-outline-secondary">YTD</button></div></div>
           </div>
-          <p class="aq-provenance mt-2 mb-0">2026-11-20 00:00 GMT – 2026-11-27 14:05 GMT</p>
+          <p class="aq-provenance mt-2 mb-0">2026-11-20T00:00Z – 2026-11-27T14:05Z</p>
           <p class="lib-caption mt-2 mb-0">Interim pattern with native inputs. A full picker is not designed.</p>
         </div>
       </div>
@@ -680,7 +723,7 @@
       <p class="lib-lede">The threshold is a labelled dashed line. A gap breaks the line and shows a hatched band. Modelled data is a dotted purple line. Excluded points are hollow (AQ-VIZ-03, AQ-VIZ-04, AQ-ABS-02).</p>
       <div class="lib-block">
         <section class="card">
-          <div class="card-header"><h4>Level</h4><span class="aq-meta">2026-11-26 14:00 GMT – 2026-11-27 14:00 GMT</span></div>
+          <div class="card-header"><h4>Level</h4><span class="aq-meta">2026-11-26T14:00Z – 2026-11-27T14:00Z</span></div>
           <div class="card-body">
             <!-- @hydrograph -->
             <ul class="aq-legend">
@@ -719,7 +762,7 @@
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.3.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.4.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -738,30 +781,23 @@
 <script>
 /* ---------- Data: the gap log. Edit here, in a pull request. ----------
    type:   Gap | Issue | Inconsistency | Discrepancy | Decision
-   status: Open | Needs decision | Needs access | Fixed <version>                 */
+   status: Open | Needs decision | Needs access | Deferred | Accepted risk | Fixed <version> */
 const GAPS = [
   // Open
-  { id: "GAP-004", type: "Decision", area: "States", status: "Needs decision", text: "'Out of service' has a provisional neutral token (--state-inactive) and the icon power_settings_new. It is not known if it is a state, if it counts towards compliance, or if it needs a colour.", next: "Product and compliance decide. Then make the token final or remove it." },
-  { id: "GAP-005", type: "Issue", area: "Colour", status: "Needs decision", text: "In the light theme, --text-secondary and --text-tertiary have the same value (light-neutral-1100). The ramp has no stop between 1000 (2.7:1, fails) and 1100 (5.5:1).", next: "Add a primitive near 4.6:1 in Figma, or accept one value for two roles." },
-  { id: "GAP-006", type: "Issue", area: "Forms", status: "Needs decision", text: "Input border (--border-strong) is 1.6:1 against the surface. WCAG 1.4.11 asks for 3:1 for the boundary of a control.", next: "Add a control-border primitive in Figma, or record the accepted risk." },
   { id: "GAP-007", type: "Gap", area: "Examples", status: "Open", text: "Golden examples exist only for the asset page. Missing: compliance dashboard, investigation, register, form, settings.", next: "Build one example for each archetype from the prototype." },
   { id: "GAP-008", type: "Gap", area: "Domain", status: "Open", text: "The 'Add data' dialog (asset and sensor selector) is specified from the prototype (AddDataDialog.tsx), but the skill has no markup or classes.", next: "Build it in the library from the prototype component." },
   { id: "GAP-009", type: "Gap", area: "Forms", status: "Open", text: "No date-range picker pattern. The interim pattern uses native inputs and presets.", next: "Design the picker, including the GMT/BST change." },
   { id: "GAP-010", type: "Gap", area: "Platform", status: "Open", text: "No theme file for Bootstrap 4.6. Legacy screens need per-component overrides.", next: "Decide if 4.6 screens need a theme file before migration." },
   { id: "GAP-011", type: "Gap", area: "Domain", status: "Open", text: "No map pattern in the skill. The prototype uses Leaflet and MapLibre, with marker and popup HTML in central helpers.", next: "Specify markers, states, clusters, layers, and the legend from the prototype map pages." },
-  { id: "GAP-012", type: "Issue", area: "Data visualisation", status: "Needs decision", text: "cat6 yellow-700 (2.0:1) and green-700 (2.7:1) are below 3:1 on a light surface. check_tokens.py reports them as warnings.", next: "Change the Figma categorical palette, or keep the direct-label rule as the control." },
-  { id: "GAP-013", type: "Decision", area: "Colour", status: "Needs decision", text: "Light --state-warning changed from brand orange p1 (2.9:1) to UI orange 800 (3.6:1), so that a warning mark passes 3:1. --bs-warning follows it.", next: "Brand owner confirms." },
-  { id: "GAP-014", type: "Decision", area: "Colour", status: "Needs decision", text: "Excluded changed from orange 700 to amber (yellow 1100), because the rules said 'amber' and orange 700 failed 3:1. Excluded and warning are now different hues.", next: "Design confirms." },
   { id: "GAP-016", type: "Gap", area: "Colour", status: "Open", text: "Light primary and danger hover/active colours use color-mix() with black, because the brand blue and red have no darker stops.", next: "Add hover and pressed primitives in Figma, then replace color-mix()." },
   { id: "GAP-017", type: "Inconsistency", area: "Governance", status: "Open", text: "A second skill, aquadna-ui, triggers on the same words and defaults to Bootstrap 4.6. An agent can load the wrong skill.", next: "Review aquadna-ui. Remove it, or make it point to aquadna-design." },
-  { id: "GAP-019", type: "Decision", area: "Content", status: "Needs decision", text: "The skill shows 2026-11-27 14:05 GMT (UK local, zone always shown). The prototype shows ISO with an offset (2026-11-27T14:05Z) in the device time zone, and dd MMM yyyy · HH:mm for display dates.", next: "Confirm one format for both. Also confirm the export format (UTC or local)." },
   { id: "GAP-022", type: "Gap", area: "Accessibility", status: "Open", text: "Absence reasons use a tooltip. On a tablet (1024px, touch) a tooltip needs a tap. The touch behaviour is not specified.", next: "Specify tap-to-open popovers for touch." },
-  { id: "GAP-023", type: "Decision", area: "States", status: "Needs decision", text: "Data quality 'Failed' uses the breach badge. This adds red to screens and weakens AQ-COL-04 (one red means act now).", next: "Decide if 'Failed' needs its own treatment." },
+  { id: "GAP-023", type: "Decision", area: "States", status: "Needs decision", text: "Data quality 'Failed' uses the breach badge. This adds red to screens and weakens AQ-COL-04 (one red means act now).", next: "See the three options in the library: Domain patterns, 'Data quality Failed — options'. Choose A, B, or C." },
   { id: "GAP-024", type: "Gap", area: "Domain", status: "Open", text: "No rule says which numeric thresholds turn a value warning or breach. The example uses invented limits.", next: "Link each value colour to a permit or alarm rule." },
   { id: "GAP-025", type: "Gap", area: "Tooling", status: "Open", text: "lint.py reads the source text. It does not see computed styles or run an accessibility audit in a browser.", next: "Add a browser check (for example axe-core with Playwright) to CI." },
   { id: "GAP-029", type: "Discrepancy", area: "Shape", status: "Open", text: "Decided: the skill keeps the pill badge (weight 500 from the new type scale). The prototype uses a 4px radius, and also defines radius sm 4px, lg 8px, xl 16px against the skill's 2px.", next: "Change the prototype's .status-badge to a pill. Decide if the larger radius values are allowed." },
   { id: "GAP-030", type: "Inconsistency", area: "Data visualisation", status: "Open", text: "Series 3's dash in the prototype (2 3) is the same as the skill's modelled-data dash.", next: "Change the modelled dash, or skip dash 3 on charts with modelled data." },
-  { id: "GAP-031", type: "Decision", area: "Tokens", status: "Needs decision", text: "Same 152 primitive values, different names. Prototype: --color-ui-blue-1100, --color-brand-blue-p1-blue, --color-ui-dark-neutral--100. Skill: --ui-blue-1100, --brand-blue-p1, --ui-dark-neutral-n100. The prototype's guideline also says to use Bootstrap tokens directly, with no semantic layer such as --state-breach.", next: "Choose one naming. Decide if the prototype adopts the semantic layer. Until then, code cannot move between the two without renaming." },
+  { id: "GAP-031", type: "Decision", area: "Tokens", status: "Needs decision", text: "Same 152 primitive values, different names. Prototype: --color-ui-blue-1100, --color-brand-blue-p1-blue, --color-ui-dark-neutral--100. Skill: --ui-blue-1100, --brand-blue-p1, --ui-dark-neutral-n100. The prototype's guideline also says to use Bootstrap tokens directly, with no semantic layer such as --state-breach.", next: "Proposal in docs/token-adoption.md: Bootstrap as the contract, the semantic layer behind it, canonical --ui-*/--brand-* names, compat-prototype.css aliases, a rename script, and a lint baseline. Approve or change." },
   { id: "GAP-032", type: "Discrepancy", area: "Content", status: "Open", text: "The prototype's asset metadata strip and admin section headings use uppercase labels at 9.6px. This breaks AQ-TYP-05 (12px minimum) and AQ-CNT-01 (sentence case).", next: "Fix in the prototype, or change the rules." },
   { id: "GAP-033", type: "Discrepancy", area: "Colour", status: "Open", text: "In the prototype, light warning text is brand orange p1 on its fill, about 2.7:1. The prototype's own guideline asks for WCAG AA. The skill uses orange 1000 (4.8:1).", next: "Fix in the prototype with the skill's --state-warning-text." },
   { id: "GAP-034", type: "Discrepancy", area: "Feedback", status: "Open", text: "The prototype shows errors in toasts (toast.error, 3 places, for example 'Failed to copy to clipboard'). AQ-CMP-08 forbids error toasts.", next: "Decide if small, non-regulatory errors may use a toast. Then fix the code or the rule." },
@@ -771,25 +807,33 @@ const GAPS = [
   { id: "GAP-038", type: "Discrepancy", area: "Colour", status: "Open", text: "Dark theme text: the prototype uses dark neutral 900 / 700 for secondary and tertiary text. Tertiary 700 on the card is about 3.2:1. The skill uses 1100 / 1000.", next: "Fix in the prototype, or accept." },
   { id: "GAP-039", type: "Gap", area: "States", status: "Open", text: "The prototype has badge tones that the skill does not: Priority 1-5 (sequential blue), Loss of comms, Impact event, a lighter amber tier, and purple for pollution.", next: "Add them to the skill states with meanings and icons, or retire them in the prototype." },
   { id: "GAP-040", type: "Discrepancy", area: "Colour", status: "Open", text: "The prototype darkens a button on hover (filter: brightness 0.9). With dark text on the dark-theme purple, a darker hover falls below 4.5:1. The skill makes the dark-theme hover lighter.", next: "Fix in the prototype, or accept." },
-  { id: "GAP-041", type: "Inconsistency", area: "Governance", status: "Needs decision", text: "The prototype has its own Component Library, Design Tokens (live editable), and Iconography pages. Two libraries will drift.", next: "Choose the canonical library. Generate one from the other, or link them." },
+  { id: "GAP-041", type: "Inconsistency", area: "Governance", status: "Deferred", text: "The prototype has its own Component Library, Design Tokens (live editable), and Iconography pages. Two libraries will drift.", next: "The owner will merge the two libraries later. Until then, the skill library is the reference for agents." },
   { id: "GAP-042", type: "Issue", area: "Tooling", status: "Open", text: "lint.py on the prototype source: 3,771 errors and 1,274 warnings in 505 files. The largest: 2,371 raw colour values, 426 radius values, 172 Lucide imports, 172 texts below 12px, 160 shadows (some are allowed overlays). The prototype calls old values a cleanup backlog. The label check is not tuned for JSX.", next: "Use the counts as a baseline. Tune the lint for JSX (htmlFor, aria-label props)." },
   { id: "GAP-043", type: "Discrepancy", area: "Feedback", status: "Open", text: "The prototype shows loading with TableSkeleton and a logo spinner. AQ-CMP-07 asks for a thin bar and LOADING… with the real table header.", next: "Compare the two, and choose." },
   { id: "GAP-044", type: "Inconsistency", area: "Type", status: "Open", text: "Inside the prototype, the type tokens and the rendering differ: tokens set the page title at 30/600 and card titles at 16/600, but some pages render h1 at 24/500 (system-ui on the asset list) and card titles at 14/600. Form labels render at 9.6px.", next: "Fix the prototype to use its own --type-* tokens. The skill follows the tokens." },
   { id: "GAP-045", type: "Discrepancy", area: "Icons", status: "Open", text: "The skill now uses Material Symbols Sharp. The prototype still imports Lucide in 172 files, through lib/appIcons.ts and direct imports.", next: "Migrate the prototype in a separate branch, as its guideline says. Start with appIcons.ts." },
   { id: "GAP-046", type: "Gap", area: "Brand", status: "Open", text: "The Jacobs Chronos files supplied have no Regular upright face (and no Cd Regular): only Bold, Bold Italic, Cd Bold, Cd Bold Italic, and Cd Italic. Brand body copy must stay in IBM Plex Sans.", next: "Ask the brand owner for the Regular faces, if brand pages need Chronos body copy." },
   { id: "GAP-047", type: "Discrepancy", area: "Type", status: "Open", text: "The skill now uses a fluid scale (--step-* clamp values, 14px root). The prototype uses fixed px sizes (12/14/16/20/24/30) and sets html to a fixed 14px. The skill sets html to 87.5%, which keeps the user's browser text-size setting.", next: "Move the prototype's --type-* tokens to the --step-* tokens, and change html to 87.5%." },
-  { id: "GAP-048", type: "Decision", area: "Brand", status: "Needs decision", text: "The Dalton Maag EULA terms for web use are not known to this skill. The skill allows the files only from an installed copy or a git-ignored local folder, and never on a web host. A production sign-in page needs a web licence.", next: "Confirm the web-font licence with the brand owner before a brand page goes live." },
-  // Fixed — kept as a record
+  { id: "GAP-049", type: "Discrepancy", area: "Content", status: "Open", text: "The prototype's formatIsoDateTime uses the device time zone (getTimezoneOffset). The skill says UK local time (Europe/London) on every device.", next: "Change the prototype to format with the Europe/London time zone (for example date-fns-tz)." },
+  // Closed (fixed, confirmed, or accepted) — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
   { id: "GAP-003", type: "Discrepancy", area: "Navigation", status: "Fixed 2.1.0", text: "Tab style (underline) was a default.", next: "Now folder tabs, as in the prototype: 2px top rule, page fill, side borders, weight 400 in both states." },
+  { id: "GAP-004", type: "Decision", area: "States", status: "Fixed 2.4.0", text: "'Out of service' had a provisional neutral token.", next: "Decided: no colour. --state-inactive is final and neutral; the label and the power_settings_new icon carry the meaning." },
+  { id: "GAP-005", type: "Issue", area: "Colour", status: "Fixed 2.4.0", text: "--text-secondary and --text-tertiary had the same value in the light theme.", next: "Decided: --text-tertiary removed. Every use is now --text-secondary." },
+  { id: "GAP-006", type: "Issue", area: "Forms", status: "Accepted risk", text: "Input border (--border-strong) is 1.6:1 against the surface. WCAG 1.4.11 asks for 3:1 for the boundary of a control.", next: "Accepted by the owner for now: input borders stay at --border-strong (1.6:1). Review when the Figma ramp changes." },
+  { id: "GAP-012", type: "Issue", area: "Data visualisation", status: "Accepted risk", text: "cat6 yellow-700 (2.0:1) and green-700 (2.7:1) are below 3:1 on a light surface. check_tokens.py reports them as warnings.", next: "Accepted by the owner: keep the palette; a direct label or a shape on every chart is the control (AQ-VIZ-06)." },
+  { id: "GAP-013", type: "Decision", area: "Colour", status: "Fixed 2.4.0", text: "Light --state-warning changed from brand orange p1 (2.9:1) to UI orange 800 (3.6:1), so that a warning mark passes 3:1. --bs-warning follows it.", next: "Confirmed by the owner." },
+  { id: "GAP-014", type: "Decision", area: "Colour", status: "Fixed 2.4.0", text: "Excluded changed from orange 700 to amber (yellow 1100), because the rules said 'amber' and orange 700 failed 3:1. Excluded and warning are now different hues.", next: "Confirmed by the owner." },
   { id: "GAP-015", type: "Decision", area: "Colour", status: "Fixed 2.1.0", text: "Dark-theme primary was blue 800 in 2.0.0. The prototype uses UI purple 500 with dark text.", next: "Now follows the prototype: --action-primary purple 500, --text-on-primary dark. Hover and active are lighter (see GAP-040)." },
   { id: "GAP-018", type: "Decision", area: "Icons", status: "Fixed 2.2.0", text: "The icon set was not decided (skill: Material Symbols Outlined; prototype: Lucide, with a plan for Material Symbols Sharp).", next: "Decided: Material Symbols Sharp. AQ-ICN-01, the lint, and all files changed. The prototype migration is GAP-045." },
+  { id: "GAP-019", type: "Decision", area: "Content", status: "Fixed 2.4.0", text: "The timestamp format was not decided (skill: date, time, and zone name; prototype: ISO 8601 with an offset).", next: "Decided: ISO 8601 with the offset, in UK local time: 2026-11-27T14:05Z, or +01:00 in summer. The prototype still uses the device time zone, not Europe/London: see GAP-049." },
   { id: "GAP-020", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "Sequential, multi-hue, and RAG ramps had no dark-theme values.", next: "136 dark values copied from the prototype (dataviz.css, .dark) and mapped to primitives." },
   { id: "GAP-021", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "No chart library was chosen.", next: "Highcharts, as in the prototype, with the ChartSlot sizing rule (AQ-VIZ-07)." },
   { id: "GAP-026", type: "Decision", area: "Type", status: "Fixed 2.2.0", text: "Type weights and scale differed (skill 400/600 and 32/24/18/14/12; prototype adds 500 and uses 12/14/16/20/24/30).", next: "Decided: adopt the prototype. Roles from its --type-* tokens. Rendering differences are GAP-044." },
   { id: "GAP-027", type: "Decision", area: "Tables", status: "Fixed 2.2.0", text: "Table text differed (skill: Sans names, Mono numbers, 14px, 36px rows; prototype: all Mono 13px, 49px rows).", next: "Decided: all Mono, header 600, 48px rows. In 2.3.0 the size moved from a fixed 13px to --font-size-small (--step--1 with a 12px floor)." },
   { id: "GAP-028", type: "Decision", area: "Icons", status: "Fixed 2.2.0", text: "Sharp or Outlined was not decided.", next: "Decided: Sharp." },
+  { id: "GAP-048", type: "Decision", area: "Brand", status: "Accepted risk", text: "The Dalton Maag EULA terms for web use are not known to this skill. The skill allows the files only from an installed copy or a git-ignored local folder, and never on a web host. A production sign-in page needs a web licence.", next: "Understood by the owner: confirm the web licence before a brand page goes live." },
   { id: "FIX-001", type: "Inconsistency", area: "Tokens", status: "Fixed 2.0.0", text: "platform-mapping.md and tokens.md wrote --bs-primary as a hex value, against the no-hex rule.", next: "Mapping moved to assets/aquadna-bs5.css, with semantic tokens only." },
   { id: "FIX-002", type: "Issue", area: "Platform", status: "Fixed 2.0.0", text: "The Bootstrap mapping was on :root only, so a [data-bs-theme=dark] panel kept light values, and Bootstrap's own dark rule overrode it.", next: "Mapping declared on every theme selector, loaded after Bootstrap." },
   { id: "FIX-003", type: "Inconsistency", area: "Platform", status: "Fixed 2.0.0", text: "The dark-mode example used primitives and different values from tokens.css (border 400 against 300, page 100 against n100).", next: "Removed. One mapping, from the semantic layer." },
@@ -814,13 +858,13 @@ const GAPS = [
 const PARTS = [
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
-  ["Token naming (skill against prototype)", "Foundations", "provisional", "--ui-*, --brand-*", "AQ-TOK-02", "GAP-031"],
+  ["Token naming and adoption", "Foundations", "provisional", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],
   ["Type scale (fluid)", "Foundations", "built", "--step-*, .aq-h1 ... .aq-caption", "AQ-TYP-01..06", "GAP-047"],
   ["Brand typeface (Jacobs Chronos)", "Foundations", "provisional", "brand.css, .aq-brand-*", "AQ-BRD-01..04", "GAP-046"],
   ["Space, radius, elevation", "Foundations", "built", "--space-*, --radius", "AQ-LAY-02, AQ-SHP-01..03", ""],
   ["Icons", "Foundations", "built", ".aq-icon (Sharp)", "AQ-ICN-01..02", "GAP-045"],
   ["Buttons", "Components", "built", ".btn-*", "AQ-CMP-01", "GAP-016"],
-  ["Forms", "Components", "provisional", ".form-*, .aq-required", "AQ-CMP-02", "GAP-006"],
+  ["Forms", "Components", "built", ".form-*, .aq-required", "AQ-CMP-02", "GAP-006"],
   ["Status badges", "Components", "provisional", ".aq-badge-*", "AQ-CMP-05", "GAP-029"],
   ["Cards and stats", "Components", "built", ".card, .aq-stat", "AQ-CMP-03, AQ-LAY-01", ""],
   ["Tables", "Components", "built", ".table, .aq-num, .aq-row-selected", "AQ-CMP-04", ""],
@@ -900,7 +944,7 @@ function ratio(fgTok, bgTok) {
 const hex = c => "#" + c.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
 
 /* ---------- Semantic grid ---------- */
-const SEMANTIC = ["--text-primary", "--text-secondary", "--text-tertiary", "--text-disabled", "--surface-page", "--surface-raised", "--surface-sunken", "--surface-inverse",
+const SEMANTIC = ["--text-primary", "--text-secondary", "--text-disabled", "--surface-page", "--surface-raised", "--surface-sunken", "--surface-inverse",
   "--border-subtle", "--border-strong", "--border-focus", "--action-primary", "--action-primary-text", "--action-primary-mark", "--action-danger", "--action-info",
   "--state-compliant", "--state-warning", "--state-breach", "--state-info", "--state-modelled", "--state-excluded", "--state-missing", "--state-unknown", "--state-inactive"];
 function renderSemantic() {
@@ -947,8 +991,8 @@ function renderRamps() {
 
 /* ---------- Contrast table ---------- */
 const PAIRS = [
-  ["--text-primary", "--surface-raised", 4.5], ["--text-secondary", "--surface-raised", 4.5], ["--text-tertiary", "--surface-page", 4.5],
-  ["--action-primary-text", "--surface-raised", 4.5], ["--text-on-action", "--action-primary", 4.5], ["--text-on-action", "--action-danger", 4.5],
+  ["--text-primary", "--surface-raised", 4.5], ["--text-secondary", "--surface-raised", 4.5], ["--text-secondary", "--surface-page", 4.5],
+  ["--action-primary-text", "--surface-raised", 4.5], ["--text-on-primary", "--action-primary", 4.5], ["--text-on-action", "--action-danger", 4.5],
   ["--state-compliant-text", "--state-compliant-bg", 4.5], ["--state-warning-text", "--state-warning-bg", 4.5], ["--state-breach-text", "--state-breach-bg", 4.5],
   ["--state-info-text", "--state-info-bg", 4.5], ["--state-modelled-text", "--state-modelled-bg", 4.5], ["--state-unknown-text", "--state-unknown-bg", 4.5],
   ["--state-inactive-text", "--state-inactive-bg", 4.5], ["--text-primary", "--state-excluded-bg", 4.5],
@@ -997,28 +1041,31 @@ function renderAssets() {
     const [s, ic, l] = states[i];
     const d = depth[i] === null ? `<td class="aq-num aq-null" title="No value expected"></td>` : depth[i] === "?" ? `<td class="aq-unknown text-end"></td>`
       : `<td class="aq-num${s === "breach" ? " aq-value-breach" : s === "warning" ? " aq-value-warning" : s === "modelled" ? " aq-value-modelled" : ""}">${depth[i]}</td>`;
-    return `<tr${i === 1 ? ' class="aq-row-selected" aria-selected="true"' : ""}><td class="aq-mono">CSO-00${412 + i}</td><td>${n}</td>${d}<td class="aq-num">${spills[i]}</td><td><span class="aq-badge aq-badge-${s}"><span class="aq-icon" aria-hidden="true">${ic}</span>${l}</span></td><td class="aq-mono">2026-11-27 14:0${i} GMT</td></tr>`;
+    return `<tr${i === 1 ? ' class="aq-row-selected" aria-selected="true"' : ""}><td class="aq-mono">CSO-00${412 + i}</td><td>${n}</td>${d}<td class="aq-num">${spills[i]}</td><td><span class="aq-badge aq-badge-${s}"><span class="aq-icon" aria-hidden="true">${ic}</span>${l}</span></td><td class="aq-mono">2026-11-27T14:0${i}Z</td></tr>`;
   }).join("");
 }
 
 /* ---------- Status and gaps ---------- */
+const isClosed = st => st.startsWith("Fixed") || st === "Accepted risk";
 function renderStatus() {
   const counts = {}; PARTS.forEach(p => counts[p[2]] = (counts[p[2]] || 0) + 1);
-  const open = GAPS.filter(g => !g.status.startsWith("Fixed")).length, decide = GAPS.filter(g => g.status === "Needs decision").length, fixed = GAPS.length - open;
+  const open = GAPS.filter(g => !isClosed(g.status)).length, decide = GAPS.filter(g => g.status === "Needs decision").length, fixed = GAPS.length - open;
   $("#statusSummary").innerHTML = [
     ["Parts", PARTS.length, ""], ["Built", counts.built || 0, "aq-value-compliant"], ["Not complete", PARTS.length - (counts.built || 0), "aq-value-warning"],
-    ["Open gaps", open, "aq-value-breach"], ["Need a decision", decide, "aq-value-warning"], ["Fixed", fixed, ""]
+    ["Open gaps", open, "aq-value-breach"], ["Need a decision", decide, "aq-value-warning"], ["Closed", fixed, ""]
   ].map(([l, v, c]) => `<div class="aq-stat"><span class="aq-stat-label">${l}</span><span class="aq-stat-value ${c}" style="font-size:var(--font-size-h1);line-height:var(--line-height-h1)">${v}</span></div>`).join("");
   $("#statusTable tbody").innerHTML = PARTS.map(([n, a, s, c, r, g]) =>
     `<tr><td>${n}</td><td>${a}</td><td><span class="lib-pill" data-status="${s}">${STATUS_LABEL[s]}</span></td><td class="aq-mono">${esc(c) || ""}</td><td class="aq-mono">${r}</td>${g ? `<td class="aq-mono"><a href="#gaps" data-gap="${g}">${g}</a></td>` : `<td class="aq-null"></td>`}</tr>`).join("");
 }
 let typeF = "All", statusF = "Open items";
 function renderGaps() {
-  const types = ["All", "Gap", "Issue", "Inconsistency", "Discrepancy", "Decision"], statuses = ["Open items", "Needs decision", "Fixed", "All"];
+  const types = ["All", "Gap", "Issue", "Inconsistency", "Discrepancy", "Decision"], statuses = ["Open items", "Needs decision", "Closed", "All"];
   $("#gapTypeFilter").innerHTML = types.map(t => `<button type="button" class="btn btn-outline-secondary${t === typeF ? " active" : ""}" aria-pressed="${t === typeF}" data-t="${t}">${t}</button>`).join("");
   $("#gapStatusFilter").innerHTML = statuses.map(t => `<button type="button" class="btn btn-outline-secondary${t === statusF ? " active" : ""}" aria-pressed="${t === statusF}" data-s="${t}">${t}</button>`).join("");
-  const rows = GAPS.filter(g => (typeF === "All" || g.type === typeF) && (statusF === "All" || (statusF === "Open items" ? !g.status.startsWith("Fixed") : statusF === "Fixed" ? g.status.startsWith("Fixed") : g.status === statusF)));
-  const badge = s => s.startsWith("Fixed") ? `<span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>${s}</span>`
+  const rows = GAPS.filter(g => (typeF === "All" || g.type === typeF) && (statusF === "All" || (statusF === "Open items" ? !isClosed(g.status) : statusF === "Closed" ? isClosed(g.status) : g.status === statusF)));
+  const badge = s => s === "Accepted risk" ? `<span class="aq-badge aq-badge-inactive"><span class="aq-icon" aria-hidden="true">task_alt</span>${s}</span>`
+    : s === "Deferred" ? `<span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">schedule</span>${s}</span>`
+    : s.startsWith("Fixed") ? `<span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>${s}</span>`
     : s === "Needs decision" ? `<span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>${s}</span>`
     : s === "Needs access" ? `<span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>${s}</span>`
     : `<span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">help</span>${s}</span>`;

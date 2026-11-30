@@ -21,7 +21,7 @@ ROOT = os.path.dirname(HERE)
 TOKENS = os.path.join(ROOT, "assets", "tokens.css")
 
 SURFACES = ["--surface-raised", "--surface-page", "--surface-sunken"]
-TEXT = ["--text-primary", "--text-secondary", "--text-tertiary"]
+TEXT = ["--text-primary", "--text-secondary"]
 STATES = ["compliant", "warning", "breach", "info", "modelled", "missing", "unknown", "inactive"]
 
 def pairs():

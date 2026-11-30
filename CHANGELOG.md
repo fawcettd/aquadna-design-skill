@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.4.0 — 2026-11-30
+
+Owner decisions on the gap log.
+
+### Changed
+
+- **`--text-tertiary` removed (GAP-005).** Every use is now `--text-secondary`. `--bs-tertiary-color` maps to `--text-secondary`.
+- **Timestamps are ISO 8601 with the offset (GAP-019):** `2026-11-27T14:05Z` in winter, `+01:00` in summer, in UK local time. All examples, the library, and AQ-FMT-01 changed. New lint warning AQ-FMT-01 for other formats.
+- **Out of service is final and neutral (GAP-004):** no colour; the label and the icon carry the meaning.
+- Warning colour (GAP-013) and amber for excluded (GAP-014) are confirmed.
+
+### Added
+
+- Library: three options for data quality "Failed" side by side, for the GAP-023 decision.
+- Token adoption for production (GAP-031, proposal): `docs/token-adoption.md`, `assets/compat-prototype.css` (152 aliases from the prototype names), `scripts/token_aliases.py` (aliases and a safe 1:1 rename, dry run by default).
+- Lint ratchet: `--write-baseline FILE` and `--baseline FILE`. A change fails only when a file gets a new finding for a rule.
+- Gap-log statuses "Accepted risk" (GAP-006, GAP-012, GAP-048) and "Deferred" (GAP-041). New GAP-049 (the prototype formats times in the device time zone).
+
+
 ## 2.3.0 — 2026-11-30
 
 ### Changed — fluid type

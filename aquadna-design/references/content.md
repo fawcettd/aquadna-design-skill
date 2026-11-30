@@ -6,25 +6,28 @@ Rules for text, dates, numbers, units, and icons. The users quote these values t
 
 ## 1. Dates and times (AQ-FMT-01)
 
-**The platform shows UK local time (Europe/London).** Store and send UTC. Convert only for display.
+**Timestamps are ISO 8601, with the UTC offset, in UK local time (Europe/London).** This is the prototype's format (`formatIsoDateTime` in `src/app/lib/dateFormat.ts`). Store and send UTC. Convert only for display.
 
 | Context | Format | Example |
 | --- | --- | --- |
-| Timestamp in a table, an audit entry, a tooltip | `YYYY-MM-DD HH:mm ZZZ` in Mono | `2026-11-27 14:05 GMT` (the prototype shows `2026-11-27T14:05Z`, see GAP-019) |
-| Timestamp with seconds (sensor readings) | `YYYY-MM-DD HH:mm:ss ZZZ` | `2026-07-14 03:15:00 BST` |
-| Date only, in a table | `YYYY-MM-DD` in Mono | `2026-11-27` |
+| Timestamp (table, audit entry, tooltip, provenance) | `YYYY-MM-DDTHH:mm±hh:mm` in Mono. `Z` when the offset is zero. | `2026-11-27T14:05Z` (GMT), `2026-07-14T03:15+01:00` (BST) |
+| Timestamp with seconds (sensor readings) | `YYYY-MM-DDTHH:mm:ss±hh:mm` | `2026-07-14T03:15:00+01:00` |
+| Time only, when the date is clear from context | `HH:mm±hh:mm` | `09:30Z` |
+| Date only | `YYYY-MM-DD` in Mono | `2026-11-27` |
+| Range | two timestamps and an en dash, with spaces | `2026-11-20T00:00Z – 2026-11-27T14:05Z` |
+| Range in an export or a URL | ISO interval with `/` | `2026-11-20T00:00Z/2026-11-27T14:05Z` |
 | Date in prose | `D MMM YYYY` in Sans | `27 Nov 2026` |
-| Range | two timestamps and an en dash | `2026-11-20 00:00 GMT – 2026-11-27 14:05 GMT` |
-| Relative time | Only next to an absolute time | `14:05 GMT (12 min ago)` |
-| Duration | `h:mm` or `d h` | `3:45`, `2 d 6 h` |
+| Relative time | Only next to an absolute time | `2026-11-27T14:05Z (12 min ago)` |
+| Duration | `h:mm`, or ISO 8601 in an export | `3:45`, `PT3H45M` |
 
 Rules:
 
-- **Always show the zone** (GMT or BST). A UK local time without a zone is ambiguous for one hour each October.
+- **Always show the offset.** `Z` means GMT (UTC+0). `+01:00` means BST. A UK local time without an offset is ambiguous for one hour each October.
 - 24-hour clock. No "am" or "pm".
-- In the hour that repeats at the end of BST (01:00-02:00 on the last Sunday of October), the zone abbreviation tells the two hours apart. Never hide it.
-- A period that crosses a clock change shows the zone on each end.
-- Use `Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', timeZoneName: 'short' })`. Do not compute the offset by hand.
+- In the hour that repeats at the end of BST (01:00-02:00 on the last Sunday of October), the offset tells the two hours apart: `01:30+01:00` is before `01:30Z`.
+- A period that crosses a clock change shows each end with its own offset.
+- Convert with the time zone `Europe/London`. Do not compute the offset by hand, and do not use the device time zone (the prototype does today, GAP-019).
+- Exports (CSV, API) use the same format. A consumer can parse it without knowing the time zone.
 
 ## 2. Numbers and units (AQ-FMT-02)
 

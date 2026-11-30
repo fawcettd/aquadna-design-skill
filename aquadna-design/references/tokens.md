@@ -13,6 +13,8 @@ Exact values for the AquaDNA design system. All values are defined in `assets/to
 
 **A component references Layer 1b, 2, or 3. A component never references a colour primitive (AQ-TOK-02).**
 
+**Old names.** The prototype names the same primitives `--color-ui-*` and `--color-brand-*-pN-*`. `assets/compat-prototype.css` aliases them to the canonical names, and `scripts/token_aliases.py --rename` changes them in code. New code uses the canonical names only. The plan is in `docs/token-adoption.md` (GAP-031).
+
 A primitive is a value. A semantic token is a decision. If you use `--ui-red-700` in a badge, the next person cannot tell if that red means "breach" or "delete".
 
 ---
@@ -122,7 +124,7 @@ Every role has a value for the light theme and for the dark theme. A component t
 
 | Group | Tokens |
 | --- | --- |
-| Text | `--text-primary`, `--text-secondary`, `--text-tertiary`, `--text-disabled`, `--text-inverse`, `--text-on-action` (on danger), `--text-on-primary` (on the primary fill), `--text-on-nav` |
+| Text | `--text-primary`, `--text-secondary`, `--text-disabled`, `--text-inverse`, `--text-on-action` (on danger), `--text-on-primary` (on the primary fill), `--text-on-nav` |
 | Surface | `--surface-page`, `--surface-raised`, `--surface-sunken`, `--surface-hover`, `--surface-active`, `--surface-inverse`, `--surface-nav`, `--surface-nav-hover` |
 | Border | `--border-subtle`, `--border-strong`, `--border-focus` |
 | Action | `--action-primary` (+ `-hover`, `-active`, `-text`, `-mark`, `-bg`), `--action-danger` (+ `-hover`, `-active`), `--action-info` |

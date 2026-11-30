@@ -623,7 +623,6 @@
   /* text */
   --text-primary:    var(--ui-light-neutral-1200);
   --text-secondary:  var(--ui-light-neutral-1100);
-  --text-tertiary:   var(--ui-light-neutral-1100);  /* was 1000 (2.7:1). See CHANGELOG 2.0.0 */
   --text-disabled:   var(--ui-light-neutral-1000);  /* exempt from contrast (WCAG 1.4.3) */
   --text-inverse:    var(--brand-core-white);
   --text-on-action:  var(--brand-core-white);   /* on danger and other solid fills */
@@ -698,7 +697,8 @@
   --state-unknown-text:   var(--ui-light-neutral-1100);
   --state-unknown-bg:     var(--ui-light-neutral-400);
 
-  /* state — out of service. PROVISIONAL: decision open, see the gap log. */
+  /* state — out of service. Neutral by decision (GAP-004): no chromatic colour.
+     It is not a compliance state; the label and the icon carry the meaning. */
   --state-inactive:       var(--ui-light-neutral-1100);
   --state-inactive-text:  var(--ui-light-neutral-1200);
   --state-inactive-bg:    var(--ui-light-neutral-500);
@@ -734,7 +734,6 @@
 
   --text-primary:    var(--ui-dark-neutral-1200);
   --text-secondary:  var(--ui-dark-neutral-1100);   /* was 1000 */
-  --text-tertiary:   var(--ui-dark-neutral-1000);   /* was 800 (3.4:1) */
   --text-disabled:   var(--ui-dark-neutral-700);
   --text-inverse:    var(--ui-light-neutral-1200);
   --text-on-action:  var(--brand-core-white);

@@ -32,7 +32,7 @@ MAP = [
     ("--bs-emphasis-color-rgb", "--text-primary"),
     ("--bs-secondary-color-rgb", "--text-secondary"),
     ("--bs-secondary-bg-rgb", "--surface-sunken"),
-    ("--bs-tertiary-color-rgb", "--text-tertiary"),
+    ("--bs-tertiary-color-rgb", "--text-secondary"),
     ("--bs-tertiary-bg-rgb", "--surface-sunken"),
     ("--bs-link-color-rgb", "--action-primary-text"),
     ("--bs-link-hover-color-rgb", "--action-primary-text"),

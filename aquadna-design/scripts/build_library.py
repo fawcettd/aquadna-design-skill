@@ -27,7 +27,7 @@ def make(idp="hg", W=960, H=260):
     xlab+=f'<text x="{x(10):.1f}" y="{Y1+33}" text-anchor="middle">27 Nov</text>'
     return f'''<svg class="aq-chart" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{idp}Title {idp}Desc">
               <title id="{idp}Title">Level at Mill Lane CSO, channel CH-00418-L1, last 24 hours</title>
-              <desc id="{idp}Desc">Level rises from 12:30 GMT to {level(24):.2f} m at 14:00 GMT, above the 2.50 m spill threshold. No data from 09:30 to 12:00 GMT; a modelled estimate is shown. One reading at 04:15 GMT is excluded.</desc>
+              <desc id="{idp}Desc">Level rises from 12:30Z to {level(24):.2f} m at 14:00Z, above the 2.50 m spill threshold. No data from 09:30 to 12:00Z; a modelled estimate is shown. One reading at 04:15Z is excluded.</desc>
               <defs>
                 <pattern id="{idp}Hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <line class="gap-hatch" x1="0" y1="0" x2="0" y2="6"/>
@@ -43,7 +43,7 @@ def make(idp="hg", W=960, H=260):
               <path class="series series-1" d="{P(seg1)}"/>
               <path class="series series-1" d="{P(seg2)}"/>
               <path class="series modelled" d="{P(mod,0.04)}"/>
-              <circle class="excluded-point" cx="{x(exh):.1f}" cy="{y(level(exh)+0.9):.1f}" r="4"><title>Excluded: 2.14 m at 2026-11-27 04:15 GMT. Spike rule.</title></circle>
+              <circle class="excluded-point" cx="{x(exh):.1f}" cy="{y(level(exh)+0.9):.1f}" r="4"><title>Excluded: 2.14 m at 2026-11-27T04:15Z. Spike rule.</title></circle>
               {ylab}{xlab}
               <text x="14" y="{(Y0+Y1)/2:.0f}" transform="rotate(-90 14 {(Y0+Y1)/2:.0f})" text-anchor="middle">Level (m)</text>
             </svg>'''

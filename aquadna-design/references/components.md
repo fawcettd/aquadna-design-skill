@@ -174,7 +174,7 @@ Pill shape (a decision: the prototype uses a 4px radius, GAP-029). Weight 500. T
 | Information | `aq-badge-info` | `info` | In progress, Selected |
 | Modelled | `aq-badge-modelled` | `function` | Modelled |
 | Excluded | `aq-badge-excluded` | `block` | Excluded |
-| Out of service | `aq-badge-inactive` | `power_settings_new` | Out of service (provisional, GAP-004) |
+| Out of service | `aq-badge-inactive` | `power_settings_new` | Out of service (neutral, no colour) |
 | Unknown | `aq-badge-unknown` | `help` | Unknown |
 
 ```html
@@ -189,7 +189,7 @@ The primary answer of a screen. One per screen. Value in Display Mono, the unit 
 <div class="aq-stat">
   <span class="aq-stat-label">Spills this year</span>
   <span class="aq-stat-value">61<span class="aq-unit">events</span></span>
-  <span class="aq-provenance">EDM · validated to 2026-11-26 23:45 GMT</span>
+  <span class="aq-provenance">EDM · validated to 2026-11-26T23:45Z</span>
 </div>
 ```
 
@@ -297,7 +297,7 @@ Triggered from an asset name or a chart series. Show, in this order:
     <dt>Channel</dt>  <dd>Level <span class="aq-mono">CH-00418-L1</span></dd>
     <dt>Value</dt>    <dd class="aq-mono">2.81 m</dd>
     <dt>Quality</dt>  <dd><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></dd>
-    <dt>Updated</dt>  <dd class="aq-mono">2026-11-27 14:05 GMT</dd>
+    <dt>Updated</dt>  <dd class="aq-mono">2026-11-27T14:05Z</dd>
   </dl>
   <a class="d-inline-block mt-2" href="#">Open channel view</a>
 </div>
@@ -334,12 +334,12 @@ Any control that changes a regulatory or operational state uses this block.
   <label class="form-label" for="exNote">Note</label>
   <textarea class="form-control" id="exNote" rows="2"></textarea>
 </div>
-<p class="aq-provenance">Recorded as J. Patel · 2026-11-27 14:12 GMT</p>
+<p class="aq-provenance">Recorded as J. Patel · 2026-11-27T14:12Z</p>
 <h3 class="aq-label mt-4">History</h3>
 <ol class="aq-audit-log">
   <li>
     <div class="aq-transition"><span>Provisional</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Validated</span></div>
-    <span class="aq-audit-who">A. Okafor · 2026-11-26 09:30 GMT</span>
+    <span class="aq-audit-who">A. Okafor · 2026-11-26T09:30Z</span>
     <span>Calibration checked on site.</span>
   </li>
 </ol>
@@ -361,7 +361,7 @@ The active filters show as chips. Each chip has a remove button with an `aria-la
 
 ### 4.6 Date range
 
-Use two `<input type="datetime-local">` fields with labels, plus preset buttons (24 h, 7 d, 30 d, Year to date). Show the resolved range in Mono with the zone: `2026-11-20 00:00 GMT – 2026-11-27 14:05 GMT`. A custom date-range picker is a gap (GAP-009).
+Use two `<input type="datetime-local">` fields with labels, plus preset buttons (24 h, 7 d, 30 d, Year to date). Show the resolved range in Mono with the zone: `2026-11-20T00:00Z – 2026-11-27T14:05Z`. A custom date-range picker is a gap (GAP-009).
 
 ---
 
@@ -379,7 +379,7 @@ Each absence cell is a trigger for its reason (AQ-ABS-05):
 ```html
 <td class="aq-missing">
   <button type="button" class="aq-absence-reason" data-bs-toggle="tooltip"
-          data-bs-title="No reading from 02:00 to 05:15. Last good value 1.12 m at 01:45 GMT.">NO DATA</button>
+          data-bs-title="No reading from 02:00 to 05:15. Last good value 1.12 m at 01:45Z.">NO DATA</button>
 </td>
 ```
 
@@ -396,7 +396,7 @@ Before you deliver a screen, run `python3 -I scripts/lint.py <files>`. Then chec
 - [ ] Spacing follows the four distances (AQ-LAY-02).
 - [ ] Every value that a user can compare, copy, sort, or cite is in Mono (AQ-TYP-04).
 - [ ] Numbers in a column have equal decimals. The unit shows once (AQ-CMP-04, AQ-FMT-02).
-- [ ] Every timestamp shows the zone, GMT or BST (AQ-FMT-01).
+- [ ] Every timestamp is ISO 8601 with its offset, for example `2026-11-27T14:05Z` (AQ-FMT-01).
 - [ ] Each absence is typed, and its reason is one interaction away (AQ-ABS-01, AQ-ABS-05).
 - [ ] Each state change shows the previous and new state, the user, the time, and a required reason (AQ-AUD).
 - [ ] Colour is never the only signal (AQ-COL-03).

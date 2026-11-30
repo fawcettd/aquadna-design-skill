@@ -18,6 +18,7 @@ The skill is in [`aquadna-design/`](aquadna-design/). An agent loads [`aquadna-d
 | `aquadna-design/library.html` | The component library: every part in every state, live contrast, status, and the gap log |
 | `aquadna-design/scripts/` | `lint.py`, `check_tokens.py`, `build_theme.py`, `build_library.py` |
 | `docs/decisions.md` | Why the less obvious rules exist |
+| `docs/token-adoption.md` | The plan to bring production code onto the tokens (proposal) |
 
 ## Use it
 

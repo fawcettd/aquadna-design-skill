@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.3.0
+version: 2.4.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -85,7 +85,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | Purple | `--state-modelled` | Modelled or derived data (not measured) |
 | Amber (yellow ramp) | `--state-excluded` | Excluded: the value arrived and failed validation |
 | Grey hatch | `--state-missing` | Missing: the value was expected and did not arrive |
-| Grey | `--state-unknown`, `--state-inactive` | Unknown, out of service (provisional) |
+| Grey | `--state-unknown`, `--state-inactive` | Unknown; out of service (neutral by decision: no colour, the label and icon carry it) |
 
 ### 3.2 Layout and hierarchy
 
@@ -142,7 +142,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 
 | Type | Meaning | Class | Table cell | Chart |
 | --- | --- | --- | --- | --- |
-| Valid null | No value is expected. | `aq-null` | En dash, `--text-tertiary` | No mark, no gap flag |
+| Valid null | No value is expected. | `aq-null` | En dash, `--text-secondary` | No mark, no gap flag |
 | Missing | Expected, did not arrive. | `aq-missing` | Hatch + `NO DATA` | Break the line + hatched band |
 | Excluded | Arrived, failed validation. | `aq-excluded` | Struck-through value + 2px amber left rule | Hollow marker |
 | Unknown | The state is not resolved. | `aq-unknown` | `?` in Mono | Grey band on the axis |
@@ -209,7 +209,7 @@ Full rules: `references/content.md`. The most important:
 
 | ID | Level | Rule |
 | --- | --- | --- |
-| AQ-FMT-01 | MUST | Timestamps: `2026-11-27 14:05 GMT` (Mono, UK local time, the zone always shown: GMT or BST). |
+| AQ-FMT-01 | MUST | Timestamps are ISO 8601 with the UTC offset, in UK local time: `2026-11-27T14:05Z` in winter, `2026-07-14T03:15+01:00` in summer. Mono. As in the prototype (`formatIsoDateTime`). |
 | AQ-FMT-02 | MUST | Numbers: en-GB, the same decimals in a column, a space before the unit (`1.24 m`, `38.2 l/s`). |
 | AQ-CNT-01 | MUST | Sentence case for all text. Uppercase only for the system tags `NO DATA` and `LOADING…`. |
 | AQ-CNT-02 | MUST | An error message states what happened, which asset or channel, and one recovery action. |
@@ -252,6 +252,7 @@ Each item breaks the rule in brackets.
 | `assets/brand.css` | A brand page only (AQ-BRD-01). Load it after `aquadna-bs5.css`. |
 | `examples/sign-in.html` | You build a splash, sign-in, or start page. |
 | `scripts/type_scale.py` | You change the type scale. |
+| `assets/compat-prototype.css`, `scripts/token_aliases.py` | You work in production or prototype code that uses the old `--color-*` names. Use canonical names in new code. See `docs/token-adoption.md`. |
 | `scripts/lint.py`, `scripts/check_tokens.py` | Step 5 of the workflow. `scripts/build_theme.py` and `scripts/build_library.py` regenerate files after a token or library change. |
 
 ---

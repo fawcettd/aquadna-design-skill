@@ -37,7 +37,7 @@
   --bs-emphasis-color:  var(--text-primary);
   --bs-heading-color:   var(--text-primary);
   --bs-secondary-color: var(--text-secondary);
-  --bs-tertiary-color:  var(--text-tertiary);
+  --bs-tertiary-color:  var(--text-secondary);
   --bs-secondary-bg:    var(--surface-sunken);
   --bs-tertiary-bg:     var(--surface-sunken);
   --bs-link-color:       var(--action-primary-text);
@@ -142,7 +142,7 @@
   --bs-emphasis-color-rgb: 198, 198, 198;
   --bs-secondary-color-rgb: 182, 182, 182;
   --bs-secondary-bg-rgb: 59, 59, 59;
-  --bs-tertiary-color-rgb: 165, 165, 165;
+  --bs-tertiary-color-rgb: 182, 182, 182;
   --bs-tertiary-bg-rgb: 59, 59, 59;
   --bs-link-color-rgb: 217, 166, 236;
   --bs-link-hover-color-rgb: 217, 166, 236;
@@ -198,7 +198,7 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 .aq-tag     { font-family: var(--font-mono); font-size: var(--font-size-caption); letter-spacing: var(--letter-spacing-tag); text-transform: uppercase; }
 .aq-provenance {
   font-family: var(--font-mono); font-size: var(--font-size-caption);
-  line-height: var(--line-height-caption); color: var(--text-tertiary);
+  line-height: var(--line-height-caption); color: var(--text-secondary);
 }
 
 /* Focus (AQ-A11Y-02): one visible ring for every control */
@@ -345,7 +345,7 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 }
 .form-select { padding-right: var(--space-8); }
 .form-control-sm, .form-select-sm { min-height: var(--control-height-sm); font-size: var(--font-size-caption); padding-top: 0; padding-bottom: 0; }
-.form-control::placeholder { color: var(--text-tertiary); opacity: 1; }
+.form-control::placeholder { color: var(--text-secondary); opacity: 1; }
 .form-control:focus, .form-select:focus { border-color: var(--border-focus); box-shadow: none; background-color: var(--surface-raised); color: var(--text-primary); }
 .form-control:disabled, .form-select:disabled, .form-control[readonly] {
   background-color: var(--surface-sunken); color: var(--text-secondary); border-color: var(--border-subtle);
@@ -473,7 +473,7 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 
 /* ---------- 9. Typed absence (AQ-ABS-01..04) ---------- */
 
-.aq-null    { color: var(--text-tertiary) !important; }
+.aq-null    { color: var(--text-secondary) !important; }
 .aq-null::before { content: "\2013"; }   /* en dash */
 .aq-missing {
   background-image: var(--pattern-missing);
@@ -497,7 +497,7 @@ span.aq-excluded { padding-left: var(--space-2); }
 .aq-unknown { font-family: var(--font-mono); color: var(--state-unknown-text) !important; }
 .aq-unknown:empty::before { content: "?"; }
 /* The reason trigger. Every typed absence has one (AQ-ABS-05). */
-.aq-absence-reason { cursor: help; text-decoration: underline dotted var(--text-tertiary); text-underline-offset: 3px; }
+.aq-absence-reason { cursor: help; text-decoration: underline dotted var(--text-secondary); text-underline-offset: 3px; }
 button.aq-absence-reason { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
 
 
@@ -627,7 +627,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 
 .breadcrumb {
   --bs-breadcrumb-font-size: var(--font-size-caption);
-  --bs-breadcrumb-divider-color: var(--text-tertiary);
+  --bs-breadcrumb-divider-color: var(--text-secondary);
   --bs-breadcrumb-item-active-color: var(--text-secondary);
   --bs-breadcrumb-margin-bottom: var(--space-1);
   --bs-breadcrumb-divider: "/";
@@ -697,7 +697,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 
 /* Audit and defensible decision (AQ-AUD-01..05) */
 .aq-transition { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
-.aq-transition > .aq-icon { color: var(--text-tertiary); }
+.aq-transition > .aq-icon { color: var(--text-secondary); }
 .aq-audit-log { list-style: none; margin: 0; padding: 0; border-top: var(--border-width) solid var(--border-subtle); }
 .aq-audit-log > li { padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border-subtle); display: grid; gap: var(--space-1); }
 .aq-audit-log .aq-audit-who { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); }
