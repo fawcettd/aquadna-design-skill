@@ -121,7 +121,7 @@ The label is a verb and an object: "Confirm exclusion", not "OK".
 
 ### 2.2 Tables (AQ-CMP-04)
 
-- Every cell is Mono 13px, names included, as in the prototype. The header is Mono 13px/600 in the primary text colour. Rows are 48px.
+- Every cell is Mono at `--font-size-table` (`--step--1` with a 12px floor), names included, as in the prototype. The header is weight 600 in the primary text colour. Rows are 48px.
 - One 1px horizontal line. No stripes, no vertical rules.
 - Numbers: `.aq-num` (right-aligned, tabular figures). The same decimals in a column.
 - Text: left-aligned.

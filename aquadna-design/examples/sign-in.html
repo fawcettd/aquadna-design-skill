@@ -1,0 +1,65 @@
+<!doctype html>
+<!--
+  GOLDEN EXAMPLE — Brand page (sign-in). references/layouts.md, 3.7.
+  Brand pages: splash, sign-in, start pages, and marketing only (AQ-BRD-01).
+  The brand typeface is for the headline, eyebrow, and statement only.
+  The form, labels, buttons, and help text stay in IBM Plex Sans.
+  This page must also work with no Jacobs Chronos files (AQ-BRD-03):
+  then every brand role shows in IBM Plex Sans 700.
+-->
+<html lang="en-GB" data-bs-theme="light" data-aq-surface="brand">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · AquaDNA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Plex 700 is loaded on brand pages only, for the fallback of the bold brand faces -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
+  <link rel="stylesheet" href="../vendor/bootstrap-5.3.3.min.css">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/aquadna-bs5.css">
+  <link rel="stylesheet" href="../assets/brand.css">
+</head>
+<body>
+  <main class="aq-brand-surface">
+    <section class="aq-brand-panel" aria-labelledby="heroTitle">
+      <div class="d-flex align-items-center gap-2">
+        <span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span>
+        <span class="fw-semibold">AquaDNA</span>
+      </div>
+      <div class="d-grid gap-4">
+        <p class="aq-brand-eyebrow">Jacobs · Water intelligence</p>
+        <h1 class="aq-brand-hero" id="heroTitle">Every spill, every reading, every decision on the record.</h1>
+        <p class="aq-brand-statement">Evidence your regulator can trust.</p>
+      </div>
+      <p class="aq-provenance mb-0" style="color: var(--text-on-nav)">Kraken 0.7 · Service status: operational</p>
+    </section>
+
+    <section class="aq-brand-form-area" aria-labelledby="signInTitle">
+      <form id="signIn" novalidate>
+        <h2 class="aq-h2 mb-1" id="signInTitle">Sign in</h2>
+        <p class="aq-caption mb-4">Use your organisation account.</p>
+        <div class="mb-3">
+          <label class="form-label" for="email">Work email</label>
+          <input type="email" class="form-control" id="email" autocomplete="username" value="j.patel@example.com">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="password">Password</label>
+          <input type="password" class="form-control" id="password" autocomplete="current-password" aria-describedby="pwHelp">
+          <div class="form-text" id="pwHelp">After 5 failed attempts, the account locks for 15 minutes.</div>
+        </div>
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn btn-primary">Sign in</button>
+          <button type="button" class="btn btn-outline-secondary"><span class="aq-icon" aria-hidden="true">key</span>Sign in with single sign-on</button>
+        </div>
+        <p class="aq-caption mt-4 mb-0"><a href="#">Reset your password</a></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    document.getElementById('signIn').addEventListener('submit', e => e.preventDefault());
+  </script>
+</body>
+</html>

@@ -31,10 +31,15 @@ The skill is a product. Agents obey it exactly, so a small error in it becomes t
 - Pass `scripts/lint.py` with 0 errors.
 - An exception to a MUST rule needs the comment `aq-lint-ignore AQ-XXX-00` with a reason on that line, and a reviewer must agree.
 
-## 4. Checks
+## 4. Brand fonts
+
+Jacobs Chronos is proprietary. Never commit a font file, and never publish one. To see it locally, follow `aquadna-design/vendor/brand-fonts/README.md`. `lint.py` fails if a Chronos font file is not git-ignored.
+
+## 5. Checks
 
 ```bash
 python3 -I aquadna-design/scripts/build_theme.py --check
+python3 -I aquadna-design/scripts/type_scale.py --check
 python3 -I aquadna-design/scripts/check_tokens.py
 python3 -I aquadna-design/scripts/build_library.py
 python3 -I aquadna-design/scripts/lint.py aquadna-design
@@ -42,7 +47,7 @@ python3 -I aquadna-design/scripts/lint.py aquadna-design
 
 CI runs the same commands on every pull request. `library.html` is generated: edit `library.src.html`, then run `build_library.py`.
 
-## 5. Versions
+## 6. Versions
 
 The skill uses semantic versions in `SKILL.md`:
 

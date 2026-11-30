@@ -1,6 +1,6 @@
 # Layouts and screen archetypes
 
-Every AquaDNA screen sits in one shell, and each screen is one of six archetypes. Find the archetype first. Then copy the structure of its example.
+Every AquaDNA screen sits in one shell, and each screen is one of seven archetypes (six working-UI archetypes and the brand page). Find the archetype first. Then copy the structure of its example.
 
 > **Source of truth.** The shell values below are measured from the prototype (`fawcettd/krakenproto`, Kraken 0.7, `Sidebar.tsx` and `Header.tsx`). When the prototype and this file disagree, the prototype wins, and the gap log gets an entry.
 
@@ -45,7 +45,7 @@ Test at all three widths before you deliver.
 
 ---
 
-## 3. The six archetypes
+## 3. The seven archetypes
 
 Each archetype names its primary layer. Use the example as the starting structure.
 
@@ -110,6 +110,17 @@ TERTIARY: provenance line — source, last update, validated to
 
 - Left: a list of sections. Right: the section content.
 - Each setting shows its current value, and the last change (user and time) in `.aq-provenance`.
+
+---
+
+### 3.7 Brand page (splash, sign-in, start) — `examples/sign-in.html`
+
+**Answers:** "Where am I, and how do I get in?"
+
+- `data-aq-surface="brand"` on `<html>`, and `assets/brand.css` loaded (AQ-BRD-01).
+- Two columns: a brand panel on `--surface-nav` (eyebrow, hero, statement), and the task (the form) on the page surface. One column below 992px.
+- The headline is Jacobs Chronos. The form, labels, buttons, and help text are IBM Plex Sans (AQ-BRD-04).
+- Check the page with the font files absent (AQ-BRD-03).
 
 ---
 

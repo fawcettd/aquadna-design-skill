@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.3.0 — 2026-11-30
+
+### Changed — fluid type
+
+- The fixed type sizes are replaced by a fluid scale, `--step--2` to `--step-5` (Utopia: 14px base, ratio 1.125 at 320px to 1.2 at 1440px). The rem values are recalculated for a 14px root.
+- `aquadna-bs5.css` sets `html { font-size: 87.5% }` (14px, as in the prototype, and it keeps the user's browser text-size setting).
+- Roles map to steps: page title step 4, display step 5, section step 3, subsection step 2, card title step 1, body and label step 0.
+- New `--font-size-small: max(12px, var(--step--1))` for tables, captions, meta text, and badges. The fixed 13px table size is removed. `--step--2` is not for text.
+- Line heights are unitless.
+- New `scripts/type_scale.py` calculates and checks the steps. CI runs it.
+- Lint: a fixed font size is a warning (AQ-TYP-02); `--step--2` as a font size is an error and `--step--1` alone is a warning (AQ-TYP-05). The rem floor is now for a 14px root.
+
+### Added — brand typeface
+
+- Jacobs Chronos as the parent brand typeface: `--font-brand`, `--font-brand-condensed`, brand-only `--step-6` and `--step-7`, and `assets/brand.css` (faces and `.aq-brand-*` roles).
+- Rules AQ-BRD-01 to AQ-BRD-04, with lint checks.
+- `vendor/brand-fonts/` (git-ignored; only its README is committed) and `.gitignore` rules for font files. The files are never committed, embedded, or published.
+- `examples/sign-in.html`, the brand-page archetype (layouts.md 3.7).
+- The library has a brand-typeface section that reports whether Jacobs Chronos or the fallback is in use, and a live table of the type steps.
+- Gap log: GAP-046 (no Regular face), GAP-047 (prototype uses fixed sizes), GAP-048 (web licence not confirmed).
+
+
 ## 2.2.0 — 2026-11-30
 
 Decisions by the owner on four differences with the prototype.

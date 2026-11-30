@@ -128,7 +128,7 @@ The prototype (`fawcettd/krakenproto`) is React with Bootstrap 5.3. Its own rule
 - **Markup:** Bootstrap classes in `className`. The same classes as Section 1 and the same `.aq-*` component classes.
 - **Styling order (AQ-CSS-01):** Bootstrap utility, then an existing class, then a new class in the theme file, then a reusable component. `style={{}}` only for values computed at run time (chart geometry, map coordinates, measured sizes, a library that needs a style object).
 - **Bootstrap is compiled from Sass** in the prototype (`src/styles/bootstrap-custom.scss`), because `.btn-*` colours are baked at build time. Load `tokens.css` and `aquadna-bs5.css` after the compiled file, as in 1.1.
-- **Root font size is 14px** in the prototype. The skill's type tokens are in px, so they render the same there. Do not use `rem` for a fixed size.
+- **Root font size is 14px** in the prototype. The skill's fluid type tokens are calculated for a 14px root, so they are correct there. The skill sets the root with `html { font-size: 87.5% }`; the prototype uses a fixed `14px` (GAP-047).
 - **Icons:** new work uses Material Symbols Sharp (AQ-ICN-01). The prototype still uses Lucide in 172 files (GAP-045). Do not mix the two sets in one component.
 - **Charts (AQ-VIZ-07):** Highcharts. Apply the global palette (`highchartsDatavizTheme.ts`), and read state colours from the tokens. A chart never sets its own height: wrap it in `ChartSlot` with a floor class (`.chart-slot-min-<px>`). A test fails the build on a fixed chart height.
 - **Tables:** TanStack Table for sorting and column visibility, with the `.table` markup and classes of Section 1.

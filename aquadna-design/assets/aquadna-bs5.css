@@ -29,7 +29,7 @@
   --bs-body-font-family: var(--font-sans);
   --bs-body-font-size:   var(--font-size-body);
   --bs-body-font-weight: var(--font-weight-regular);
-  --bs-body-line-height: 1.5;                 /* 21 / 14, as in the prototype */
+  --bs-body-line-height: var(--line-height-body);
 
   /* text and surfaces */
   --bs-body-color:      var(--text-primary);
@@ -152,6 +152,10 @@
 
 
 /* ---------- 2. Base ---------- */
+
+/* Root size 14px, as in the prototype. A percentage keeps the user's browser
+   text-size setting. The type tokens in tokens.css are calculated for this root. */
+html { font-size: 87.5%; }
 
 body {
   font-family: var(--font-sans);

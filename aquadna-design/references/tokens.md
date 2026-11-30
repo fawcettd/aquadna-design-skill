@@ -38,33 +38,58 @@ Use `display=block` for the icon font. With `swap`, the icon name shows as text 
 
 ## 2. Type scale (AQ-TYP-02)
 
-| Role | Class | Size / line | Weight | Family | Use |
+### 2.1 Fluid steps
+
+The scale is fluid. Each step grows smoothly between a 320px and a 1440px viewport. It was designed with [Utopia](https://utopia.fyi/type/calculator?c=320,14,1.125,1440,14,1.2,5,2,1200-992-768-576): 14px base at both ends, ratio 1.125 at 320px and 1.2 at 1440px.
+
+**The rem values are for a 14px root**, as in the prototype. `aquadna-bs5.css` sets `html { font-size: 87.5% }` (14px, and it keeps the user's browser text-size setting). Utopia's own output assumes a 16px root, so do not paste it. `scripts/type_scale.py` calculates and checks the values.
+
+| Step | At 320px | At 1440px | Use |
+| --- | --- | --- | --- |
+| `--step--2` | 11.06px | 9.72px | **Not for text.** Below 12px at every width. |
+| `--step--1` | 12.44px | 11.67px | Only through `--font-size-small`, which adds a 12px floor |
+| `--step-0` | 14px | 14px | Body, label, button, data |
+| `--step-1` | 15.75px | 16.80px | Card and modal title |
+| `--step-2` | 17.72px | 20.16px | Subsection title |
+| `--step-3` | 19.93px | 24.19px | Section title |
+| `--step-4` | 22.43px | 29.03px | Page title |
+| `--step-5` | 25.23px | 34.84px | Primary value (display) |
+| `--step-6`, `--step-7` | 28.4 / 31.9px | 41.8 / 50.2px | **Brand pages only** (AQ-BRD-01) |
+
+The small steps get smaller as the screen gets wider, because the ratio grows. That is why small text uses `--font-size-small: max(12px, var(--step--1))` (AQ-TYP-05).
+
+### 2.2 Roles
+
+Use a role token, not a step, in a component. Then a change to the mapping changes every component in one place.
+
+| Role | Class | Size token | Line height | Weight | Family |
 | --- | --- | --- | --- | --- | --- |
-The roles come from the prototype (`src/styles/theme.css`, the `--type-*` tokens).
+| Page title | `.aq-h1`, `h1`, `.aq-page-title` | `--font-size-h1` (step 4) | 1.2 | 600 | Sans |
+| Display | `.aq-display`, `.aq-stat-value` | `--font-size-display` (step 5) | 1.2 | 600 | Mono |
+| Section title | `.aq-h2`, `h2` | `--font-size-h2` (step 3) | 1.3 | 600 | Sans |
+| Subsection title | `.aq-h3`, `h3` | `--font-size-h3` (step 2) | 1.3 | 600 | Sans |
+| Card title | `.aq-card-title`, `h4`-`h6`, card header titles, `.modal-title` | `--font-size-card-title` (step 1) | 1.4 | 600 | Sans |
+| Body | `.aq-body` | `--font-size-body` (step 0) | 1.5 | 400 | Sans |
+| Label | `.aq-label`, `.form-label` | `--font-size-label` (step 0) | 1.4 | 500 | Sans |
+| Button | `.btn` | `--font-size-body` (step 0) | 1.5 | 500 | Sans |
+| Data | `.aq-data`, `.aq-num`, `.font-monospace` | `--font-size-body` (step 0) | 1.5 | 400 | Mono |
+| Table | `.table` (every cell) | `--font-size-table` (small) | 1.5 | 400, header 600 | Mono |
+| Meta | `.aq-meta-text`, `.aq-stat-label`, `dt` | `--font-size-caption` (small) | 1.4 | 500 | Sans |
+| Caption | `.aq-caption`, `.aq-provenance`, `.form-text` | `--font-size-caption` (small) | 1.4 | 400 | Sans or Mono |
+| Badge | `.aq-badge` | `--font-size-caption` (small) | 1 | 500 | inherits (pill) |
 
-| Role | Class | Size / line | Weight | Family | Use |
-| --- | --- | --- | --- | --- | --- |
-| Page title | `.aq-h1`, `h1`, `.aq-page-title` | 30 / 36 | 600 | Sans | One per page |
-| Display | `.aq-display`, `.aq-stat-value` | 30 / 36 | 600 | Mono | The primary value only. One per screen. |
-| Section title | `.aq-h2`, `h2` | 24 / 31 | 600 | Sans | A section of the page |
-| Subsection title | `.aq-h3`, `h3` | 20 / 26 | 600 | Sans | A group inside a section |
-| Card title | `.aq-card-title`, `h4`-`h6`, card header titles, `.modal-title` | 16 / 22 | 600 | Sans | Card, modal, and panel titles |
-| Body | `.aq-body` | 14 / 21 | 400 | Sans | Text, inputs |
-| Label | `.aq-label`, `.form-label` | 14 / 20 | 500 | Sans | Field labels |
-| Button | `.btn` | 14 / 21 | 500 | Sans | Button text |
-| Data | `.aq-data`, `.aq-num`, `.font-monospace` | 14 / 21 | 400 | Mono | Values outside a table |
-| Table | `.table` (every cell) | 13 / 20 | 400 (header 600) | Mono | All table text |
-| Meta | `.aq-meta-text`, `.aq-stat-label`, `dt` | 12 / 17 | 500 | Sans | Small labels, stat labels |
-| Caption | `.aq-caption`, `.aq-provenance`, `.form-text` | 12 / 17 | 400 | Sans or Mono | Help text, provenance |
-| Badge | `.aq-badge` | 12 / 1 | 500 | inherits | Status badges (pill) |
+Weights are 400, 500, and 600 (AQ-TYP-03). Never below 12px (AQ-TYP-05). A fixed font size (px or rem) in a component is a lint warning (AQ-TYP-02).
 
-All sizes are in px. The prototype sets the root font size to 14px, so a `rem` value would be 12.5% too small there.
+**Known differences:** the prototype still uses fixed sizes and a fixed 14px root (GAP-047). Some prototype pages render titles differently from its own tokens (GAP-044).
 
-The scale is 12, 14, 16, 20, 24, and 30px, plus 13px for table cells. Use no other size (AQ-TYP-02). Weights are 400, 500, and 600 (AQ-TYP-03).
+### 2.3 Brand typeface
 
-**Known difference (GAP-044):** the prototype's tokens set the page title at 30/600, but some pages render `h1` at 24/500 and card titles at 14/600. The skill follows the tokens.
+Jacobs Chronos is the parent brand typeface, for splash, sign-in, start pages, and marketing only (AQ-BRD-01). See `assets/brand.css` and SKILL.md 3.10.
 
-Never go below 12px (AQ-TYP-05).
+| Token | Faces |
+| --- | --- |
+| `--font-brand` | Jacobs Chronos Bold, Bold Italic (700). Fallback IBM Plex Sans. |
+| `--font-brand-condensed` | Jacobs Chronos Cd Bold, Cd Bold Italic (700), Cd Italic (400). Fallback IBM Plex Sans. |
 
 ---
 

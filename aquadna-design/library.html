@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.2.0.
+  AquaDNA component library. Version 2.3.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/aquadna-bs5.css">
+<link rel="stylesheet" href="assets/brand.css">
 <style>
   /* Page frame only. Every value is a token. */
   html { scroll-padding-top: calc(var(--shell-header-height) + var(--space-4)); }
@@ -59,6 +60,7 @@
   .lib-force-focus { outline: var(--focus-ring-width) solid var(--border-focus) !important; outline-offset: var(--focus-ring-offset); }
   .lib-force-hover.btn-primary { background-color: var(--action-primary-hover); border-color: var(--action-primary-hover); }
   .lib-force-hover.btn-outline-secondary { background-color: var(--surface-sunken); }
+  .lib-table-sample { font-size: var(--font-size-table); line-height: var(--line-height-table); }
   .lib-type-sample { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border-subtle); }
   .lib-toc-group { font-size: var(--font-size-label); font-weight: var(--font-weight-semibold); color: var(--text-on-nav); opacity: 0.8; padding: var(--space-4) var(--space-4) var(--space-1); text-transform: none; }
   .aq-shell.is-collapsed .lib-toc-group, .lib-narrow .lib-toc-group { display: none; }
@@ -77,10 +79,10 @@
   }
 </style>
 
-<div class="aq-shell">
+<div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.2.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.3.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -99,6 +101,7 @@
       <a class="aq-nav-link" href="#colour"><span class="aq-icon" aria-hidden="true">palette</span><span class="aq-nav-label">Colour</span></a>
       <a class="aq-nav-link" href="#contrast"><span class="aq-icon" aria-hidden="true">contrast</span><span class="aq-nav-label">Contrast</span></a>
       <a class="aq-nav-link" href="#type"><span class="aq-icon" aria-hidden="true">text_fields</span><span class="aq-nav-label">Type</span></a>
+      <a class="aq-nav-link" href="#brand"><span class="aq-icon" aria-hidden="true">format_shapes</span><span class="aq-nav-label">Brand typeface</span></a>
       <a class="aq-nav-link" href="#space"><span class="aq-icon" aria-hidden="true">straighten</span><span class="aq-nav-label">Space and shape</span></a>
       <a class="aq-nav-link" href="#icons"><span class="aq-icon" aria-hidden="true">interests</span><span class="aq-nav-label">Icons</span></a>
       <div class="lib-toc-group">Components</div>
@@ -189,22 +192,54 @@
     <!-- ================= TYPE ================= -->
     <section class="lib-section" id="type" aria-labelledby="typeH">
       <header><h2 id="typeH">Type</h2><span class="lib-pill" data-status="built">Built</span></header>
-      <p class="lib-lede">The prototype's scale: 12, 14, 16, 20, 24, 30px, and 13px for tables. Three weights: 400, 500, 600 (AQ-TYP-02, AQ-TYP-03). Mono for every value that a user can compare, copy, sort, or cite, and for every table cell (AQ-TYP-04).</p>
+      <p class="lib-lede">A fluid scale: each step grows between a 320px and a 1440px viewport (Utopia, 14px base, ratio 1.125 to 1.2). Resize the window to see the sizes change. The rem values are for the 14px root. Small text has a 12px floor (<span class="aq-mono">--font-size-small</span>). Weights 400, 500, 600 (AQ-TYP-02, AQ-TYP-03, AQ-TYP-05).</p>
       <div class="lib-stage">
-        <div class="lib-type-sample"><span class="lib-caption">Page title 30/36 600<br>.aq-h1</span><span class="aq-h1">Mill Lane CSO</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Display 30/36 600 Mono<br>.aq-display</span><span class="aq-display aq-mono">61<span class="aq-unit">events</span></span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Section title 24/31 600<br>.aq-h2</span><span class="aq-h2">Permit compliance</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Subsection 20/26 600<br>.aq-h3</span><span class="aq-h3">Spill history</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Card title 16/22 600<br>.aq-card-title</span><span class="aq-card-title">Sensor telemetry</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Body 14/21 400<br>.aq-body</span><span class="aq-body">The spill count passed the permit limit of 60 events. The asset is in breach until the end of the reporting year.</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Label 14/20 500<br>.aq-label</span><span class="aq-label">Receiving water</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Data 14/21 400 Mono<br>.aq-data</span><span class="aq-data">CSO-00418 · 2.81 m · 2026-11-27 14:05 GMT</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Table 13/20 Mono<br>.table</span><span class="aq-mono" style="font-size:var(--font-size-table);line-height:var(--line-height-table)">1 High Street, Keswick · 02507-NP1 · 18 mm</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Meta 12/17 500<br>.aq-meta-text</span><span class="aq-meta-text">Current level</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Caption 12/17 400<br>.aq-caption</span><span class="aq-caption">Format: SEN-#####. The regulator sees this text.</span></div>
-        <div class="lib-type-sample"><span class="lib-caption">Provenance 12/17 Mono<br>.aq-provenance</span><span class="aq-provenance">Source EDM telemetry · validated to 2026-11-26 23:45 GMT</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Page title · --step-4<br>600 · .aq-h1 · <span class="lib-live-size"></span></span><span class="aq-h1">Mill Lane CSO</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Display · --step-5<br>600 Mono · .aq-display · <span class="lib-live-size"></span></span><span class="aq-display aq-mono">61<span class="aq-unit">events</span></span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Section title · --step-3<br>600 · .aq-h2 · <span class="lib-live-size"></span></span><span class="aq-h2">Permit compliance</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Subsection · --step-2<br>600 · .aq-h3 · <span class="lib-live-size"></span></span><span class="aq-h3">Spill history</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Card title · --step-1<br>600 · .aq-card-title · <span class="lib-live-size"></span></span><span class="aq-card-title">Sensor telemetry</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Body · --step-0<br>400 · .aq-body · <span class="lib-live-size"></span></span><span class="aq-body">The spill count passed the permit limit of 60 events. The asset is in breach until the end of the reporting year.</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Label · --step-0<br>500 · .aq-label · <span class="lib-live-size"></span></span><span class="aq-label">Receiving water</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Data · --step-0<br>400 Mono · .aq-data · <span class="lib-live-size"></span></span><span class="aq-data">CSO-00418 · 2.81 m · 2026-11-27 14:05 GMT</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Table · --font-size-small<br>400 Mono · .table · <span class="lib-live-size"></span></span><span class="aq-mono lib-table-sample">1 High Street, Keswick · 02507-NP1 · 18 mm</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Meta · --font-size-small<br>500 · .aq-meta-text · <span class="lib-live-size"></span></span><span class="aq-meta-text">Current level</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Caption · --font-size-small<br>400 · .aq-caption · <span class="lib-live-size"></span></span><span class="aq-caption">Format: SEN-#####. The regulator sees this text.</span></div>
+        <div class="lib-type-sample"><span class="lib-caption">Provenance · --font-size-small<br>400 Mono · .aq-provenance · <span class="lib-live-size"></span></span><span class="aq-provenance">Source EDM telemetry · validated to 2026-11-26 23:45 GMT</span></div>
         <div class="lib-type-sample"><span class="lib-caption">System tag<br>.aq-tag</span><span class="aq-tag">No data</span></div>
       </div>
+      <div class="aq-table-wrap mt-4">
+        <table class="table table-sm" id="stepTable">
+          <thead><tr><th scope="col">Step</th><th scope="col" class="text-end">At 320px</th><th scope="col" class="text-end">At 1440px</th><th scope="col" class="text-end">Now</th><th scope="col">Use</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= BRAND TYPEFACE ================= -->
+    <section class="lib-section" id="brand" aria-labelledby="brandH">
+      <header><h2 id="brandH">Brand typeface</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">No Regular face: GAP-046</span><span class="lib-pill" id="brandFontState" data-status="unverified">Checking…</span></header>
+      <p class="lib-lede"><strong>Jacobs Chronos</strong> is the parent brand typeface.Use it on splash, sign-in, and start pages, and in marketing only. Never use it in working UI, and never for data (AQ-BRD-01). It is proprietary (© Jacobs, Dalton Maag EULA): the font files are not in this public repository (AQ-BRD-02). They load from an installed copy or from local files. Otherwise the specimen below shows the IBM Plex Sans fallback, which every brand layout must also survive (AQ-BRD-03).</p>
+      <div class="lib-stage d-grid gap-4">
+        <div class="lib-type-sample"><span class="lib-caption">Hero · --step-7<br>Bold 700 · .aq-brand-hero</span><p class="aq-brand-hero">Every spill on the record.</p></div>
+        <div class="lib-type-sample"><span class="lib-caption">Title · --step-5<br>Bold 700 · .aq-brand-title</span><p class="aq-brand-title">Water intelligence for regulated utilities</p></div>
+        <div class="lib-type-sample"><span class="lib-caption">Eyebrow · --step-1<br>Cd Bold 700 · .aq-brand-eyebrow</span><p class="aq-brand-eyebrow">Jacobs · AquaDNA</p></div>
+        <div class="lib-type-sample"><span class="lib-caption">Statement · --step-3<br>Cd Italic 400 · .aq-brand-statement</span><p class="aq-brand-statement">Evidence your regulator can trust.</p></div>
+        <div class="lib-type-sample"><span class="lib-caption">Lede · --step-1<br>IBM Plex Sans 400 · .aq-brand-lede</span><p class="aq-brand-lede">Paragraphs, forms, and buttons on a brand page stay in IBM Plex Sans. The licensed set has no Regular upright face.</p></div>
+      </div>
+      <div class="aq-table-wrap mt-4">
+        <table class="table table-sm">
+          <thead><tr><th scope="col">Face</th><th scope="col">Weight</th><th scope="col">Style</th><th scope="col">File (local only)</th><th scope="col">Class</th></tr></thead>
+          <tbody>
+            <tr><td>Bold</td><td class="aq-num">700</td><td>Normal</td><td>JacobsChronos_Bd.ttf</td><td>.aq-brand-hero, .aq-brand-title</td></tr>
+            <tr><td>Bold Italic</td><td class="aq-num">700</td><td>Italic</td><td>JacobsChronos_BdIt.ttf</td><td class="aq-null" title="No class yet"></td></tr>
+            <tr><td>Cd Bold</td><td class="aq-num">700</td><td>Normal</td><td>JacobsChronos_CdBd.ttf</td><td>.aq-brand-eyebrow</td></tr>
+            <tr><td>Cd Bold Italic</td><td class="aq-num">700</td><td>Italic</td><td>JacobsChronos_CdBdIt.ttf</td><td class="aq-null" title="No class yet"></td></tr>
+            <tr><td>Cd Italic</td><td class="aq-num">400</td><td>Italic</td><td>JacobsChronos_CdIt.ttf</td><td>.aq-brand-statement</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lib-caption mt-2">Example: <a href="examples/sign-in.html">examples/sign-in.html</a>. Setup: <span class="aq-mono">vendor/brand-fonts/README.md</span>.</p>
     </section>
 
     <!-- ================= SPACE AND SHAPE ================= -->
@@ -389,7 +424,7 @@
     <!-- ================= CARDS AND TABLES ================= -->
     <section class="lib-section" id="display" aria-labelledby="displayH">
       <header><h2 id="displayH">Cards, stats, and tables</h2><span class="lib-pill" data-status="built">Built</span></header>
-      <p class="lib-lede">Cards: 1px border, 2px radius, no shadow, a header with the title (AQ-CMP-03). One card per screen is promoted (AQ-LAY-01). Tables: every cell in Mono 13px, 48px rows, one horizontal line, numbers right-aligned, the unit in the header (AQ-CMP-04).</p>
+      <p class="lib-lede">Cards: 1px border, 2px radius, no shadow, a header with the title (AQ-CMP-03). One card per screen is promoted (AQ-LAY-01). Tables: every cell in Mono at --font-size-small (12px floor), 48px rows, one horizontal line, numbers right-aligned, the unit in the header (AQ-CMP-04).</p>
       <div class="lib-stage lib-stage-sunken">
         <div class="row g-4 mb-4">
           <div class="col-12 col-lg-6">
@@ -697,7 +732,7 @@
     <!-- ================= LAYOUTS ================= -->
     <section class="lib-section" id="layouts" aria-labelledby="layoutsH">
       <header><h2 id="layoutsH">Layouts and archetypes</h2><span class="lib-pill" data-status="built">Built</span></header>
-      <p class="lib-lede">This page uses the application shell, measured from the prototype: header 40px, dark navigation 280px (80px below 1280px). Each screen is one of six archetypes (<span class="aq-mono">references/layouts.md</span>).</p>
+      <p class="lib-lede">This page uses the application shell, measured from the prototype: header 40px, dark navigation 280px (80px below 1280px). Each screen is one of seven archetypes (<span class="aq-mono">references/layouts.md</span>).</p>
       <div class="aq-table-wrap">
         <table class="table">
           <thead><tr><th scope="col">Archetype</th><th scope="col">Answers</th><th scope="col">Example</th><th scope="col">Status</th></tr></thead>
@@ -708,12 +743,13 @@
             <tr><td>Register</td><td>Which records match, and what state is each in?</td><td class="aq-null"></td><td><span class="lib-pill" data-status="spec">Specified only</span></td></tr>
             <tr><td>Form</td><td>What will change, and is it valid?</td><td class="aq-null"></td><td><span class="lib-pill" data-status="spec">Specified only</span></td></tr>
             <tr><td>Settings</td><td>How is this configured, and who changed it last?</td><td class="aq-null"></td><td><span class="lib-pill" data-status="spec">Specified only</span></td></tr>
+            <tr><td>Brand page</td><td>Where am I, and how do I get in?</td><td class="aq-mono"><a href="examples/sign-in.html">examples/sign-in.html</a></td><td><span class="lib-pill" data-status="built">Built</span></td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.2.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.3.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -770,6 +806,9 @@ const GAPS = [
   { id: "GAP-043", type: "Discrepancy", area: "Feedback", status: "Open", text: "The prototype shows loading with TableSkeleton and a logo spinner. AQ-CMP-07 asks for a thin bar and LOADING… with the real table header.", next: "Compare the two, and choose." },
   { id: "GAP-044", type: "Inconsistency", area: "Type", status: "Open", text: "Inside the prototype, the type tokens and the rendering differ: tokens set the page title at 30/600 and card titles at 16/600, but some pages render h1 at 24/500 (system-ui on the asset list) and card titles at 14/600. Form labels render at 9.6px.", next: "Fix the prototype to use its own --type-* tokens. The skill follows the tokens." },
   { id: "GAP-045", type: "Discrepancy", area: "Icons", status: "Open", text: "The skill now uses Material Symbols Sharp. The prototype still imports Lucide in 172 files, through lib/appIcons.ts and direct imports.", next: "Migrate the prototype in a separate branch, as its guideline says. Start with appIcons.ts." },
+  { id: "GAP-046", type: "Gap", area: "Brand", status: "Open", text: "The Jacobs Chronos files supplied have no Regular upright face (and no Cd Regular): only Bold, Bold Italic, Cd Bold, Cd Bold Italic, and Cd Italic. Brand body copy must stay in IBM Plex Sans.", next: "Ask the brand owner for the Regular faces, if brand pages need Chronos body copy." },
+  { id: "GAP-047", type: "Discrepancy", area: "Type", status: "Open", text: "The skill now uses a fluid scale (--step-* clamp values, 14px root). The prototype uses fixed px sizes (12/14/16/20/24/30) and sets html to a fixed 14px. The skill sets html to 87.5%, which keeps the user's browser text-size setting.", next: "Move the prototype's --type-* tokens to the --step-* tokens, and change html to 87.5%." },
+  { id: "GAP-048", type: "Decision", area: "Brand", status: "Needs decision", text: "The Dalton Maag EULA terms for web use are not known to this skill. The skill allows the files only from an installed copy or a git-ignored local folder, and never on a web host. A production sign-in page needs a web licence.", next: "Confirm the web-font licence with the brand owner before a brand page goes live." },
   // Fixed — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
@@ -779,7 +818,7 @@ const GAPS = [
   { id: "GAP-020", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "Sequential, multi-hue, and RAG ramps had no dark-theme values.", next: "136 dark values copied from the prototype (dataviz.css, .dark) and mapped to primitives." },
   { id: "GAP-021", type: "Gap", area: "Data visualisation", status: "Fixed 2.1.0", text: "No chart library was chosen.", next: "Highcharts, as in the prototype, with the ChartSlot sizing rule (AQ-VIZ-07)." },
   { id: "GAP-026", type: "Decision", area: "Type", status: "Fixed 2.2.0", text: "Type weights and scale differed (skill 400/600 and 32/24/18/14/12; prototype adds 500 and uses 12/14/16/20/24/30).", next: "Decided: adopt the prototype. Roles from its --type-* tokens. Rendering differences are GAP-044." },
-  { id: "GAP-027", type: "Decision", area: "Tables", status: "Fixed 2.2.0", text: "Table text differed (skill: Sans names, Mono numbers, 14px, 36px rows; prototype: all Mono 13px, 49px rows).", next: "Decided: adopt the prototype. Every cell Mono 13px, header 600, 48px rows." },
+  { id: "GAP-027", type: "Decision", area: "Tables", status: "Fixed 2.2.0", text: "Table text differed (skill: Sans names, Mono numbers, 14px, 36px rows; prototype: all Mono 13px, 49px rows).", next: "Decided: all Mono, header 600, 48px rows. In 2.3.0 the size moved from a fixed 13px to --font-size-small (--step--1 with a 12px floor)." },
   { id: "GAP-028", type: "Decision", area: "Icons", status: "Fixed 2.2.0", text: "Sharp or Outlined was not decided.", next: "Decided: Sharp." },
   { id: "FIX-001", type: "Inconsistency", area: "Tokens", status: "Fixed 2.0.0", text: "platform-mapping.md and tokens.md wrote --bs-primary as a hex value, against the no-hex rule.", next: "Mapping moved to assets/aquadna-bs5.css, with semantic tokens only." },
   { id: "FIX-002", type: "Issue", area: "Platform", status: "Fixed 2.0.0", text: "The Bootstrap mapping was on :root only, so a [data-bs-theme=dark] panel kept light values, and Bootstrap's own dark rule overrode it.", next: "Mapping declared on every theme selector, loaded after Bootstrap." },
@@ -806,7 +845,8 @@ const PARTS = [
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
   ["Token naming (skill against prototype)", "Foundations", "provisional", "--ui-*, --brand-*", "AQ-TOK-02", "GAP-031"],
-  ["Type scale", "Foundations", "built", ".aq-h1 ... .aq-caption", "AQ-TYP-01..06", "GAP-044"],
+  ["Type scale (fluid)", "Foundations", "built", "--step-*, .aq-h1 ... .aq-caption", "AQ-TYP-01..06", "GAP-047"],
+  ["Brand typeface (Jacobs Chronos)", "Foundations", "provisional", "brand.css, .aq-brand-*", "AQ-BRD-01..04", "GAP-046"],
   ["Space, radius, elevation", "Foundations", "built", "--space-*, --radius", "AQ-LAY-02, AQ-SHP-01..03", ""],
   ["Icons", "Foundations", "built", ".aq-icon (Sharp)", "AQ-ICN-01..02", "GAP-045"],
   ["Buttons", "Components", "built", ".btn-*", "AQ-CMP-01", "GAP-016"],
@@ -1022,8 +1062,33 @@ document.addEventListener("click", e => {
   if (g) { typeF = "All"; statusF = "All"; renderGaps(); requestAnimationFrame(() => document.getElementById(g.dataset.gap)?.scrollIntoView({ block: "center" })); }
 });
 
+const STEPS = [[-2, "Not for text (below 12px)"], [-1, "Through --font-size-small (12px floor): table, caption, meta, badge"], [0, "Body, label, button, data"], [1, "Card title, modal title"], [2, "Subsection title"], [3, "Section title"], [4, "Page title"], [5, "Primary value (display)"], [6, "Brand pages only"], [7, "Brand pages only (hero)"]];
+function stepPx(n, vw) { const a = 14 * Math.pow(1.125, n), b = 14 * Math.pow(1.2, n); const t = Math.min(Math.max((vw - 320) / 1120, 0), 1); return a + (b - a) * t; }
+function renderType() {
+  document.querySelectorAll(".lib-type-sample").forEach(row => {
+    const out = row.querySelector(".lib-live-size"), sample = row.children[1];
+    if (out && sample) out.textContent = parseFloat(getComputedStyle(sample).fontSize).toFixed(1) + "px now";
+  });
+  const probeEl = document.createElement("span"); document.body.appendChild(probeEl);
+  $("#stepTable tbody").innerHTML = STEPS.map(([n, use]) => {
+    probeEl.style.fontSize = `var(--step-${n})`;
+    const now = parseFloat(getComputedStyle(probeEl).fontSize);
+    return `<tr><td>--step-${n}</td><td class="aq-num">${stepPx(n, 320).toFixed(2)}</td><td class="aq-num">${stepPx(n, 1440).toFixed(2)}</td><td class="aq-num">${now.toFixed(2)}</td><td>${use}</td></tr>`;
+  }).join("");
+  probeEl.remove();
+}
+window.addEventListener("resize", () => requestAnimationFrame(renderType));
+function checkBrandFont() {
+  const pill = $("#brandFontState");
+  document.fonts.load('700 40px "AquaDNA Brand"').then(() => {
+    const ok = document.fonts.check('700 40px "AquaDNA Brand"') && [...document.fonts].some(f => f.family.replace(/"/g, "") === "AquaDNA Brand" && f.status === "loaded");
+    pill.dataset.status = ok ? "built" : "provisional";
+    pill.textContent = ok ? "Jacobs Chronos loaded" : "Fallback: IBM Plex Sans";
+  }).catch(() => { pill.dataset.status = "provisional"; pill.textContent = "Fallback: IBM Plex Sans"; });
+}
 function renderLive() { renderSemantic(); renderContrast(); }
-renderStatus(); renderGaps(); renderRamps(); renderSpace(); renderIcons(); renderAssets();
+renderStatus(); renderGaps(); renderRamps(); renderSpace(); renderIcons(); renderAssets(); renderType(); checkBrandFont();
+document.fonts.ready.then(renderType);
 applyTheme();
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(x => bootstrap.Tooltip.getOrCreateInstance(x));
 </script>

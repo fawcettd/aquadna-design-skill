@@ -84,6 +84,8 @@ def main():
     # 1. references resolve. --bs-* names are defined by Bootstrap itself.
     names = defined_names()
     for n, f in sorted(used_names().items()):
+        if n.endswith("-"):  # a name built in JavaScript, such as var(--step-${n})
+            continue
         if n not in names and not n.startswith("--bs-") and not n.startswith("--aq-local-"):
             print(f"FAIL  undefined token {n}  (first used in {f})")
             fails += 1

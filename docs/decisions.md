@@ -66,3 +66,15 @@ Format: the decision, the reason, the rejected options, and the rule IDs.
 **Decision.** When the skill and the prototype (`fawcettd/krakenproto`) disagree on how the UI looks, the prototype wins, and the skill changes. When the prototype breaks a rule that protects users (contrast, typed absence, errors that stay on the screen), the skill keeps the rule, and the gap log records the prototype issue.
 **Reason.** The Figma file is behind the prototype. Agents must build what the product looks like now. But a prototype is also where shortcuts happen, so accessibility and regulatory rules do not follow it automatically.
 **Rules.** AQ-GOV-01. Entries GAP-026 to GAP-043.
+
+## D-011 A fluid type scale, with a 12px floor
+
+**Decision.** Type sizes are fluid steps (Utopia), calculated for the product's 14px root. Small text uses `max(12px, --step--1)`.
+**Reason.** One scale works from a tablet to a control-room screen without breakpoint overrides. The design ratio grows with the screen, so the small steps shrink on wide screens; the floor keeps captions and table text readable.
+**Rules.** AQ-TYP-02, AQ-TYP-05.
+
+## D-012 The brand typeface stays off the repository and off the web
+
+**Decision.** Jacobs Chronos loads only from an installed copy or a git-ignored local folder. Every brand layout must work with IBM Plex Sans.
+**Reason.** The font is proprietary (Dalton Maag EULA) and this repository is public. A published artifact or a CDN is a distribution. The fallback rule means a page never depends on a file that most viewers do not have.
+**Rules.** AQ-BRD-01 to AQ-BRD-04. Open: GAP-048.

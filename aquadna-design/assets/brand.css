@@ -1,0 +1,108 @@
+/* ============================================================
+   AquaDNA brand layer — Jacobs Chronos (AQ-BRD-01..04)
+
+   USE:   splash, sign-in, start pages, and marketing ONLY.
+          Never in working UI. Never for data.
+   MARK:  put data-aq-surface="brand" on the brand page's <html> or <body>.
+          The lint (AQ-BRD-01) rejects the brand font in any other file.
+   LOAD:  after tokens.css and aquadna-bs5.css.
+
+   LICENCE: Jacobs Chronos is proprietary (© Jacobs, Dalton Maag EULA).
+   The font files are NOT in this public repository. Each face loads from an
+   installed copy (local()) or from vendor/brand-fonts/, a git-ignored folder
+   that each designer fills from the licensed source. Never commit the files,
+   never embed them as data: URIs, never put them on a web host or in a
+   published artifact (AQ-BRD-02). Without the files, the page shows the
+   IBM Plex Sans fallback, and every brand layout must work with it (AQ-BRD-03).
+
+   Faces in the licensed set that we have (no Regular upright, no Cd Regular):
+     Jacobs Chronos        Bold 700, Bold Italic 700
+     Jacobs Chronos Cd     Bold 700, Bold Italic 700, Italic 400
+   ============================================================ */
+
+@font-face {
+  font-family: "AquaDNA Brand";
+  src: local("Jacobs Chronos Bold"), local("JacobsChronos-Bold"),
+       url("../vendor/brand-fonts/JacobsChronos_Bd.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "AquaDNA Brand";
+  src: local("Jacobs Chronos Bold Italic"), local("JacobsChronos-BoldItalic"),
+       url("../vendor/brand-fonts/JacobsChronos_BdIt.ttf") format("truetype");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "AquaDNA Brand Condensed";
+  src: local("Jacobs Chronos Cd Bold"), local("JacobsChronos-CdBold"),
+       url("../vendor/brand-fonts/JacobsChronos_CdBd.ttf") format("truetype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "AquaDNA Brand Condensed";
+  src: local("Jacobs Chronos Cd Bold Italic"), local("JacobsChronos-CdBoldItalic"),
+       url("../vendor/brand-fonts/JacobsChronos_CdBdIt.ttf") format("truetype");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "AquaDNA Brand Condensed";
+  src: local("Jacobs Chronos Cd Italic"), local("JacobsChronos-CdItalic"),
+       url("../vendor/brand-fonts/JacobsChronos_CdIt.ttf") format("truetype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+/* ---------- Brand roles ----------
+   Brand type is display type: headlines, eyebrows, and short statements.
+   Paragraphs, forms, and buttons on a brand page stay in IBM Plex Sans,
+   because the licensed set has no Regular upright face. */
+
+.aq-brand-hero {
+  font-family: var(--font-brand); font-weight: 700;
+  font-size: var(--step-7); line-height: 1.05; letter-spacing: -0.01em;
+  color: var(--text-primary); text-wrap: balance; margin: 0;
+}
+.aq-brand-title {
+  font-family: var(--font-brand); font-weight: 700;
+  font-size: var(--step-5); line-height: 1.15;
+  color: var(--text-primary); text-wrap: balance; margin: 0;
+}
+.aq-brand-eyebrow {
+  font-family: var(--font-brand-condensed); font-weight: 700;
+  font-size: var(--step-1); line-height: 1.2; letter-spacing: 0.02em;
+  color: var(--action-primary-text); margin: 0;
+}
+.aq-brand-statement {
+  font-family: var(--font-brand-condensed); font-weight: 400; font-style: italic;
+  font-size: var(--step-3); line-height: 1.3;
+  color: var(--text-secondary); text-wrap: balance; margin: 0;
+}
+/* Body copy on a brand page: Plex Sans, one step up from the UI body */
+.aq-brand-lede {
+  font-family: var(--font-sans); font-weight: var(--font-weight-regular);
+  font-size: var(--step-1); line-height: 1.5; color: var(--text-secondary);
+  max-width: 60ch; margin: 0;
+}
+
+/* Brand page frame: the dark navigation surface, full bleed */
+.aq-brand-surface {
+  min-height: 100vh;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 1fr);
+  background: var(--surface-page);
+}
+.aq-brand-panel {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-12);
+  padding: var(--space-16) var(--space-12);
+  background: var(--surface-nav); color: var(--text-on-nav);
+}
+.aq-brand-panel :is(.aq-brand-hero, .aq-brand-title) { color: var(--text-on-nav); }
+.aq-brand-panel .aq-brand-statement, .aq-brand-panel .aq-brand-lede { color: var(--text-on-nav); }
+.aq-brand-panel .aq-brand-eyebrow { color: var(--text-on-nav); opacity: 0.85; }
+.aq-brand-form-area {
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--space-12) var(--space-8);
+}
+.aq-brand-form-area > * { width: 100%; max-width: 380px; }
+@media (max-width: 991.98px) {
+  .aq-brand-surface { grid-template-columns: minmax(0, 1fr); }
+  .aq-brand-panel { padding: var(--space-12) var(--space-6); gap: var(--space-8); }
+}

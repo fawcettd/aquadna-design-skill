@@ -15,6 +15,8 @@ jobs:
           python-version: "3.12"
       - name: Generated -rgb block is current
         run: python3 -I aquadna-design/scripts/build_theme.py --check
+      - name: Type scale is current
+        run: python3 -I aquadna-design/scripts/type_scale.py --check
       - name: Tokens resolve and contrast passes
         run: python3 -I aquadna-design/scripts/check_tokens.py
       - name: Library is current

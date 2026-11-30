@@ -12,6 +12,7 @@ The skill is in [`aquadna-design/`](aquadna-design/). An agent loads [`aquadna-d
 | `aquadna-design/references/` | Tokens, components, layouts and archetypes, content and format, platform mapping |
 | `aquadna-design/assets/tokens.css` | All tokens: primitives (Figma export), foundation, semantic roles for light and dark |
 | `aquadna-design/assets/aquadna-bs5.css` | The Bootstrap 5.3 theme, and the `.aq-*` component classes |
+| `aquadna-design/assets/brand.css` | The brand typeface (Jacobs Chronos) for splash, sign-in, and start pages. The font files are not in this repository. |
 | `aquadna-design/templates/bs5-starter.html` | The file to start every Bootstrap 5 screen from |
 | `aquadna-design/examples/` | Golden example screens. Agents copy their structure. |
 | `aquadna-design/library.html` | The component library: every part in every state, live contrast, status, and the gap log |
@@ -32,4 +33,4 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Every change to `assets/` must pass t
 
 ## Licence
 
-MIT. Bootstrap (in `aquadna-design/vendor/`) is MIT, © The Bootstrap Authors.
+MIT. Bootstrap (in `aquadna-design/vendor/`) is MIT, © The Bootstrap Authors. Jacobs Chronos is proprietary (© Jacobs, Dalton Maag EULA) and is not included.

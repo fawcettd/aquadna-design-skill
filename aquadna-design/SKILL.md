@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), legacy Bootstrap 4.6, React with Tailwind, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.2.0
+version: 2.3.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -37,7 +37,7 @@ Before code, write these six lines. A human can approve the brief in one minute.
 
 ```
 Platform:   Bootstrap 5 (HTML) | React + Bootstrap 5 | Bootstrap 4.6 | HTML
-Archetype:  Asset page | Compliance dashboard | Investigation | Register | Form | Settings
+Archetype:  Asset page | Compliance dashboard | Investigation | Register | Form | Settings | Brand page
 Answers:    "This screen answers ___."            (one sentence, the primary layer)
 Evidence:   the 1-3 blocks that prove the answer   (secondary layer)
 Provenance: IDs, sources, timestamps shown         (tertiary layer)
@@ -105,10 +105,10 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | ID | Level | Rule |
 | --- | --- | --- |
 | AQ-TYP-01 | MUST | Two families: IBM Plex Sans for language, IBM Plex Mono for data. |
-| AQ-TYP-02 | MUST | Use the roles in `references/tokens.md` Section 2. The scale is 12, 13 (tables only), 14, 16, 20, 24, 30px, as in the prototype. No other size. |
+| AQ-TYP-02 | MUST | Use the role tokens in `references/tokens.md` Section 2 (`--font-size-h1` and others). They map to a fluid scale (`--step--2` to `--step-5`, 14px root). No fixed px or rem font size in a component. |
 | AQ-TYP-03 | MUST | Three weights: 400 (body, data), 500 (labels, buttons, badges, meta text), 600 (titles, table headers). Never 700 or bold. |
 | AQ-TYP-04 | MUST | Mono for every value that a user can compare, copy, sort, or cite: IDs, timestamps, measurements, permit numbers, counts. Every table cell is Mono (AQ-CMP-04). Prose and labels outside tables stay in Sans. |
-| AQ-TYP-05 | MUST | No text below 12px. |
+| AQ-TYP-05 | MUST | No text below 12px. Small text uses `--font-size-small` (`--step--1` with a 12px floor). Never use `--step--2` for text. |
 | AQ-TYP-06 | SHOULD | Show a difference with the fewest properties. Use the table below. |
 
 | Difference | Size | Weight | Colour |
@@ -164,7 +164,7 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | AQ-CMP-01 | MUST | One primary button per view. In a footer, the primary action is on the right and cancel is on its left. |
 | AQ-CMP-02 | MUST | Every input has a visible `<label>`. The unit is in an input group, not in the placeholder. Validate on blur. |
 | AQ-CMP-03 | MUST | A card has a `.card-header` with the title. The count or the time range is on the right, in Mono. |
-| AQ-CMP-04 | MUST | Tables: every cell in Mono 13px, names included, as in the prototype. Header 13px/600. Rows 48px. One 1px horizontal line. No stripes. No vertical rules. Numbers right-aligned, with equal decimals. The unit is in the header. |
+| AQ-CMP-04 | MUST | Tables: every cell in Mono at `--font-size-table` (12px floor), names included, as in the prototype. Header weight 600. Rows 48px. One 1px horizontal line. No stripes. No vertical rules. Numbers right-aligned, with equal decimals. The unit is in the header. |
 | AQ-CMP-05 | MUST | A status badge has a text label and an icon, and uses an `aq-badge-*` class. |
 | AQ-CMP-06 | MUST | No modal inside a modal. Use a side panel or a step. |
 | AQ-CMP-07 | SHOULD | Loading: a 2px bar at the top of the panel and `LOADING…`. Show the table header and the column widths. |
@@ -194,7 +194,16 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 | AQ-PLT-02 | MUST | No Bootstrap 5 class in a Bootstrap 4.6 file. |
 | AQ-PLT-03 | MUST | State the platform in the first sentence. Do not mix two platforms in one file. If the platform is not clear, ask. |
 
-### 3.9 Content and format
+### 3.9 Brand typeface (Jacobs Chronos)
+
+| ID | Level | Rule |
+| --- | --- | --- |
+| AQ-BRD-01 | MUST | Jacobs Chronos (`--font-brand`, `--font-brand-condensed`, `.aq-brand-*`, `--step-6`, `--step-7`) only on splash, sign-in, start pages, and marketing. Never in working UI. Never for data. Mark the page with `data-aq-surface="brand"` on `<html>`. |
+| AQ-BRD-02 | MUST | The font is proprietary (© Jacobs, Dalton Maag EULA). Never commit the files (the repository is public). Never embed them as `data:`, never load them from a web host, never upload them to a published artifact. Load from an installed copy (`local()`) or the git-ignored `vendor/brand-fonts/`. |
+| AQ-BRD-03 | MUST | Every brand layout must work with the IBM Plex Sans fallback. Test the page with the font files absent. |
+| AQ-BRD-04 | MUST | Brand type is for headlines, eyebrows, and short statements. Paragraphs, forms, and buttons on a brand page stay in IBM Plex Sans (the licensed set has no Regular upright face). Weight 700 is allowed only in the brand roles. |
+
+### 3.10 Content and format
 
 Full rules: `references/content.md`. The most important:
 
@@ -230,7 +239,7 @@ Each item breaks the rule in brackets.
 | File | Read it when |
 | --- | --- |
 | `templates/bs5-starter.html` | Always. Start every Bootstrap 5 screen from it. |
-| `references/layouts.md` | Always. Shell, grid, breakpoints, and the six screen archetypes. |
+| `references/layouts.md` | Always. Shell, grid, breakpoints, and the seven screen archetypes (including the brand page). |
 | `references/components.md` | You build a part. Markup for each component, and the final checklist. |
 | `references/tokens.md` | You need an exact value or a chart ramp. |
 | `references/content.md` | You write text, a date, a number, a unit, or an error message. |
@@ -240,6 +249,9 @@ Each item breaks the rule in brackets.
 | `vendor/bootstrap-5.3.3.min.css` | The host blocks CDN stylesheets, or you work offline. |
 | `assets/tokens.css` | Copy it into the prototype. Do not read all of it. Search it for one name. |
 | `assets/aquadna-bs5.css` | Copy it into a Bootstrap 5 prototype after `tokens.css`. |
+| `assets/brand.css` | A brand page only (AQ-BRD-01). Load it after `aquadna-bs5.css`. |
+| `examples/sign-in.html` | You build a splash, sign-in, or start page. |
+| `scripts/type_scale.py` | You change the type scale. |
 | `scripts/lint.py`, `scripts/check_tokens.py` | Step 5 of the workflow. `scripts/build_theme.py` and `scripts/build_library.py` regenerate files after a token or library change. |
 
 ---

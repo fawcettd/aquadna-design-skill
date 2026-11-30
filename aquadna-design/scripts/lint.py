@@ -16,7 +16,7 @@ Exit 0 = no errors. Exit 1 = errors. Warnings do not fail the run.
 import os, re, sys
 
 EXT = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte"}
-SKIP_FILES = {"tokens.css", "aquadna-bs5.css"}
+SKIP_FILES = {"tokens.css", "aquadna-bs5.css", "brand.css"}
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "vendor"}
 
 NAMED = ("red|blue|green|yellow|orange|purple|pink|gray|grey|black|white|navy|teal|"
@@ -55,10 +55,23 @@ rule("AQ-SHP-03", "error", "Gradient in the UI chrome. Only the missing-data hat
 # AQ-TYP — type
 rule("AQ-TYP-01", "error", "Font family is not IBM Plex. Use var(--font-sans) or var(--font-mono).",
      r"font-family\s*:(?!\s*(?:var\(--font-|var\(--bs-font|inherit|\"?IBM Plex|'IBM Plex))[^;]+")
-rule("AQ-TYP-03", "error", "Bold weight. Use 400 or 600 only.",
-     r"font-weight\s*:\s*(?:bold|bolder|[7-9]00)\b|\bfw-(?:bold|bolder)\b|font-(?:bold|extrabold|black)\b")
+rule("AQ-TYP-03", "error", "Bold weight. Use 400, 500, or 600 only (700 is for brand pages only).",
+     r"font-weight\s*:\s*(?:bold|bolder|[7-9]00)\b|\bfw-(?:bold|bolder)\b|font-(?:bold|extrabold|black)\b", when="not-brand")
+# The root is 14px, so 12px = 0.8571rem. Smaller rem values are below the floor.
 rule("AQ-TYP-05", "error", "Text smaller than 12px.",
-     r"font-size\s*:\s*(?:(?:[0-9]|1[01])(?:\.\d+)?px|0?\.[0-6]\d*rem)\b")
+     r"font-size\s*:\s*(?:(?:[0-9]|1[01])(?:\.\d+)?px|0?\.(?:[0-7]\d*|8[0-4]\d*|85[0-6]\d*)rem)\b")
+rule("AQ-TYP-05", "error", "--step--2 is below 12px. It is not for text.",
+     r"font-size\s*:\s*var\(--step--2\)")
+rule("AQ-TYP-05", "warning", "--step--1 alone is 11.7px on wide screens. Use var(--font-size-small), which has the 12px floor.",
+     r"font-size\s*:\s*var\(--step--1\)")
+rule("AQ-TYP-02", "warning", "Fixed font size. Use a role token (--font-size-*) or a step (--step-*), so the text scales.",
+     r"font-size\s*:\s*\d+(?:\.\d+)?(?:px|rem|em|pt)\b(?![^;]*aq-lint-fixed-size)")
+
+# AQ-BRD — brand typeface (Jacobs Chronos)
+rule("AQ-BRD-01", "error", "Jacobs Chronos in a working-UI file. The brand typeface is for splash, sign-in, start, and marketing pages only. Mark a brand page with data-aq-surface=\"brand\".",
+     r"font-family\s*:[^;]*(?:Jacobs\s*Chronos|AquaDNA Brand)|var\(--font-brand|var\(--step-[67]\)|class(?:Name)?\s*=\s*[\"'][^\"']*\baq-brand-", when="not-brand")
+rule("AQ-BRD-02", "error", "Jacobs Chronos must not be embedded or loaded from a web host (EULA). Use local() and a local file only.",
+     r"(?:url\(\s*['\"]?(?:data:|https?:)[^)]*(?:chronos|Chronos))|(?:Chronos[^;]*url\(\s*['\"]?(?:data:|https?:))")
 
 # AQ-CMP — components
 rule("AQ-CMP-04", "error", "Striped or bordered table. Use one horizontal 1px line.",
@@ -136,6 +149,8 @@ def label_check(text):
 def lint_file(path):
     text = open(path, encoding="utf-8", errors="replace").read()
     bs5 = is_bs5(text)
+    # A brand page, or the component library (a specimen of every surface)
+    brand = 'data-aq-surface="brand"' in text or 'data-aq-surface="specimen"' in text
     is_css = path.endswith((".css", ".scss"))
     findings = []
     lines = text.split("\n")
@@ -143,6 +158,7 @@ def lint_file(path):
         if when == "bs5" and not bs5: continue
         if when == "bs4" and bs5: continue
         if when == "jsx" and not path.endswith((".jsx", ".tsx")): continue
+        if when == "not-brand" and brand: continue
         if is_css and rid in ("AQ-PLT-01", "AQ-PLT-02", "AQ-ABS-01", "AQ-A11Y-03", "AQ-A11Y-04", "AQ-A11Y-05"):
             continue
         if when == "count>1":
@@ -174,6 +190,23 @@ def walk(paths):
                     yield os.path.join(root, f)
 
 
+FONT_EXT = (".ttf", ".otf", ".woff", ".woff2")
+
+def font_check(paths):
+    """AQ-BRD-02: a Jacobs Chronos font file must be git-ignored. The repo is public."""
+    import subprocess
+    out = []
+    for p in paths:
+        for root, dirs, files in (os.walk(p) if os.path.isdir(p) else [(os.path.dirname(p) or ".", [], [os.path.basename(p)])]):
+            dirs[:] = [d for d in dirs if d not in {".git", "node_modules"}]
+            for f in files:
+                if f.lower().endswith(FONT_EXT) and "chronos" in f.lower():
+                    fp = os.path.join(root, f)
+                    r = subprocess.run(["git", "check-ignore", "-q", fp], cwd=os.path.dirname(os.path.abspath(fp)), capture_output=True)
+                    if r.returncode != 0:
+                        out.append(fp)
+    return out
+
 def main(argv):
     if "--list" in argv:
         seen = set()
@@ -193,6 +226,9 @@ def main(argv):
             print(f"{path}:{line}: {level}: {rid} {desc}")
             if level == "error": errors += 1
             else: warnings += 1
+    for fp in font_check(argv):
+        print(f"{fp}:1: error: AQ-BRD-02 Proprietary font file is not git-ignored. It must never be committed (public repository, Dalton Maag EULA).")
+        errors += 1
     print(f"\nAquaDNA lint: {files} file(s), {errors} error(s), {warnings} warning(s).")
     return 1 if errors else 0
 
