@@ -9,13 +9,14 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.10.0.
+  AquaDNA component library. Version 2.11.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
   then add or close an entry in the gap log (the GAPS array below).
   Build: python3 -I scripts/build_library.py  (inserts the hydrograph, writes library.html)
 -->
+<link rel="icon" type="image/svg+xml" href="assets/logos/aquadna-symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
@@ -102,7 +103,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.10.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.11.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -113,7 +114,7 @@
 
   <nav class="aq-shell-nav" aria-label="Library sections">
     <div class="aq-nav-list">
-      <a class="aq-shell-brand" href="#top"><span class="aq-icon aq-icon-lg" aria-hidden="true">water_drop</span><span class="aq-nav-label">AquaDNA</span></a>
+      <a class="aq-shell-brand" href="#top"><img class="aq-logo aq-logo-lockup" src="assets/logos/aquadna-logo-reversed.svg" alt="AquaDNA by Jacobs"><img class="aq-logo aq-logo-symbol" src="assets/logos/aquadna-symbol.svg" alt="AquaDNA"></a>
       <div class="lib-toc-group">Overview</div>
       <a class="aq-nav-link" href="#philosophy"><span class="aq-icon" aria-hidden="true">explore</span><span class="aq-nav-label">Philosophy</span></a>
       <a class="aq-nav-link" href="#status"><span class="aq-icon" aria-hidden="true">fact_check</span><span class="aq-nav-label">Status</span></a>
@@ -123,6 +124,7 @@
       <a class="aq-nav-link" href="#colour"><span class="aq-icon" aria-hidden="true">palette</span><span class="aq-nav-label">Colour</span></a>
       <a class="aq-nav-link" href="#contrast"><span class="aq-icon" aria-hidden="true">contrast</span><span class="aq-nav-label">Contrast</span></a>
       <a class="aq-nav-link" href="#type"><span class="aq-icon" aria-hidden="true">text_fields</span><span class="aq-nav-label">Type</span></a>
+      <a class="aq-nav-link" href="#logo"><span class="aq-icon" aria-hidden="true">verified</span><span class="aq-nav-label">Logo</span></a>
       <a class="aq-nav-link" href="#brand"><span class="aq-icon" aria-hidden="true">format_shapes</span><span class="aq-nav-label">Brand typeface</span></a>
       <a class="aq-nav-link" href="#space"><span class="aq-icon" aria-hidden="true">straighten</span><span class="aq-nav-label">Space and shape</span></a>
       <a class="aq-nav-link" href="#icons"><span class="aq-icon" aria-hidden="true">interests</span><span class="aq-nav-label">Icons</span></a>
@@ -380,9 +382,33 @@ Option:    [how the screen would look without it]</pre>
     </section>
 
     <!-- ================= BRAND TYPEFACE ================= -->
+    <!-- ================= LOGO ================= -->
+    <section class="lib-section" id="logo" aria-labelledby="logoH">
+      <header><h2 id="logoH">Logo</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Artwork variants: GAP-062</span></header>
+      <p class="lib-lede">AquaDNA is a Jacobs technology offering. Use the files in <span class="aq-mono">assets/logos/</span> as supplied. The logotype is black, or white on a dark surface. The symbol never changes colour. The logo is left-aligned and heads the content (AQ-BRD-05 to AQ-BRD-07).</p>
+      <div class="row g-3">
+        <div class="col-12 col-lg-6"><div class="lib-stage h-100" style="background:var(--brand-core-white)"><img class="aq-logo aq-logo-brand" src="assets/logos/aquadna-logo.svg" alt="AquaDNA by Jacobs"></div><p class="lib-caption mt-2">aquadna-logo.svg · light surfaces · black logotype</p></div><!-- aq-lint-ignore AQ-TOK-01 aq-lint-ignore AQ-TOK-02: the black logotype needs a white stage in both themes -->
+        <div class="col-12 col-lg-6"><div class="lib-stage h-100" style="background:var(--surface-nav)"><img class="aq-logo aq-logo-brand" src="assets/logos/aquadna-logo-reversed.svg" alt="AquaDNA by Jacobs"></div><p class="lib-caption mt-2">aquadna-logo-reversed.svg · the nav, brand panels · white logotype</p></div>
+        <div class="col-12 col-lg-6"><div class="lib-stage h-100 d-flex align-items-center gap-4" style="background:var(--surface-nav)"><img class="aq-logo" src="assets/logos/aquadna-logo-reversed.svg" alt="AquaDNA by Jacobs"><img class="aq-logo" src="assets/logos/aquadna-symbol.svg" alt="AquaDNA"></div><p class="lib-caption mt-2">In the shell · --shell-logo-height (28px) · the symbol when the nav is collapsed</p></div>
+        <div class="col-12 col-lg-6"><div class="lib-stage h-100" style="background:var(--surface-nav)"><img class="aq-logo aq-logo-symbol" style="display:block" src="assets/logos/aquadna-symbol.svg" alt="AquaDNA"></div><p class="lib-caption mt-2">aquadna-symbol.svg · collapsed nav, favicon · symbol only</p></div>
+      </div>
+      <div class="aq-table-wrap mt-4">
+        <table class="table table-sm">
+          <thead><tr><th scope="col">Do</th><th scope="col">Do not</th></tr></thead>
+          <tbody>
+            <tr><td>Use the supplied SVG files.</td><td>Redraw, retype, or rebuild the logo. Only the Jacobs Brand Team creates new artwork.</td></tr>
+            <tr><td>Black logotype on light surfaces. White logotype on dark surfaces.</td><td>Recolour the logotype in a brand or state colour. Change the colours of the symbol.</td></tr>
+            <tr><td>Keep the lockup at 20px high or more (Jacobs lockup minimum, 15pt).</td><td>Make the lockup smaller. Use the symbol only below 20px.</td></tr>
+            <tr><td>Keep the clear space around the logo that the Jacobs Brand Guidelines set (p.35).</td><td>Put text, icons, or borders in the clear space. Stretch, crop, rotate, or add effects.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= BRAND TYPEFACE ================= -->
     <section class="lib-section" id="brand" aria-labelledby="brandH">
       <header><h2 id="brandH">Brand typeface</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">No Regular face: GAP-046</span><span class="lib-pill" id="brandFontState" data-status="unverified">Checking…</span></header>
-      <p class="lib-lede"><strong>Jacobs Chronos</strong> is the parent brand typeface.Use it on splash, sign-in, and start pages, and in marketing only. Never use it in working UI, and never for data (AQ-BRD-01). It is proprietary (© Jacobs, Dalton Maag EULA): the font files are not in this public repository (AQ-BRD-02). They load from an installed copy or from local files. Otherwise the specimen below shows the IBM Plex Sans fallback, which every brand layout must also survive (AQ-BRD-03).</p>
+      <p class="lib-lede"><strong>Jacobs Chronos</strong> is the parent brand typeface. Use it on splash, sign-in, and start pages, and in marketing only. Never use it in working UI, and never for data (AQ-BRD-01). It is proprietary (© Jacobs, Dalton Maag EULA): the font files are not in this public repository (AQ-BRD-02). They load from an installed copy or from local files. Otherwise the specimen below shows the IBM Plex Sans fallback, which every brand layout must also survive (AQ-BRD-03).</p>
       <div class="lib-stage d-grid gap-4">
         <div class="lib-type-sample"><span class="lib-caption">Hero · --step-7<br>Bold 700 · .aq-brand-hero</span><p class="aq-brand-hero">Every spill on the record.</p></div>
         <div class="lib-type-sample"><span class="lib-caption">Title · --step-5<br>Bold 700 · .aq-brand-title</span><p class="aq-brand-title">Water intelligence for regulated utilities</p></div>
@@ -1030,7 +1056,7 @@ Option:    [how the screen would look without it]</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.10.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.11.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -1090,6 +1116,7 @@ const GAPS = [
   { id: "GAP-059", type: "Discrepancy", area: "Charts", status: "Open", text: "The prototype's chart stack shares the zoom (useChartSlots). The skill also asks for one crosshair across the stack, time labels on the bottom chart only, a fixed value-axis label width, and a maximise option (AQ-VIZ-09, AQ-VIZ-11). These are not yet confirmed in the prototype.", next: "Check the stack in the prototype, then add what is missing." },
   { id: "GAP-060", type: "Decision", area: "Spacing", status: "Needs decision", text: "Bootstrap's spacers are multiples of the 14px root: 3.5, 7, 14, 21, 42px. The AquaDNA spacing tokens are on a 4px grid: 4, 8, 12, 16, 24, 32, 48, 64px. The two do not agree. The prototype uses spacing utilities about 5,050 times (step 2: 1,433; step 3: 1,712).", next: "Choose: keep Bootstrap's spacers (the tokens follow them), or set $aq-spacers-on-grid: true in the Sass build (every m-*, p-*, gap-* changes: 7px to 8px, 14px to 12px, 21px to 16px)." },
   { id: "GAP-061", type: "Issue", area: "Governance", status: "Open", text: "The prototype has 13,488 lines of custom CSS, 1,594 custom classes in its stylesheets, 1,336 distinct custom classes in its markup (about 2 uses each), and 20 <style> blocks in components. 88% of class uses are already Bootstrap. It also uses utilities that the AquaDNA build removes: .shadow/.shadow-sm/.shadow-lg 152 times, .fw-bold 33, .rounded-3 9.", next: "Adopt the AquaDNA Sass build. Record a lint baseline (lint.py --write-baseline), then add --baseline to CI so that the count can only go down. Move .fw-bold to .fw-semibold, and overlay shadows to .shadow-overlay." },
+  { id: "GAP-062", type: "Issue", area: "Brand", status: "Needs access", text: "The logo files in assets/logos/ are made from one supplied SVG (the lockup with \"by Jacobs\"). The black, reversed, and symbol-only files are separations of that artwork. No paths are changed. The official clear space for the AquaDNA lockup is not confirmed.", next: "Ask the Jacobs Brand Team for the official AquaDNA variants (lockup, reversed, symbol, favicon) and the clear-space rule. Replace the files if they differ." },
   // Closed (fixed, decided, or accepted) — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
@@ -1138,6 +1165,7 @@ const GAPS = [
 const PARTS = [
   ["Design philosophy and voice", "Foundations", "built", "references/philosophy.md, voice.md", "AQ-CNT, AQ-GOV-02", "GAP-052"],
   ["AquaDNA Bootstrap build (utilities)", "Foundations", "built", "vendor/aquadna-bootstrap.min.css", "AQ-TOK-05, AQ-GOV-03", "GAP-060"],
+  ["Logo", "Foundations", "built", "assets/logos/, .aq-logo", "AQ-BRD-05..07", "GAP-062"],
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
   ["Token naming and adoption", "Foundations", "built", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],

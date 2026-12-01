@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.11.0 — 2026-12-01
+
+The AquaDNA logo.
+
+### Added
+
+- **Logo files** in `assets/logos/`: the lockup with a black logotype (light surfaces), the reversed lockup with a white logotype (the nav and brand panels), and the symbol only (the collapsed nav and favicons). They are separations of the supplied artwork; no paths are changed. The symbol keeps its colours in all files.
+- **`.aq-logo`** (with `.aq-logo-lockup`, `.aq-logo-symbol`, `.aq-logo-brand`) and the tokens `--shell-logo-height` (28px) and `--brand-logo-height` (48px).
+- **Rules AQ-BRD-05 to AQ-BRD-07**: use the supplied files; black or white logotype, the symbol never changes colour; left-aligned; 20px minimum height for the lockup; clear space.
+- Library: a "Logo" section. Gap GAP-062: get the official variants and the clear-space rule from the Jacobs Brand Team.
+
+### Changed
+
+- The shell brand row (library, starter template, asset page) shows the reversed lockup at the top left. It shows the symbol when the nav is collapsed. The `water_drop` icon and the "AquaDNA" text are removed. The sign-in brand panel shows the reversed lockup.
+
 ## 2.10.0 — 2026-12-01
 
 Utilities first, and nothing new without approval.

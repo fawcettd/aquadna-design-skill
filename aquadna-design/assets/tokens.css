@@ -608,6 +608,8 @@
   --shell-sidebar-width: 280px;
   --shell-sidebar-width-collapsed: 80px;
   --shell-nav-item-height: 34px;
+  --shell-logo-height: 28px;          /* logo in the nav brand row; Jacobs lockup minimum is 20px */
+  --brand-logo-height: 48px;          /* logo on brand pages */
   --shell-content-padding: var(--space-6);
   --control-height: 32px;         /* buttons, inputs, selects */
   --control-height-sm: 24px;      /* controls inside a dense table row */

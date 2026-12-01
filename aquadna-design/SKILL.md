@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.10.0
+version: 2.11.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -232,6 +232,9 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 | AQ-BRD-02 | MUST | The font is proprietary (© Jacobs, Dalton Maag EULA). Never commit the files (the repository is public). Never embed them as `data:`, never load them from a web host, never upload them to a published artifact. Load from an installed copy (`local()`) or the git-ignored `vendor/brand-fonts/`. |
 | AQ-BRD-03 | MUST | Every brand layout must work with the IBM Plex Sans fallback. Test the page with the font files absent. |
 | AQ-BRD-04 | MUST | Brand type is for headlines, eyebrows, and short statements. Paragraphs, forms, and buttons on a brand page stay in IBM Plex Sans (the licensed set has no Regular upright face). Weight 700 is allowed only in the brand roles. |
+| AQ-BRD-05 | MUST | Use the AquaDNA logo files in `assets/logos/` as supplied (`.aq-logo`). Never redraw, retype, crop, stretch, or add effects. Only the Jacobs Brand Team creates new artwork. In the shell, the reversed lockup is at the top left of the nav; the symbol replaces it when the nav is collapsed. |
+| AQ-BRD-06 | MUST | The logotype is black, or white on a dark surface (`aquadna-logo-reversed.svg`). The symbol never changes colour. The logo is left-aligned. |
+| AQ-BRD-07 | MUST | The lockup is 20px high or more (`--shell-logo-height` 28px in the shell, `--brand-logo-height` 48px on brand pages). Below 20px, use the symbol only. Keep the clear space free. |
 
 ### 3.10 Content and format
 
@@ -283,6 +286,7 @@ Each item breaks the rule in brackets.
 | `assets/scss/aquadna-bootstrap.scss` | Production: compile it in place of `bootstrap.scss`. It holds the Sass maps (Section 7). |
 | `assets/tokens.css` | Copy it into the prototype. Do not read all of it. Search it for one name. |
 | `assets/aquadna-bs5.css` | Copy it into a Bootstrap 5 prototype after `tokens.css`. |
+| `assets/logos/` | The AquaDNA logo: `aquadna-logo.svg` (light surfaces), `aquadna-logo-reversed.svg` (the nav, brand panels), `aquadna-symbol.svg` (collapsed nav, favicon). AQ-BRD-05 to AQ-BRD-07. |
 | `assets/brand.css` | A brand page only (AQ-BRD-01). Load it after `aquadna-bs5.css`. |
 | `examples/sign-in.html` | You build a splash, sign-in, or start page. |
 | `scripts/type_scale.py` | You change the type scale. |
