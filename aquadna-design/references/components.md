@@ -250,6 +250,61 @@ Use `<dl class="aq-dl">` for asset metadata. Never a table with two columns.
 - For inline SVG, use the `.aq-chart` classes (`series-1`, `threshold`, `modelled`, `gap-band`, `excluded-point`). See the hydrograph in `library.html`.
 - For a chart library, read the colours from CSS at run time. See `platform-mapping.md` Section 3.
 
+### 2.6.1 Chart sizing and stacked time series (AQ-VIZ-08 to AQ-VIZ-11)
+
+Users can add a time-series chart below the previous one, to compare series. The layout follows one model: **fill, share, then scroll.**
+
+| Charts | Behaviour |
+| --- | --- |
+| 1 | The chart fills its parent. |
+| 2 to 4 | The charts share the parent height equally, with no scroll, while each plot area is at least `--chart-plot-min` (240px). |
+| More than fit | Each chart stays at the floor; the stack scrolls inside its panel. |
+
+**The floor is on the plot area.** The header (title, legend, readout) and the time axis are added on top of it, so the floor stays true when a legend wraps. A slot is about 275px with its 32px header; the bottom slot is about 299px with the time labels. Two charts need about 582px; three need about 865px.
+
+| Screen | Chart panel (about) | Charts visible with no scroll |
+| --- | --- | --- |
+| Tablet 1024×768 | 560px | 1 (the second scrolls in) |
+| Laptop 1280×800 | 600px | 2 |
+| Desktop 1920×1080 | 880px | 3 |
+
+**The parent must have a definite height.** On a chart-first screen (sensor data, levels), the chart panel is a flex column that reaches the bottom of the viewport, with `min-height: 0` on every ancestor. On a normal scrolling page, one chart uses `.is-unbounded` (`--chart-height-unbounded`: `clamp(320px, 60vh, 720px)`).
+
+```html
+<div class="aq-chart-stack" aria-label="Chart stack">
+  <section class="aq-chart-slot" aria-labelledby="c1">
+    <header class="aq-chart-slot-header">
+      <h3 class="aq-chart-slot-title" id="c1">Level, CH-00418-L1 (m)</h3>
+      <span class="aq-chart-slot-readout">2.81 m</span>
+      <div class="aq-chart-slot-actions">
+        <button type="button" class="btn btn-ghost btn-sm aq-btn-icon" aria-label="Maximise chart" aria-pressed="false"><span class="aq-icon aq-icon-sm" aria-hidden="true">open_in_full</span></button>
+        <button type="button" class="btn btn-ghost btn-sm aq-btn-icon" aria-label="Remove chart"><span class="aq-icon aq-icon-sm" aria-hidden="true">close</span></button>
+      </div>
+    </header>
+    <div class="aq-chart-slot-plot"><!-- the chart, absolutely positioned --></div>
+  </section>
+  <!-- up to 4 slots -->
+</div>
+<button type="button" class="btn btn-outline-secondary"><span class="aq-icon" aria-hidden="true">add</span>Add chart</button>
+```
+
+**Shared time axis (AQ-VIZ-09).** In Highcharts:
+
+- One range and zoom: in `xAxis.events.afterSetExtremes`, call `setExtremes(min, max)` on the other charts, with a trigger that the handler ignores (the prototype's `useChartSlots` does this).
+- One crosshair: on `mousemove` over any plot, find the point at that time in each chart, and call `point.onMouseOver()` and `chart.xAxis[0].drawCrosshair(e, point)` on each (the Highcharts "synchronised charts" pattern). Show the value at the crosshair in each chart's `.aq-chart-slot-readout`.
+- Time labels: `xAxis.labels.enabled: false` on every chart except the bottom one. Keep the grid lines on all of them.
+- Aligned plots: `chart.marginLeft` = `--chart-axis-label-width` (56px) on every chart, so that a time is at the same x position in each one.
+- Never `chart.height`. Fit the chart to `.aq-chart-slot-plot` with a ResizeObserver and `chart.reflow()` (`FillChart` in the prototype).
+
+**Adding and removing (AQ-VIZ-10).**
+
+- "Add chart" goes below the stack. A new chart opens below the last one (200ms), scrolls into view, and its header takes the focus.
+- At 4 charts, the button is disabled and says why: `Maximum 4 charts. Remove one to add another.`
+- Removing a chart moves the focus to the chart above it. Removing the last chart leaves one chart, which fills the parent again.
+- The stack layout (which series are in which chart, and which one is maximised) goes in the URL.
+
+**Maximise (AQ-VIZ-11).** The maximise button (`open_in_full`, then `close_fullscreen`, `aria-pressed`) gives one chart all the height. The other charts collapse to 48px strips (`.aq-chart-stack.has-maximised`) that keep the name and the readout, so the user still sees their values at the crosshair. Selecting the same button, or a collapsed strip's header, restores the stack. Escape restores it too.
+
 ### 2.7 Tabs
 
 Folder tabs, as in the prototype. The active tab has a 2px top rule in `--action-primary-mark`, the page fill, side borders, and the primary text colour. The weight stays 400 in both states, so the labels do not move (AQ-TYP-06).

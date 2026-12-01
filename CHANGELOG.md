@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.9.0 — 2026-12-01
+
+Chart sizing and stacked time series.
+
+- **Fill, share, then scroll (AQ-VIZ-08).** One chart fills its parent. Stacked charts share the parent height equally. At the floor, each chart stays at the floor and the stack scrolls inside its panel. The floor is 240px on the plot area only (`--chart-plot-min`), not on the whole chart. This replaces fixed slot floors such as 400px.
+- **Shared time axis (AQ-VIZ-09).** One time range and zoom, one crosshair across the stack, time labels on the bottom chart only, and a fixed value-axis label width (`--chart-axis-label-width`, 56px).
+- **Adding and removing (AQ-VIZ-10).** Maximum 4 charts; at the maximum, "Add chart" is disabled with the reason. A new chart scrolls into view and takes the focus. The layout is in the URL.
+- **Maximise (AQ-VIZ-11).** One chart takes the height; the others collapse to 48px strips that keep their name and value; one action or Escape restores the stack.
+- New tokens: `--chart-plot-min`, `--chart-stack-gap`, `--chart-stack-max`, `--chart-axis-label-width`, `--chart-time-axis-height`, `--chart-slot-collapsed`, `--chart-height-unbounded`.
+- New classes: `.aq-chart-stack`, `.aq-chart-slot` (with header, title, readout, actions, plot), `.is-unbounded`, `.has-maximised`, `.is-maximised`.
+- `components.md` 2.6.1 with the Highcharts settings. A working demo in the library.
+- Gap log: GAP-058 (the prototype's fixed floors), GAP-059 (shared crosshair, bottom-only labels, and maximise in the prototype).
+
+
 ## 2.8.0 — 2026-11-30
 
 ### Changed

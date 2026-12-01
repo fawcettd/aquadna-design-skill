@@ -846,3 +846,45 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 .aq-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
 .aq-legend svg { flex: none; }
 .aq-legend .aq-chart { width: 24px; height: 12px; display: inline-block; }
+
+
+/* ---------- 16. Chart sizing and stacking (AQ-VIZ-08 to AQ-VIZ-11) ----------
+   Markup: .aq-chart-stack > .aq-chart-slot > .aq-chart-slot-header + .aq-chart-slot-plot
+   The chart inside .aq-chart-slot-plot is absolutely positioned and fills it;
+   re-fit it with a ResizeObserver (Highcharts: chart.reflow()).
+   The stack must have a definite height: a flex column that reaches the
+   bottom of the viewport on chart-first screens. */
+.aq-chart-stack {
+  display: flex; flex-direction: column; gap: var(--chart-stack-gap);
+  height: 100%; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;   /* the stack scrolls, not the page */
+}
+.aq-chart-slot {
+  flex: 1 1 0;                 /* share the height equally */
+  display: flex; flex-direction: column;
+  /* min-height stays auto: header + plot floor, so the slot never shrinks below the floor */
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius);
+  transition: flex-basis var(--motion-base) var(--motion-ease);
+}
+.aq-chart-slot-header {
+  display: flex; align-items: center; gap: var(--space-3);
+  min-height: 32px; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);   /* compact: 24px icon buttons */
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+.aq-chart-slot-title { margin: 0; font-size: var(--font-size-body); line-height: var(--line-height-body); font-weight: var(--font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aq-chart-slot-readout { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); white-space: nowrap; }
+.aq-chart-slot-actions { margin-left: auto; display: flex; gap: var(--space-1); }
+.aq-chart-slot-plot { position: relative; flex: 1 1 auto; min-height: var(--chart-plot-min); }
+.aq-chart-slot-plot > * { position: absolute; inset: 0; }
+.aq-chart-slot-plot > svg.aq-chart { width: 100%; height: 100%; }
+/* The bottom chart carries the time labels, below its plot floor (AQ-VIZ-09) */
+.aq-chart-stack > .aq-chart-slot:last-child .aq-chart-slot-plot,
+.aq-chart-stack.has-maximised > .aq-chart-slot.is-maximised .aq-chart-slot-plot { min-height: calc(var(--chart-plot-min) + var(--chart-time-axis-height)); }
+/* One chart on a normal scrolling page (no bounded parent) */
+.aq-chart-slot.is-unbounded { flex: none; height: var(--chart-height-unbounded); }
+/* Maximise one chart: the others collapse to a strip (AQ-VIZ-11) */
+.aq-chart-stack.has-maximised > .aq-chart-slot:not(.is-maximised) { flex: 0 0 var(--chart-slot-collapsed); }
+.aq-chart-stack.has-maximised > .aq-chart-slot:not(.is-maximised) .aq-chart-slot-plot { display: none; }
+.aq-chart-stack.has-maximised > .aq-chart-slot:not(.is-maximised) .aq-chart-slot-header { border-bottom: 0; min-height: calc(var(--chart-slot-collapsed) - 2px); }
+@media (prefers-reduced-motion: reduce) { .aq-chart-slot { transition: none; } }

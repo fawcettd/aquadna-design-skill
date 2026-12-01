@@ -264,6 +264,18 @@ The library shows every palette, with the prototype's name for each colour.
 | Excluded point | `--chart-excluded` | hollow circle, fill `--surface-raised` |
 | Missing data | `--chart-gap-band` + `--state-missing` hatch | the line breaks |
 
+### 6.2a Chart sizing tokens (AQ-VIZ-08 to AQ-VIZ-11)
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--chart-plot-min` | 240px | The floor, on the plot area only |
+| `--chart-stack-gap` | 8px | Space between stacked charts |
+| `--chart-axis-label-width` | 56px | Fixed value-axis label width, so stacked plots line up |
+| `--chart-time-axis-height` | 24px | Time labels, on the bottom chart only (added below its floor) |
+| `--chart-slot-collapsed` | 48px | A collapsed chart while another is maximised |
+| `--chart-height-unbounded` | `clamp(320px, 60vh, 720px)` | One chart on a normal scrolling page |
+| `--chart-stack-max` | 4 | Maximum charts in a stack (enforce in code) |
+
 ### 6.3 Non-colour encoding (AQ-VIZ-06)
 
 From the prototype (`src/app/lib/datavizAccessibility.ts`). Series N always gets item N of each list, so a series stays the same in greyscale and for colour-blind users.

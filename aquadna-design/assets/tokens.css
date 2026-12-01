@@ -620,6 +620,17 @@
   --chart-dash-threshold: 6 3;
   --chart-dash-modelled:  2 3;
   --chart-stroke-width:   1.5px;
+
+  /* Chart sizing and stacking (AQ-VIZ-08 to AQ-VIZ-11).
+     A chart never sets its own height. One chart fills its parent; stacked
+     charts share the parent equally; below the floor, the stack scrolls. */
+  --chart-plot-min: 240px;               /* the floor, on the PLOT AREA only */
+  --chart-stack-gap: 8px;
+  --chart-stack-max: 4;                  /* documentation; enforce in code */
+  --chart-axis-label-width: 56px;        /* fixed value-axis label width: plots line up */
+  --chart-time-axis-height: 24px;        /* time labels: on the bottom chart only */
+  --chart-slot-collapsed: 48px;          /* a collapsed chart while another is maximised */
+  --chart-height-unbounded: clamp(320px, 60vh, 720px);  /* one chart on a normal scrolling page */
   /* non-colour series encoding (from the prototype, datavizAccessibility.ts).
      Series N uses dash N. Series 1 is solid. AQ-VIZ-06. */
   --chart-dash-series-1: none;

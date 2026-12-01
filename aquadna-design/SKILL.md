@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.8.0
+version: 2.9.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -216,6 +216,10 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 | AQ-VIZ-05 | SHOULD | Maximum 6 series. If the chart also shows a state (threshold, breach), use series 1-4 only. Series 5 and 6 are green and red. |
 | AQ-VIZ-06 | MUST | Each series has a second, non-colour signal: a dash (`--chart-dash-series-N`), a marker shape, or a fill pattern, in the fixed order of `references/tokens.md` 6.3. |
 | AQ-VIZ-07 | MUST | Production charts use Highcharts. A chart never sets its own height: its slot decides (`ChartSlot` in the prototype). |
+| AQ-VIZ-08 | MUST | **Fill, share, then scroll.** One chart fills its parent. Stacked charts share the parent height equally. When the plot areas reach the floor, each chart stays at the floor and the stack scrolls inside its panel, never the page. The floor is on the **plot area** (`--chart-plot-min`, 240px), not on the whole chart. No fixed chart heights, no other floors. |
+| AQ-VIZ-09 | MUST | Stacked time series share one time axis: one time range and zoom, one crosshair and tooltip time across all charts, time labels on the bottom chart only, and a fixed value-axis label width (`--chart-axis-label-width`) so that the plot areas line up. |
+| AQ-VIZ-10 | MUST | A stack has at most 4 charts. At the maximum, "Add chart" is disabled with the reason. A new chart opens below the last one, scrolls into view, and takes the focus. The stack layout is in the URL. |
+| AQ-VIZ-11 | MUST | The user can maximise one chart in a stack. The other charts collapse to 48px strips that show the chart name and the value at the crosshair; one action restores the stack. |
 | AQ-PLT-01 | MUST | No Bootstrap 4 class in a Bootstrap 5 file. |
 | AQ-PLT-02 | MUST | No Bootstrap 5 class in a Bootstrap 4.6 file. |
 | AQ-PLT-03 | MUST | State the platform in the first sentence. Do not mix two platforms in one file. If the platform is not clear, ask. |
