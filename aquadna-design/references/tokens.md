@@ -143,7 +143,7 @@ Every role has a value for the light theme and for the dark theme. A component t
 | `--state-X-text` | Text in the state colour: a value, a badge label | 4.5:1 on the page, on raised, and on `--state-X-bg` |
 | `--state-X-bg` | A fill behind `--state-X-text`: a badge, an alert | — |
 
-**Example.** A breach value in a table: `class="aq-num aq-value-breach"` (uses `--state-breach-text`). A breach badge: `aq-badge aq-badge-breach` (fill `-bg`, text `-text`, border and icon `--state-breach`).
+**Example.** A breach value in a table: `class="aq-num text-state-breach"` (uses `--state-breach-text`). A breach badge: `aq-badge aq-badge-breach` (fill `-bg`, text `-text`, border and icon `--state-breach`).
 
 ### 3.4 `-text`, `-mark`, and the fill of an action
 

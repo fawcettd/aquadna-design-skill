@@ -95,7 +95,7 @@
   background: var(--surface-nav); color: var(--text-on-nav);
 }
 .aq-brand-panel :is(.aq-brand-hero, .aq-brand-title) { color: var(--text-on-nav); }
-.aq-brand-panel .aq-brand-statement, .aq-brand-panel .aq-brand-lede { color: var(--text-on-nav); }
+.aq-brand-panel .aq-brand-statement, .aq-brand-panel .aq-brand-lede, .aq-brand-panel .aq-provenance { color: var(--text-on-nav); }
 .aq-brand-panel .aq-brand-eyebrow { color: var(--text-on-nav); opacity: 0.85; }
 .aq-brand-form-area {
   display: flex; align-items: center; justify-content: center;

@@ -13,7 +13,21 @@ The skill is a product. Agents obey it exactly, so a small error in it becomes t
 | A gap-log entry | Anyone | `library.src.html` (`GAPS`) |
 | An example screen | Design lead | `references/layouts.md` |
 
-## 2. How to add a component
+## 2. Nothing new without approval
+
+The design system exists to stop entropy. People and agents build screens from Bootstrap utilities, Bootstrap components, and library classes only (`SKILL.md` Section 7). **A new CSS rule, class, inline style, component, variant, token, or utility needs the design-system owner's approval first.** The lint enforces this (AQ-GOV-03), and CI fails on any new finding.
+
+To ask, use the template in `SKILL.md` 7.2 (need, tried, why not, proposal, reuse, option). An approved addition goes into the design system, never into the screen:
+
+| Addition | Where it goes |
+| --- | --- |
+| A utility (for example a new colour or spacing class) | The Sass map in `assets/scss/aquadna-bootstrap.scss`, then `scripts/build_scss.py` |
+| A variant of a component | `assets/aquadna-bs5.css` (or the Sass map, for a Bootstrap component), the library, and `references/components.md` |
+| A new component | `assets/aquadna-bs5.css`, the library in every state, and `references/components.md` |
+
+Prefer, in this order: no addition (use what exists); a utility; a variant; a component.
+
+## 2a. How to add a component (after approval)
 
 1. **Check the gap log.** If the part is listed, take that entry.
 2. **Write the rule first.** Add the rules to `references/components.md`, with IDs where a rule is new.

@@ -481,7 +481,9 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 .aq-badge-unknown   { --aq-badge-color: var(--state-unknown-text);   --aq-badge-bg: var(--state-unknown-bg);   --aq-badge-mark: var(--state-unknown); }
 .aq-badge-excluded  { --aq-badge-color: var(--text-primary);         --aq-badge-bg: var(--state-excluded-bg);  --aq-badge-mark: var(--state-excluded); }
 
-/* A coloured value in a table or a stat (AQ-COL-02: colour the value).
+/* DEPRECATED in 2.10.0: use the utilities .text-state-* from the AquaDNA
+   Bootstrap build. These aliases are removed in 3.0.
+   A coloured value in a table or a stat (AQ-COL-02: colour the value).
    !important, as for a Bootstrap utility: a table cell and a stat set their own colour. */
 .aq-value-compliant { color: var(--state-compliant-text) !important; }
 .aq-value-warning   { color: var(--state-warning-text) !important; }

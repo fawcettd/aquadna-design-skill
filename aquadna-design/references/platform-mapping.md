@@ -23,7 +23,7 @@ State the target in your first sentence (AQ-PLT-03). Do not mix two targets in o
 Start from `templates/bs5-starter.html`. It loads, in this order:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/aquadna-bootstrap.min.css">   <!-- the AquaDNA build, never stock Bootstrap -->
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/aquadna-bs5.css">
 ...
@@ -79,19 +79,25 @@ Bootstrap 5 removes `.form-row`, `.media`, `.jumbotron`, and `.card-deck`. `scri
   ```
 - Do not use floating labels for measured values. A static label reads better in a dense form.
 
-### 1.6 Sass builds (production)
+### 1.6 The Sass build (production) — the utilities are the API
 
-A production build can compile Bootstrap from Sass. Then also set the Sass variables, so that the compiled values agree with the tokens:
+Production compiles `assets/scss/aquadna-bootstrap.scss` in place of `bootstrap/scss/bootstrap.scss`. The skill ships the compiled result as `vendor/aquadna-bootstrap.min.css`, so prototypes and production use the same classes. Rebuild with `python3 -I scripts/build_scss.py --bootstrap <node_modules>`.
 
-```scss
-$enable-shadows: false;
-$enable-gradients: false;
-$border-radius: 2px;  $border-radius-sm: 2px;  $border-radius-lg: 2px;
-$font-weight-bold: 600;
-@import "bootstrap/scss/bootstrap";
-```
+The file uses Bootstrap's Sass maps for three jobs:
 
-Then load `tokens.css` and `aquadna-bs5.css` after the compiled file, as in 1.1. Do not put AquaDNA colours into Sass variables. Sass cannot read CSS variables, and the dark theme would break.
+| Job | What the build does |
+| --- | --- |
+| Set the AquaDNA values once | 2px radius, weights 400/500/600 (`fw-bold` is 600), root 87.5% (14px), IBM Plex, no shadows or gradients, the brand colours for Bootstrap's colour functions |
+| **Add** the utilities people would otherwise write CSS for | `.text-state-{compliant…missing}`, `.bg-state-*`, `.border-state-*`, `.bg-surface-{page,raised,sunken}`, `.font-tabular`, `.shadow-overlay`, `.fs-1`…`.fs-6` on the fluid type roles |
+| **Remove** the utilities that break the rules | `.shadow`, `.shadow-sm`, `.shadow-lg`, `.rounded-1`…`.rounded-5`, `.fw-bold`, `.fw-bolder`, `.fw-light`, `.fw-lighter` are not generated |
+
+A class that does not exist cannot be used. That is the strongest rule, because nobody has to remember it.
+
+**Spacing.** Bootstrap's spacers are multiples of the 14px root: 3.5, 7, 14, 21, 42px. They are not on the AquaDNA 4px grid. The file has a switch, `$aq-spacers-on-grid`, that changes them to 4, 8, 12, 16, 24, 32, 48, 64px. It changes every `m-*`, `p-*`, and `gap-*` in the product, so it is an owner decision (GAP-060).
+
+**Load order:** `aquadna-bootstrap.min.css`, then `tokens.css`, then `aquadna-bs5.css` (which maps Bootstrap to the semantic tokens at run time, for both themes).
+
+**Changing the build** is a design-system change (AQ-GOV-03, `CONTRIBUTING.md`). Add a utility to the Sass map; never add a class in a screen.
 
 ---
 
@@ -126,8 +132,8 @@ Legacy screens only. Check the file before you edit it. If it loads Bootstrap 4,
 The prototype (`fawcettd/krakenproto`) is React with Bootstrap 5.3. Its own rules are in `guidelines/Guidelines.md` there. They agree with this skill except where the gap log says otherwise.
 
 - **Markup:** Bootstrap classes in `className`. The same classes as Section 1 and the same `.aq-*` component classes.
-- **Styling order (AQ-CSS-01):** Bootstrap utility, then an existing class, then a new class in the theme file, then a reusable component. `style={{}}` only for values computed at run time (chart geometry, map coordinates, measured sizes, a library that needs a style object).
-- **Bootstrap is compiled from Sass** in the prototype (`src/styles/bootstrap-custom.scss`), because `.btn-*` colours are baked at build time. Load `tokens.css` and `aquadna-bs5.css` after the compiled file, as in 1.1.
+- **Styling order (AQ-TOK-05, AQ-GOV-03):** Bootstrap utility, then Bootstrap component, then library class. Never a new class, a `<style>` block, or `style={{}}` with a constant: stop and ask. `style={{}}` is only for values computed at run time (chart geometry, map coordinates, measured sizes, a library that needs a style object).
+- **Bootstrap is compiled from Sass** in the prototype (`src/styles/bootstrap-custom.scss`). Replace that file with `assets/scss/aquadna-bootstrap.scss` (Section 1.6). Load `tokens.css` and `aquadna-bs5.css` after the compiled file, as in 1.1.
 - **Root font size is 14px** in the prototype. The skill's fluid type tokens are calculated for a 14px root, so they are correct there. The skill sets the root with `html { font-size: 87.5% }`; the prototype uses a fixed `14px` (GAP-047).
 - **Icons:** new work uses Material Symbols Sharp (AQ-ICN-01). The prototype still uses Lucide in 172 files (GAP-045). Do not mix the two sets in one component.
 - **Charts (AQ-VIZ-07):** Highcharts. Apply the global palette (`highchartsDatavizTheme.ts`), and read state colours from the tokens. A chart never sets its own height: wrap it in `ChartSlot` with a floor class (`.chart-slot-min-<px>`). A test fails the build on a fixed chart height.

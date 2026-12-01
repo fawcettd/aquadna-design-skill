@@ -90,3 +90,9 @@ Format: the decision, the reason, the rejected options, and the rule IDs.
 **Decision.** AquaDNA inherits from the Jacobs brand and the Jacobs Experience Library, and may only narrow them. A conflict is recorded in the gap log; AquaDNA does not diverge.
 **Reason.** The Experience Library is shared by Jacobs digital products, and is owned by the AquaDNA design owner together with the design lead of a sibling product. Divergence in one product would break the family.
 **Rules.** AQ-GOV-02.
+
+## D-015 Utilities first; nothing new without approval
+
+**Decision.** Screens are built from Bootstrap utilities, Bootstrap components, and library classes only. A new CSS rule, class, inline style, component, variant, token, or utility needs the owner's approval first. Agents stop and ask. The AquaDNA Sass build removes the utilities that break the rules, and adds the utilities that people would otherwise write CSS for.
+**Reason.** The prototype shows the cost of the alternative: 13,488 lines of custom CSS and 1,336 custom classes in markup, about 2 uses each. Rules that people must remember fail; a class that does not exist cannot be used, and a lint that fails the build does not depend on memory.
+**Rules.** AQ-TOK-05, AQ-CSS-01, AQ-GOV-03, AQ-GOV-04.

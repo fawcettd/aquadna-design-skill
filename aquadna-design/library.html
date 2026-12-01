@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.9.0.
+  AquaDNA component library. Version 2.10.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
-<link rel="stylesheet" href="vendor/bootstrap-5.3.3.min.css">
+<link rel="stylesheet" href="vendor/aquadna-bootstrap.min.css">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/aquadna-bs5.css">
 <link rel="stylesheet" href="assets/brand.css">
@@ -102,7 +102,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.9.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.10.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -119,6 +119,7 @@
       <a class="aq-nav-link" href="#status"><span class="aq-icon" aria-hidden="true">fact_check</span><span class="aq-nav-label">Status</span></a>
       <a class="aq-nav-link" href="#gaps"><span class="aq-icon" aria-hidden="true">report</span><span class="aq-nav-label">Gap log</span></a>
       <div class="lib-toc-group">Foundations</div>
+      <a class="aq-nav-link" href="#utilities"><span class="aq-icon" aria-hidden="true">construction</span><span class="aq-nav-label">Utilities first</span></a>
       <a class="aq-nav-link" href="#colour"><span class="aq-icon" aria-hidden="true">palette</span><span class="aq-nav-label">Colour</span></a>
       <a class="aq-nav-link" href="#contrast"><span class="aq-icon" aria-hidden="true">contrast</span><span class="aq-nav-label">Contrast</span></a>
       <a class="aq-nav-link" href="#type"><span class="aq-icon" aria-hidden="true">text_fields</span><span class="aq-nav-label">Type</span></a>
@@ -265,6 +266,55 @@
         </table>
       </div>
       <p class="aq-caption mt-2" id="gapCount"></p>
+    </section>
+
+    <!-- ================= UTILITIES ================= -->
+    <section class="lib-section" id="utilities" aria-labelledby="utilH">
+      <header><h2 id="utilH">Utilities first</h2><span class="lib-pill" data-status="built">Built</span></header>
+      <p class="lib-lede">Build with Bootstrap utilities first, then Bootstrap components, then library classes. Never write CSS. If nothing fits, stop and ask (AQ-GOV-03). The AquaDNA Bootstrap build adds the utilities below, and does not generate the utilities that break the rules.</p>
+      <div class="row g-4">
+        <div class="col-12 col-xl-7">
+          <div class="aq-table-wrap">
+            <table class="table table-sm">
+              <thead><tr><th scope="col">Added utility</th><th scope="col">Sample</th></tr></thead>
+              <tbody>
+                <tr><td>.text-state-breach (and every state)</td><td class="text-state-breach font-monospace">2.81 m</td></tr>
+                <tr><td>.bg-state-warning</td><td><span class="bg-state-warning text-state-warning px-2 py-1">Review</span></td></tr>
+                <tr><td>.border-state-compliant</td><td><span class="border border-state-compliant px-2 py-1">Validated</span></td></tr>
+                <tr><td>.bg-surface-raised, -page, -sunken</td><td><span class="bg-surface-sunken border px-2 py-1">Sunken</span></td></tr>
+                <tr><td>.font-tabular</td><td class="font-monospace font-tabular text-end">1,240.50</td></tr>
+                <tr><td>.fs-1 … .fs-6 (fluid type roles)</td><td><span class="fs-4 fw-semibold">Card title</span> <span class="fs-6">small</span></td></tr>
+                <tr><td>.shadow-overlay (overlays only)</td><td><span class="d-inline-block bg-surface-raised shadow-overlay border px-2 py-1">Popover</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-12 col-xl-5">
+          <div class="aq-table-wrap">
+            <table class="table table-sm">
+              <thead><tr><th scope="col">Not generated</th><th scope="col">Use instead</th></tr></thead>
+              <tbody>
+                <tr><td>.shadow, .shadow-sm, .shadow-lg</td><td>.shadow-overlay on an overlay; nothing elsewhere</td></tr>
+                <tr><td>.rounded-1 … .rounded-5</td><td>.rounded (2px), .rounded-pill, .rounded-circle</td></tr>
+                <tr><td>.fw-bold, .fw-bolder</td><td>.fw-semibold</td></tr>
+                <tr><td>.fw-light, .fw-lighter</td><td>.fw-normal</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lib-caption mt-2">A class that does not exist cannot be used. The lint also reports any class that the approved CSS does not define.</p>
+        </div>
+      </div>
+      <div class="lib-block mt-4">
+        <h3>Stop and ask</h3>
+        <pre class="lib-code">I need something that the design system does not have.
+
+Need:      [what the screen must do, in one sentence]
+Tried:     [the utilities, components, and library classes you tried]
+Why not:   [what each one cannot do]
+Proposal:  [the smallest addition: a utility, a variant, or a component]
+Reuse:     [where else this would be used]
+Option:    [how the screen would look without it]</pre>
+      </div>
     </section>
 
     <!-- ================= COLOUR ================= -->
@@ -559,7 +609,7 @@
         </div>
         <p class="aq-label">Coloured values (AQ-COL-02: colour the value, not the row)</p>
         <div class="lib-row aq-data">
-          <span class="aq-value-compliant">0.84 m</span><span class="aq-value-warning">2.31 m</span><span class="aq-value-breach">2.81 m</span><span class="aq-value-modelled">1,240 m³</span>
+          <span class="text-state-compliant">0.84 m</span><span class="text-state-warning">2.31 m</span><span class="text-state-breach">2.81 m</span><span class="text-state-modelled">1,240 m³</span>
         </div>
       </div>
     </section>
@@ -576,12 +626,12 @@
               <div class="card-body">
                 <div class="aq-stat mb-4">
                   <span class="aq-stat-label">Spills this year</span>
-                  <span class="aq-stat-value aq-value-breach">61<span class="aq-unit">events</span></span>
+                  <span class="aq-stat-value text-state-breach">61<span class="aq-unit">events</span></span>
                   <span class="aq-provenance">EDM · validated to 2026-11-26T23:45Z</span>
                 </div>
                 <div class="aq-stat-row">
                   <div class="aq-stat"><span class="aq-stat-label">Duration</span><span class="aq-stat-value">412.50<span class="aq-unit">h</span></span></div>
-                  <div class="aq-stat"><span class="aq-stat-label">Uptime</span><span class="aq-stat-value aq-value-warning">88.4<span class="aq-unit">%</span></span></div>
+                  <div class="aq-stat"><span class="aq-stat-label">Uptime</span><span class="aq-stat-value text-state-warning">88.4<span class="aq-unit">%</span></span></div>
                 </div>
               </div>
             </section>
@@ -602,7 +652,7 @@
             <p class="lib-caption mt-2">.card + .aq-dl — metadata, tertiary layer</p>
           </div>
         </div>
-        <div class="aq-table-wrap aq-stat-table" style="max-height: 280px">
+        <div class="aq-table-wrap" style="max-height: 280px">
           <table class="table table-hover aq-table-sticky">
             <thead><tr><th scope="col">Asset ID</th><th scope="col">Name</th><th scope="col" class="text-end">Depth <span class="aq-unit">(m)</span></th><th scope="col" class="text-end">Spills <span class="aq-unit">(YTD)</span></th><th scope="col">State</th><th scope="col">Updated</th></tr></thead>
             <tbody id="assetRows"></tbody>
@@ -980,7 +1030,7 @@
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.9.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.10.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -1038,6 +1088,8 @@ const GAPS = [
   { id: "GAP-057", type: "Discrepancy", area: "Buttons", status: "Open", text: "The button rules have a ghost variant (Cancel, Back). The prototype has no ghost class: Cancel uses .btn-outline-secondary (309 uses of that class) or .btn-link (90). The skill adds .btn-ghost.", next: "Add .btn-ghost to the prototype, and move Cancel and Back buttons to it." },
   { id: "GAP-058", type: "Discrepancy", area: "Charts", status: "Open", text: "The prototype sizes chart slots with 16 different fixed floors (120px to 440px, .chart-slot-min-*) on the whole slot, and the stacked time series use 400px. The skill uses one floor, 240px, on the plot area only (AQ-VIZ-08). With 400px, a laptop shows one chart before the stack scrolls; with the skill's floor, it shows two.", next: "Move ChartSlot to one plot floor (--chart-plot-min). Keep the fill, share, then scroll behaviour that ChartSlot already has." },
   { id: "GAP-059", type: "Discrepancy", area: "Charts", status: "Open", text: "The prototype's chart stack shares the zoom (useChartSlots). The skill also asks for one crosshair across the stack, time labels on the bottom chart only, a fixed value-axis label width, and a maximise option (AQ-VIZ-09, AQ-VIZ-11). These are not yet confirmed in the prototype.", next: "Check the stack in the prototype, then add what is missing." },
+  { id: "GAP-060", type: "Decision", area: "Spacing", status: "Needs decision", text: "Bootstrap's spacers are multiples of the 14px root: 3.5, 7, 14, 21, 42px. The AquaDNA spacing tokens are on a 4px grid: 4, 8, 12, 16, 24, 32, 48, 64px. The two do not agree. The prototype uses spacing utilities about 5,050 times (step 2: 1,433; step 3: 1,712).", next: "Choose: keep Bootstrap's spacers (the tokens follow them), or set $aq-spacers-on-grid: true in the Sass build (every m-*, p-*, gap-* changes: 7px to 8px, 14px to 12px, 21px to 16px)." },
+  { id: "GAP-061", type: "Issue", area: "Governance", status: "Open", text: "The prototype has 13,488 lines of custom CSS, 1,594 custom classes in its stylesheets, 1,336 distinct custom classes in its markup (about 2 uses each), and 20 <style> blocks in components. 88% of class uses are already Bootstrap. It also uses utilities that the AquaDNA build removes: .shadow/.shadow-sm/.shadow-lg 152 times, .fw-bold 33, .rounded-3 9.", next: "Adopt the AquaDNA Sass build. Record a lint baseline (lint.py --write-baseline), then add --baseline to CI so that the count can only go down. Move .fw-bold to .fw-semibold, and overlay shadows to .shadow-overlay." },
   // Closed (fixed, decided, or accepted) — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
@@ -1085,6 +1137,7 @@ const GAPS = [
 /* Status of each part. Kept here so that the status table and the gap log agree. */
 const PARTS = [
   ["Design philosophy and voice", "Foundations", "built", "references/philosophy.md, voice.md", "AQ-CNT, AQ-GOV-02", "GAP-052"],
+  ["AquaDNA Bootstrap build (utilities)", "Foundations", "built", "vendor/aquadna-bootstrap.min.css", "AQ-TOK-05, AQ-GOV-03", "GAP-060"],
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
   ["Token naming and adoption", "Foundations", "built", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],
@@ -1342,7 +1395,7 @@ function renderAssets() {
   $("#assetRows").innerHTML = names.map((n, i) => {
     const [s, ic, l] = states[i];
     const d = depth[i] === null ? `<td class="aq-num aq-null" title="No value expected"></td>` : depth[i] === "?" ? `<td class="aq-unknown text-end"></td>`
-      : `<td class="aq-num${s === "breach" ? " aq-value-breach" : s === "warning" ? " aq-value-warning" : s === "modelled" ? " aq-value-modelled" : ""}">${depth[i]}</td>`;
+      : `<td class="aq-num${s === "breach" ? " text-state-breach" : s === "warning" ? " text-state-warning" : s === "modelled" ? " text-state-modelled" : ""}">${depth[i]}</td>`;
     return `<tr${i === 1 ? ' class="aq-row-selected" aria-selected="true"' : ""}><td class="aq-mono">CSO-00${412 + i}</td><td>${n}</td>${d}<td class="aq-num">${spills[i]}</td><td><span class="aq-badge aq-badge-${s}"><span class="aq-icon" aria-hidden="true">${ic}</span>${l}</span></td><td class="aq-mono">2026-11-27T14:0${i}Z</td></tr>`;
   }).join("");
 }
@@ -1353,8 +1406,8 @@ function renderStatus() {
   const counts = {}; PARTS.forEach(p => counts[p[2]] = (counts[p[2]] || 0) + 1);
   const open = GAPS.filter(g => !isClosed(g.status)).length, decide = GAPS.filter(g => g.status === "Needs decision").length, fixed = GAPS.length - open;
   $("#statusSummary").innerHTML = [
-    ["Parts", PARTS.length, ""], ["Built", counts.built || 0, "aq-value-compliant"], ["Not complete", PARTS.length - (counts.built || 0), "aq-value-warning"],
-    ["Open gaps", open, "aq-value-breach"], ["Need a decision", decide, "aq-value-warning"], ["Closed", fixed, ""]
+    ["Parts", PARTS.length, ""], ["Built", counts.built || 0, "text-state-compliant"], ["Not complete", PARTS.length - (counts.built || 0), "text-state-warning"],
+    ["Open gaps", open, "text-state-breach"], ["Need a decision", decide, "text-state-warning"], ["Closed", fixed, ""]
   ].map(([l, v, c]) => `<div class="aq-stat"><span class="aq-stat-label">${l}</span><span class="aq-stat-value ${c}" style="font-size:var(--font-size-h1);line-height:var(--line-height-h1)">${v}</span></div>`).join("");
   $("#statusTable tbody").innerHTML = PARTS.map(([n, a, s, c, r, g]) =>
     `<tr><td>${n}</td><td>${a}</td><td><span class="lib-pill" data-status="${s}">${STATUS_LABEL[s]}</span></td><td class="aq-mono">${esc(c) || ""}</td><td class="aq-mono">${r}</td>${g ? `<td class="aq-mono"><a href="#gaps" data-gap="${g}">${g}</a></td>` : `<td class="aq-null"></td>`}</tr>`).join("");

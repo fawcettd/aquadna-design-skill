@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.9.0
+version: 2.10.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -20,7 +20,7 @@ This file holds the rules. Each rule has an ID. Cite the ID when you explain a d
 1. **Start from a file, not from a blank page.** Copy `templates/bs5-starter.html` (Bootstrap 5) or follow `references/platform-mapping.md` for another stack. The starter already loads the fonts, the icons, `assets/tokens.css`, and `assets/aquadna-bs5.css`.
 2. **Write the screen brief** (Section 1) and show it to the user before you write the screen.
 3. **Find the archetype** in `references/layouts.md`. Copy the structure of the nearest example in `examples/`.
-4. **Build with the library classes.** Look up each part in `references/components.md` or in `library.html`. If a part is not there, see Section 7.
+4. **Build with Bootstrap utilities first**, then Bootstrap components, then library classes (`references/components.md`, `library.html`). Never write CSS. If nothing fits, **stop and ask** (Section 7).
 5. **Run the checks.** Both must pass before you deliver:
    ```bash
    python3 -I scripts/lint.py <your files>
@@ -83,9 +83,9 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 | --- | --- | --- |
 | AQ-TOK-01 | MUST | No hex, rgb, hsl, oklch, or named colour in a component. Only `assets/tokens.css` and `assets/aquadna-bs5.css` hold colour values. |
 | AQ-TOK-02 | MUST | A component references semantic tokens (`--text-*`, `--surface-*`, `--border-*`, `--action-*`, `--state-*`, `--chart-*`, `--dataviz-*`). Never `--ui-*` or `--brand-*`. |
-| AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`aq-badge-breach`, `aq-value-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
+| AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`aq-badge-breach`, `text-state-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
 | AQ-TOK-04 | MUST | A new token goes in the semantic layer of `tokens.css`, with a value for both themes. Then run `scripts/check_tokens.py`. |
-| AQ-TOK-05 | MUST | Bootstrap is the contract. Use, in this order: a Bootstrap class or `--bs-*` variable, then an `.aq-*` class, then a semantic token. New code uses the canonical names (`--ui-*`, `--brand-*` in `tokens.css` only); the old `--color-*` names are for migration only (`docs/token-adoption.md`). |
+| AQ-TOK-05 | MUST | Bootstrap is the contract. Use, in this order: a Bootstrap utility, a Bootstrap component, an `.aq-*` library class. If none fits, stop and ask (AQ-GOV-03). Semantic tokens are for the design system's own files, not for screens. New code uses the canonical names (`--ui-*`, `--brand-*` in `tokens.css` only); the old `--color-*` names are for migration only (`docs/token-adoption.md`). |
 | AQ-COL-06 | MUST | Data quality "Failed" uses the warning badge, never red. Red is for a compliance breach only. |
 | AQ-COL-01 | MUST | Chromatic colour encodes a state that the user must act on. It is never decoration. See the meaning table in 3.1.1. |
 | AQ-COL-02 | MUST | Colour the value or the mark, not the row background and not the label. Use `--state-X-text` for text and `--state-X` for marks. |
@@ -144,12 +144,12 @@ The full text, the reasons, the users' moments, and the sources are in `referenc
 
 | ID | Level | Rule |
 | --- | --- | --- |
-| AQ-SHP-01 | MUST | Radius is `--radius` (2px) on every surface and control. `--radius-pill` on a status badge and a switch only. No other value. |
-| AQ-SHP-02 | MUST | `--shadow-overlay` on a modal, dropdown, popover, toast, map overlay, and command palette only. No shadow on a card, table, input, or sticky header. |
+| AQ-SHP-01 | MUST | Radius is `--radius` (2px) on every surface and control. `.rounded-pill` on a status badge and a switch only; `.rounded-circle` on an avatar and a status dot only. No other value: the build has no `.rounded-1` to `.rounded-5`. |
+| AQ-SHP-02 | MUST | `--shadow-overlay` (utility `.shadow-overlay`) on a modal, dropdown, popover, toast, map overlay, and command palette only. No shadow on a card, table, input, or sticky header. The build has no `.shadow`, `.shadow-sm`, `.shadow-lg`. |
 | AQ-SHP-03 | MUST | No gradient in the UI. Two patterns only: the missing-data hatch (`--pattern-missing`) and the page dot matrix (`--pattern-dots`). |
 | AQ-MOT-01 | MUST | Motion is ease-out, `--motion-fast` (120ms) or `--motion-base` (200ms). No spring, no bounce, no parallax. Obey `prefers-reduced-motion`. |
 | AQ-MOT-02 | MUST | Never `transition: all`. Name the properties. Animate `opacity` and `transform` where you can. |
-| AQ-CSS-01 | SHOULD | In React, no `style={{}}` for a constant value. Use a Bootstrap utility, then a library class, then a new class. Inline style only for values computed at run time (chart geometry, map coordinates). |
+| AQ-CSS-01 | MUST | No inline style with a constant value, in HTML or React. Inline style only for values computed at run time (chart geometry, map coordinates, a CSS custom property). Otherwise use a utility, or stop and ask (AQ-GOV-03). |
 
 ### 3.5 Typed absence
 
@@ -279,7 +279,8 @@ Each item breaks the rule in brackets.
 | `references/platform-mapping.md` | The target is not Bootstrap 5, or you edit a legacy 4.6 screen. |
 | `examples/*.html` | You build a screen of the same archetype. Copy its structure. |
 | `library.html` | You need to see a component in all its states. It also holds the gap log. Generated from `library.src.html`. |
-| `vendor/bootstrap-5.3.3.min.css` | The host blocks CDN stylesheets, or you work offline. |
+| `vendor/aquadna-bootstrap.min.css` | Always, in place of stock Bootstrap CSS. Built from `assets/scss/aquadna-bootstrap.scss` by `scripts/build_scss.py`. |
+| `assets/scss/aquadna-bootstrap.scss` | Production: compile it in place of `bootstrap.scss`. It holds the Sass maps (Section 7). |
 | `assets/tokens.css` | Copy it into the prototype. Do not read all of it. Search it for one name. |
 | `assets/aquadna-bs5.css` | Copy it into a Bootstrap 5 prototype after `tokens.css`. |
 | `assets/brand.css` | A brand page only (AQ-BRD-01). Load it after `aquadna-bs5.css`. |
@@ -294,9 +295,49 @@ Each item breaks the rule in brackets.
 
 **AQ-GOV-02 (MUST).** AquaDNA inherits from the Jacobs brand and the Jacobs Experience Library (the shared UI primitives), and may only narrow them. If a rule here conflicts with a parent, the parent wins: record the conflict in the gap log, do not diverge. Primitives change in the Experience Library first, then come to `tokens.css` by the Figma export.
 
-## 7. WHEN A PART DOES NOT EXIST (AQ-GOV-01)
+## 7. UTILITIES FIRST, THEN STOP AND ASK (AQ-GOV-01, AQ-GOV-03)
 
-1. Build it from existing tokens and classes. Do not add a new colour, size, or radius.
-2. Prefix a new class with `aq-local-` in the prototype.
-3. Tell the user: "This part is not in the library: ___. I built it from ___." This lets a designer add it to the library or reject it.
+The design system's job is the battle against entropy. Every new class, rule, variant, or component is a cost that the next person pays. So you build only from what exists, and you **stop and ask** before you add anything.
+
+### 7.1 Build in this order (AQ-TOK-05)
+
+1. **A Bootstrap utility** — `d-flex`, `gap-2`, `text-end`, `font-monospace`, `fw-semibold`, `fs-5`, `text-state-breach`, `bg-surface-raised`, `font-tabular`, `shadow-overlay`. The AquaDNA build (`vendor/aquadna-bootstrap.min.css`) has the AquaDNA values and the AquaDNA utilities, and it does not have the utilities that break the rules.
+2. **A Bootstrap component** — `.btn`, `.card`, `.table`, `.modal`, `.nav-tabs`, `.alert`, `.badge`, `.form-control`.
+3. **An AquaDNA library class** — `.aq-*`, documented in `references/components.md` and shown in `library.html`.
+4. **Nothing fits: stop and ask** (7.2).
+
+Combine items 1 to 3 freely. You never write CSS.
+
+### 7.2 Stop and ask (AQ-GOV-03, MUST)
+
+**Stop the task, and ask the user for permission, before you do any of these:**
+
+- write a CSS rule or selector, in any file, or a `<style>` block;
+- use an inline style with a constant value (`style="margin-top: 8px"`, `style={{ color: '#333' }}`). Values computed at run time are allowed: chart geometry, map coordinates, a CSS custom property;
+- create a class name that the approved CSS does not define;
+- create a new component, or a new variant or modifier of an existing component (for example a new button style, a "compact" card, a badge colour);
+- add a token, or a utility to the Sass build.
+
+**How to ask.** Send this, and wait for the answer:
+
+```
+I need something that the design system does not have.
+
+Need:      [what the screen must do, in one sentence]
+Tried:     [the utilities, components, and library classes you tried]
+Why not:   [what each one cannot do]
+Proposal:  [the smallest addition: a utility in the Sass map, a variant, or a component]
+Reuse:     [where else this would be used]
+Option:    [how the screen would look without it, using only what exists]
+```
+
+If the user approves, the addition goes into the design system (Sass map, `aquadna-bs5.css`, or the library) through `CONTRIBUTING.md`, not into the screen. If the user declines, build the "without it" option.
+
+**The lint enforces this.** `scripts/lint.py` reports any class that the approved CSS does not define, any `<style>` block, any inline style with a constant value, and any CSS rule outside `assets/` (AQ-GOV-03, AQ-CSS-01). For an existing codebase, use the lint baseline (`--baseline`), so that old debt is recorded and new debt fails the build.
+
+## 8. WHEN A PART DOES NOT EXIST (AQ-GOV-01)
+
+1. Stop and ask first (7.2). Do not build a missing part without permission.
+2. With permission, build it from existing utilities, tokens, and classes. Do not add a new colour, size, or radius.
+3. In a prototype, prefix an approved local class with `aq-local-`. The lint warns about it until it moves into the library.
 4. Do not edit `assets/` to make one screen work. A change to `assets/` is a change to the design system. It follows `CONTRIBUTING.md`.

@@ -21,7 +21,7 @@ The second command fails only when a file gets a new finding for a rule.
 import os, re, sys
 
 EXT = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte"}
-SKIP_FILES = {"tokens.css", "aquadna-bs5.css", "brand.css", "compat-prototype.css"}
+SKIP_FILES = {"tokens.css", "aquadna-bs5.css", "brand.css", "compat-prototype.css", "aquadna-bootstrap.scss", "_aquadna-primitives.scss"}
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "vendor"}
 
 NAMED = ("red|blue|green|yellow|orange|purple|pink|gray|grey|black|white|navy|teal|"
@@ -49,11 +49,11 @@ rule("AQ-TOK-03", "warning", "Bootstrap colour utility. Prefer an AquaDNA class 
 rule("AQ-SHP-01", "error", "Radius is not 2px or a pill. Use var(--radius) or var(--radius-pill).",
      r"border-radius\s*:(?!\s*(?:0\b|0px|var\(--radius|var\(--bs-border-radius|50%|inherit|unset))[^;]+")
 rule("AQ-SHP-01", "error", "Bootstrap rounded utility changes the radius.",
-     r"(?<![\w-])rounded-(?:[1-5]|circle|top|bottom|start|end)\b")
+     r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*(?<![\w-])rounded-(?:[1-5]|top|bottom|start|end)(?![\w-])")
 rule("AQ-SHP-02", "error", "Shadow on a component. Shadows are for overlays only: var(--shadow-overlay).",
      r"box-shadow\s*:(?!\s*(?:none|var\(--shadow-overlay\)|inset\b|var\(--bs-))[^;]+")
-rule("AQ-SHP-02", "error", "Bootstrap shadow utility.",
-     r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*\bshadow(?:-sm|-lg)?\b(?!-none)")
+rule("AQ-SHP-02", "error", "Bootstrap shadow utility. Use .shadow-overlay on an overlay only.",
+     r"\bclass(?:Name)?\s*=\s*[\"'][^\"']*(?<![\w-])shadow(?:-sm|-lg)?(?![\w-])")
 rule("AQ-SHP-03", "error", "Gradient in the UI chrome. Only the patterns --pattern-missing and --pattern-dots may be used.",
      r"(?<!repeating-)(?:linear|radial|conic)-gradient\(")
 
@@ -99,7 +99,7 @@ rule("AQ-MOT-01", "error", "Motion longer than 200 ms. Use var(--motion-fast) or
      r"(?:transition|animation)(?:-duration)?\s*:[^;]*\b(?:(?:2[0-9][1-9]|2[1-9]\d|[3-9]\d\d|\d{4,})ms|(?:0?\.(?:[3-9]|2[1-9])|[1-9](?:\.\d+)?)s)\b(?![^;]*aq-lint-motion-ok)")
 rule("AQ-MOT-02", "error", "transition: all. Name the properties. Animate opacity and transform where you can.",
      r"transition(?:-property)?\s*:\s*all\b")
-rule("AQ-CSS-01", "warning", "Inline style object. A constant value belongs in a class or a token.",
+rule("AQ-CSS-01", "error", "Inline style object with a constant value. Use a Bootstrap utility or a library class; if none fits, stop and ask (AQ-GOV-03).",
      r"style=\{\{(?![^}]*(?:\$\{|width:\s*[a-zA-Z_]|height:\s*[a-zA-Z_]|left:\s*[a-zA-Z_]|top:\s*[a-zA-Z_]))", when="jsx")
 rule("AQ-MOT-01", "error", "Spring or bounce easing.",
      r"cubic-bezier\([^)]*(?:-\d|\b1\.[0-9]*[1-9])|ease-in-out-back|bounce|elastic")
@@ -119,6 +119,8 @@ rule("AQ-CNT-08", "warning", "Exclamation mark in UI text. AquaDNA is composed."
      r">[^<>{}]*[A-Za-z0-9)]![^<>{}=]*<")
 rule("AQ-CNT-08", "warning", "Casual or vague phrase. State what happened, where, and what to do.",
      r">[^<>{}]*\b(?:Oops|Whoops|Uh oh|Yay|Something went wrong|An error occurred|successfully)\b", flags=re.I)
+rule("AQ-GOV-04", "warning", "Deprecated class .aq-value-*. Use the utility .text-state-* (same colour, one way to do it).",
+     r"(?<![\w-])aq-value-(?:compliant|warning|breach|modelled)\b")
 rule("AQ-CNT-15", "warning", "Vague word in UI text. Give the exact value, time, count, or cause where it is known.",
      r">[^<>{}]*\b(?:recently|a few|a while|some (?:readings|data|assets|issues|errors|problems)|soon|shortly|a problem|an issue)\b", flags=re.I)
 rule("AQ-CNT-03", "warning", "Vague button label. Use a verb and an object.",
@@ -165,6 +167,57 @@ def label_check(text):
     return out
 
 
+# ---------- AQ-GOV-03: no new CSS, no unknown classes ----------
+HERE_DIR = os.path.dirname(os.path.abspath(__file__))
+SKILL_ROOT = os.path.dirname(HERE_DIR)
+_KNOWN = None
+
+def known_classes():
+    """Every class that the approved CSS defines: the AquaDNA Bootstrap build,
+    the theme file, and the brand file. Any other class is new, and needs approval."""
+    global _KNOWN
+    if _KNOWN is None:
+        _KNOWN = set()
+        for rel in ("vendor/aquadna-bootstrap.min.css", "assets/aquadna-bs5.css", "assets/brand.css"):
+            p = os.path.join(SKILL_ROOT, rel)
+            if os.path.exists(p):
+                css = re.sub(r"/\*.*?\*/", "", open(p).read(), flags=re.S)
+                css = re.sub(r"url\([^)]*\)", "", css)
+                _KNOWN |= set(re.findall(r"\.(-?[_a-zA-Z][\w-]*)", css))
+        # state classes that Bootstrap JavaScript adds or reads
+        _KNOWN |= {"show", "showing", "hiding", "collapsing", "fade", "active", "disabled", "was-validated", "is-invalid", "is-valid",
+                   "material-symbols-sharp"}
+    return _KNOWN
+
+STATIC_CLASS = re.compile(r"""\bclass(?:Name)?\s*=\s*(?:"([^"{}$]*)"|'([^'{}$]*)')""")
+
+def gov_check(path, text, lines, specimen):
+    out = []
+    is_css = path.endswith((".css", ".scss"))
+    if is_css:
+        # A CSS file outside assets/ that defines selectors is new CSS.
+        for i, line in enumerate(lines, 1):
+            if re.match(r"\s*[.#\[a-zA-Z*:][^{;]*\{\s*$", line) and not line.strip().startswith(("@", ":root", "html", "body")) and "aq-lint-ignore AQ-GOV-03" not in line:
+                out.append((i, "AQ-GOV-03", "error", "New CSS rule. Use Bootstrap utilities and library classes. A new rule needs the design-system owner's approval: stop and ask."))
+        return out
+    known = known_classes()
+    for i, line in enumerate(lines, 1):
+        if "aq-lint-ignore AQ-GOV-03" in line:
+            continue
+        if not specimen and re.search(r"<style[\s>]", line):
+            out.append((i, "AQ-GOV-03", "error", "<style> block in a screen. Use Bootstrap utilities and library classes; if none fits, stop and ask."))
+        if not specimen and re.search(r"""\sstyle\s*=\s*["'](?!\s*--)[^"']*:""", line):
+            out.append((i, "AQ-CSS-01", "error", "Inline style with a constant value. Use a Bootstrap utility or a library class; if none fits, stop and ask (AQ-GOV-03)."))
+        for m in STATIC_CLASS.finditer(line):
+            for c in (m.group(1) or m.group(2) or "").split():
+                if c in known or c.startswith("js-") or (specimen and c.startswith("lib-")):
+                    continue
+                if c.startswith("aq-local-"):
+                    out.append((i, "AQ-GOV-03", "warning", f"Local class .{c}. A local part needs the owner's approval before it ships."))
+                else:
+                    out.append((i, "AQ-GOV-03", "error", f"Unknown class .{c}: not a Bootstrap class, not a utility, not a library class. Do not invent classes; stop and ask."))
+    return out
+
 def lint_file(path):
     text = open(path, encoding="utf-8", errors="replace").read()
     bs5 = is_bs5(text)
@@ -194,6 +247,8 @@ def lint_file(path):
                 findings.append((i, rid, level, desc))
     if not is_css:
         findings += [f for f in label_check(text) if f"aq-lint-ignore {f[1]}" not in lines[f[0] - 1]]
+    specimen = 'data-aq-surface="specimen"' in text
+    findings += gov_check(path, text, lines, specimen)
     return sorted(set(findings))
 
 

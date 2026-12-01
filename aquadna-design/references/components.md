@@ -187,7 +187,7 @@ Content is centred on both axes. Do not use `.btn-lg`.
       <tr class="aq-row-selected" aria-selected="true">
         <td class="aq-mono">CSO-00418</td>
         <td>Mill Lane CSO</td>
-        <td class="aq-num aq-value-breach">2.81</td>
+        <td class="aq-num text-state-breach">2.81</td>
         <td class="aq-num">61</td>
         <td><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></td>
       </tr>

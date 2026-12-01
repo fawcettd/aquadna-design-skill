@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.10.0 — 2026-12-01
+
+Utilities first, and nothing new without approval.
+
+### Added
+
+- **The AquaDNA Bootstrap build.** `assets/scss/aquadna-bootstrap.scss` uses Bootstrap's Sass maps to set the AquaDNA values, to **add** `.text-state-*`, `.bg-state-*`, `.border-state-*`, `.bg-surface-*`, `.font-tabular`, `.shadow-overlay`, and `.fs-1`…`.fs-6` on the fluid type roles, and to **remove** `.shadow`, `.shadow-sm`, `.shadow-lg`, `.rounded-1`…`.rounded-5`, `.fw-bold`, `.fw-bolder`, `.fw-light`, `.fw-lighter`. Compiled to `vendor/aquadna-bootstrap.min.css` by `scripts/build_scss.py`, which also generates `_aquadna-primitives.scss` from `tokens.css`. A switch puts the spacers on the 4px grid (GAP-060).
+- **Rule AQ-GOV-03: stop and ask** before any new CSS rule, `<style>` block, inline style with a constant, unknown class, component, variant, token, or utility. `SKILL.md` Section 7 has the build order and the request template.
+- **Lint:** an unknown class (not defined by the approved CSS) is an error; a `<style>` block, an inline style with a constant, and a CSS rule outside `assets/` are errors. AQ-CSS-01 is now an error, for HTML and React. New warning AQ-GOV-04 for deprecated classes.
+- Library: a "Utilities first" section. CI: the Sass build must be current.
+- `CONTRIBUTING.md` Section 2 (approval first), decision D-015, gap log GAP-060 (spacers) and GAP-061 (prototype CSS debt).
+
+### Changed
+
+- Every skill page loads `vendor/aquadna-bootstrap.min.css`. Stock Bootstrap CSS is removed from the skill.
+- AQ-TOK-05: utility, component, library class, then stop and ask. AQ-SHP-01 allows `.rounded-circle` for avatars and status dots. AQ-SHP-02 names `.shadow-overlay`.
+- `.aq-value-*` is deprecated; use `.text-state-*`. Removed in 3.0.
+
+
 ## 2.9.0 — 2026-12-01
 
 Chart sizing and stacked time series.

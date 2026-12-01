@@ -1,0 +1,164 @@
+// ============================================================
+// AquaDNA Bootstrap 5.3 — the production build (AQ-GOV-03)
+//
+// Compile THIS file in place of bootstrap/scss/bootstrap.scss.
+// Then load, in order: this CSS, assets/tokens.css, assets/aquadna-bs5.css.
+//
+// The maps below do three things, so that nobody has to remember a rule:
+//   1. set the AquaDNA values once (radius, weights, type, colours);
+//   2. ADD the utilities that people otherwise write custom CSS for;
+//   3. REMOVE the utilities that break the rules (shadows, large radius,
+//      bold, light weights). A class that does not exist cannot be used.
+// Change this file only with the design-system owner's approval.
+// Build: python3 -I scripts/build_scss.py --bootstrap <node_modules>
+// ============================================================
+
+@import "bootstrap/scss/functions";
+@import "aquadna-primitives";
+
+// ---------- 1. Options ----------
+$enable-shadows:          false;
+$enable-gradients:        false;
+$enable-negative-margins: false;
+$enable-dark-mode:        true;
+$color-mode-type:         data;
+
+// ---------- 2. Colours (build-time; run-time values come from aquadna-bs5.css) ----------
+$primary:   $brand-blue-p1;
+$secondary: $ui-light-neutral-1100;
+$success:   $brand-green-p1;
+$info:      $ui-blue-900;
+$warning:   $ui-orange-800;
+$danger:    $brand-red-p1;
+$light:     $ui-light-neutral-300;
+$dark:      $ui-light-neutral-1200;
+
+// ---------- 3. Type ----------
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-monospace:  "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+$font-size-root:         87.5%;   // 14px, as in the product; keeps the user's text-size setting
+$font-size-base:         1rem;
+$font-weight-light:      400;     // no light weights in AquaDNA
+$font-weight-lighter:    400;
+$font-weight-bold:       600;     // AQ-TYP-03: never 700
+$font-weight-bolder:     600;
+$headings-font-weight:   600;
+
+// ---------- 4. Shape ----------
+$border-radius:      2px;   // AQ-SHP-01
+$border-radius-sm:   2px;
+$border-radius-lg:   2px;
+$border-radius-xl:   2px;
+$border-radius-xxl:  2px;
+
+// ---------- 5. Spacing ----------
+// Bootstrap's spacers are multiples of 1rem (14px): 3.5, 7, 14, 21, 42px.
+// Set $aq-spacers-on-grid: true to put them on the AquaDNA 4px grid
+// (4, 8, 12, 16, 24, 32, 48, 64px). This changes every m-*, p-*, gap-* on
+// every screen, so it is an owner decision (GAP-060).
+$aq-spacers-on-grid: false !default;
+@if $aq-spacers-on-grid {
+  $spacers: (
+    0: 0,
+    1: .2857rem,   //  4px
+    2: .5714rem,   //  8px
+    3: .8571rem,   // 12px
+    4: 1.1429rem,  // 16px
+    5: 1.7143rem,  // 24px
+    6: 2.2857rem,  // 32px
+    7: 3.4286rem,  // 48px
+    8: 4.5714rem   // 64px
+  );
+}
+
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+// ---------- 6. Utilities: remove what breaks the rules ----------
+$utilities: map-merge($utilities, (
+  // AQ-SHP-02: one shadow, for overlays only (.shadow-overlay), and .shadow-none.
+  // .shadow, .shadow-sm, .shadow-lg are not generated.
+  "shadow": map-merge(map-get($utilities, "shadow"), (
+    values: (overlay: var(--shadow-overlay), none: none)
+  )),
+  // AQ-SHP-01: 2px, pill (badges, switches), circle (avatars, status dots). No rounded-1..5.
+  "rounded": map-merge(map-get($utilities, "rounded"), (
+    values: (null: var(--#{$prefix}border-radius), 0: 0, pill: var(--#{$prefix}border-radius-pill), circle: 50%)
+  )),
+  "font-weight": map-merge(map-get($utilities, "font-weight"), (     // AQ-TYP-03: 400, 500, 600
+    values: (normal: 400, medium: 500, semibold: 600)
+  )),
+  // The fluid type roles (AQ-TYP-02): fs-1 page title ... fs-6 small (12px floor)
+  "font-size": map-merge(map-get($utilities, "font-size"), (
+    rfs: false,
+    values: (
+      1: var(--font-size-h1),
+      2: var(--font-size-h2),
+      3: var(--font-size-h3),
+      4: var(--font-size-card-title),
+      5: var(--font-size-body),
+      6: var(--font-size-small)
+    )
+  )),
+));
+
+// ---------- 7. Utilities: add what people otherwise write CSS for ----------
+$aq-states: compliant, warning, breach, info, modelled, inactive, unknown, missing;
+$aq-state-text: ();
+$aq-state-bg: ();
+$aq-state-border: ();
+@each $s in $aq-states {
+  $aq-state-text:   map-merge($aq-state-text,   ($s: var(--state-#{$s}-text)));
+  $aq-state-bg:     map-merge($aq-state-bg,     ($s: var(--state-#{$s}-bg)));
+  $aq-state-border: map-merge($aq-state-border, ($s: var(--state-#{$s})));
+}
+$utilities: map-merge($utilities, (
+  // .text-state-breach — a value in a state colour (AQ-COL-02)
+  "text-state":   (property: color,            class: text-state,   values: $aq-state-text),
+  // .bg-state-breach — a state fill
+  "bg-state":     (property: background-color, class: bg-state,     values: $aq-state-bg),
+  // .border-state-breach — a state mark on a border
+  "border-state": (property: border-color,     class: border-state, values: $aq-state-border),
+  // .bg-surface-raised, -page, -sunken
+  "bg-surface":   (property: background-color, class: bg-surface,   values: (page: var(--surface-page), raised: var(--surface-raised), sunken: var(--surface-sunken))),
+  // .font-tabular — numbers that line up in columns
+  "font-variant-numeric": (property: font-variant-numeric, class: font, values: (tabular: tabular-nums)),
+));
+
+// ---------- 8. The rest of Bootstrap (as in bootstrap.scss) ----------
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
+@import "bootstrap/scss/carousel";
+@import "bootstrap/scss/spinners";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/placeholders";
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";
