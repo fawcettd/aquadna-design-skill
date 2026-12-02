@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.13.0 — 2026-12-02
+
+### Added
+
+- **Token architecture** (`references/tokens.md` Section 0, and a library section): the layers and who changes each one, the one-way flow, the naming grammar, an 8-step workflow for a new semantic token (with the subdued-alert example), and a "never" list. AQ-TOK-04 now needs approval first and points to the workflow.
+- Library: semantic icons (check and cross) in the headers of the do and do-not tables.
+- GAP-063: the term for quieting an alert (subdue, snooze, mute, acknowledge, suppress). "Subdue" is in the glossary as proposed.
+
 ## 2.12.2 — 2026-12-02
 
 ### Changed

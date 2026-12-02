@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.12.2
+version: 2.13.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -82,7 +82,7 @@ The reasons, the users, and the patterns to avoid are in `references/philosophy.
 | AQ-TOK-01 | MUST | No hex, rgb, hsl, oklch, or named colour in a component. Only `assets/tokens.css` and `assets/aquadna-bs5.css` hold colour values. |
 | AQ-TOK-02 | MUST | A component references semantic tokens (`--text-*`, `--surface-*`, `--border-*`, `--action-*`, `--state-*`, `--chart-*`, `--dataviz-*`). Never `--ui-*` or `--brand-*`. |
 | AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`aq-badge-breach`, `text-state-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
-| AQ-TOK-04 | MUST | A new token goes in the semantic layer of `tokens.css`, with a value for both themes. Then run `scripts/check_tokens.py`. |
+| AQ-TOK-04 | MUST | A new token needs approval first (AQ-GOV-03). It goes in the semantic layer of `tokens.css`, with a value for both themes, named for its meaning. Follow the workflow in `references/tokens.md` Section 0.3. |
 | AQ-TOK-05 | MUST | Bootstrap is the contract. Use, in this order: a Bootstrap utility, a Bootstrap component, an `.aq-*` library class. If none fits, stop and ask (AQ-GOV-03). Semantic tokens are for the design system's own files, not for screens. New code uses the canonical names (`--ui-*`, `--brand-*` in `tokens.css` only); the old `--color-*` names are for migration only (`docs/token-adoption.md`). |
 | AQ-COL-06 | MUST | Data quality "Failed" uses the warning badge, never red. Red is for a compliance breach only. |
 | AQ-COL-01 | MUST | Chromatic colour encodes a state that the user must act on. It is never decoration. See the meaning table in 3.1.1. |
@@ -273,7 +273,7 @@ Each item breaks the rule in brackets.
 | `templates/bs5-starter.html` | Always. Start every Bootstrap 5 screen from it. |
 | `references/layouts.md` | Always. Shell, grid, breakpoints, and the seven screen archetypes (including the brand page). |
 | `references/components.md` | You build a part. Markup for each component, and the final checklist. |
-| `references/tokens.md` | You need an exact value or a chart ramp. |
+| `references/tokens.md` | You need an exact value or a chart ramp, or you think a new token is necessary (Section 0). |
 | `references/philosophy.md` | A rule does not decide the question, two rules conflict, or you design a new pattern. |
 | `references/voice.md` | You write any text: a label, a button, an error, an empty state, a confirmation. |
 | `references/content.md` | You write a date, a number, a unit, or an ID. |

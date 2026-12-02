@@ -195,6 +195,7 @@ Writing rules for empty states:
 | Excluded | A reading removed from compliance calculations, with a reason | deleted, ignored |
 | Modelled | A value calculated by a model, not measured | estimated, predicted (unless it is a forecast) |
 | Catchment | The area that drains to a point in the network | zone, region (region is a level above catchment) |
+| Subdue (proposed, GAP-063) | Quiet an alert's notifications for a time. The alert stays on the record. | snooze (used in production today), mute, suppress. Not agreed yet. |
 
 ---
 

@@ -4,20 +4,70 @@ Exact values for the AquaDNA design system. All values are defined in `assets/to
 
 **Where these foundations come from.** The AquaDNA and Flood Intelligence design teams devised these foundations together, to give both products a strong shared foundation built on the Jacobs brand: the same primitive colour ramps, taken from the Jacobs brand colours, and the same typefaces, IBM Plex Sans and IBM Plex Mono. Each product then builds its own semantic layer and components on these shared primitives. The two teams continue to develop them together, through the Jacobs Experience Library (AQ-GOV-02). A change to a shared foundation is agreed by both teams; a product-only need is recorded in the gap log.
 
-**The token architecture has three layers.**
+## 0. Token architecture
 
-| Layer | Example | File |
-| --- | --- | --- |
-| 1. Primitive | `--ui-green-700: #27B17B` | `assets/tokens.css`, first block (from the Jacobs Experience Library, by the Figma export) |
-| 1b. Foundation | `--space-4: 16px`, `--radius: 2px` | `assets/tokens.css`, FOUNDATION block |
-| 2. Semantic | `--state-compliant: var(--brand-green-p1)` | `assets/tokens.css`, LAYER 2 blocks (one per theme) |
-| 3. Component | `--bs-body-color: var(--text-primary)` | `assets/aquadna-bs5.css` |
+### 0.1 The layers
 
-**A component references Layer 1b, 2, or 3. A component never references a colour primitive (AQ-TOK-02).**
+| Layer | What it holds | Example | File | Who changes it |
+| --- | --- | --- | --- | --- |
+| 1. Primitive | Raw values from the Jacobs Experience Library | `--ui-green-700: #27B17B` | `assets/tokens.css`, first block (Figma export) | The Experience Library owners (AquaDNA and Flood). Never by hand. |
+| 1b. Foundation | Space, radius, type steps, shell sizes | `--space-4: 16px`, `--radius: 2px` | `assets/tokens.css`, FOUNDATION block | The AquaDNA design owner |
+| 2. Semantic | A decision: what a value means | `--state-compliant: var(--brand-green-p1)` | `assets/tokens.css`, LAYER 2 blocks (light and dark) | The AquaDNA design owner, after a request (0.3) |
+| 3. Component | Bootstrap and `.aq-*` variables mapped to Layer 2 | `--bs-body-color: var(--text-primary)` | `assets/aquadna-bs5.css` | The AquaDNA design owner |
 
-**Old names.** The prototype names the same primitives `--color-ui-*` and `--color-brand-*-pN-*`. `assets/compat-prototype.css` aliases them to the canonical names, and `scripts/token_aliases.py --rename` changes them in code. New code uses the canonical names only. The plan is in `docs/token-adoption.md` (GAP-031).
+The flow is one-way: **primitive → semantic → component → utility class → screen.** Each layer references only the layer above it.
+
+- A semantic token references a primitive (or a `color-mix()` of primitives). It never holds a hex value.
+- A component references Layer 1b, 2, or 3. It never references a colour primitive (AQ-TOK-02).
+- A screen uses Bootstrap utilities and library classes. It references no token directly (AQ-TOK-05).
 
 A primitive is a value. A semantic token is a decision. If you use `--ui-red-700` in a badge, the next person cannot tell if that red means "breach" or "delete".
+
+### 0.2 Naming
+
+```
+--{group}-{role}[-{variant}][-{suffix}]
+
+--text-secondary            group text, role secondary
+--surface-nav-hover         group surface, role nav, variant hover
+--state-breach-text         group state, role breach, suffix text
+--action-primary-mark       group action, role primary, suffix mark
+```
+
+| Part | Values |
+| --- | --- |
+| Group | `text`, `surface`, `border`, `action`, `state`, `chart`, `dataviz`, `pattern`, `shadow` |
+| Role | The meaning: `primary`, `nav`, `breach`, `threshold`. Never the colour (`blue`) or the value (`16`). |
+| Variant | An interaction or a place: `hover`, `active`, `nav` |
+| Suffix | For colours that are used in more than one way: `-text` (4.5:1), `-mark` or none (3:1), `-bg` (a fill) |
+
+### 0.3 Workflow: a new semantic token
+
+A new token is a design-system change. An agent stops and asks first (AQ-GOV-03).
+
+1. **Look for an existing token.** Search `assets/tokens.css` and Section 3.2. Most needs are an existing role used in a new place. If one fits, use it, and stop here.
+2. **Write the request** (`SKILL.md` Section 7.2). In `Proposal`, give the name (0.2), the meaning in one sentence, the light value, and the dark value, both as primitives.
+3. **Decide where it belongs.** If other Jacobs products need it too (for example a neutral surface), it goes to the Jacobs Experience Library, and both teams agree (AQ-GOV-02). If only AquaDNA needs it, it goes to the semantic layer here.
+4. **Get approval** from the AquaDNA design owner. Record the decision in `docs/decisions.md`.
+5. **Add the token** to both LAYER 2 blocks in `assets/tokens.css` (light and dark), next to its group (AQ-TOK-04). For a state, add all three: `--state-X`, `--state-X-text`, `--state-X-bg`.
+6. **Connect it, if needed.** For Bootstrap, map it in `assets/aquadna-bs5.css`, and run `scripts/build_theme.py` for the `-rgb` triplet. For a utility class, add it to the Sass map in `assets/scss/aquadna-bootstrap.scss`, and run `scripts/build_scss.py`.
+7. **Check it.** Add a contrast pair to `scripts/check_tokens.py` and run it (text 4.5:1, marks 3:1, in both themes). Run `scripts/lint.py`.
+8. **Show it.** Add it to the library (`library.src.html`), run `scripts/build_library.py`, add a CHANGELOG entry, and close the gap if there is one.
+
+**Example.** The team wants subdued alerts to look different from active alerts.
+1. Look: `--state-inactive` already means "present, but not active". A subdued alert uses `aq-badge-inactive`. No new token. Stop.
+2. If the review shows that subdued must differ from inactive (for example, an operator must tell them apart in a list), request `--state-subdued`, `--state-subdued-text`, and `--state-subdued-bg`, with light and dark primitives, then follow steps 3 to 8.
+
+### 0.4 Never
+
+- A hex value, or a primitive, in a component or a screen.
+- A token named after a colour or a size (`--blue-text`, `--space-big`).
+- A token with a value for one theme only.
+- A token for one screen. Ask for a library class or a utility instead.
+
+### 0.5 Old names
+
+ The prototype names the same primitives `--color-ui-*` and `--color-brand-*-pN-*`. `assets/compat-prototype.css` aliases them to the canonical names, and `scripts/token_aliases.py --rename` changes them in code. New code uses the canonical names only. The plan is in `docs/token-adoption.md` (GAP-031).
 
 ---
 

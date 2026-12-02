@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.12.2.
+  AquaDNA component library. Version 2.13.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -103,7 +103,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.12.2</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.13.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -121,6 +121,7 @@
       <a class="aq-nav-link" href="#gaps"><span class="aq-icon" aria-hidden="true">report</span><span class="aq-nav-label">Gap log</span></a>
       <div class="lib-toc-group">Foundations</div>
       <a class="aq-nav-link" href="#utilities"><span class="aq-icon" aria-hidden="true">construction</span><span class="aq-nav-label">Utilities first</span></a>
+      <a class="aq-nav-link" href="#tokens"><span class="aq-icon" aria-hidden="true">account_tree</span><span class="aq-nav-label">Tokens</span></a>
       <a class="aq-nav-link" href="#colour"><span class="aq-icon" aria-hidden="true">palette</span><span class="aq-nav-label">Colour</span></a>
       <a class="aq-nav-link" href="#contrast"><span class="aq-icon" aria-hidden="true">contrast</span><span class="aq-nav-label">Contrast</span></a>
       <a class="aq-nav-link" href="#type"><span class="aq-icon" aria-hidden="true">text_fields</span><span class="aq-nav-label">Type</span></a>
@@ -194,7 +195,7 @@
         <h3>Voice: expert to expert, composed <span class="lib-caption">references/voice.md</span></h3>
         <div class="aq-table-wrap">
           <table class="table table-sm">
-            <thead><tr><th scope="col">Do not write</th><th scope="col">Write</th></tr></thead>
+            <thead><tr><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-breach" aria-hidden="true">cancel</span>Do not write</span></th><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-compliant" aria-hidden="true">check_circle</span>Write</span></th></tr></thead>
             <tbody>
               <tr><td class="text-body-secondary">Error loading data.</td><td>Readings for CH-00418-F1 did not load. Try again.</td></tr>
               <tr><td class="text-body-secondary">Invalid input.</td><td>Enter a depth between 0 and 10 m.</td></tr>
@@ -301,6 +302,64 @@ Option:    [how the screen would look without it]</pre>
       </div>
     </section>
 
+    <!-- ================= TOKENS ================= -->
+    <section class="lib-section" id="tokens" aria-labelledby="tokensH">
+      <header><h2 id="tokensH">Token architecture</h2><span class="lib-pill" data-status="built">Built</span></header>
+      <p class="lib-lede">Values flow one way: primitive → semantic → component → utility class → screen. Each layer references only the layer above it. A primitive is a value; a semantic token is a decision. Full text: <span class="aq-mono">references/tokens.md</span> Section 0.</p>
+      <div class="aq-table-wrap mb-4">
+        <table class="table table-sm">
+          <thead><tr><th scope="col">Layer</th><th scope="col">Example</th><th scope="col">File</th><th scope="col">Who changes it</th></tr></thead>
+          <tbody>
+            <tr><td>1. Primitive</td><td>--ui-green-700: #27B17B</td><td>tokens.css (Figma export)</td><td>Experience Library owners. Never by hand.</td></tr><!-- aq-lint-ignore AQ-TOK-01 example value in documentation -->
+            <tr><td>1b. Foundation</td><td>--space-4: 16px</td><td>tokens.css, FOUNDATION</td><td>AquaDNA design owner</td></tr>
+            <tr><td>2. Semantic</td><td>--state-compliant: var(--brand-green-p1)</td><td>tokens.css, LAYER 2 (light, dark)</td><td>AquaDNA design owner, after a request</td></tr><!-- aq-lint-ignore AQ-TOK-02 example value in documentation -->
+            <tr><td>3. Component</td><td>--bs-body-color: var(--text-primary)</td><td>aquadna-bs5.css</td><td>AquaDNA design owner</td></tr>
+            <tr><td>Screen</td><td>class="text-state-breach"</td><td>Your page</td><td>Anyone. Utilities and library classes only.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="lib-block">
+        <h3>Naming</h3>
+        <pre class="lib-code">--{group}-{role}[-{variant}][-{suffix}]
+
+--surface-nav-hover     surface · nav · hover
+--state-breach-text     state · breach · text (4.5:1)
+--action-primary-mark   action · primary · mark (3:1)</pre>
+        <p class="lib-caption mt-2">Name the meaning, never the colour or the size. Suffixes: -text (text, 4.5:1), none or -mark (marks, 3:1), -bg (a fill).</p>
+      </div>
+      <div class="lib-block">
+        <h3>Workflow: a new semantic token</h3>
+        <p class="lib-caption">A new token is a design-system change. Agents stop and ask first (AQ-GOV-03, AQ-TOK-04).</p>
+        <div class="aq-table-wrap">
+          <table class="table table-sm">
+            <thead><tr><th scope="col">Step</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><td class="aq-num">1</td><td>Look for an existing token in tokens.css. If one fits, use it and stop.</td></tr>
+              <tr><td class="aq-num">2</td><td>Write the request (SKILL.md 7.2): name, meaning, light and dark primitives.</td></tr>
+              <tr><td class="aq-num">3</td><td>Decide where it belongs: shared with other Jacobs products → Experience Library; AquaDNA only → the semantic layer.</td></tr>
+              <tr><td class="aq-num">4</td><td>Get approval from the AquaDNA design owner. Record it in docs/decisions.md.</td></tr>
+              <tr><td class="aq-num">5</td><td>Add it to both LAYER 2 blocks (light and dark). A state gets all three suffixes.</td></tr>
+              <tr><td class="aq-num">6</td><td>Connect it if needed: aquadna-bs5.css + build_theme.py; a utility → the Sass map + build_scss.py.</td></tr>
+              <tr><td class="aq-num">7</td><td>Check it: a contrast pair in check_tokens.py (4.5:1 text, 3:1 marks, both themes), then the lint.</td></tr>
+              <tr><td class="aq-num">8</td><td>Show it: add it to the library, rebuild, add a CHANGELOG entry, close the gap.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lib-caption mt-2">Example: subdued alerts need their own look. Step 1 finds <span class="aq-mono">--state-inactive</span> ("present, but not active"), so a subdued alert uses <span class="aq-mono">aq-badge-inactive</span>. No new token. Request <span class="aq-mono">--state-subdued</span> only if users must tell subdued and inactive apart.</p>
+      </div>
+      <div class="aq-table-wrap">
+        <table class="table table-sm">
+          <thead><tr><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-compliant" aria-hidden="true">check_circle</span>Do</span></th><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-breach" aria-hidden="true">cancel</span>Do not</span></th></tr></thead>
+          <tbody>
+            <tr><td>Reference a semantic token in design-system files.</td><td>Put a hex value or a primitive in a component or a screen.</td></tr>
+            <tr><td>Name a token for its meaning: --state-overflow.</td><td>Name a token for its colour or size: --blue-text, --space-big.</td></tr>
+            <tr><td>Give every token a light and a dark value.</td><td>Add a token for one theme only.</td></tr>
+            <tr><td>Ask for a library class or utility for a one-off need.</td><td>Add a token for one screen.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- ================= COLOUR ================= -->
     <section class="lib-section" id="colour" aria-labelledby="colourH">
       <header><h2 id="colourH">Foundations: colour</h2><span class="lib-pill" data-status="built">Built</span></header>
@@ -376,7 +435,7 @@ Option:    [how the screen would look without it]</pre>
       </div>
       <div class="aq-table-wrap mt-4">
         <table class="table table-sm">
-          <thead><tr><th scope="col">Do</th><th scope="col">Do not</th></tr></thead>
+          <thead><tr><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-compliant" aria-hidden="true">check_circle</span>Do</span></th><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-breach" aria-hidden="true">cancel</span>Do not</span></th></tr></thead>
           <tbody>
             <tr><td>Use the supplied SVG files.</td><td>Redraw, retype, or rebuild the logo. Only the Jacobs Brand Team creates new artwork.</td></tr>
             <tr><td>Black logotype on light surfaces. White logotype on dark surfaces.</td><td>Recolour the logotype in a brand or state colour. Change the colours of the symbol.</td></tr>
@@ -532,7 +591,7 @@ Option:    [how the screen would look without it]</pre>
         </div>
         <div class="aq-table-wrap mt-4">
           <table class="table table-sm mb-0">
-            <thead><tr><th scope="col">Do</th><th scope="col">Do not</th></tr></thead>
+            <thead><tr><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-compliant" aria-hidden="true">check_circle</span>Do</span></th><th scope="col"><span class="d-inline-flex align-items-center gap-1"><span class="aq-icon aq-icon-fill text-state-breach" aria-hidden="true">cancel</span>Do not</span></th></tr></thead>
             <tbody>
               <tr><td>Use one primary button per page or container.</td><td>Use more than one primary button in a page or container.</td></tr>
               <tr><td>Use one button type in a button group.</td><td>Mix button types in a button group.</td></tr>
@@ -1038,7 +1097,7 @@ Option:    [how the screen would look without it]</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.12.2 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.13.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -1099,6 +1158,7 @@ const GAPS = [
   { id: "GAP-060", type: "Decision", area: "Spacing", status: "Needs decision", text: "Bootstrap's spacers are multiples of the 14px root: 3.5, 7, 14, 21, 42px. The AquaDNA spacing tokens are on a 4px grid: 4, 8, 12, 16, 24, 32, 48, 64px. The two do not agree. The prototype uses spacing utilities about 5,050 times (step 2: 1,433; step 3: 1,712).", next: "Choose: keep Bootstrap's spacers (the tokens follow them), or set $aq-spacers-on-grid: true in the Sass build (every m-*, p-*, gap-* changes: 7px to 8px, 14px to 12px, 21px to 16px)." },
   { id: "GAP-061", type: "Issue", area: "Governance", status: "Open", text: "The prototype has 13,488 lines of custom CSS, 1,594 custom classes in its stylesheets, 1,336 distinct custom classes in its markup (about 2 uses each), and 20 <style> blocks in components. 88% of class uses are already Bootstrap. It also uses utilities that the AquaDNA build removes: .shadow/.shadow-sm/.shadow-lg 152 times, .fw-bold 33, .rounded-3 9.", next: "Adopt the AquaDNA Sass build. Record a lint baseline (lint.py --write-baseline), then add --baseline to CI so that the count can only go down. Move .fw-bold to .fw-semibold, and overlay shadows to .shadow-overlay." },
   { id: "GAP-062", type: "Issue", area: "Brand", status: "Needs access", text: "The logo files in assets/logos/ are made from one supplied SVG (the lockup with \"by Jacobs\"). The black, reversed, and symbol-only files are separations of that artwork. No paths are changed. The official clear space for the AquaDNA lockup is not confirmed.", next: "Ask the Jacobs Brand Team for the official AquaDNA variants (lockup, reversed, symbol, favicon) and the clear-space rule. Replace the files if they differ." },
+  { id: "GAP-063", type: "Decision", area: "Content", status: "Needs decision", text: "The action that quiets an alert has many names. Production uses \"snooze\". In the prototype source: mute (about 168 files), subdue (22), snooze (22), acknowledge (13), suppress (6); some of these may be other uses. The owner prefers \"subdue\" (more professional). The voice glossary lists it as proposed.", next: "Agree one term with the product team, as part of GAP-052. Then add it to the glossary as final and rename the strings." },
   // Closed (fixed, decided, or accepted) — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
@@ -1148,6 +1208,7 @@ const PARTS = [
   ["Design philosophy and voice", "Foundations", "built", "references/philosophy.md, voice.md", "AQ-CNT, AQ-GOV-02", "GAP-052"],
   ["AquaDNA Bootstrap build (utilities)", "Foundations", "built", "vendor/aquadna-bootstrap.min.css", "AQ-TOK-05, AQ-GOV-03", "GAP-060"],
   ["Logo", "Foundations", "built", "assets/logos/, .aq-logo", "AQ-BRD-05..07", "GAP-062"],
+  ["Token architecture", "Foundations", "built", "references/tokens.md Section 0", "AQ-TOK-01..05, AQ-GOV-03", ""],
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
   ["Token naming and adoption", "Foundations", "built", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],
