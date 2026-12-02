@@ -50,13 +50,13 @@
     </header>
 
     <nav class="aq-shell-nav" aria-label="Main">
-      <div class="aq-nav-list">
+      <div class="nav nav-shell">
       <a class="aq-shell-brand" href="#"><img class="aq-logo aq-logo-lockup" src="../assets/logos/aquadna-logo-reversed.svg" alt="AquaDNA by Jacobs"><img class="aq-logo aq-logo-symbol" src="../assets/logos/aquadna-symbol.svg" alt="AquaDNA"></a>
-      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">dashboard</span><span class="aq-nav-label">Dashboard</span></a>
-      <a class="aq-nav-link" href="#" aria-current="page"><span class="aq-icon" aria-hidden="true">location_on</span><span class="aq-nav-label">Assets</span></a>
-      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">search_insights</span><span class="aq-nav-label">Investigations</span></a>
-      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">download</span><span class="aq-nav-label">Reports</span></a>
-      <a class="aq-nav-link" href="#"><span class="aq-icon" aria-hidden="true">settings</span><span class="aq-nav-label">Settings</span></a>
+      <a class="nav-link" href="#"><span class="aq-icon" aria-hidden="true">dashboard</span><span class="aq-nav-label">Dashboard</span></a>
+      <a class="nav-link" href="#" aria-current="page"><span class="aq-icon" aria-hidden="true">location_on</span><span class="aq-nav-label">Assets</span></a>
+      <a class="nav-link" href="#"><span class="aq-icon" aria-hidden="true">search_insights</span><span class="aq-nav-label">Investigations</span></a>
+      <a class="nav-link" href="#"><span class="aq-icon" aria-hidden="true">download</span><span class="aq-nav-label">Reports</span></a>
+      <a class="nav-link" href="#"><span class="aq-icon" aria-hidden="true">settings</span><span class="aq-nav-label">Settings</span></a>
       </div>
     </nav>
 
@@ -85,21 +85,21 @@
               <span class="aq-meta">2026 year to date</span>
             </div>
             <div class="card-body">
-              <div class="aq-stat mb-4">
+              <div class="d-flex flex-column gap-1 mb-4">
                 <span class="aq-stat-label">Spills this year</span>
                 <span class="aq-stat-value text-state-breach">61<span class="aq-unit">events</span></span>
                 <span class="aq-body">Permit limit is <span class="aq-mono">60</span> events. The limit was passed on <span class="aq-mono">2026-11-27T14:05Z</span>.</span>
               </div>
               <div class="aq-stat-row">
-                <div class="aq-stat">
+                <div class="d-flex flex-column gap-1">
                   <span class="aq-stat-label">Spill duration</span>
                   <span class="aq-stat-value">412.50<span class="aq-unit">h</span></span>
                 </div>
-                <div class="aq-stat">
+                <div class="d-flex flex-column gap-1">
                   <span class="aq-stat-label">Level now</span>
                   <span class="aq-stat-value text-state-breach">2.81<span class="aq-unit">m</span></span>
                 </div>
-                <div class="aq-stat">
+                <div class="d-flex flex-column gap-1">
                   <span class="aq-stat-label">Monitor uptime</span>
                   <span class="aq-stat-value text-state-warning">88.4<span class="aq-unit">%</span></span>
                 </div>
@@ -229,20 +229,20 @@
               <span class="aq-meta">3 entries</span>
             </div>
             <div class="card-body">
-              <ol class="aq-audit-log">
-                <li>
-                  <div class="aq-transition"><span>Validated</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Excluded</span><span class="aq-mono text-body-secondary">CH-00418-L2</span></div>
-                  <span class="aq-audit-who">A. Okafor · 2026-11-27T09:12Z</span>
+              <ol class="list-group list-group-flush list-group-audit">
+                <li class="list-group-item">
+                  <div class="d-flex flex-wrap align-items-center gap-2"><span>Validated</span><span class="aq-icon aq-icon-sm text-body-secondary" aria-hidden="true">arrow_forward</span><span>Excluded</span><span class="aq-mono text-body-secondary">CH-00418-L2</span></div>
+                  <span class="aq-provenance">A. Okafor · 2026-11-27T09:12Z</span>
                   <span>Backup sensor fouled. Rate of change is not physical.</span>
                 </li>
-                <li>
-                  <div class="aq-transition"><span>Compliant</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Breach</span></div>
-                  <span class="aq-audit-who">System · 2026-11-27T14:05Z</span>
+                <li class="list-group-item">
+                  <div class="d-flex flex-wrap align-items-center gap-2"><span>Compliant</span><span class="aq-icon aq-icon-sm text-body-secondary" aria-hidden="true">arrow_forward</span><span>Breach</span></div>
+                  <span class="aq-provenance">System · 2026-11-27T14:05Z</span>
                   <span>Spill count passed the permit limit of 60.</span>
                 </li>
-                <li>
-                  <div class="aq-transition"><span>Provisional</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Validated</span><span class="aq-mono text-body-secondary">CH-00418-L1</span></div>
-                  <span class="aq-audit-who">J. Patel · 2026-11-26T09:30Z</span>
+                <li class="list-group-item">
+                  <div class="d-flex flex-wrap align-items-center gap-2"><span>Provisional</span><span class="aq-icon aq-icon-sm text-body-secondary" aria-hidden="true">arrow_forward</span><span>Validated</span><span class="aq-mono text-body-secondary">CH-00418-L1</span></div>
+                  <span class="aq-provenance">J. Patel · 2026-11-26T09:30Z</span>
                   <span>Calibration checked on site.</span>
                 </li>
               </ol>

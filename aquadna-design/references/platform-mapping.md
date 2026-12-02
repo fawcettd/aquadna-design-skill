@@ -158,6 +158,48 @@ Only for an existing Tailwind part. Point Tailwind at the CSS variables with `@t
 
 ---
 
+## 3.2 Blazor (.NET) — production
+
+The CSS contract is the same as for Bootstrap 5.3 (Section 1): load `vendor/aquadna-bootstrap.min.css` (or compile `assets/scss/aquadna-bootstrap.scss` in the build), then `tokens.css`, then `aquadna-bs5.css`, in `App.razor` (or `_Host.cshtml`). Load the Bootstrap 5.3.8 JavaScript bundle once.
+
+**Put the markup in Razor components, not in each page.** Make one Razor Class Library (for example `AquaDNA.Components`). Each component writes the exact markup in `components.md`. Page developers use typed parameters and never type a design-system class:
+
+```razor
+@* StatusBadge.razor — the state decides the class, the icon, and the colour (AQ-CMP-05) *@
+<span class="badge badge-state-@StateClass" @attributes="Attributes">
+  <span class="aq-icon" aria-hidden="true">@Icon</span>@ChildContent
+</span>
+
+@code {
+  [Parameter, EditorRequired] public AqState State { get; set; }
+  [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+  [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+
+  string StateClass => State.ToString().ToLowerInvariant();
+  string Icon => State switch {
+    AqState.Compliant => "check_circle", AqState.Warning => "warning", AqState.Breach => "error",
+    AqState.Info => "info", AqState.Modelled => "function", AqState.Excluded => "block",
+    AqState.Inactive => "power_settings_new", _ => "help" };
+}
+```
+
+```razor
+<StatusBadge State="AqState.Breach">Breach</StatusBadge>
+```
+
+`AqState` has one value for each entry in `$aq-states` (`aquadna-bootstrap.scss`). Add a state in the Sass list and in the enum in the same change.
+
+**Rules for Blazor**
+
+- **No CSS isolation.** Do not add `.razor.css` files. They make component CSS outside the Sass build and the lint (AQ-GOV-03, AQ-CSS-01). Style with Bootstrap utilities, the AquaDNA utilities, and the classes in `aquadna-bs5.css` only.
+- **Layout from the page, look from the component.** A component can accept extra attributes (`CaptureUnmatchedValues`) for `id`, `aria-*`, `data-*`, and layout utilities such as `ms-2`. It never accepts colours, sizes, or `style`.
+- **One component per library part.** Wrap the Bootstrap component with the AquaDNA variant, for example `<NavShell>`/`<NavShellLink>` for `.nav.nav-shell`, `<FilterChip OnRemove="…">` for `.badge.badge-chip`, `<AuditLog>` for `.list-group-audit`, `<LoadingBar>` for `.progress-indeterminate`. A new component needs approval first (AQ-GOV-03).
+- **Bootstrap JavaScript.** Blazor re-renders the DOM. Create tooltips and popovers with JS interop in `OnAfterRenderAsync`, and dispose them in `DisposeAsync`. Prefer `data-bs-*` attributes for modals and dropdowns that Blazor does not re-render.
+- **A third-party Blazor UI kit** is allowed only if it writes Bootstrap 5.3 markup that takes the AquaDNA classes. It must not bring its own CSS.
+- **Lint the Razor files.** `scripts/lint.py` checks `.razor` and `.cshtml` files. In CI, run it with `--baseline`, so that old markup is recorded and new drift fails the build.
+
+---
+
 ## 4. Plain HTML/CSS
 
 - One file. Link `tokens.css`, or paste it into a `<style>` element at the top.

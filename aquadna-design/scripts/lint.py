@@ -4,7 +4,7 @@
 Usage:  python3 -I scripts/lint.py <file or folder> [...]
         python3 -I scripts/lint.py --list         (print the rules it checks)
 
-Checks .html, .htm, .css, .scss, .jsx, .tsx, .js, .ts, .vue, .svelte files.
+Checks .html, .htm, .css, .scss, .jsx, .tsx, .js, .ts, .vue, .svelte, .razor, .cshtml files.
 The token files (assets/tokens.css, assets/aquadna-bs5.css) are the only files
 that may hold raw colour values, so the lint skips them.
 
@@ -20,7 +20,7 @@ The second command fails only when a file gets a new finding for a rule.
 """
 import os, re, sys
 
-EXT = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte"}
+EXT = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte", ".razor", ".cshtml"}
 SKIP_FILES = {"tokens.css", "aquadna-bs5.css", "brand.css", "compat-prototype.css", "aquadna-bootstrap.scss", "_aquadna-primitives.scss"}
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "vendor"}
 
@@ -123,6 +123,8 @@ rule("AQ-GOV-04", "warning", "Deprecated class .aq-value-*. Use the utility .tex
      r"(?<![\w-])aq-value-(?:compliant|warning|breach|modelled)\b")
 rule("AQ-GOV-04", "warning", "Deprecated class .aq-badge / .aq-badge-*. Use Bootstrap .badge with .badge-state-* (same look, generated from the Sass build).",
      r"class(?:Name)?=[\"'{][^\"'}]*(?<![\w-])aq-badge(?:-[a-z]+)?(?![\w-])")
+rule("AQ-GOV-04", "warning", "Deprecated class. Use the Bootstrap version: .aq-nav-list/.aq-nav-link -> .nav.nav-shell .nav-link; .aq-chip -> .badge.badge-chip + .btn-close; .aq-filter-bar, .aq-transition -> d-flex flex-wrap align-items-center gap-2; .aq-audit-log -> .list-group.list-group-flush.list-group-audit; .aq-audit-who -> .aq-provenance; .aq-progress -> .progress.progress-indeterminate; .aq-stat -> d-flex flex-column gap-1.",
+     r"class(?:Name)?=[\"'{][^\"'}]*(?<![\w-])aq-(?:nav-list|nav-link|chip|filter-bar|transition|audit-log|audit-who|progress|stat)(?![\w-])")
 rule("AQ-CNT-15", "warning", "Vague word in UI text. Give the exact value, time, count, or cause where it is known.",
      r">[^<>{}]*\b(?:recently|a few|a while|some (?:readings|data|assets|issues|errors|problems)|soon|shortly|a problem|an issue)\b", flags=re.I)
 rule("AQ-CNT-03", "warning", "Vague button label. Use a verb and an object.",

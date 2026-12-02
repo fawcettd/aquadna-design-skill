@@ -8,10 +8,10 @@ All markup assumes that the page loads the AquaDNA Bootstrap 5.3.8 build (`vendo
 
 | Tag | Meaning | Components |
 | --- | --- | --- |
-| Bootstrap + AquaDNA tokens | A Bootstrap 5.3.8 component. Only its `--bs-*` variables are set, in `aquadna-bs5.css`. Use the Bootstrap markup unchanged. | Button (`.btn`), button group, card, table, form controls, checkbox, radio, switch, input group, breadcrumb, folder tabs (`.nav-tabs`), pagination, alert, toast, modal, dropdown, popover, tooltip, the grid |
-| AquaDNA variant | A new variant of a Bootstrap component. | Status badge (`.badge` + `.badge-state-*`), ghost button (`.btn-ghost`), icon button (`.aq-btn-icon`), primary card (`.aq-card-primary`), sticky table (`.aq-table-sticky`) |
+| Bootstrap + AquaDNA tokens | A Bootstrap 5.3.8 component or utilities only. Only its `--bs-*` variables are set, in `aquadna-bs5.css`. Use the Bootstrap markup unchanged. | Layout-only patterns as utilities: filter bar and state transition (`d-flex flex-wrap align-items-center gap-2`), primary stat wrapper (`d-flex flex-column gap-1`). Button (`.btn`), button group, card, table, form controls, checkbox, radio, switch, input group, breadcrumb, folder tabs (`.nav-tabs`), pagination, alert, toast, modal, dropdown, popover, tooltip, the grid |
+| AquaDNA variant | A new variant of a Bootstrap component. | Status badge (`.badge` + `.badge-state-*`), filter chip (`.badge.badge-chip` + `.btn-close`), side navigation (`.nav.nav-shell` + `.nav-link`), audit log (`.list-group.list-group-flush.list-group-audit`), loading bar (`.progress.progress-indeterminate`), ghost button (`.btn-ghost`), icon button (`.aq-btn-icon`), primary card (`.aq-card-primary`), sticky table (`.aq-table-sticky`) |
 | AquaDNA utility | A utility from the Sass map (`aquadna-bootstrap.scss`). | `.text-state-*`, `.bg-state-*`, `.border-state-*`, `.bg-surface-*`, `.fs-1`…`.fs-6`, `.font-tabular`, `.shadow-overlay` |
-| AquaDNA component | Custom CSS on the tokens. Bootstrap has no equivalent. | App shell and side navigation, empty state, typed absence cells, primary stat, label-value list, provenance line, required marker, loading bar, audit log, filter bar and chips, state transition, chart frame and stack, logo, icon class, type roles |
+| AquaDNA component | Custom CSS on the tokens. Bootstrap has no equivalent. | App shell, empty state, typed absence cells, stat label and value (type roles), label-value list, provenance line, required marker, chart frame and stack, logo, icon class, type roles |
 | External | Not CSS. | Material Symbols Sharp (icon font); the plot inside a chart (Highcharts in production) |
 
 Contents:
@@ -236,7 +236,7 @@ Pill shape (a decision: the prototype uses a 4px radius, GAP-029). Weight 500. T
 The primary answer of a screen. One per screen. Value in Display Mono, the unit in Body, provenance below.
 
 ```html
-<div class="aq-stat">
+<div class="d-flex flex-column gap-1">
   <span class="aq-stat-label">Spills this year</span>
   <span class="aq-stat-value">61<span class="aq-unit">events</span></span>
   <span class="aq-provenance">EDM · validated to 2026-11-26T23:45Z</span>
@@ -356,7 +356,7 @@ An error stays on the screen until the user resolves it. It states the cause, th
 A 2px bar at the top of the panel, and `LOADING…` in Mono. For a table with a known shape, show the header and the column widths. No cartoon skeletons.
 
 ```html
-<div class="aq-progress" role="progressbar" aria-label="Loading channel data"></div>
+<div class="progress progress-indeterminate" role="progressbar" aria-label="Loading channel data"><div class="progress-bar"></div></div>
 <p class="aq-tag text-body-secondary mt-2">Loading…</p>
 ```
 
@@ -463,9 +463,9 @@ Data quality has three values, each with a fixed badge: Validated (`badge-state-
 Any control that changes a regulatory or operational state uses this block.
 
 ```html
-<div class="aq-transition mb-3">
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
   <span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
-  <span class="aq-icon" aria-hidden="true">arrow_forward</span>
+  <span class="aq-icon text-body-secondary" aria-hidden="true">arrow_forward</span>
   <span class="badge badge-state-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
 </div>
 <div class="mb-3">
@@ -481,10 +481,10 @@ Any control that changes a regulatory or operational state uses this block.
 </div>
 <p class="aq-provenance">Recorded as J. Patel · 2026-11-27T14:12Z</p>
 <h3 class="aq-label mt-4">History</h3>
-<ol class="aq-audit-log">
-  <li>
-    <div class="aq-transition"><span>Provisional</span><span class="aq-icon aq-icon-sm" aria-hidden="true">arrow_forward</span><span>Validated</span></div>
-    <span class="aq-audit-who">A. Okafor · 2026-11-26T09:30Z</span>
+<ol class="list-group list-group-flush list-group-audit">
+  <li class="list-group-item">
+    <div class="d-flex flex-wrap align-items-center gap-2"><span>Provisional</span><span class="aq-icon aq-icon-sm text-body-secondary" aria-hidden="true">arrow_forward</span><span>Validated</span></div>
+    <span class="aq-provenance">A. Okafor · 2026-11-26T09:30Z</span>
     <span>Calibration checked on site.</span>
   </li>
 </ol>
@@ -497,9 +497,9 @@ Rules: the reason is required; the previous state stays visible after the change
 The active filters show as chips. Each chip has a remove button with an `aria-label`.
 
 ```html
-<div class="aq-filter-bar">
+<div class="d-flex flex-wrap align-items-center gap-2">
   <select class="form-select form-select-sm w-auto" aria-label="Asset type"><option>All asset types</option></select>
-  <span class="aq-chip">State: Breach <button type="button" aria-label="Remove filter State: Breach"><span class="aq-icon aq-icon-sm" aria-hidden="true">close</span></button></span>
+  <span class="badge badge-chip">State: Breach <button type="button" class="btn-close" aria-label="Remove filter State: Breach"></button></span>
   <button type="button" class="btn btn-link btn-sm">Clear all</button>
 </div>
 ```

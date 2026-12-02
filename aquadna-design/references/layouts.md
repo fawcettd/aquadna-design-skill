@@ -24,7 +24,7 @@ Every AquaDNA screen sits in one shell, and each screen is one of seven archetyp
 | Shell grid | `.aq-shell` (`.is-collapsed` for the 80px nav). The navigation runs the full height; the header sits to its right. | full viewport |
 | Header | `.aq-shell-header` | `--shell-header-height` 40px + 1px border, sticky, `--surface-raised` |
 | Brand row | `.aq-shell-brand` at the top of the nav, with two `<img class="aq-logo">`: `aquadna-logo-reversed.svg` (`.aq-logo-lockup`) and `aquadna-symbol.svg` (`.aq-logo-symbol`) | Same height as the header row. Logo `--shell-logo-height` 28px. The CSS shows the symbol only when the nav is collapsed (AQ-BRD-05 to AQ-BRD-07). |
-| Side navigation | `.aq-shell-nav` with `.aq-nav-link` items | `--shell-sidebar-width` 280px (80px collapsed), 34px items, `--surface-nav` (dark in both themes). The active item is filled with `--action-primary`. |
+| Side navigation | `.aq-shell-nav` with `.nav.nav-shell` and Bootstrap `.nav-link` items (`.active` + `aria-current="page"`) | `--shell-sidebar-width` 280px (80px collapsed), 34px items, `--surface-nav` (dark in both themes). The active item is filled with `--action-primary`. |
 | Main | `.aq-shell-main` | padding `--shell-content-padding` 24px. The dot-matrix page background (`--pattern-dots` on `--surface-page-dots`, AQ-LAY-07). |
 | Page header | `.aq-page-header` + `.aq-page-title` | 32px gap below |
 

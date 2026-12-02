@@ -677,6 +677,20 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 .alert-heading { font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-1); }
 
 /* Loading (AQ-CMP-07): a thin bar at the top of the panel + LOADING… */
+/* Loading bar: Bootstrap .progress + .progress-indeterminate (AquaDNA variant).
+   <div class="progress progress-indeterminate" role="progressbar" aria-label="Loading channel data"><div class="progress-bar"></div></div> */
+.progress.progress-indeterminate {
+  --bs-progress-height: 2px;
+  --bs-progress-bg: var(--border-subtle);
+  --bs-progress-bar-bg: var(--action-primary-mark);
+  --bs-progress-border-radius: 0;
+  --bs-progress-font-size: inherit;
+  position: relative;
+}
+.progress-indeterminate > .progress-bar { position: absolute; inset: 0 auto 0 0; width: 30%; animation: aq-progress 1.2s var(--motion-ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .progress-indeterminate > .progress-bar { animation: none; width: 100%; opacity: 0.5; } }
+
+/* DEPRECATED (AQ-GOV-04): .aq-progress is an alias. */
 .aq-progress { position: relative; height: 2px; overflow: hidden; background: var(--border-subtle); }
 .aq-progress::after {
   content: ""; position: absolute; inset: 0 auto 0 0; width: 30%;
@@ -700,6 +714,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 /* ---------- 13. Domain patterns ---------- */
 
 /* Primary stat (AQ-LAY-01) */
+/* DEPRECATED (AQ-GOV-04): .aq-stat is an alias. Use <div class="d-flex flex-column gap-1"> with .aq-stat-label and .aq-stat-value. */
 .aq-stat { display: flex; flex-direction: column; gap: var(--space-1); }
 .aq-stat-label { font-size: var(--font-size-caption); line-height: var(--line-height-caption); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
 .aq-stat-value {
@@ -719,12 +734,41 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 /* Audit and defensible decision (AQ-AUD-01..05) */
 .aq-transition { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .aq-transition > .aq-icon { color: var(--text-secondary); }
+/* Audit log: Bootstrap .list-group.list-group-flush + .list-group-audit (AquaDNA variant).
+   <ol class="list-group list-group-flush list-group-audit"><li class="list-group-item">…<span class="aq-provenance">Who · time</span>…</li></ol> */
+.list-group-audit {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--text-primary);
+  --bs-list-group-border-color: var(--border-subtle);
+  --bs-list-group-item-padding-x: 0;
+  --bs-list-group-item-padding-y: var(--space-3);
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+.list-group-audit > .list-group-item { display: grid; gap: var(--space-1); }
+.list-group-audit.list-group-flush > .list-group-item:last-child { border-bottom-width: var(--border-width); }
+
+/* DEPRECATED (AQ-GOV-04): .aq-audit-log, .aq-audit-who, and .aq-transition are aliases.
+   A state transition is utilities: <div class="d-flex flex-wrap align-items-center gap-2">. */
 .aq-audit-log { list-style: none; margin: 0; padding: 0; border-top: var(--border-width) solid var(--border-subtle); }
 .aq-audit-log > li { padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border-subtle); display: grid; gap: var(--space-1); }
 .aq-audit-log .aq-audit-who { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); }
 
 /* Filter bar */
 .aq-filter-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+/* Filter chip: Bootstrap .badge + .badge-chip (AquaDNA variant), with Bootstrap .btn-close.
+   <span class="badge badge-chip">State: Breach <button type="button" class="btn-close" aria-label="Remove filter State: Breach"></button></span>
+   Lay chips out with utilities: <div class="d-flex flex-wrap align-items-center gap-2">. */
+.badge.badge-chip {
+  --bs-badge-color: var(--text-primary);
+  --bs-badge-border-radius: var(--radius);
+  --bs-badge-font-weight: var(--font-weight-regular);
+  --aq-badge-bg: var(--surface-sunken);
+  --aq-badge-mark: var(--border-subtle);
+  height: 24px; padding-left: var(--space-2); padding-right: var(--space-1);
+}
+.badge-chip > .btn-close { --bs-btn-close-opacity: 0.6; width: 0.75em; height: 0.75em; padding: var(--space-1); background-size: 0.625em; }
+
+/* DEPRECATED (AQ-GOV-04): .aq-filter-bar and .aq-chip are aliases. */
 .aq-chip {
   display: inline-flex; align-items: center; gap: var(--space-1);
   height: 24px; padding: 0 var(--space-1) 0 var(--space-2);
@@ -784,6 +828,32 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 .aq-shell.is-collapsed .aq-shell-brand .aq-logo-symbol { display: block; }
 .aq-shell-header .breadcrumb { margin: 0; --bs-breadcrumb-font-size: var(--font-size-body); }
 .aq-shell-nav { grid-area: nav; background: var(--surface-nav); color: var(--text-on-nav); }
+/* Side navigation: Bootstrap .nav + .nav-shell (AquaDNA variant).
+   <div class="nav nav-shell"> … <a class="nav-link active" aria-current="page"><span class="aq-icon">…</span><span class="aq-nav-label">…</span></a> */
+.nav-shell {
+  --bs-nav-link-padding-x: var(--space-3);
+  --bs-nav-link-padding-y: 0;
+  --bs-nav-link-font-size: var(--font-size-body);
+  --bs-nav-link-font-weight: var(--font-weight-regular);
+  --bs-nav-link-color: var(--text-on-nav);
+  --bs-nav-link-hover-color: var(--text-on-nav);
+  flex-direction: column; flex-wrap: nowrap;
+  position: sticky; top: 0;
+  max-height: 100vh; overflow-y: auto;
+  padding: 0 0 var(--space-2);
+}
+.nav-shell .nav-link {
+  display: flex; align-items: center; gap: var(--space-3);
+  height: var(--shell-nav-item-height); margin: 0 var(--space-2) var(--space-1);
+  white-space: nowrap; border-radius: var(--radius);
+}
+.nav-shell .nav-link:hover { background: var(--surface-nav-hover); }
+.nav-shell .nav-link.active, .nav-shell .nav-link[aria-current="page"] { color: var(--text-on-primary); background: var(--action-primary); }
+.nav-shell .nav-link.active .aq-icon, .nav-shell .nav-link[aria-current="page"] .aq-icon { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.nav-shell .nav-link .aq-icon { font-size: var(--icon-size-lg); }
+.aq-shell.is-collapsed .nav-shell .nav-link { justify-content: center; padding: 0; }
+
+/* DEPRECATED (AQ-GOV-04): .aq-nav-list and .aq-nav-link are aliases. Use .nav.nav-shell and .nav-link. */
 .aq-nav-list {
   position: sticky; top: 0;
   max-height: 100vh; overflow-y: auto;
@@ -826,7 +896,7 @@ button.aq-absence-reason { background: none; border: 0; padding: 0; font: inheri
 @media (max-width: 1279.98px) {
   .aq-shell { grid-template-columns: var(--shell-sidebar-width-collapsed) minmax(0, 1fr); }
   .aq-shell .aq-nav-label { display: none; }
-  .aq-shell .aq-nav-link { justify-content: center; padding: 0; }
+  .aq-shell .aq-nav-link, .aq-shell .nav-shell .nav-link { justify-content: center; padding: 0; }
   .aq-shell .aq-shell-brand { justify-content: center; padding: 0; }
   .aq-shell .aq-shell-brand .aq-logo-lockup { display: none; }
   .aq-shell .aq-shell-brand .aq-logo-symbol { display: block; }

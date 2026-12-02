@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.17.0 — 2026-12-02
+
+Bootstrap first, for every component that has a Bootstrap equivalent.
+
+### Changed
+
+- **Side navigation:** `.nav.nav-shell` with Bootstrap `.nav-link` (was `.aq-nav-list`, `.aq-nav-link`).
+- **Filter chip:** `.badge.badge-chip` with Bootstrap `.btn-close` (was `.aq-chip`).
+- **Audit log:** `.list-group.list-group-flush.list-group-audit` with `.list-group-item`; the "who" line is `.aq-provenance` (was `.aq-audit-log`, `.aq-audit-who`).
+- **Loading bar:** `.progress.progress-indeterminate` with a `.progress-bar` (was `.aq-progress`). It stops moving under reduced motion.
+- **Layout-only patterns are utilities:** filter bar and state transition = `d-flex flex-wrap align-items-center gap-2`; primary stat wrapper = `d-flex flex-column gap-1`.
+- Checked in the browser against the old classes: navigation identical; chip and audit log within 1–2px.
+- Origin tags updated in the library and `components.md`.
+
+### Added
+
+- `references/platform-mapping.md` 3.2: **Blazor (.NET)** — a Razor Class Library writes the library markup, typed parameters (an `AqState` enum that matches `$aq-states`), no CSS isolation, Bootstrap JS through interop, lint in CI.
+- The lint checks `.razor` and `.cshtml` files.
+
+### Deprecated
+
+- `.aq-nav-list`, `.aq-nav-link`, `.aq-chip`, `.aq-filter-bar`, `.aq-transition`, `.aq-audit-log`, `.aq-audit-who`, `.aq-progress`, `.aq-stat` stay as aliases. The lint warns (AQ-GOV-04).
+
+### Kept as AquaDNA components (Bootstrap has no equivalent)
+
+- App shell, empty state, typed absence cells, label-value list, stat label and value, provenance line, required marker, external link, chart frame and stack, logo, icon, type roles.
+
 ## 2.16.0 — 2026-12-02
 
 ### Changed
