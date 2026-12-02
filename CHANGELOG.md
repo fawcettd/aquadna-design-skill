@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.15.0 — 2026-12-02
+
+### Changed
+
+- **Bootstrap 5.3.8**, the version the Kraken prototype uses (was 5.3.3). `vendor/aquadna-bootstrap.min.css` is rebuilt from Bootstrap 5.3.8 Sass. The JavaScript bundle links, the CI pin, and `build_scss.py` say 5.3.8. The two builds have the same class list.
+
+### Added
+
+- **Component origin tags.** The library shows a "Built with" row under each component section, with a tag for each part: Bootstrap + AquaDNA tokens, AquaDNA variant, AquaDNA utility, AquaDNA component, or External. The key is in Library status. `references/components.md` has the same table.
+
 ## 2.14.0 — 2026-12-02
 
 ### Added

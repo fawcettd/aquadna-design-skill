@@ -20,7 +20,7 @@ jobs:
       - name: Sass primitives are current, and the AquaDNA Bootstrap build is current
         run: |
           python3 -I aquadna-design/scripts/build_scss.py --check
-          npm install --no-save --prefix "$RUNNER_TEMP/aq" sass@1.102.0 bootstrap@5.3.3
+          npm install --no-save --prefix "$RUNNER_TEMP/aq" sass@1.102.0 bootstrap@5.3.8
           python3 -I aquadna-design/scripts/build_scss.py --bootstrap "$RUNNER_TEMP/aq/node_modules" --sass "$RUNNER_TEMP/aq/node_modules/.bin/sass"
           git diff --exit-code -- aquadna-design/vendor/aquadna-bootstrap.min.css || (echo "Run scripts/build_scss.py and commit the result." && exit 1)
       - name: Tokens resolve and contrast passes

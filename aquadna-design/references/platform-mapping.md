@@ -27,7 +27,7 @@ Start from `templates/bs5-starter.html`. It loads, in this order:
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/aquadna-bs5.css">
 ...
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
 **The order matters.** `aquadna-bs5.css` must load after Bootstrap, because both declare the same variables with the same specificity. The later file wins.

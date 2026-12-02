@@ -8,7 +8,7 @@ and none of the utilities that break the rules (AQ-GOV-03).
 
 Usage:
   python3 -I scripts/build_scss.py --bootstrap <folder that holds bootstrap/scss> [--sass <sass binary>]
-  Use Dart Sass 1.102.0 and Bootstrap 5.3.3 (the versions CI uses), so the output is identical.
+  Use Dart Sass 1.102.0 and Bootstrap 5.3.8 (the versions CI uses), so the output is identical.
   python3 -I scripts/build_scss.py --check      (only: the primitives partial is current)
 """
 import os, re, subprocess, sys

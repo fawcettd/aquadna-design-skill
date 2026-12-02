@@ -2,7 +2,17 @@
 
 Markup for each AquaDNA part, in Bootstrap 5 (the target stack). For other stacks, see `platform-mapping.md`. To see each part in all its states, open `library.html`.
 
-All markup assumes that the page loads Bootstrap 5.3, `assets/tokens.css`, and `assets/aquadna-bs5.css`, in that order. Copy `templates/bs5-starter.html` to get this.
+All markup assumes that the page loads the AquaDNA Bootstrap 5.3.8 build (`vendor/aquadna-bootstrap.min.css`), `assets/tokens.css`, and `assets/aquadna-bs5.css`, in that order, and the Bootstrap 5.3.8 JavaScript bundle. Copy `templates/bs5-starter.html` to get this.
+
+**What each component is built from.** The library shows the same tags under each section ("Built with"). Use a Bootstrap component first (AQ-TOK-05).
+
+| Tag | Meaning | Components |
+| --- | --- | --- |
+| Bootstrap + AquaDNA tokens | A Bootstrap 5.3.8 component. Only its `--bs-*` variables are set, in `aquadna-bs5.css`. Use the Bootstrap markup unchanged. | Button (`.btn`), button group, card, table, form controls, checkbox, radio, switch, input group, breadcrumb, folder tabs (`.nav-tabs`), pagination, alert, toast, modal, dropdown, popover, tooltip, the grid |
+| AquaDNA variant | A new variant of a Bootstrap component. | Ghost button (`.btn-ghost`), icon button (`.aq-btn-icon`), primary card (`.aq-card-primary`), sticky table (`.aq-table-sticky`) |
+| AquaDNA utility | A utility from the Sass map (`aquadna-bootstrap.scss`). | `.text-state-*`, `.bg-state-*`, `.border-state-*`, `.bg-surface-*`, `.fs-1`…`.fs-6`, `.font-tabular`, `.shadow-overlay` |
+| AquaDNA component | Custom CSS on the tokens. Bootstrap has no equivalent. | Status badge (`.aq-badge`), app shell and side navigation, empty state, typed absence cells, primary stat, label-value list, provenance line, required marker, loading bar, audit log, filter bar and chips, state transition, chart frame and stack, logo, icon class, type roles |
+| External | Not CSS. | Material Symbols Sharp (icon font); the plot inside a chart (Highcharts in production) |
 
 Contents:
 
