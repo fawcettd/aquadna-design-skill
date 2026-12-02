@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.11.0.
+  AquaDNA component library. Version 2.12.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -103,7 +103,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.11.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.12.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -150,62 +150,44 @@
     <section class="lib-section" id="philosophy" aria-labelledby="philH">
       <header><h2 id="philH">Design philosophy</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="provisional">Glossary to review: GAP-052</span></header>
       <p class="lib-lede">AquaDNA brings real-time telemetry, operational intelligence, proactive interventions, network visualisation, and alert context into <strong>one decision surface</strong>. The outcome: fewer pollution events, targeted maintenance, and evidence for stakeholders and regulators. Full text: <span class="aq-mono">references/philosophy.md</span>.</p>
-      <div class="row g-4 mb-4">
-        <div class="col-12 col-lg-6">
-          <section class="card aq-card-primary h-100">
-            <div class="card-header"><h3>It is</h3></div>
-            <div class="card-body"><p class="aq-h2 mb-1">Precise. Quick. Expertly built.</p><p class="aq-caption mb-0">Users judge the data by the care in the interface.</p></div>
-          </section>
-        </div>
-        <div class="col-12 col-lg-6">
-          <section class="card h-100">
-            <div class="card-header"><h3>It avoids</h3></div>
-            <div class="card-body"><p class="mb-1">Slow responses, generic styling, and oversimplification.</p><p class="aq-caption mb-0">Patterns to avoid: equal-tile dashboards, template styling, unfinished behaviour, inconsistent detail, and alert overload.</p></div>
-          </section>
-        </div>
-      </div>
       <div class="aq-table-wrap mb-4">
         <table class="table">
-          <thead><tr><th scope="col">Principle</th><th scope="col">The test</th></tr></thead>
+          <thead><tr><th scope="col">Principle</th><th scope="col">Test</th></tr></thead>
           <tbody>
-            <tr><td>Trust is paramount. Evidence before assertion; absence is data.</td><td>Point at any number: source, time, and quality in one interaction?</td></tr>
-            <tr><td>Every decision is defensible.</td><td>Could a regulator reconstruct each state without leaving the view?</td></tr>
+            <tr><td>Trust is paramount. Every value has a source, a time, and a quality.</td><td>Point at any number: source, time, and quality in one interaction?</td></tr>
+            <tr><td>Every decision is defensible.</td><td>Can a regulator reconstruct each state without leaving the view?</td></tr>
             <tr><td>Density with calm.</td><td>Hide the chart: is the answer still there? Blur: is the brightest area the action?</td></tr>
-            <tr><td>Serve the moment.</td><td>Name the user and the moment: can they decide and act here?</td></tr>
+            <tr><td>Serve the task. One role, one task per screen.</td><td>Can the user decide and act without leaving the screen?</td></tr>
             <tr><td>Precision you can see.</td><td>Any undesigned state, layout shift, misaligned edge, or off-library part?</td></tr>
           </tbody>
         </table>
       </div>
       <div class="lib-block">
-        <h3>When principles conflict</h3>
+        <h3>Priority order</h3>
+        <p class="lib-caption">When two principles disagree, the higher one wins.</p>
         <div class="aq-table-wrap">
           <table class="table table-sm">
             <thead><tr><th scope="col">Order</th><th scope="col">Rule</th><th scope="col">Example</th></tr></thead>
             <tbody>
-              <tr><td class="aq-num">1</td><td>Trust over everything.</td><td>A reading arrives 40 min late: show its time and a stale state, not the value as if current.</td></tr>
-              <tr><td class="aq-num">2</td><td>Defensibility over speed for a state change; speed over ceremony for everything else.</td><td>Excluding a reading needs a reason, even during an incident. Saving a filter happens at once.</td></tr>
-              <tr><td class="aq-num">3</td><td>Calm in the primary layer; density in the secondary layer.</td><td>One large compliance status with space around it; a dense channel table below it.</td></tr>
-              <tr><td class="aq-num">4</td><td>Consistency over a better local solution.</td><td>Use the library date picker on the report page, and propose the faster one to the library.</td></tr>
-              <tr><td class="aq-num">5</td><td>The rules over the prototype where they protect users; the prototype over the rules for the look.</td><td>Keep the readable warning text (contrast). Adopt the prototype's folder tabs (look).</td></tr>
+              <tr><td class="aq-num">1</td><td>Accuracy first.</td><td>A reading arrives 40 min late: show its timestamp and mark it stale.</td></tr>
+              <tr><td class="aq-num">2</td><td>Record state changes. Keep everything else fast.</td><td>Excluding a reading needs a reason. Saving a filter needs no confirmation.</td></tr>
+              <tr><td class="aq-num">3</td><td>Calm primary layer, dense secondary layer.</td><td>One large compliance status, a dense channel table below.</td></tr>
+              <tr><td class="aq-num">4</td><td>Library parts over local solutions.</td><td>Use the library date picker. Propose the faster one to the library.</td></tr>
+              <tr><td class="aq-num">5</td><td>Accessibility rules over the prototype. The prototype sets the look.</td><td>Warning text stays at 4.5:1. Folder tabs follow the prototype.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <div class="lib-block">
-        <h3>The users and their moments</h3>
-        <div class="aq-table-wrap">
-          <table class="table table-sm">
-            <thead><tr><th scope="col">User</th><th scope="col">The moment</th><th scope="col">They must decide</th></tr></thead>
-            <tbody>
-              <tr><td>Control-room operator</td><td>A new alert comes in</td><td>Is it real, and is action necessary?</td></tr>
-              <tr><td>Network engineer</td><td>A fault occurs again</td><td>What is the cause, and where?</td></tr>
-              <tr><td>Wastewater analyst</td><td>The data shows an unusual pattern</td><td>Network event or sensor fault?</td></tr>
-              <tr><td>Compliance officer</td><td>A possible reportable spill occurs</td><td>Is a report necessary? Can I prove it?</td></tr>
-              <tr><td>Manager</td><td>A major incident grows</td><td>How bad is it, and where must help go?</td></tr>
-              <tr><td>Regulator</td><td>An event or a decision is examined</td><td>What occurred, who knew, what did they do?</td></tr>
-              <tr><td>Field staff (tablet)</td><td>Arrival at the site</td><td>Am I at the correct asset, and is it safe?</td></tr>
-            </tbody>
-          </table>
+        <h3>Users</h3>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Control-room operator</h4></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Network engineer</h4></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Wastewater analyst</h4></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Compliance officer</h4></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Manager</h4></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Regulator</h4></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Field staff (tablet)</h4></div></section></div>
         </div>
       </div>
       <div class="lib-block">
@@ -226,7 +208,7 @@
       </div>
       <div class="lib-block">
         <h3>The family</h3>
-        <pre class="lib-code">Jacobs brand (v8.3)             monochrome, sharp corners, structural lines, sentence case
+        <pre class="lib-code">Jacobs brand                    monochrome, sharp corners, structural lines, sentence case
  └─ Jacobs Experience Library   shared UI primitives: ramps, Plex, spacing, radius
      └─ AquaDNA                 regulated water utilities  (this library)</pre>
         <p class="lib-caption mt-2">The parent wins. A conflict goes in the gap log; AquaDNA does not diverge (AQ-GOV-02).</p>
@@ -1056,7 +1038,7 @@ Option:    [how the screen would look without it]</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.11.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.12.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 

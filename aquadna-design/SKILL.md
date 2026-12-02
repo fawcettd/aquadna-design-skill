@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.11.0
+version: 2.12.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -38,7 +38,7 @@ Before code, write these seven lines. A human can approve the brief in one minut
 ```
 Platform:   Bootstrap 5 (HTML) | React + Bootstrap 5 | Bootstrap 4.6 | HTML
 Archetype:  Asset page | Compliance dashboard | Investigation | Register | Form | Settings | Brand page
-Moment:     the user and their moment (references/philosophy.md Section 2), e.g. "Control-room operator: a new alert comes in"
+User:       one role from references/philosophy.md Section 2, e.g. "Compliance officer"
 Answers:    "This screen answers ___."            (one sentence, the primary layer)
 Evidence:   the 1-3 blocks that prove the answer   (secondary layer)
 Provenance: IDs, sources, timestamps shown         (tertiary layer)
@@ -49,29 +49,27 @@ States:     which of compliant / warning / breach / modelled / inactive / absenc
 
 ## 2. DESIGN PHILOSOPHY
 
-The full text, the reasons, the users' moments, and the sources are in `references/philosophy.md`. Read it when a rule does not decide the question.
+The reasons, the users, and the patterns to avoid are in `references/philosophy.md`. Read it when a rule does not decide the question.
 
-**AquaDNA is precise, quick, and expertly built.** It avoids slow responses, generic styling, and oversimplification. The patterns to avoid (equal-tile dashboards, template styling, unfinished behaviour, inconsistent detail, alert overload) are in `references/philosophy.md` Section 5.
-
-| Principle | The test |
+| Principle | Test |
 | --- | --- |
-| **Trust is paramount.** Users must know that what they see is accurate to real life. Evidence before assertion: every value has a source, a time, and a quality. Absence is data. | Point at any number: can the user find its source, time, and quality in one interaction? |
-| **Every decision is defensible.** Utilities must show what happened and what they did. Who, when, why, and what it was before, in the same view. | Could a regulator reconstruct each state on the screen without leaving it? |
-| **Density with calm.** Expert, technical software: space is at a premium. Make density possible, and keep the primary answer obvious. | Hide the chart: is the answer still there? Blur the screen: is the brightest area the thing that needs action? |
-| **Serve the moment.** Each screen exists for one user's decision in one moment. The next action is next to the evidence. | Name the user and the moment: can they decide and act without leaving the screen? |
-| **Precision you can see.** Users judge the data by the care in the interface. Every state designed, no layout shift, fast, exact. | Is any state undesigned, any value moving on load, any edge misaligned, any part different from the library? |
+| **Trust is paramount.** Every value has a source, a time, and a quality. Missing data is shown as missing. | Point at any number: can the user find its source, time, and quality in one interaction? |
+| **Every decision is defensible.** Record who, when, why, and the previous value, in the same view. | Can a regulator reconstruct each state without leaving the screen? |
+| **Density with calm.** Dense data, one obvious primary answer. | Hide the chart: is the answer still there? Blur the screen: is the brightest area the item that needs action? |
+| **Serve the task.** One role, one task per screen. The next action is next to the evidence. | Can the user decide and act without leaving the screen? |
+| **Precision you can see.** Every state designed, no layout shift, aligned to the grid, library parts only. | Is any state undesigned, any value moving on load, any edge misaligned, any part off-library? |
 
-**When principles conflict** (owner-approved), in this order:
+**Priority order.** When two principles disagree, the higher one wins:
 
-1. Trust over everything. *A late reading shows its time and a stale state; it never poses as current.*
-2. Defensibility over speed for a state change; speed over ceremony for everything else. *Excluding a reading needs a reason, even in an incident; saving a filter needs no confirmation.*
-3. Calm in the primary layer, density in the secondary layer. *One large compliance status; a dense channel table below it.*
-4. Consistency over a better local solution. *Use the library date picker, and propose the better one to the library.*
-5. The rules over the prototype where they protect users; the prototype over the rules for the look. *Keep the readable warning text; adopt the prototype's tabs.*
+1. Accuracy first. *A late reading shows its timestamp and a stale state.*
+2. Record state changes; keep everything else fast. *Excluding a reading needs a reason. Saving a filter needs no confirmation.*
+3. Calm primary layer, dense secondary layer. *One large compliance status, a dense channel table below.*
+4. Library parts over local solutions. *Propose the better part to the library.*
+5. Accessibility rules over the prototype; the prototype sets the look. *Warning text stays at 4.5:1; folder tabs follow the prototype.*
 
-**The family.** AquaDNA follows the Jacobs brand where it makes sense: monochrome chrome, sharp corners, structural lines, informative data visualisation, sentence case. Its primitives come from the Jacobs Experience Library (AQ-GOV-02).
+**The family.** AquaDNA follows the Jacobs brand: monochrome chrome, sharp corners, structural lines, informative data visualisation, sentence case. Its primitives come from the Jacobs Experience Library (AQ-GOV-02).
 
-**The voice** is expert to expert, and composed (`references/voice.md`).
+**The voice** is expert to expert (`references/voice.md`).
 
 ---
 

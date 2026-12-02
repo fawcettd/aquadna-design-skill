@@ -109,7 +109,7 @@ The same concept always uses the same icon. Add to this list. Do not choose a di
 
 An icon is never the only label for an action, except in a dense toolbar. Then it has an `aria-label` and a tooltip.
 
-From the Jacobs brand (UI iconography, v8.3 pages 153-162):
+From the Jacobs brand (UI iconography, pages 153-162):
 
 - Do not use an icon when text will do. An icon must carry meaning; never use one as decoration.
 - Use the familiar icon for a common function (magnifying glass for search, gear for settings).

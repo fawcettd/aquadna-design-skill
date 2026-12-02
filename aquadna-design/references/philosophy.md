@@ -2,7 +2,7 @@
 
 Read this file when a rule does not decide the question, when two rules conflict, or when you design a new pattern. `SKILL.md` Section 2 has the short form with the IDs. This file has the reasons.
 
-Sources: the AquaDNA owner's answers (2026-11-30) and the Jacobs Brand Guidelines v8.3 (September 2024).
+Sources: the AquaDNA owner's answers (2026-11-30) and the Jacobs Brand Guidelines.
 
 ---
 
@@ -19,21 +19,17 @@ Two consequences follow for every screen:
 
 ---
 
-## 2. The people and their moments
+## 2. Users
 
-The users, roughly in order of importance. Each has one moment that the product must serve best. Design for the moment, not for the role in general.
+- Control-room operator
+- Network engineer
+- Wastewater analyst
+- Compliance officer
+- Manager
+- Regulator
+- Field staff (tablet, 1024px)
 
-| User | The moment | What they must decide | What the screen must give them |
-| --- | --- | --- | --- |
-| **Control-room operator** | A new alert comes in. | Is it real, and is action necessary? | The alert, its context (recent readings, rainfall, other alerts nearby), the data quality, and the next action, without a click. |
-| **Network engineer** | A fault occurs again. | What is the cause, and where in the network? | The history of this fault, the network position, related assets, and a comparison of the events. |
-| **Wastewater analyst** | The data shows an unusual pattern. | Is it a network event or a sensor fault? | The raw and validated series side by side, quality flags, neighbouring sensors, and rainfall. |
-| **Compliance officer** | A possible reportable spill occurs. | Is a report necessary? Can I prove the decision? | The spill against the permit rules, the evidence, the decision record with a required reason, and the audit history. |
-| **Manager** | A major incident grows, and senior people ask for the status. | How bad is it, and where must help go? | One summary of scale and trend, the affected assets ranked, and the resources in use. |
-| **Regulator** | An event or a decision is examined. | What occurred, who knew, and what did they do? | A timeline of readings, alerts, decisions, and people, with nothing missing and nothing hidden. |
-| **Field staff (tablet)** | Arrival at the site, before work starts. | Am I at the correct asset, and is it safe? | The asset identity (name, ID, photo or map position), its current state, and the hazards, at 1024px, readable outside. |
-
-**Use in a brief:** the screen brief names the user and the moment (AQ-BRF-01). If you cannot name them, the screen has no primary layer yet.
+The screen brief names one of these roles (AQ-BRF-01).
 
 ---
 
@@ -82,22 +78,22 @@ It means:
 
 Rules: AQ-LAY-01..06, AQ-COL-01..04, AQ-TYP-02..05.
 
-### Serve the moment
+### Serve the task
 
-**Each screen exists for one user's decision in one moment** (Section 2). The control room at 03:00 and a quarterly compliance review need different things, even when the data is the same.
+**Each screen is for one role and one task.** The control room during an incident and a quarterly compliance review need different screens, even with the same data.
 
 It means:
-- The brief names the user and the moment. The primary layer is what they must decide.
-- The next action is on the screen, close to the evidence. The user does not leave to act.
-- Speed matches the moment. An alert must be readable in seconds; an investigation can ask for more reading.
+- The brief names the role. The primary layer answers their question.
+- Put the next action next to the evidence. The user does not leave the screen to act.
+- An alert must be readable in seconds. An investigation can ask for more reading.
 
-**Test:** name the user and the moment. Can they make the decision, and start the action, without leaving the screen?
+**Test:** name the role and the task. Can the user decide and act without leaving the screen?
 
 Rules: AQ-BRF-01, AQ-LAY-01, AQ-CMP-01.
 
 ### Precision you can see
 
-**AquaDNA must feel precise, quick, and expertly built.** Users judge the accuracy of the data by the care in the interface. Sloppy alignment, layout shift, or a broken dark mode make people doubt the numbers.
+**Users judge the data by the quality of the interface.** Sloppy alignment, layout shift, or a broken dark mode make people doubt the numbers.
 
 It means:
 - Every surface is finished: every state is designed (loading, empty, error, no permission, dense, sparse), in light and dark.
@@ -111,47 +107,39 @@ Rules: AQ-TOK, AQ-SHP, AQ-MOT, AQ-A11Y, AQ-GOV-01.
 
 ---
 
-## 4. When principles conflict
+## 4. Priority order
 
-Pick the higher one, and say why (owner-approved order):
+When two principles disagree, the higher one wins.
 
-1. **Trust over everything.** Never trade accuracy for speed, density, or looks.
-   *Example:* a level reading arrives 40 minutes late. It is cleaner to show the last value as if it were current. Instead, show it with its time and a stale state, even if the screen looks less tidy.
-2. **Defensibility over speed** for a regulatory or operational change. **Speed over ceremony** for everything else.
-   *Example:* during a busy incident, excluding a reading still needs a reason and a confirmation, because the exclusion changes the spill total. Saving a filter or changing a chart's time range happens at once, with no confirmation and no reason.
-3. **Calm over density in the primary layer. Density over calm in the secondary layer.**
-   *Example:* on an asset page, the compliance status is one large value with space around it. The channel table below it is dense: Mono, 48px rows, many columns.
-4. **Consistency over a better local solution.** If the local solution is better, propose it to the design system (AQ-GOV-01), then use it everywhere.
-   *Example:* a team wants a faster custom date picker on one report page. They use the library pattern on that page, and propose the faster picker for the library, so that every page gets it at the same time.
-5. **The rules over the prototype** where a rule protects users (contrast, typed absence, errors that stay on screen). **The prototype over the rules** for how the UI looks (decision D-010).
-   *Example:* the prototype shows warning text in brand orange at 2.7:1. The skill keeps the darker warning text, because it protects readability. But the skill uses the prototype's folder tabs, because tabs are a question of look.
+1. **Accuracy first.** Do not trade accuracy for speed, density, or looks.
+   A reading arrives 40 minutes late: show its timestamp and mark it stale.
+2. **Record state changes. Keep everything else fast.**
+   Excluding a reading needs a reason, also during an incident. Saving a filter needs no confirmation.
+3. **Calm primary layer, dense secondary layer.**
+   One large compliance status, with a dense channel table below it.
+4. **Library parts over local solutions.** If a local solution is better, propose it to the library (AQ-GOV-01).
+   Use the library date picker on the report page, and propose the faster one.
+5. **Accessibility rules over the prototype. The prototype sets the look** (D-010).
+   Warning text stays at 4.5:1. Folder tabs follow the prototype.
 
 ---
 
-## 5. Character
+## 5. Patterns to avoid
 
-| AquaDNA is | AquaDNA avoids |
-| --- | --- |
-| **Precise** — exact values, exact alignment, exact words | **Slow responses** — waits without a reason, layout that moves while data loads |
-| **Quick** — fast to read, fast to act, fast to respond | **Generic styling** — patterns that do not come from the data or the domain |
-| **Expertly built** — every detail considered, in code and in design | **Oversimplification** — hiding the detail that experts need |
-
-**Patterns to avoid, and what to do instead:**
-
-| Pattern | What it looks like | Instead |
+| Pattern | Looks like | Do instead |
 | --- | --- | --- |
-| Equal-tile dashboards | A grid of tiles with the same weight, numbers with no source or time, charts that decorate | One promoted answer, evidence with provenance, the chart type chosen by the data type |
-| Template styling | Gradients, emoji, rounded cards with shadows, placeholder text, invented icons, uneven spacing | The library parts, tokens only, real domain content |
-| Unfinished behaviour | Layout shift, an incomplete dark theme, unlabelled inputs, controls that look interactive but are not | Every state designed, lint clean, keyboard paths |
-| Inconsistent detail | Misaligned columns, mixed decimals, timestamps in several formats, cut-off IDs | The grid, the format rules (AQ-FMT), Mono for data |
-| Alert overload | Many reds, flashing, sounds, alert counts with no context | One red per action, context with every alert, a clear path to decide if an alert is real |
+| Equal-tile dashboards | Tiles of equal weight, numbers with no source or time, decorative charts | One primary answer, evidence with provenance, chart type set by the data |
+| Template styling | Gradients, emoji, rounded cards with shadows, placeholder text, invented icons | Library parts, tokens, real domain content |
+| Unfinished behaviour | Layout shift, an incomplete dark theme, unlabelled inputs, dead controls | Every state designed, lint clean, keyboard paths |
+| Inconsistent detail | Misaligned columns, mixed decimals, mixed timestamp formats, cut-off IDs | The grid, AQ-FMT, Mono for data |
+| Alert overload | Many reds, flashing, alert counts with no context | One red per action, context with every alert |
 
 ---
 
 ## 6. The family
 
 ```
-Jacobs brand (v8.3)              black and white, neutrals, six colour families,
+Jacobs brand                     black and white, neutrals, six colour families,
  │                               Chronos, voice, sentence case, structure
  └─ Jacobs Experience Library    shared UI primitives for Jacobs digital products:
      │                           neutral and chromatic ramps, Plex, spacing, radius

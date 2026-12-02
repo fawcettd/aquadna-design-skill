@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.12.0 — 2026-12-02
+
+Plainer philosophy.
+
+### Changed
+
+- **Philosophy rewritten in plain English** (`SKILL.md` Section 2, `references/philosophy.md`, library). The "AquaDNA is / avoids" character copy is removed. "When principles conflict" is now "Priority order", with short rules and examples. The patterns to avoid stay, as a short table.
+- **Users are a list of roles.** The moments and decisions are removed for now. The library shows each role as a card.
+- The principle "Serve the moment" is now "Serve the task". The screen brief line `Moment:` is now `User:` (one role).
+- "Jacobs brand" has no version number in the family diagram and the references.
+
 ## 2.11.0 — 2026-12-01
 
 The AquaDNA logo.
