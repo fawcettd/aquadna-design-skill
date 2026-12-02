@@ -1,6 +1,6 @@
 <title>AquaDNA Component Library</title>
 <!--
-  AquaDNA component library. Version 2.15.1.
+  AquaDNA component library. Version 2.16.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -105,7 +105,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.15.1</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.16.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -405,7 +405,7 @@ python3 -I scripts/lint.py .</pre>
             </tbody>
           </table>
         </div>
-        <p class="lib-caption mt-2">Example: subdued alerts need their own look. Step 1 finds <span class="aq-mono">--state-inactive</span> ("present, but not active"), so a subdued alert uses <span class="aq-mono">aq-badge-inactive</span>. No new token. Request <span class="aq-mono">--state-subdued</span> only if users must tell subdued and inactive apart.</p>
+        <p class="lib-caption mt-2">Example: subdued alerts need their own look. Step 1 finds <span class="aq-mono">--state-inactive</span> ("present, but not active"), so a subdued alert uses <span class="aq-mono">badge-state-inactive</span>. No new token. Request <span class="aq-mono">--state-subdued</span> only if users must tell subdued and inactive apart.</p>
       </div>
       <div class="aq-table-wrap">
         <table class="table table-sm">
@@ -552,7 +552,7 @@ python3 -I scripts/lint.py .</pre>
           <div class="lib-stage d-grid gap-4">
             <div class="lib-row">
               <div class="lib-swatch" style="width:64px;height:40px;border-radius:var(--radius);background:var(--surface-sunken)"></div><span class="lib-caption">--radius 2px</span>
-              <span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>Pill</span><span class="lib-caption">--radius-pill</span>
+              <span class="badge badge-state-info"><span class="aq-icon" aria-hidden="true">info</span>Pill</span><span class="lib-caption">--radius-pill</span>
             </div>
             <div class="lib-row">
               <div class="lib-swatch" style="width:64px;height:40px;background:var(--surface-raised);border-color:var(--border-subtle)"></div><span class="lib-caption">--border-subtle</span>
@@ -726,14 +726,14 @@ python3 -I scripts/lint.py .</pre>
       <p class="lib-lede">Pill, weight 500. Text label, icon, and colour: three signals, never colour alone (AQ-CMP-05, AQ-COL-03). Each state has a fixed icon.</p>
       <div class="lib-stage">
         <div class="lib-row mb-4">
-          <span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Compliant</span>
-          <span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Warning</span>
-          <span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span>
-          <span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>In progress</span>
-          <span class="aq-badge aq-badge-modelled"><span class="aq-icon" aria-hidden="true">function</span>Modelled</span>
-          <span class="aq-badge aq-badge-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
-          <span class="aq-badge aq-badge-inactive"><span class="aq-icon" aria-hidden="true">power_settings_new</span>Out of service</span>
-          <span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">help</span>Unknown</span>
+          <span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Compliant</span>
+          <span class="badge badge-state-warning"><span class="aq-icon" aria-hidden="true">warning</span>Warning</span>
+          <span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span>
+          <span class="badge badge-state-info"><span class="aq-icon" aria-hidden="true">info</span>In progress</span>
+          <span class="badge badge-state-modelled"><span class="aq-icon" aria-hidden="true">function</span>Modelled</span>
+          <span class="badge badge-state-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
+          <span class="badge badge-state-inactive"><span class="aq-icon" aria-hidden="true">power_settings_new</span>Out of service</span>
+          <span class="badge badge-state-unknown"><span class="aq-icon" aria-hidden="true">help</span>Unknown</span>
         </div>
         <p class="aq-label">Coloured values (AQ-COL-02: colour the value, not the row)</p>
         <div class="lib-row aq-data">
@@ -917,9 +917,9 @@ python3 -I scripts/lint.py .</pre>
                   <div class="modal-header"><h2 class="modal-title">Exclude reading</h2><button type="button" class="btn-close" aria-label="Close"></button></div>
                   <div class="modal-body">
                     <div class="aq-transition mb-3">
-                      <span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
+                      <span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
                       <span class="aq-icon" aria-hidden="true">arrow_forward</span>
-                      <span class="aq-badge aq-badge-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
+                      <span class="badge badge-state-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
                     </div>
                     <label class="form-label aq-required" for="mReason">Reason</label>
                     <select class="form-select" id="mReason" required><option value="">Select a reason</option><option>Sensor fouled</option></select>
@@ -937,7 +937,7 @@ python3 -I scripts/lint.py .</pre>
                 <dl class="aq-dl">
                   <dt>Channel</dt><dd class="aq-mono">CH-00418-L1</dd>
                   <dt>Value</dt><dd class="aq-mono">2.81 m</dd>
-                  <dt>Quality</dt><dd><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></dd>
+                  <dt>Quality</dt><dd><span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></dd>
                   <dt>Updated</dt><dd class="aq-mono">2026-11-27T14:05Z</dd>
                 </dl>
                 <a class="d-inline-block mt-2" href="#overlays">Open channel view</a>
@@ -972,9 +972,9 @@ python3 -I scripts/lint.py .</pre>
           <div class="row g-4">
             <div class="col-12 col-lg-6">
               <div class="aq-transition mb-3">
-                <span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
+                <span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
                 <span class="aq-icon" aria-hidden="true">arrow_forward</span>
-                <span class="aq-badge aq-badge-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
+                <span class="badge badge-state-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
               </div>
               <label class="form-label aq-required" for="aReason">Reason</label>
               <select class="form-select mb-2" id="aReason" required><option value="">Select a reason</option><option>Sensor fouled</option><option>Maintenance in progress</option><option>Other (describe below)</option></select>
@@ -1002,10 +1002,10 @@ python3 -I scripts/lint.py .</pre>
             <section class="card h-100">
               <div class="card-header"><h4>A. Failed = breach (today)</h4></div>
               <div class="card-body pb-2">
-                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
               </div>
               <div class="aq-table-wrap border-0 border-top">
-                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr></tbody></table>
+                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="badge badge-state-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr></tbody></table>
               </div>
               <div class="card-footer aq-caption">Red for a compliance breach and for bad data. Three reds compete: the user cannot see which one is the regulatory problem.</div>
             </section>
@@ -1014,10 +1014,10 @@ python3 -I scripts/lint.py .</pre>
             <section class="card h-100">
               <div class="card-header"><h4>B. Failed = warning (chosen)</h4></div>
               <div class="card-body pb-2">
-                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
               </div>
               <div class="aq-table-wrap border-0 border-top">
-                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Failed</span></td></tr></tbody></table>
+                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="badge badge-state-warning"><span class="aq-icon" aria-hidden="true">warning</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="badge badge-state-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="badge badge-state-warning"><span class="aq-icon" aria-hidden="true">warning</span>Failed</span></td></tr></tbody></table>
               </div>
               <div class="card-footer aq-caption">Orange: "needs attention, not a breach". Red stays for the compliance state. But orange also means "near a limit".</div>
             </section>
@@ -1026,10 +1026,10 @@ python3 -I scripts/lint.py .</pre>
             <section class="card h-100">
               <div class="card-header"><h4>C. Failed = neutral + error icon</h4></div>
               <div class="card-body pb-2">
-                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
+                <div class="d-flex align-items-center gap-2 mb-3"><span class="aq-card-title">Mill Lane CSO</span><span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></div>
               </div>
               <div class="aq-table-wrap border-0 border-top">
-                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr></tbody></table>
+                <table class="table table-sm mb-0"><thead><tr><th scope="col">Channel</th><th scope="col">Measure</th><th scope="col" class="text-end">Latest</th><th scope="col">Quality</th></tr></thead><tbody><tr><td class="aq-mono">CH-00418-L1</td><td>Level (m)</td><td class="aq-num">2.81</td><td><span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></td></tr><tr><td class="aq-mono">CH-00418-L2</td><td>Level, backup (m)</td><td class="aq-num">3.02</td><td><span class="badge badge-state-unknown"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr><tr><td class="aq-mono">CH-00418-F1</td><td>Flow (l/s)</td><td class="aq-num">38.2</td><td><span class="badge badge-state-info"><span class="aq-icon" aria-hidden="true">info</span>Provisional</span></td></tr><tr><td class="aq-mono">CH-00418-Q1</td><td>Turbidity (NTU)</td><td class="aq-num">412</td><td><span class="badge badge-state-unknown"><span class="aq-icon" aria-hidden="true">error</span>Failed</span></td></tr></tbody></table>
               </div>
               <div class="card-footer aq-caption">Grey with the error icon. Red and orange stay for compliance. Failed data reads as "not usable", like an absence type. Weakest visual pull.</div>
             </section>
@@ -1137,7 +1137,7 @@ python3 -I scripts/lint.py .</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.15.1 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.16.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -1259,7 +1259,7 @@ const PARTS = [
   ["Icons", "Foundations", "built", ".aq-icon (Sharp)", "AQ-ICN-01..02", "GAP-045"],
   ["Buttons", "Components", "built", ".btn-*, .btn-ghost", "AQ-CMP-01, AQ-CMP-10..13", "GAP-016"],
   ["Forms", "Components", "built", ".form-*, .aq-required", "AQ-CMP-02", "GAP-006"],
-  ["Status badges", "Components", "provisional", ".aq-badge-*", "AQ-CMP-05", "GAP-029"],
+  ["Status badges", "Components", "provisional", ".badge .badge-state-*", "AQ-CMP-05", "GAP-029"],
   ["Cards and stats", "Components", "built", ".card, .aq-stat", "AQ-CMP-03, AQ-LAY-01", ""],
   ["Tables", "Components", "built", ".table, .aq-num, .aq-row-selected", "AQ-CMP-04", ""],
   ["Typed absence", "Components", "built", ".aq-null/-missing/-excluded/-unknown", "AQ-ABS-01..05", "GAP-022"],
@@ -1476,9 +1476,9 @@ function renderContrast() {
     const sample = need === 3
       ? `<span style="display:inline-block;width:40px;height:16px;background:var(${bg});border:var(--border-width-emphasis) solid var(${fg});border-radius:var(--radius)"></span>`
       : `<span style="color:var(${fg});background:var(${bg});padding:2px var(--space-2);border-radius:var(--radius)">Aa 2.81 m</span>`;
-    const res = ok ? `<span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Pass</span>`
-      : (KNOWN[fg] ? `<span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Known: ${KNOWN[fg]}</span>`
-                   : `<span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Fail</span>`);
+    const res = ok ? `<span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Pass</span>`
+      : (KNOWN[fg] ? `<span class="badge badge-state-warning"><span class="aq-icon" aria-hidden="true">warning</span>Known: ${KNOWN[fg]}</span>`
+                   : `<span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Fail</span>`);
     tb.append(el("tr", {}, `<td>${sample}</td><td class="aq-mono">${fg}</td><td class="aq-mono">${bg}</td><td class="aq-num">${r.toFixed(2)}</td><td class="aq-num">${need.toFixed(1)}</td><td>${res}</td>`));
   });
 }
@@ -1507,7 +1507,7 @@ function renderAssets() {
     const [s, ic, l] = states[i];
     const d = depth[i] === null ? `<td class="aq-num aq-null" title="No value expected"></td>` : depth[i] === "?" ? `<td class="aq-unknown text-end"></td>`
       : `<td class="aq-num${s === "breach" ? " text-state-breach" : s === "warning" ? " text-state-warning" : s === "modelled" ? " text-state-modelled" : ""}">${depth[i]}</td>`;
-    return `<tr${i === 1 ? ' class="aq-row-selected" aria-selected="true"' : ""}><td class="aq-mono">CSO-00${412 + i}</td><td>${n}</td>${d}<td class="aq-num">${spills[i]}</td><td><span class="aq-badge aq-badge-${s}"><span class="aq-icon" aria-hidden="true">${ic}</span>${l}</span></td><td class="aq-mono">2026-11-27T14:0${i}Z</td></tr>`;
+    return `<tr${i === 1 ? ' class="aq-row-selected" aria-selected="true"' : ""}><td class="aq-mono">CSO-00${412 + i}</td><td>${n}</td>${d}<td class="aq-num">${spills[i]}</td><td><span class="badge badge-state-${s}"><span class="aq-icon" aria-hidden="true">${ic}</span>${l}</span></td><td class="aq-mono">2026-11-27T14:0${i}Z</td></tr>`;
   }).join("");
 }
 
@@ -1523,7 +1523,7 @@ const ORIGIN = {
   logo:       [["Logo", ".aq-logo, assets/logos/", "aquadna"]],
   buttons:    [["Button", ".btn, .btn-primary, .btn-outline-secondary, .btn-danger, .btn-link, .btn-sm", "bootstrap"], ["Button group", ".btn-group", "bootstrap"], ["Ghost button", ".btn-ghost", "variant"], ["Icon button", ".aq-btn-icon", "variant"]],
   forms:      [["Input, select, label, help text", ".form-control, .form-select, .form-label, .form-text", "bootstrap"], ["Checkbox, radio, switch", ".form-check, .form-switch", "bootstrap"], ["Input group", ".input-group", "bootstrap"], ["Required marker", ".aq-required", "aquadna"]],
-  badges:     [["Status badge", ".aq-badge, .aq-badge-*", "aquadna"], ["Coloured value", ".text-state-*", "utility"]],
+  badges:     [["Badge", ".badge", "bootstrap"], ["Status badge", ".badge-state-*", "variant"], ["Coloured value", ".text-state-*", "utility"]],
   display:    [["Card", ".card, .card-header, .card-body", "bootstrap"], ["Primary card", ".aq-card-primary", "variant"], ["Table", ".table, .table-sm", "bootstrap"], ["Sticky table", ".aq-table-sticky", "variant"], ["Primary stat", ".aq-stat", "aquadna"], ["Label-value list", ".aq-dl", "aquadna"], ["Provenance line", ".aq-provenance", "aquadna"]],
   absence:    [["Typed absence cells", ".aq-null, .aq-missing, .aq-excluded, .aq-unknown", "aquadna"], ["Absence reason", ".aq-absence-reason + Bootstrap tooltip", "aquadna"]],
   navigation: [["Breadcrumb", ".breadcrumb", "bootstrap"], ["Folder tabs", ".nav-tabs", "bootstrap"], ["Pagination", ".pagination", "bootstrap"], ["Side navigation", ".aq-nav-link", "aquadna"]],
@@ -1559,13 +1559,13 @@ function renderGaps() {
   $("#gapTypeFilter").innerHTML = types.map(t => `<button type="button" class="btn btn-outline-secondary${t === typeF ? " active" : ""}" aria-pressed="${t === typeF}" data-t="${t}">${t}</button>`).join("");
   $("#gapStatusFilter").innerHTML = statuses.map(t => `<button type="button" class="btn btn-outline-secondary${t === statusF ? " active" : ""}" aria-pressed="${t === statusF}" data-s="${t}">${t}</button>`).join("");
   const rows = GAPS.filter(g => (typeF === "All" || g.type === typeF) && (statusF === "All" || (statusF === "Open items" ? !isClosed(g.status) : statusF === "Closed" ? isClosed(g.status) : g.status === statusF)));
-  const badge = s => s === "Decided" ? `<span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">gavel</span>${s}</span>`
-    : s === "Accepted risk" ? `<span class="aq-badge aq-badge-inactive"><span class="aq-icon" aria-hidden="true">task_alt</span>${s}</span>`
-    : s === "Deferred" ? `<span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">schedule</span>${s}</span>`
-    : s.startsWith("Fixed") ? `<span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>${s}</span>`
-    : s === "Needs decision" ? `<span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>${s}</span>`
-    : s === "Needs access" ? `<span class="aq-badge aq-badge-info"><span class="aq-icon" aria-hidden="true">info</span>${s}</span>`
-    : `<span class="aq-badge aq-badge-unknown"><span class="aq-icon" aria-hidden="true">help</span>${s}</span>`;
+  const badge = s => s === "Decided" ? `<span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">gavel</span>${s}</span>`
+    : s === "Accepted risk" ? `<span class="badge badge-state-inactive"><span class="aq-icon" aria-hidden="true">task_alt</span>${s}</span>`
+    : s === "Deferred" ? `<span class="badge badge-state-unknown"><span class="aq-icon" aria-hidden="true">schedule</span>${s}</span>`
+    : s.startsWith("Fixed") ? `<span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>${s}</span>`
+    : s === "Needs decision" ? `<span class="badge badge-state-warning"><span class="aq-icon" aria-hidden="true">warning</span>${s}</span>`
+    : s === "Needs access" ? `<span class="badge badge-state-info"><span class="aq-icon" aria-hidden="true">info</span>${s}</span>`
+    : `<span class="badge badge-state-unknown"><span class="aq-icon" aria-hidden="true">help</span>${s}</span>`;
   $("#gapTable tbody").innerHTML = rows.map(g => `<tr id="${g.id}"><td class="aq-mono">${g.id}</td><td>${g.type}</td><td>${g.area}</td><td style="min-width:280px">${esc(g.text)}</td><td>${badge(g.status)}</td><td style="min-width:220px">${esc(g.next)}</td></tr>`).join("");
   $("#gapCount").textContent = `${rows.length} of ${GAPS.length} entries shown.`;
 }

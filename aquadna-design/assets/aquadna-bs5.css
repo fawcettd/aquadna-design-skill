@@ -456,9 +456,10 @@ code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important
 
 /* ---------- 8. Status badge (AQ-CMP-05, AQ-COL-03) ----------
    Text label + icon + colour. Never colour alone.
-   <span class="aq-badge aq-badge-breach"><span class="aq-icon aq-icon-sm" aria-hidden="true">error</span>Breach</span> */
+   Built from Bootstrap .badge + .badge-state-{state} in the Sass build (section 9). */
 
-.badge { --bs-badge-font-weight: var(--font-weight-medium); --bs-badge-border-radius: var(--radius-pill); }
+/* DEPRECATED (AQ-GOV-04): .aq-badge and .aq-badge-* are aliases kept for migration.
+   Use <span class="badge badge-state-{state}"> (assets/scss/aquadna-bootstrap.scss, section 9). */
 .aq-badge {
   --aq-badge-color: var(--text-secondary);
   --aq-badge-bg: var(--surface-sunken);

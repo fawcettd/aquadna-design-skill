@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.15.1
+version: 2.16.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -81,7 +81,7 @@ The reasons, the users, and the patterns to avoid are in `references/philosophy.
 | --- | --- | --- |
 | AQ-TOK-01 | MUST | No hex, rgb, hsl, oklch, or named colour in a component. Only `assets/tokens.css` and `assets/aquadna-bs5.css` hold colour values. |
 | AQ-TOK-02 | MUST | A component references semantic tokens (`--text-*`, `--surface-*`, `--border-*`, `--action-*`, `--state-*`, `--chart-*`, `--dataviz-*`). Never `--ui-*` or `--brand-*`. |
-| AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`aq-badge-breach`, `text-state-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
+| AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`badge-state-breach`, `text-state-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
 | AQ-TOK-04 | MUST | A new token needs approval first (AQ-GOV-03). It goes in the semantic layer of `tokens.css`, with a value for both themes, named for its meaning. Follow the workflow in `references/tokens.md` Section 0.3. |
 | AQ-TOK-05 | MUST | Bootstrap is the contract. Use, in this order: a Bootstrap utility, a Bootstrap component, an `.aq-*` library class. If none fits, stop and ask (AQ-GOV-03). Semantic tokens are for the design system's own files, not for screens. New code uses the canonical names (`--ui-*`, `--brand-*` in `tokens.css` only); the old `--color-*` names are for migration only (`docs/token-adoption.md`). |
 | AQ-TOK-06 | MUST | Name a token `--{group}-{role}[-{variant}][-{suffix}]`, for its meaning, never its colour or size. The group is one of the approved words in `references/tokens.md` 0.2. A state has all three: `--state-X`, `--state-X-text`, `--state-X-bg`. `check_tokens.py` enforces this. |
@@ -192,7 +192,7 @@ The reasons, the users, and the patterns to avoid are in `references/philosophy.
 | AQ-CMP-02 | MUST | Every input has a visible `<label>`. The unit is in an input group, not in the placeholder. Validate on blur. |
 | AQ-CMP-03 | MUST | A card has a `.card-header` with the title. The count or the time range is on the right, in Mono. |
 | AQ-CMP-04 | MUST | Tables: every cell in Mono at `--font-size-table` (12px floor), names included, as in the prototype. Header weight 600. Rows 48px. One 1px horizontal line. No stripes. No vertical rules. Numbers right-aligned, with equal decimals. The unit is in the header. |
-| AQ-CMP-05 | MUST | A status badge has a text label and an icon, and uses an `aq-badge-*` class. |
+| AQ-CMP-05 | MUST | A status badge has a text label and an icon, and uses Bootstrap `.badge` with one `.badge-state-*` class. `.aq-badge-*` is deprecated (AQ-GOV-04). |
 | AQ-CMP-06 | MUST | No modal inside a modal. Use a side panel or a step. |
 | AQ-CMP-07 | SHOULD | Loading: a 2px bar at the top of the panel and `LOADING…`. Show the table header and the column widths. |
 | AQ-CMP-08 | MUST | No toast for an error or a regulatory action. An error stays on the screen until the user resolves it. |

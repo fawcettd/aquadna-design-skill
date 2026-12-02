@@ -42,7 +42,7 @@ rule("AQ-TOK-01", "error", "Named colour. Use a semantic token.",
      COLOR_PROPS + r"\s*:\s*[^;\"'}]*\b(?:" + NAMED + r")\b(?![-\w])")
 rule("AQ-TOK-02", "error", "Primitive token in a component. Use a semantic token (Layer 2).",
      r"var\(\s*--(?:ui|brand)-")
-rule("AQ-TOK-03", "warning", "Bootstrap colour utility. Prefer an AquaDNA class (aq-badge-*, aq-value-*) that states the meaning.",
+rule("AQ-TOK-03", "warning", "Bootstrap colour utility. Prefer an AquaDNA class (badge-state-*, text-state-*) that states the meaning.",
      r"class(?:Name)?\s*=\s*[\"'][^\"']*\b(?:text-bg-(?:success|danger|warning|info|primary)|bg-(?:success|danger|warning|info)|text-(?:success|danger|warning|info))\b")
 
 # AQ-SHP — shape and elevation
@@ -121,6 +121,8 @@ rule("AQ-CNT-08", "warning", "Casual or vague phrase. State what happened, where
      r">[^<>{}]*\b(?:Oops|Whoops|Uh oh|Yay|Something went wrong|An error occurred|successfully)\b", flags=re.I)
 rule("AQ-GOV-04", "warning", "Deprecated class .aq-value-*. Use the utility .text-state-* (same colour, one way to do it).",
      r"(?<![\w-])aq-value-(?:compliant|warning|breach|modelled)\b")
+rule("AQ-GOV-04", "warning", "Deprecated class .aq-badge / .aq-badge-*. Use Bootstrap .badge with .badge-state-* (same look, generated from the Sass build).",
+     r"class(?:Name)?=[\"'{][^\"'}]*(?<![\w-])aq-badge(?:-[a-z]+)?(?![\w-])")
 rule("AQ-CNT-15", "warning", "Vague word in UI text. Give the exact value, time, count, or cause where it is known.",
      r">[^<>{}]*\b(?:recently|a few|a while|some (?:readings|data|assets|issues|errors|problems)|soon|shortly|a problem|an issue)\b", flags=re.I)
 rule("AQ-CNT-03", "warning", "Vague button label. Use a verb and an object.",

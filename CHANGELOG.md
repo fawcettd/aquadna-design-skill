@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.16.0 — 2026-12-02
+
+### Changed
+
+- **Status badges use Bootstrap's `.badge`.** Markup: `<span class="badge badge-state-breach"><span class="aq-icon">error</span>Breach</span>`. The base `.badge` gets the AquaDNA shape (22px, pill, weight 500, caption size, icon and gap, a 1px border); `.badge-state-{state}` sets the text, fill, border, and icon colour from the state tokens. The Sass build generates one state class for each entry in `$aq-states` (now with `excluded`), so the badge, the `.text-state-*` utilities, and the tokens cannot drift. The look is the same as before (checked property by property).
+- A plain `.badge` keeps Bootstrap's contract (fill from a `bg-*` utility) for counts.
+- The origin tag of the status badge is now "AquaDNA variant" (of Bootstrap `.badge`).
+
+### Deprecated
+
+- `.aq-badge` and `.aq-badge-*` stay as aliases. The lint warns (AQ-GOV-04).
+
 ## 2.15.1 — 2026-12-02
 
 ### Fixed

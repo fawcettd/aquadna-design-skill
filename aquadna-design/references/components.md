@@ -9,9 +9,9 @@ All markup assumes that the page loads the AquaDNA Bootstrap 5.3.8 build (`vendo
 | Tag | Meaning | Components |
 | --- | --- | --- |
 | Bootstrap + AquaDNA tokens | A Bootstrap 5.3.8 component. Only its `--bs-*` variables are set, in `aquadna-bs5.css`. Use the Bootstrap markup unchanged. | Button (`.btn`), button group, card, table, form controls, checkbox, radio, switch, input group, breadcrumb, folder tabs (`.nav-tabs`), pagination, alert, toast, modal, dropdown, popover, tooltip, the grid |
-| AquaDNA variant | A new variant of a Bootstrap component. | Ghost button (`.btn-ghost`), icon button (`.aq-btn-icon`), primary card (`.aq-card-primary`), sticky table (`.aq-table-sticky`) |
+| AquaDNA variant | A new variant of a Bootstrap component. | Status badge (`.badge` + `.badge-state-*`), ghost button (`.btn-ghost`), icon button (`.aq-btn-icon`), primary card (`.aq-card-primary`), sticky table (`.aq-table-sticky`) |
 | AquaDNA utility | A utility from the Sass map (`aquadna-bootstrap.scss`). | `.text-state-*`, `.bg-state-*`, `.border-state-*`, `.bg-surface-*`, `.fs-1`…`.fs-6`, `.font-tabular`, `.shadow-overlay` |
-| AquaDNA component | Custom CSS on the tokens. Bootstrap has no equivalent. | Status badge (`.aq-badge`), app shell and side navigation, empty state, typed absence cells, primary stat, label-value list, provenance line, required marker, loading bar, audit log, filter bar and chips, state transition, chart frame and stack, logo, icon class, type roles |
+| AquaDNA component | Custom CSS on the tokens. Bootstrap has no equivalent. | App shell and side navigation, empty state, typed absence cells, primary stat, label-value list, provenance line, required marker, loading bar, audit log, filter bar and chips, state transition, chart frame and stack, logo, icon class, type roles |
 | External | Not CSS. | Material Symbols Sharp (icon font); the plot inside a chart (Highcharts in production) |
 
 Contents:
@@ -192,14 +192,14 @@ Content is centred on both axes. Do not use `.btn-lg`.
         <td>Riverside Road CSO</td>
         <td class="aq-num">1.24</td>
         <td class="aq-num">12</td>
-        <td><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Compliant</span></td>
+        <td><span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Compliant</span></td>
       </tr>
       <tr class="aq-row-selected" aria-selected="true">
         <td class="aq-mono">CSO-00418</td>
         <td>Mill Lane CSO</td>
         <td class="aq-num text-state-breach">2.81</td>
         <td class="aq-num">61</td>
-        <td><span class="aq-badge aq-badge-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></td>
+        <td><span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span></td>
       </tr>
     </tbody>
   </table>
@@ -208,22 +208,28 @@ Content is centred on both axes. Do not use `.btn-lg`.
 
 ### 2.3 Status badge (AQ-CMP-05)
 
+Bootstrap `.badge` with one state class, `.badge-state-{state}` (origin: AquaDNA variant). The Sass build makes one state class for each entry in `$aq-states` (`assets/scss/aquadna-bootstrap.scss`, section 9), so a new state gets its badge automatically. Do not add `rounded-*`, `fw-*`, `px-*`, `py-*`, or `bg-*-subtle` to a status badge: the state class sets them. `.aq-badge` and `.aq-badge-*` are deprecated aliases (AQ-GOV-04).
+
 Pill shape (a decision: the prototype uses a 4px radius, GAP-029). Weight 500. The font follows its context, so a badge in a table is Mono. Always a text label and an icon. Colour is the third signal. The icon list is fixed so that the same state always has the same shape.
 
 | State | Class | Icon | Label |
 | --- | --- | --- | --- |
-| Compliant | `aq-badge-compliant` | `check_circle` | Compliant |
-| Warning | `aq-badge-warning` | `warning` | Warning / Review |
-| Breach | `aq-badge-breach` | `error` | Breach |
-| Information | `aq-badge-info` | `info` | In progress, Selected |
-| Modelled | `aq-badge-modelled` | `function` | Modelled |
-| Excluded | `aq-badge-excluded` | `block` | Excluded |
-| Out of service | `aq-badge-inactive` | `power_settings_new` | Out of service (neutral, no colour) |
-| Unknown | `aq-badge-unknown` | `help` | Unknown |
+| Compliant | `badge-state-compliant` | `check_circle` | Compliant |
+| Warning | `badge-state-warning` | `warning` | Warning / Review |
+| Breach | `badge-state-breach` | `error` | Breach |
+| Information | `badge-state-info` | `info` | In progress, Selected |
+| Modelled | `badge-state-modelled` | `function` | Modelled |
+| Excluded | `badge-state-excluded` | `block` | Excluded |
+| Out of service | `badge-state-inactive` | `power_settings_new` | Out of service (neutral, no colour) |
+| Unknown | `badge-state-unknown` | `help` | Unknown |
 
 ```html
-<span class="aq-badge aq-badge-warning"><span class="aq-icon" aria-hidden="true">warning</span>Review</span>
+<span class="badge badge-state-warning"><span class="aq-icon" aria-hidden="true">warning</span>Review</span>
 ```
+
+**A count is not a status.** A plain `.badge` takes its fill from a Bootstrap `bg-*` utility, as in Bootstrap: `<span class="badge bg-primary">12</span>`. Use it only for a count (for example, unread alerts on a tab). Never show a state with a plain badge.
+
+**Prototype migration:** `badge d-inline-flex align-items-center gap-1 rounded-1 fw-medium px-2 py-1 border bg-danger-subtle` becomes `badge badge-state-breach`.
 
 ### 2.4 Primary stat (AQ-LAY-01)
 
@@ -435,14 +441,14 @@ Triggered from an asset name or a chart series. Show, in this order:
   <dl class="aq-dl">
     <dt>Channel</dt>  <dd>Level <span class="aq-mono">CH-00418-L1</span></dd>
     <dt>Value</dt>    <dd class="aq-mono">2.81 m</dd>
-    <dt>Quality</dt>  <dd><span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></dd>
+    <dt>Quality</dt>  <dd><span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span></dd>
     <dt>Updated</dt>  <dd class="aq-mono">2026-11-27T14:05Z</dd>
   </dl>
   <a class="d-inline-block mt-2" href="#">Open channel view</a>
 </div>
 ```
 
-Data quality has three values, each with a fixed badge: Validated (`aq-badge-compliant`, `check_circle`), Provisional (`aq-badge-info`, `info`), Failed (`aq-badge-warning`, `warning`). Failed is never red: red is kept for a compliance breach (AQ-COL-04, decision GAP-023).
+Data quality has three values, each with a fixed badge: Validated (`badge-state-compliant`, `check_circle`), Provisional (`badge-state-info`, `info`), Failed (`badge-state-warning`, `warning`). Failed is never red: red is kept for a compliance breach (AQ-COL-04, decision GAP-023).
 
 ### 4.3 Investigation flow
 
@@ -458,9 +464,9 @@ Any control that changes a regulatory or operational state uses this block.
 
 ```html
 <div class="aq-transition mb-3">
-  <span class="aq-badge aq-badge-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
+  <span class="badge badge-state-compliant"><span class="aq-icon" aria-hidden="true">check_circle</span>Validated</span>
   <span class="aq-icon" aria-hidden="true">arrow_forward</span>
-  <span class="aq-badge aq-badge-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
+  <span class="badge badge-state-excluded"><span class="aq-icon" aria-hidden="true">block</span>Excluded</span>
 </div>
 <div class="mb-3">
   <label class="form-label aq-required" for="exReason">Reason</label>

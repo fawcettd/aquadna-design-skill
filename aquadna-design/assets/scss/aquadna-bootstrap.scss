@@ -108,7 +108,7 @@ $utilities: map-merge($utilities, (
 ));
 
 // ---------- 7. Utilities: add what people otherwise write CSS for ----------
-$aq-states: compliant, warning, breach, info, modelled, inactive, unknown, missing;
+$aq-states: compliant, warning, breach, info, modelled, excluded, inactive, unknown, missing;
 $aq-state-text: ();
 $aq-state-bg: ();
 $aq-state-border: ();
@@ -164,3 +164,38 @@ $utilities: map-merge($utilities, (
 @import "bootstrap/scss/placeholders";
 @import "bootstrap/scss/helpers";
 @import "bootstrap/scss/utilities/api";
+
+// ---------- 9. Status badge: Bootstrap .badge + one state modifier (AQ-CMP-05) ----------
+// <span class="badge badge-state-breach"><span class="aq-icon" aria-hidden="true">error</span>Breach</span>
+// The base .badge keeps Bootstrap's markup; only its variables and a border are set.
+// .badge-state-{state} is generated from $aq-states, so a new state gets its badge automatically.
+// Icon colour = the state mark; text = the state -text token; fill = the state -bg token.
+// The base .badge sets only the shape. The colours come from .badge-state-* (or a bg-* utility for a counter).
+$aq-badge-text: (excluded: var(--text-primary));   // excluded text on its fill needs the primary text colour
+.badge {
+  --#{$prefix}badge-padding-x: var(--space-2);
+  --#{$prefix}badge-padding-y: 0;
+  --#{$prefix}badge-font-size: var(--font-size-caption);
+  --#{$prefix}badge-font-weight: var(--font-weight-medium);
+  --#{$prefix}badge-color: var(--text-on-primary);   // Bootstrap's contract: a plain .badge takes its fill from a bg-* utility (a counter)
+  --#{$prefix}badge-border-radius: var(--radius-pill);
+  --aq-badge-bg: transparent;
+  --aq-badge-mark: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 22px;
+  padding-left: 6px;
+  font-family: inherit;   // a badge in a table is Mono
+  background-color: var(--aq-badge-bg);
+  border: var(--border-width) solid var(--aq-badge-mark);
+}
+.badge:not([class*="badge-state-"]) { padding-left: var(--space-2); }
+.badge > .aq-icon { color: var(--aq-badge-mark); font-size: var(--icon-size-sm); }
+@each $s in $aq-states {
+  .badge-state-#{$s} {
+    --#{$prefix}badge-color: #{map-get($aq-badge-text, $s) or var(--state-#{$s}-text)};
+    --aq-badge-bg: var(--state-#{$s}-bg);
+    --aq-badge-mark: var(--state-#{$s});
+  }
+}
