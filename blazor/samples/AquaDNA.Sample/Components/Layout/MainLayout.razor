@@ -1,0 +1,19 @@
+@inherits LayoutComponentBase
+
+<AppShell>
+    <Breadcrumb>
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="">North region</a></li><li class="breadcrumb-item"><a href="">Upper Mill</a></li><li class="breadcrumb-item active" aria-current="page">Mill Lane CSO</li></ol></nav>
+    </Breadcrumb>
+    <Navigation>
+        <NavShellLink Href="/dashboard" Icon="dashboard" Label="Dashboard" />
+        <NavShellLink Href="/" Icon="location_on" Label="Assets" />
+        <NavShellLink Href="/investigations" Icon="search_insights" Label="Investigations" />
+        <NavShellLink Href="/reports" Icon="download" Label="Reports" />
+    </Navigation>
+    <ChildContent>@Body</ChildContent>
+</AppShell>
+
+@* aq-lint-ignore AQ-GOV-03: blazor.web.js needs the #blazor-error-ui and .reload hooks *@
+<div id="blazor-error-ui" class="alert alert-danger m-3" role="alert" hidden>
+    The page stopped working. <a href="" class="reload">Reload the page</a> @* aq-lint-ignore AQ-GOV-03 *@
+</div>

@@ -1,0 +1,24 @@
+@implements IDisposable
+<li class="nav-item" role="presentation">
+    <button type="button" id="@($"{Id}-tab")" class="@(IsActive ? "nav-link active" : "nav-link")" role="tab"
+            aria-selected="@(IsActive ? "true" : "false")" aria-controls="@PanelId" @onclick="() => Parent!.Select(Id)">@Label</button>
+</li>
+
+@code {
+    [CascadingParameter] FolderTabs? Parent { get; set; }
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The id of the panel this tab controls.</summary>
+    [Parameter] public string? PanelId { get; set; }
+
+    bool IsActive => Parent?.Current == Id;
+
+    protected override void OnInitialized()
+    {
+        if (Parent is null) throw new InvalidOperationException("FolderTab must be inside FolderTabs.");
+        Parent.Register(this);
+    }
+
+    internal void Refresh() => StateHasChanged();
+    public void Dispose() => Parent?.Unregister(this);
+}

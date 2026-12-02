@@ -1,0 +1,8 @@
+<dt>@Label</dt><dd class="@(Mono ? "aq-mono" : null)">@ChildContent</dd>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>IDs, codes, and numbers use Mono.</summary>
+    [Parameter] public bool Mono { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

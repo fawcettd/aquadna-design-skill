@@ -30,4 +30,16 @@ jobs:
           python3 -I aquadna-design/scripts/build_library.py
           git diff --exit-code -- aquadna-design/library.html aquadna-design/examples/ || (echo "Run scripts/build_library.py and commit the result." && exit 1)
       - name: Lint
-        run: python3 -I aquadna-design/scripts/lint.py aquadna-design
+        run: python3 -I aquadna-design/scripts/lint.py aquadna-design blazor
+
+  blazor:
+    # EXPERIMENTAL: AquaDNA.Components (blazor/). A failure here does not block a merge yet.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build and test the Razor Class Library
+        run: dotnet test blazor/AquaDNA.Components.sln

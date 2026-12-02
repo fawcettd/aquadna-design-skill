@@ -1,0 +1,36 @@
+@* AquaDNA component (AQ-CMP-09, AQ-CMP-14). Title is the only required part. Left-aligned. No illustrations yet (GAP-055). *@
+<div class="@AqAttributes.Class("aq-empty", Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)">
+    @if (!string.IsNullOrEmpty(Icon))
+    {
+        <span class="aq-icon aq-empty-icon" aria-hidden="true">@Icon</span>
+    }
+    @TitleMarkup
+    @if (Body is not null)
+    {
+        <p class="aq-empty-body">@Body</p>
+    }
+    @if (Actions is not null)
+    {
+        <div class="aq-empty-actions">@Actions</div>
+    }
+</div>
+
+@code {
+    /// <summary>What is empty, for example <c>No comments yet</c>.</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public int TitleLevel { get; set; } = 3;
+    /// <summary>Only if it relates to the message and reads well at 32px.</summary>
+    [Parameter] public string? Icon { get; set; }
+    /// <summary>Why it is empty, and what to do.</summary>
+    [Parameter] public RenderFragment? Body { get; set; }
+    [Parameter] public RenderFragment? Actions { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+
+    RenderFragment TitleMarkup => b =>
+    {
+        b.OpenElement(0, "h" + Math.Clamp(TitleLevel, 2, 6));
+        b.AddAttribute(1, "class", "aq-empty-title");
+        b.AddContent(2, Title);
+        b.CloseElement();
+    };
+}

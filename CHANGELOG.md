@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.18.0 — 2026-12-02
+
+### Added
+
+- **`blazor/` — AquaDNA.Components 0.1.0-experimental**, a Razor Class Library for Blazor (.NET 8). 20 components write the library markup with typed parameters: `AppShell`, `NavShellLink`, `PageHeader`, `AqButton`, `AqIcon`, `StatusBadge`, `AqCard`, `Stat`, `LabelValueList`/`LabelValue`, `FolderTabs`/`FolderTab`, `FilterBar`, `FilterChip`, `AbsenceCell`, `EmptyState`, `LoadingBar`, `AuditLog`/`AuditEntry`, `StateTransition`. Types: `AqState` (matches `$aq-states`), `AqButtonVariant`, `AqSize`, `AqIconSize`, `AqAbsence`, `AqFormat`.
+- **Marked experimental:** `[assembly: Experimental("AQDNA001")]`, so every use is a build error until a project opts in with `NoWarn AQDNA001`; version `0.1.0-experimental`; a banner in `blazor/README.md`; the CI job is `continue-on-error`.
+- The library serves the CSS and logos from `_content/AquaDNA.Components/`; the build copies them from `aquadna-design/`.
+- 30 bUnit tests, including drift tests (enum vs Sass list, every written class exists in the approved CSS, the copied files are identical). A sample app (`blazor/samples/AquaDNA.Sample`) builds an asset page from the components only; checked in Chromium at 1440px and 1024px.
+- Lint: Razor expressions inside `class` attributes are skipped (the component tests check them); `bin/`, `obj/`, and copied `aquadna-bootstrap.min.css` are skipped. CI lints `blazor/` too.
+
 ## 2.17.0 — 2026-12-02
 
 Bootstrap first, for every component that has a Bootstrap equivalent.

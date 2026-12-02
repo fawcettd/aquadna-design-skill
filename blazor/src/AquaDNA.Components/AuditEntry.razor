@@ -1,0 +1,22 @@
+@* One defensible decision: what changed, who, when, and why (AQ-AUD). *@
+<li class="list-group-item">
+    @Change
+    <span class="aq-provenance">@Who · @AqFormat.Timestamp(When)</span>
+    <span>@Reason</span>
+</li>
+
+@code {
+    /// <summary>The change, usually a <see cref="StateTransition"/>.</summary>
+    [Parameter] public RenderFragment? Change { get; set; }
+    /// <summary>A person's name, or <c>System</c> with the rule.</summary>
+    [Parameter, EditorRequired] public string Who { get; set; } = "";
+    [Parameter, EditorRequired] public DateTimeOffset When { get; set; }
+    /// <summary>The required reason.</summary>
+    [Parameter, EditorRequired] public string Reason { get; set; } = "";
+
+    protected override void OnParametersSet()
+    {
+        if (string.IsNullOrWhiteSpace(Reason))
+            throw new InvalidOperationException("AuditEntry: a reason is required (AQ-AUD).");
+    }
+}

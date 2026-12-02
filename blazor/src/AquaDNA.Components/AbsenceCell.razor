@@ -1,0 +1,58 @@
+@* Typed absence in a table cell (AQ-ABS-01..05). Each absence explains itself on hover and focus. *@
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+@switch (Kind)
+{
+    case AqAbsence.ValidNull:
+        <td class="aq-num aq-null" title="@(Reason ?? "No value expected")"></td>
+        break;
+    case AqAbsence.Excluded:
+        <td class="aq-num aq-excluded"><button type="button" class="aq-absence-reason" @ref="trigger">@Value</button></td>
+        break;
+    case AqAbsence.Unknown:
+        <td class="aq-unknown"><button type="button" class="aq-absence-reason" @ref="trigger">?</button></td>
+        break;
+    default:
+        <td class="aq-missing"><button type="button" class="aq-absence-reason" @ref="trigger">NO DATA</button></td>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public AqAbsence Kind { get; set; }
+    /// <summary>
+    /// Missing: why, and the last good value. Excluded: the failed rule, and who excluded it.
+    /// Unknown: what is needed to resolve it.
+    /// </summary>
+    [Parameter] public string? Reason { get; set; }
+    /// <summary>The excluded value (shown struck through).</summary>
+    [Parameter] public string? Value { get; set; }
+
+    ElementReference trigger;
+    IJSObjectReference? module;
+
+    protected override void OnParametersSet()
+    {
+        if (Kind != AqAbsence.ValidNull && string.IsNullOrWhiteSpace(Reason))
+            throw new InvalidOperationException($"AbsenceCell: {Kind} needs a Reason (AQ-ABS-05).");
+        if (Kind == AqAbsence.Excluded && string.IsNullOrWhiteSpace(Value))
+            throw new InvalidOperationException("AbsenceCell: an excluded cell shows its value.");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Kind == AqAbsence.ValidNull) return;
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./_content/AquaDNA.Components/aquadna.js");
+        await module.InvokeVoidAsync("tooltip", trigger, Reason);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module is null) return;
+        try
+        {
+            await module.InvokeVoidAsync("dispose", trigger);
+            await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

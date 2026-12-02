@@ -1,0 +1,7 @@
+@* Bootstrap .progress + .progress-indeterminate (AQ-CMP-07). *@
+<div class="progress progress-indeterminate" role="progressbar" aria-label="@AriaLabel"><div class="progress-bar"></div></div>
+
+@code {
+    /// <summary>What is loading, for example <c>Loading channel data</c>.</summary>
+    [Parameter, EditorRequired] public string AriaLabel { get; set; } = "";
+}

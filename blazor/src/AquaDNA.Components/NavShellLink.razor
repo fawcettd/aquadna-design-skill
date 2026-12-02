@@ -1,0 +1,28 @@
+@* Bootstrap .nav-link inside .nav.nav-shell. Active = .active + aria-current="page". *@
+@inject NavigationManager Nav
+@implements IDisposable
+<a class="@(IsActive ? "nav-link active" : "nav-link")" href="@Href" aria-current="@(IsActive ? "page" : null)" title="@Label"><AqIcon Name="@Icon" /><span class="aq-nav-label">@Label</span></a>
+
+@code {
+    [Parameter, EditorRequired] public string Href { get; set; } = "";
+    [Parameter, EditorRequired] public string Icon { get; set; } = "";
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>Prefix: active for child pages too. All: active only on this exact page.</summary>
+    [Parameter] public NavLinkMatch Match { get; set; } = NavLinkMatch.Prefix;
+
+    bool IsActive
+    {
+        get
+        {
+            var current = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0].TrimEnd('/');
+            var target = "/" + Href.TrimStart('/').TrimEnd('/');
+            if (Match == NavLinkMatch.All || target == "/") return string.Equals(current, target, StringComparison.OrdinalIgnoreCase);
+            return current.Equals(target, StringComparison.OrdinalIgnoreCase)
+                || current.StartsWith(target + "/", StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    protected override void OnInitialized() => Nav.LocationChanged += OnLocationChanged;
+    void OnLocationChanged(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

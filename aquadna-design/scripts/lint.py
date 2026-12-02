@@ -21,8 +21,8 @@ The second command fails only when a file gets a new finding for a rule.
 import os, re, sys
 
 EXT = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".js", ".ts", ".vue", ".svelte", ".razor", ".cshtml"}
-SKIP_FILES = {"tokens.css", "aquadna-bs5.css", "brand.css", "compat-prototype.css", "aquadna-bootstrap.scss", "_aquadna-primitives.scss"}
-SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "vendor"}
+SKIP_FILES = {"aquadna-bootstrap.min.css", "tokens.css", "aquadna-bs5.css", "brand.css", "compat-prototype.css", "aquadna-bootstrap.scss", "_aquadna-primitives.scss"}
+SKIP_DIRS = {"node_modules", ".git", "dist", "build", ".next", "vendor", "bin", "obj"}
 
 NAMED = ("red|blue|green|yellow|orange|purple|pink|gray|grey|black|white|navy|teal|"
          "maroon|olive|lime|aqua|cyan|magenta|fuchsia|silver|gold|indigo|violet|brown|coral|crimson|salmon|tomato")
@@ -213,7 +213,12 @@ def gov_check(path, text, lines, specimen):
         if not specimen and re.search(r"""\sstyle\s*=\s*["'](?!\s*--)[^"']*:""", line):
             out.append((i, "AQ-CSS-01", "error", "Inline style with a constant value. Use a Bootstrap utility or a library class; if none fits, stop and ask (AQ-GOV-03)."))
         for m in STATIC_CLASS.finditer(line):
-            for c in (m.group(1) or m.group(2) or "").split():
+            value = m.group(1) or m.group(2) or ""
+            if path.endswith((".razor", ".cshtml")):
+                # Razor expressions are computed classes; the component tests check them (blazor/tests).
+                value = re.sub(r"@\([^)]*\)?|@[\w.]+(?:\([^)]*\))?", " ", value)
+                value = " ".join(t for t in value.split() if not re.search(r"[@()?:,]", t))
+            for c in value.split():
                 if c in known or c.startswith("js-") or (specimen and c.startswith("lib-")):
                     continue
                 if c.startswith("aq-local-"):

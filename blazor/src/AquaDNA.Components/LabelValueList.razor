@@ -1,0 +1,8 @@
+@* Label-value pairs for metadata. Never a two-column table. *@
+<dl class="@AqAttributes.Class("aq-dl", Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)">@ChildContent</dl>
+
+@code {
+    /// <summary><see cref="LabelValue"/> items.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+}

@@ -160,6 +160,8 @@ Only for an existing Tailwind part. Point Tailwind at the CSS variables with `@t
 
 ## 3.2 Blazor (.NET) — production
 
+**Experimental library:** [`blazor/`](../../blazor/README.md) has `AquaDNA.Components` (0.1.0-experimental), a Razor Class Library that follows these rules: 20 components, the `AqState` enum, bUnit tests that fail on drift from the Sass build and the approved CSS, and a sample app. Every use raises diagnostic AQDNA001 until a project opts in.
+
 The CSS contract is the same as for Bootstrap 5.3 (Section 1): load `vendor/aquadna-bootstrap.min.css` (or compile `assets/scss/aquadna-bootstrap.scss` in the build), then `tokens.css`, then `aquadna-bs5.css`, in `App.razor` (or `_Host.cshtml`). Load the Bootstrap 5.3.8 JavaScript bundle once.
 
 **Put the markup in Razor components, not in each page.** Make one Razor Class Library (for example `AquaDNA.Components`). Each component writes the exact markup in `components.md`. Page developers use typed parameters and never type a design-system class:

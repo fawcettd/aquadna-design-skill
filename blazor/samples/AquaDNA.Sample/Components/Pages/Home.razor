@@ -1,0 +1,79 @@
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Mill Lane CSO · AquaDNA</PageTitle>
+
+<PageHeader Title="Mill Lane CSO" Subtitle="CSO-00418 · Upper Mill catchment">
+    <Actions>
+        <AqButton Variant="AqButtonVariant.Ghost" Icon="history">Show history</AqButton>
+        <AqButton Variant="AqButtonVariant.Primary" Icon="check">Confirm exclusion</AqButton>
+    </Actions>
+</PageHeader>
+
+<div class="row g-4">
+    <div class="col-12 col-xl-5">
+        <AqCard Title="Permit compliance" Meta="2026 year to date" Primary="true" class="h-100">
+            <div class="d-flex align-items-center gap-2 mb-3"><StatusBadge State="AqState.Breach" /> <span class="aq-meta">Permit limit is 60 events.</span></div>
+            <Stat Label="Spills this year" Value="61" Unit="events" State="AqState.Breach" class="mb-4" />
+            <LabelValueList>
+                <LabelValue Label="Asset ID" Mono="true">CSO-00418</LabelValue>
+                <LabelValue Label="Permit" Mono="true">EPR/AB1234CD</LabelValue>
+                <LabelValue Label="Catchment">Upper Mill</LabelValue>
+            </LabelValueList>
+        </AqCard>
+    </div>
+    <div class="col-12 col-xl-7">
+        <AqCard Title="Channels" Meta="3 channels" class="h-100">
+            <FolderTabs AriaLabel="Channel views" @bind-ActiveId="tab">
+                <FolderTab Id="readings" Label="Readings" PanelId="panel-readings" />
+                <FolderTab Id="quality" Label="Data quality" PanelId="panel-quality" />
+            </FolderTabs>
+            <div class="pt-3" id="@($"panel-{tab}")" role="tabpanel">
+                @if (tab == "readings")
+                {
+                    <FilterBar class="mb-3">
+                        @foreach (var f in filters)
+                        {
+                            <FilterChip Label="@f" OnRemove="() => filters.Remove(f)" />
+                        }
+                    </FilterBar>
+                    <div class="aq-table-wrap">
+                        <table class="table mb-0">
+                            <thead><tr><th scope="col">Channel</th><th scope="col" class="text-end">Level (m)</th><th scope="col">Last reading</th><th scope="col">Quality</th></tr></thead>
+                            <tbody>
+                                <tr><td>Level F1</td><td class="aq-num">0.412</td><td class="aq-mono">@AqFormat.Timestamp(new DateTimeOffset(2026, 11, 27, 14, 5, 0, TimeSpan.Zero))</td><td><StatusBadge State="AqState.Compliant">Validated</StatusBadge></td></tr>
+                                <tr><td>Level F2</td><AbsenceCell Kind="AqAbsence.Missing" Reason="No reading from 02:00 to 05:15. Last good value 0.387 m at 01:45Z." /><td class="aq-mono">@AqFormat.Timestamp(new DateTimeOffset(2026, 11, 27, 1, 45, 0, TimeSpan.Zero))</td><td><StatusBadge State="AqState.Info">Provisional</StatusBadge></td></tr>
+                                <tr><td>Flow</td><AbsenceCell Kind="AqAbsence.Excluded" Value="3.02" Reason="Rate of change not physical. Excluded by A. Okafor." /><td class="aq-mono">@AqFormat.Timestamp(new DateTimeOffset(2026, 11, 27, 14, 0, 0, TimeSpan.Zero))</td><td><StatusBadge State="AqState.Excluded" /></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <LoadingBar AriaLabel="Loading data quality" />
+                    <EmptyState Title="No quality flags in this period" Icon="verified">
+                        <Body>Every reading from 2026-11-20 to 2026-11-27 passed validation.</Body>
+                        <Actions><AqButton>Change period</AqButton></Actions>
+                    </EmptyState>
+                }
+            </div>
+        </AqCard>
+    </div>
+    <div class="col-12">
+        <AqCard Title="Decisions" Meta="Audit history">
+            <AuditLog>
+                <AuditEntry Who="A. Okafor" When="@(new DateTimeOffset(2026, 11, 27, 9, 12, 0, TimeSpan.Zero))" Reason="Backup sensor fouled. Rate of change is not physical.">
+                    <Change><StateTransition><From><StatusBadge State="AqState.Compliant">Validated</StatusBadge></From><To><StatusBadge State="AqState.Excluded" /></To></StateTransition></Change>
+                </AuditEntry>
+                <AuditEntry Who="System · rule DQ-04" When="@(new DateTimeOffset(2026, 11, 25, 23, 45, 0, TimeSpan.Zero))" Reason="No calibration record for 30 days.">
+                    <Change><StateTransition><From><StatusBadge State="AqState.Compliant">Validated</StatusBadge></From><To><StatusBadge State="AqState.Info">Provisional</StatusBadge></To></StateTransition></Change>
+                </AuditEntry>
+            </AuditLog>
+        </AqCard>
+    </div>
+</div>
+
+@code {
+    string? tab = "readings";
+    readonly List<string> filters = new() { "State: Breach", "Updated: last 24 h" };
+}

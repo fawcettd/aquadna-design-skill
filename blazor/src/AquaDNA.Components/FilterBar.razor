@@ -1,0 +1,7 @@
+@* Layout only: Bootstrap utilities. *@
+<div class="@AqAttributes.Class("d-flex flex-wrap align-items-center gap-2", Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)">@ChildContent</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+}

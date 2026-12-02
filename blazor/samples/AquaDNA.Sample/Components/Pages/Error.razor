@@ -1,0 +1,24 @@
+@page "/Error"
+@using System.Diagnostics
+
+<PageTitle>Page stopped · AquaDNA</PageTitle>
+
+<PageHeader Title="This page stopped working" />
+
+<AqCard Title="What to do">
+    <EmptyState Title="The server could not finish the request">
+        <Body>Reload the page. If it stops again, send the request ID to support.@if (ShowRequestId){<span class="d-block aq-provenance mt-2">Request ID · @RequestId</span>}</Body>
+        <Actions><a class="btn btn-outline-secondary" href="">Reload the page</a></Actions>
+    </EmptyState>
+</AqCard>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

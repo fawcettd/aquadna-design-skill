@@ -1,0 +1,17 @@
+@* Primary stat (AQ-LAY-01). Layout: Bootstrap utilities. Label and value: AquaDNA type roles. *@
+<div class="@AqAttributes.Class("d-flex flex-column gap-1", Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)">
+    <span class="aq-stat-label">@Label</span>
+    <span class="@ValueClass">@Value@if (!string.IsNullOrEmpty(Unit)){<span class="aq-unit">@Unit</span>}</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The formatted value, for example <c>412.50</c>.</summary>
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+    [Parameter] public string? Unit { get; set; }
+    /// <summary>Colour the value only when it needs action (AQ-COL-02).</summary>
+    [Parameter] public AqState? State { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+
+    string ValueClass => State is { } s ? $"aq-stat-value text-state-{s.CssName()}" : "aq-stat-value";
+}

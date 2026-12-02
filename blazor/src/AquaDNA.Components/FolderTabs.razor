@@ -1,0 +1,31 @@
+@* Bootstrap .nav-tabs (folder tabs). Blazor keeps the active tab; no Bootstrap JavaScript is needed. *@
+<CascadingValue Value="this" IsFixed="true">
+    <ul class="nav nav-tabs" role="tablist" aria-label="@AriaLabel">@ChildContent</ul>
+</CascadingValue>
+
+@code {
+    [Parameter, EditorRequired] public string AriaLabel { get; set; } = "";
+    /// <summary><see cref="FolderTab"/> items.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>The id of the active tab. Use <c>@bind-ActiveId</c>.</summary>
+    [Parameter] public string? ActiveId { get; set; }
+    [Parameter] public EventCallback<string> ActiveIdChanged { get; set; }
+
+    readonly List<FolderTab> tabs = new();
+    string? activeId;
+
+    internal string? Current => activeId;
+
+    protected override void OnParametersSet() => activeId = ActiveId;
+
+    internal void Register(FolderTab tab) => tabs.Add(tab);
+    internal void Unregister(FolderTab tab) => tabs.Remove(tab);
+
+    internal async Task Select(string id)
+    {
+        if (activeId == id) return;
+        activeId = id;
+        foreach (var t in tabs) t.Refresh();
+        await ActiveIdChanged.InvokeAsync(id);
+    }
+}

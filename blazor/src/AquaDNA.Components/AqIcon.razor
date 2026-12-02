@@ -1,0 +1,14 @@
+@* Material Symbols Sharp icon (AQ-ICN). Decorative: aria-hidden. Use a visible label or an aria-label on the parent. *@
+<span class="@CssClass" aria-hidden="true">@Name</span>
+
+@code {
+    /// <summary>The icon name (a ligature), for example <c>check_circle</c>.</summary>
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    [Parameter] public AqIconSize Size { get; set; } = AqIconSize.Medium;
+    /// <summary>Filled style: only for an active item.</summary>
+    [Parameter] public bool Filled { get; set; }
+
+    string CssClass => "aq-icon"
+        + Size switch { AqIconSize.Small => " aq-icon-sm", AqIconSize.Large => " aq-icon-lg", _ => "" }
+        + (Filled ? " aq-icon-fill" : "");
+}

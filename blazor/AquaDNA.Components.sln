@@ -1,0 +1,45 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{A1F17BBA-90BB-49A6-890A-DEBFE30C110D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AquaDNA.Components", "src\AquaDNA.Components\AquaDNA.Components.csproj", "{238BAD21-4FDB-4A81-BBA1-E1C53471336E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{45364648-9883-4201-BEC5-F85B851F1F52}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AquaDNA.Components.Tests", "tests\AquaDNA.Components.Tests\AquaDNA.Components.Tests.csproj", "{413005E1-ED80-4CCA-90DE-E74C1AC6E4F0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{D17AC264-4116-4834-BCF5-26400097ED69}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AquaDNA.Sample", "samples\AquaDNA.Sample\AquaDNA.Sample.csproj", "{F1617063-FC24-48E6-9EE1-7D28E14F0264}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{238BAD21-4FDB-4A81-BBA1-E1C53471336E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{238BAD21-4FDB-4A81-BBA1-E1C53471336E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{238BAD21-4FDB-4A81-BBA1-E1C53471336E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{238BAD21-4FDB-4A81-BBA1-E1C53471336E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{413005E1-ED80-4CCA-90DE-E74C1AC6E4F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{413005E1-ED80-4CCA-90DE-E74C1AC6E4F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{413005E1-ED80-4CCA-90DE-E74C1AC6E4F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{413005E1-ED80-4CCA-90DE-E74C1AC6E4F0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1617063-FC24-48E6-9EE1-7D28E14F0264}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1617063-FC24-48E6-9EE1-7D28E14F0264}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1617063-FC24-48E6-9EE1-7D28E14F0264}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1617063-FC24-48E6-9EE1-7D28E14F0264}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{238BAD21-4FDB-4A81-BBA1-E1C53471336E} = {A1F17BBA-90BB-49A6-890A-DEBFE30C110D}
+		{413005E1-ED80-4CCA-90DE-E74C1AC6E4F0} = {45364648-9883-4201-BEC5-F85B851F1F52}
+		{F1617063-FC24-48E6-9EE1-7D28E14F0264} = {D17AC264-4116-4834-BCF5-26400097ED69}
+	EndGlobalSection
+EndGlobal
