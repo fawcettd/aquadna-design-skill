@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.12.1
+version: 2.12.2
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -54,10 +54,10 @@ The reasons, the users, and the patterns to avoid are in `references/philosophy.
 | Principle | Test |
 | --- | --- |
 | **Trust is paramount.** Missing data is shown as missing. | A sensor stops reporting at 14:00. The chart shows a gap from 14:00, not a flat line or a zero. |
-| **Every decision is defensible.** Record who, when, why, and the previous value, in the same view. | An analyst excludes a reading. A month later, anyone who opens that reading sees who excluded it, when, and why. |
-| **Density with calm.** Dense data, one obvious primary answer. | A register shows 200 assets and one is in breach. A new user finds the breach in five seconds. |
+| **Every decision is defensible.** Record who, when, why, and the previous value, in the same view. | An operator subdues an alert. A month later, anyone who opens that alert sees who subdued it and why. |
+| **Density with calm.** Dense data, one obvious primary answer. | A register shows 200 assets and one is in overflow. A new user finds the overflow in five seconds. |
 | **Serve the task.** The next action is next to the evidence. | Can the user decide and act without leaving the screen? |
-| **Precision you can see.** Every state designed, no layout shift, aligned to the grid, library parts only. | Load the screen on a slow connection, then switch to dark mode. Nothing moves, jumps, or loses contrast. |
+| **Precision you can see.** Every state designed, no layout shift, aligned to the grid, library parts only. Responsive, for every desk setup: field tablet, laptop, control-room monitors. | Load the screen on a slow connection, switch to dark mode, and resize from a 1024px tablet to a 1920px control-room screen. Nothing moves, jumps, overlaps, scrolls sideways, or loses contrast. |
 
 **Priority order.** When two principles disagree, the higher one wins:
 

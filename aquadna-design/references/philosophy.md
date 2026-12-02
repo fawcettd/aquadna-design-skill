@@ -60,7 +60,7 @@ It means:
 - No silent auto-save for these changes. Confirm, then record.
 - System decisions are attributed too ("System · 2026-11-27T14:05Z"), with the rule that made them.
 
-**Test:** An analyst excludes a reading. A month later, anyone who opens that reading sees who excluded it, when, and why. The previous value is shown too.
+**Test:** An operator subdues an alert. A month later, anyone who opens that alert sees who subdued it and why. The alert history shows when it was subdued.
 
 Rules: AQ-AUD-01..05, AQ-CMP-08.
 
@@ -74,7 +74,7 @@ It means:
 - Colour is spent only on states that need action. One red means "act now" (AQ-COL-04).
 - Calm is not empty. Calm is order: alignment, consistent rhythm, and quiet chrome.
 
-**Test:** A register shows 200 assets and one is in breach. A new user finds the breach in five seconds. The breach is the only red on the screen.
+**Test:** A register shows 200 assets and one is in overflow. A new user finds the overflow in five seconds. The overflow is the only red on the screen.
 
 Rules: AQ-LAY-01..06, AQ-COL-01..04, AQ-TYP-02..05.
 
@@ -93,15 +93,16 @@ Rules: AQ-BRF-01, AQ-LAY-01, AQ-CMP-01.
 
 ### Precision you can see
 
-**Users judge the data by the quality of the interface.** Sloppy alignment, layout shift, or a broken dark mode make people doubt the numbers.
+**Users judge the data by the quality of the interface.** Sloppy alignment, layout shift, a broken dark mode, or a layout that fails on their screen make people doubt the numbers.
 
 It means:
 - Every surface is finished: every state is designed (loading, empty, error, no permission, dense, sparse), in light and dark.
 - It is quick: immediate feedback, no layout shift, fast keyboard paths, motion of 120-200ms that explains cause and effect (AQ-MOT).
 - It is exact: on the grid, tokens only, the same part looks and behaves the same everywhere.
+- It is responsive. Users work at many desk setups: a tablet in the field, a laptop, one or more large monitors in the control room. Every screen works from 1024px to 1920px and wider (`references/layouts.md`).
 - The code is part of the craft. Smart implementation choices show in the UI.
 
-**Test:** Load the screen on a slow connection, then switch to dark mode. Nothing moves, jumps, or loses contrast. Every state (loading, empty, error, no permission) is designed.
+**Test:** Load the screen on a slow connection, switch to dark mode, and resize from a 1024px tablet to a 1920px control-room screen. Nothing moves, jumps, overlaps, scrolls sideways, or loses contrast. Every state (loading, empty, error, no permission) is designed.
 
 Rules: AQ-TOK, AQ-SHP, AQ-MOT, AQ-A11Y, AQ-GOV-01.
 

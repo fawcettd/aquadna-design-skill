@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.12.2 — 2026-12-02
+
+### Changed
+
+- Defensibility test: an operator subdues an alert; a month later, anyone sees who subdued it and why.
+- Density test: "breach" is now "overflow".
+- Precision you can see: screens are responsive for every desk setup (field tablet, laptop, control-room monitors). The test now includes a resize from 1024px to 1920px.
+
 ## 2.12.1 — 2026-12-02
 
 ### Changed
