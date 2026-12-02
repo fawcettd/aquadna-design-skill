@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.1 — 2026-12-02
+
+### Changed
+
+- The principle tests for trust, defensibility, density with calm, and precision are now concrete examples (a sensor gap, an excluded reading, one breach in 200 assets, a slow load and dark mode).
+- Removed "Every value has a source, a time, and a quality" and "One role, one task per screen" from the principle summaries.
+
 ## 2.12.0 — 2026-12-02
 
 Plainer philosophy.

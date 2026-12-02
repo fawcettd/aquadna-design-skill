@@ -47,7 +47,7 @@ It means:
 - Modelled, provisional, and excluded data never look like measured, validated data (AQ-VIZ-03, AQ-ABS-04).
 - Show how fresh the data is. A live screen says when it last updated; stale data looks stale.
 
-**Test:** point at any number on the screen. Can the user find its source, its time, and its quality in one interaction? Hide the "last updated" line: can the user still tell if the data is live?
+**Test:** A sensor stops reporting at 14:00. The chart shows a gap from 14:00, not a flat line or a zero. The last reading shows its timestamp.
 
 Rules: AQ-ABS-01..05, AQ-VIZ-02..04, AQ-FMT-01, AQ-COL-06, AQ-TYP-04.
 
@@ -60,7 +60,7 @@ It means:
 - No silent auto-save for these changes. Confirm, then record.
 - System decisions are attributed too ("System · 2026-11-27T14:05Z"), with the rule that made them.
 
-**Test:** take any state on the screen. Could a regulator reconstruct who set it, when, why, and what it was before, without leaving this view?
+**Test:** An analyst excludes a reading. A month later, anyone who opens that reading sees who excluded it, when, and why. The previous value is shown too.
 
 Rules: AQ-AUD-01..05, AQ-CMP-08.
 
@@ -74,13 +74,13 @@ It means:
 - Colour is spent only on states that need action. One red means "act now" (AQ-COL-04).
 - Calm is not empty. Calm is order: alignment, consistent rhythm, and quiet chrome.
 
-**Test:** hide the chart: can the user still give the screen's answer? Blur the screenshot: is the brightest, most saturated area the thing that needs attention? Count the red marks: is each one an action?
+**Test:** A register shows 200 assets and one is in breach. A new user finds the breach in five seconds. The breach is the only red on the screen.
 
 Rules: AQ-LAY-01..06, AQ-COL-01..04, AQ-TYP-02..05.
 
 ### Serve the task
 
-**Each screen is for one role and one task.** The control room during an incident and a quarterly compliance review need different screens, even with the same data.
+**The next action is next to the evidence.** The control room during an incident and a quarterly compliance review need different screens, even with the same data.
 
 It means:
 - The brief names the role. The primary layer answers their question.
@@ -101,7 +101,7 @@ It means:
 - It is exact: on the grid, tokens only, the same part looks and behaves the same everywhere.
 - The code is part of the craft. Smart implementation choices show in the UI.
 
-**Test:** run the lint and the checklist. Then look for: a state that is not designed, a value that moves when data loads, a misaligned edge, a part that differs from the library. Each one fails the test.
+**Test:** Load the screen on a slow connection, then switch to dark mode. Nothing moves, jumps, or loses contrast. Every state (loading, empty, error, no permission) is designed.
 
 Rules: AQ-TOK, AQ-SHP, AQ-MOT, AQ-A11Y, AQ-GOV-01.
 
