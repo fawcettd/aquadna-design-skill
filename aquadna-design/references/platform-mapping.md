@@ -87,7 +87,7 @@ The file uses Bootstrap's Sass maps for three jobs:
 
 | Job | What the build does |
 | --- | --- |
-| Set the AquaDNA values once | 2px radius, weights 400/500/600 (`fw-bold` is 600), root 87.5% (14px), IBM Plex, no shadows or gradients, the brand colours for Bootstrap's colour functions |
+| Set the AquaDNA values once | 2px radius, weights 400/500/600 (`fw-bold` is 600; `.display-*` 600, `.lead` 400), root 87.5% (14px), IBM Plex, no shadows or gradients, the brand colours for Bootstrap's colour functions |
 | **Add** the utilities people would otherwise write CSS for | `.text-state-{compliant…missing}`, `.bg-state-*`, `.border-state-*`, `.bg-surface-{page,raised,sunken}`, `.font-tabular`, `.shadow-overlay`, `.fs-1`…`.fs-6` on the fluid type roles |
 | **Remove** the utilities that break the rules | `.shadow`, `.shadow-sm`, `.shadow-lg`, `.rounded-1`…`.rounded-5`, `.fw-bold`, `.fw-bolder`, `.fw-light`, `.fw-lighter` are not generated |
 

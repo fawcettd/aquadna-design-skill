@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.15.1 — 2026-12-02
+
+### Fixed
+
+- The Sass build sets `$display-font-weight: 600` and `$lead-font-weight: 400`. Bootstrap's `.display-1`…`.display-6` and `.lead` used weight 300, which AQ-TYP-03 does not allow. The build now has no weight below 400.
+
 ## 2.15.0 — 2026-12-02
 
 ### Changed
