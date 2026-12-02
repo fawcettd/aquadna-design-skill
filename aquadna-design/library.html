@@ -9,7 +9,7 @@
 <body>
 
 <!--
-  AquaDNA component library. Version 2.13.0.
+  AquaDNA component library. Version 2.14.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -103,7 +103,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Component library</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.13.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.14.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -328,6 +328,56 @@ Option:    [how the screen would look without it]</pre>
         <p class="lib-caption mt-2">Name the meaning, never the colour or the size. Suffixes: -text (text, 4.5:1), none or -mark (marks, 3:1), -bg (a fill).</p>
       </div>
       <div class="lib-block">
+        <h3>Prefix owners <span class="lib-caption">AQ-TOK-07</span></h3>
+        <div class="aq-table-wrap">
+          <table class="table table-sm">
+            <thead><tr><th scope="col">Prefix</th><th scope="col">What it is</th><th scope="col">Where</th><th scope="col">Edited by</th></tr></thead>
+            <tbody>
+              <tr><td>--ui-*, --brand-*</td><td>Primitives</td><td>tokens.css, first block</td><td>Nobody by hand (Figma export)</td></tr>
+              <tr><td>--space-*, --step-*, --shell-* …</td><td>Foundation</td><td>tokens.css, FOUNDATION</td><td>Design owner</td></tr>
+              <tr><td>--text-*, --state-* …</td><td>Semantic</td><td>tokens.css, LAYER 2</td><td>Design owner, after a request</td></tr>
+              <tr><td>--bs-*</td><td>Bootstrap variables</td><td>aquadna-bs5.css only</td><td>Design owner</td></tr>
+              <tr><td>--aq-*</td><td>Private variables of one .aq-* component</td><td>aquadna-bs5.css only</td><td>Design owner</td></tr>
+              <tr><td>$ui-*, $brand-*</td><td>Sass copies of primitives (build time)</td><td>_aquadna-primitives.scss, generated</td><td>Nobody by hand</td></tr>
+              <tr><td>$aq-*</td><td>AquaDNA Sass lists and maps</td><td>aquadna-bootstrap.scss</td><td>Design owner</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lib-caption mt-2">Approved groups (AQ-TOK-06). Primitive: ui, brand. Foundation: space, radius, step, font, line, letter, icon, focus, z, motion, shell, control, table. Semantic: text, surface, border, action, state, chart, dataviz, pattern, shadow. check_tokens.py fails on any other.</p>
+      </div>
+      <div class="lib-block">
+        <h3>Token to class <span class="lib-caption">AQ-TOK-08</span></h3>
+        <div class="aq-table-wrap">
+          <table class="table table-sm">
+            <thead><tr><th scope="col">Class</th><th scope="col">Property</th><th scope="col">Token</th><th scope="col">Sample</th></tr></thead>
+            <tbody>
+              <tr><td>.text-state-breach</td><td>color</td><td>--state-breach-text</td><td><span class="text-state-breach">412.6 m³</span></td></tr>
+              <tr><td>.bg-state-breach</td><td>background-color</td><td>--state-breach-bg</td><td><span class="bg-state-breach text-state-breach px-2">Fill</span></td></tr>
+              <tr><td>.border-state-breach</td><td>border-color</td><td>--state-breach</td><td><span class="border border-state-breach px-2">Mark</span></td></tr>
+              <tr><td>.bg-surface-raised</td><td>background-color</td><td>--surface-raised</td><td><span class="bg-surface-raised border px-2">Raised</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lib-caption mt-2">The class has the same words as its token, with the CSS property first. The value is always var() of the token, so the dark theme works at run time.</p>
+      </div>
+      <div class="lib-block">
+        <h3>Connect a token to the Sass map <span class="lib-caption">AQ-TOK-09 · tokens.md 0.4</span></h3>
+        <pre class="lib-code">// A. New member of a family: add the name. The build makes all its classes.
+$aq-states: compliant, warning, breach, info, modelled, inactive, unknown, missing, overflow;
+//  → .text-state-overflow  .bg-state-overflow  .border-state-overflow
+
+// B. New family: one entry in $utilities (aquadna-bootstrap.scss, section 7).
+"border-action": (property: border-color, class: border-action,
+                  values: (primary: var(--action-primary-mark))),
+//  → .border-action-primary
+
+// Then:
+python3 -I scripts/build_scss.py --bootstrap &lt;node_modules&gt;
+python3 -I scripts/check_tokens.py
+python3 -I scripts/lint.py .</pre>
+        <p class="lib-caption mt-2">Never write a utility class by hand. Never use $ui-*, $brand-*, or a hex value in a utility value: Sass values are fixed at build time and do not follow the theme.</p>
+      </div>
+      <div class="lib-block">
         <h3>Workflow: a new semantic token</h3>
         <p class="lib-caption">A new token is a design-system change. Agents stop and ask first (AQ-GOV-03, AQ-TOK-04).</p>
         <div class="aq-table-wrap">
@@ -339,7 +389,7 @@ Option:    [how the screen would look without it]</pre>
               <tr><td class="aq-num">3</td><td>Decide where it belongs: shared with other Jacobs products → Experience Library; AquaDNA only → the semantic layer.</td></tr>
               <tr><td class="aq-num">4</td><td>Get approval from the AquaDNA design owner. Record it in docs/decisions.md.</td></tr>
               <tr><td class="aq-num">5</td><td>Add it to both LAYER 2 blocks (light and dark). A state gets all three suffixes.</td></tr>
-              <tr><td class="aq-num">6</td><td>Connect it if needed: aquadna-bs5.css + build_theme.py; a utility → the Sass map + build_scss.py.</td></tr>
+              <tr><td class="aq-num">6</td><td>Connect it if needed: aquadna-bs5.css + build_theme.py; a utility → the Sass map (below) + build_scss.py.</td></tr>
               <tr><td class="aq-num">7</td><td>Check it: a contrast pair in check_tokens.py (4.5:1 text, 3:1 marks, both themes), then the lint.</td></tr>
               <tr><td class="aq-num">8</td><td>Show it: add it to the library, rebuild, add a CHANGELOG entry, close the gap.</td></tr>
             </tbody>
@@ -355,6 +405,7 @@ Option:    [how the screen would look without it]</pre>
             <tr><td>Name a token for its meaning: --state-overflow.</td><td>Name a token for its colour or size: --blue-text, --space-big.</td></tr>
             <tr><td>Give every token a light and a dark value.</td><td>Add a token for one theme only.</td></tr>
             <tr><td>Ask for a library class or utility for a one-off need.</td><td>Add a token for one screen.</td></tr>
+            <tr><td>Make a utility from the Sass map, with var() of a semantic token.</td><td>Write a utility class by hand, or use $ui-* or a hex value in the map.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1097,7 +1148,7 @@ Option:    [how the screen would look without it]</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.13.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.14.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 

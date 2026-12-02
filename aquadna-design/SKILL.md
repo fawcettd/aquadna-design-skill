@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.13.0
+version: 2.14.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -84,6 +84,10 @@ The reasons, the users, and the patterns to avoid are in `references/philosophy.
 | AQ-TOK-03 | SHOULD | Use an AquaDNA class that states the meaning (`aq-badge-breach`, `text-state-warning`), not a Bootstrap colour utility (`text-bg-danger`). |
 | AQ-TOK-04 | MUST | A new token needs approval first (AQ-GOV-03). It goes in the semantic layer of `tokens.css`, with a value for both themes, named for its meaning. Follow the workflow in `references/tokens.md` Section 0.3. |
 | AQ-TOK-05 | MUST | Bootstrap is the contract. Use, in this order: a Bootstrap utility, a Bootstrap component, an `.aq-*` library class. If none fits, stop and ask (AQ-GOV-03). Semantic tokens are for the design system's own files, not for screens. New code uses the canonical names (`--ui-*`, `--brand-*` in `tokens.css` only); the old `--color-*` names are for migration only (`docs/token-adoption.md`). |
+| AQ-TOK-06 | MUST | Name a token `--{group}-{role}[-{variant}][-{suffix}]`, for its meaning, never its colour or size. The group is one of the approved words in `references/tokens.md` 0.2. A state has all three: `--state-X`, `--state-X-text`, `--state-X-bg`. `check_tokens.py` enforces this. |
+| AQ-TOK-07 | MUST | Each prefix has one owner. `--ui-*`, `--brand-*`: primitives, generated, never edited by hand. `--bs-*`: Bootstrap's variables, set only in `aquadna-bs5.css`. `--aq-*`: private variables of an `.aq-*` component, only in `aquadna-bs5.css`. `$ui-*`, `$brand-*`: Sass copies of the primitives, generated, for build time only. `$aq-*`: AquaDNA Sass lists and maps. |
+| AQ-TOK-08 | MUST | A utility class mirrors its token: `.{property}-{group}-{role}` uses `var(--{group}-{role}[-suffix])`. Example: `.text-state-breach` uses `var(--state-breach-text)`. The value is always `var(--token)`, never a Sass primitive or a hex, so that the dark theme works at run time. |
+| AQ-TOK-09 | MUST | A utility comes only from the Sass map in `assets/scss/aquadna-bootstrap.scss`, compiled by `scripts/build_scss.py`. Never write a utility class by hand. A new member of a family goes in its list or map (`$aq-states`, `bg-surface`). A new family is a new `$utilities` entry. Steps: `references/tokens.md` 0.4. |
 | AQ-COL-06 | MUST | Data quality "Failed" uses the warning badge, never red. Red is for a compliance breach only. |
 | AQ-COL-01 | MUST | Chromatic colour encodes a state that the user must act on. It is never decoration. See the meaning table in 3.1.1. |
 | AQ-COL-02 | MUST | Colour the value or the mark, not the row background and not the label. Use `--state-X-text` for text and `--state-X` for marks. |

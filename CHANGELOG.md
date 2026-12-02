@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.14.0 — 2026-12-02
+
+### Added
+
+- **Rules AQ-TOK-06 to AQ-TOK-09**: the token name grammar and the approved groups; one owner for each prefix (`--ui-*`, `--brand-*`, `--bs-*`, `--aq-*`, `$ui-*`, `$aq-*`); a utility class mirrors its token and uses `var(--token)`; utilities come only from the Sass map.
+- `references/tokens.md` 0.2: approved groups, prefix owners, token-to-class table. New 0.4: how to connect a token to the Sass map (new family member, new family, change a Bootstrap utility), with the build and check commands.
+- **`check_tokens.py` check 4**: fails on an unknown group, a `--bs-*` or `--aq-*` name in `tokens.css`, a state without all three suffixes, a `$aq-states` entry with no token, and a Sass primitive or hex value in a utility value.
+- Library: prefix owners, token to class (with live samples), and the Sass map examples in the Token architecture section.
+
 ## 2.13.0 — 2026-12-02
 
 ### Added

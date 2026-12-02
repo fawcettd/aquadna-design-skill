@@ -4,6 +4,10 @@
 1. Every var(--x) used in assets/ and the HTML files resolves to a defined token.
 2. The -rgb block in aquadna-bs5.css is current (scripts/build_theme.py).
 3. Contrast of each semantic pair, in both themes, meets its target.
+4. Names (AQ-TOK-06 to AQ-TOK-09): every token in tokens.css starts with an
+   approved group; every state has its three suffixes; every state in the
+   Sass $aq-states list exists; Sass utility values use var(--token), never
+   a Sass primitive or a hex value.
 
 Targets (WCAG 2.2 AA is the gate; APCA Lc is reported for information):
   text   4.5:1   body text, captions, data, state text
@@ -76,6 +80,44 @@ def used_names():
             used.setdefault(n, os.path.relpath(f, ROOT))
     return used
 
+# AQ-TOK-06: the approved first word of a token name, by layer.
+GROUPS = {
+    "primitive":  {"ui", "brand"},
+    "foundation": {"space", "radius", "step", "font", "line", "letter", "icon", "focus", "z",
+                   "motion", "shell", "control", "table"},
+    "semantic":   {"text", "surface", "border", "action", "state", "chart", "dataviz",
+                   "pattern", "shadow"},
+}
+SCSS = os.path.join(ROOT, "assets", "scss", "aquadna-bootstrap.scss")
+
+def check_names(css):
+    fails = 0
+    allowed = set().union(*GROUPS.values())
+    defined = set(re.findall(r"(--[\w-]+)\s*:", css))
+    for n in sorted(defined):
+        group = n[2:].split("-")[0]
+        if n.startswith(("--bs-", "--aq-")):
+            print(f"FAIL  {n}: --bs-* and --aq-* names belong in aquadna-bs5.css, not tokens.css (AQ-TOK-07)"); fails += 1
+        elif group not in allowed:
+            print(f"FAIL  {n}: unknown group '{group}'. Use an approved group (AQ-TOK-06, references/tokens.md 0.2)"); fails += 1
+    states = {m for m in re.findall(r"--state-([a-z]+)\s*:", css)}
+    for st in sorted(states):
+        for suf in ("", "-text", "-bg"):
+            if f"--state-{st}{suf}" not in defined:
+                print(f"FAIL  --state-{st}{suf} is missing: a state needs all three suffixes (AQ-TOK-06)"); fails += 1
+    if os.path.exists(SCSS):
+        scss = open(SCSS).read()
+        m = re.search(r"\$aq-states:\s*([^;]+);", scss)
+        for st in ([x.strip() for x in m.group(1).split(",")] if m else []):
+            if st not in states:
+                print(f"FAIL  $aq-states has '{st}', but tokens.css has no --state-{st} (AQ-TOK-09)"); fails += 1
+        util = scss[scss.find("// ---------- 6."):scss.find("// ---------- 8.")]
+        for ln, line in enumerate(util.splitlines(), 1):
+            code = line.split("//")[0]
+            if re.search(r"\$(ui|brand)-[\w-]+|#[0-9a-fA-F]{3,8}\b", code):
+                print(f"FAIL  aquadna-bootstrap.scss utilities: '{code.strip()}' uses a primitive or a hex value. Use var(--semantic-token) (AQ-TOK-08)"); fails += 1
+    return fails
+
 def main():
     quiet = "--quiet" in sys.argv
     fails = 0
@@ -95,6 +137,9 @@ def main():
                        capture_output=True, text=True)
     if r.returncode:
         print("FAIL  " + r.stdout.strip()); fails += 1
+
+    # 4. names and the Sass map
+    fails += check_names(css)
 
     # 3. contrast
     for theme in ("light", "dark"):
