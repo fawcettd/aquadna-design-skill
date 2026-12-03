@@ -48,7 +48,9 @@ jobs:
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>AquaDNA Design System</title>
-            <link rel="icon" type="image/png" sizes="24x24" href="assets/favicon/design-system.png">
+            <link rel="icon" type="image/png" sizes="24x24" href="assets/favicon/design-system.png?v=2.21.1">
+            <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/design-system-48.png?v=2.21.1">
+            <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/design-system-180.png?v=2.21.1">
             <meta http-equiv="refresh" content="0; url=library.html">
             <link rel="canonical" href="library.html">
           </head>

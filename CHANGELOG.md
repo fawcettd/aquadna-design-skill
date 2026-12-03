@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.21.1 — 2026-12-03
+
+### Fixed
+
+- **Design System favicon on GitHub Pages:** a version on the favicon links (`?v=2.21.1`), so browsers replace a cached AquaDNA symbol; a 48×48 copy (exact 2× pixels) for high-density screens; a 180×180 `apple-touch-icon`. Also on the Pages index page.
+
 ## 2.21.0 — 2026-12-03
 
 ### Added
