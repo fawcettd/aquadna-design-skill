@@ -1,0 +1,45 @@
+name: AquaDNA checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generated -rgb block is current
+        run: python3 -I aquadna-design/scripts/build_theme.py --check
+      - name: Type scale is current
+        run: python3 -I aquadna-design/scripts/type_scale.py --check
+      - name: Sass primitives are current, and the AquaDNA Bootstrap build is current
+        run: |
+          python3 -I aquadna-design/scripts/build_scss.py --check
+          npm install --no-save --prefix "$RUNNER_TEMP/aq" sass@1.102.0 bootstrap@5.3.8
+          python3 -I aquadna-design/scripts/build_scss.py --bootstrap "$RUNNER_TEMP/aq/node_modules" --sass "$RUNNER_TEMP/aq/node_modules/.bin/sass"
+          git diff --exit-code -- aquadna-design/vendor/aquadna-bootstrap.min.css || (echo "Run scripts/build_scss.py and commit the result." && exit 1)
+      - name: Tokens resolve and contrast passes
+        run: python3 -I aquadna-design/scripts/check_tokens.py
+      - name: Library is current
+        run: |
+          python3 -I aquadna-design/scripts/build_library.py
+          git diff --exit-code -- aquadna-design/library.html aquadna-design/examples/ || (echo "Run scripts/build_library.py and commit the result." && exit 1)
+      - name: Lint
+        run: python3 -I aquadna-design/scripts/lint.py aquadna-design blazor
+
+  blazor:
+    # EXPERIMENTAL: AquaDNA.Components (blazor/). A failure here does not block a merge yet.
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build and test the Razor Class Library
+        run: dotnet test blazor/AquaDNA.Components.sln

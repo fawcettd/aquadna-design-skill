@@ -1,0 +1,19 @@
+@* Used by the AquaDNA form controls: label above, control, help text, error below (AQ-CMP-02). Not for pages. *@
+@typeparam TValue
+<div class="@(Field.Spaced ? "mb-3" : null)">
+    <label class="@(Field.Required ? "form-label aq-required" : "form-label")" for="@Field.FieldId">@Field.Label</label>
+    @ChildContent
+    @if (!string.IsNullOrEmpty(Field.Help))
+    {
+        <div class="form-text" id="@Field.HelpId">@Field.Help</div>
+    }
+    @if (Field.Invalid)
+    {
+        <div class="invalid-feedback d-block" id="@Field.ErrorId">@string.Join(" ", Field.Messages)</div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public AqFieldBase<TValue> Field { get; set; } = default!;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

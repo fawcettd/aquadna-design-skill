@@ -1,0 +1,29 @@
+@* The AquaDNA application shell (references/layouts.md): dark nav with the logo, header with the breadcrumb, main area with the dot-matrix background. *@
+<div class="@(Collapsed ? "aq-shell is-collapsed" : "aq-shell")">
+    <header class="aq-shell-header">
+        @Breadcrumb
+        @if (HeaderActions is not null)
+        {
+            <div class="ms-auto d-flex align-items-center gap-2">@HeaderActions</div>
+        }
+    </header>
+    <nav class="aq-shell-nav" aria-label="Main">
+        <div class="nav nav-shell">
+            <a class="aq-shell-brand" href="@HomeHref"><img class="aq-logo aq-logo-lockup" src="_content/AquaDNA.Components/logos/aquadna-logo-reversed.svg" alt="AquaDNA by Jacobs"><img class="aq-logo aq-logo-symbol" src="_content/AquaDNA.Components/logos/aquadna-symbol.svg" alt="AquaDNA"></a>
+            @Navigation
+        </div>
+    </nav>
+    <main class="aq-shell-main" id="main">@ChildContent</main>
+</div>
+
+@code {
+    /// <summary>A Bootstrap breadcrumb: <c>&lt;nav aria-label="Breadcrumb"&gt;&lt;ol class="breadcrumb"&gt;…</c>.</summary>
+    [Parameter] public RenderFragment? Breadcrumb { get; set; }
+    [Parameter] public RenderFragment? HeaderActions { get; set; }
+    /// <summary><see cref="NavShellLink"/> items.</summary>
+    [Parameter] public RenderFragment? Navigation { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Force the 80px nav. Below 1280px the CSS collapses it anyway.</summary>
+    [Parameter] public bool Collapsed { get; set; }
+    [Parameter] public string HomeHref { get; set; } = "";
+}

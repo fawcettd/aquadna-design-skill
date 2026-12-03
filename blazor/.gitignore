@@ -1,0 +1,5 @@
+bin/
+obj/
+# Copied from aquadna-design/ at build time (see AquaDNA.Components.csproj)
+src/AquaDNA.Components/wwwroot/css/
+src/AquaDNA.Components/wwwroot/logos/

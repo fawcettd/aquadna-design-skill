@@ -1,0 +1,8 @@
+@* Bootstrap .list-group.list-group-flush + .list-group-audit (AQ-AUD-01..05). Newest first. *@
+<ol class="@AqAttributes.Class("list-group list-group-flush list-group-audit", Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)">@ChildContent</ol>
+
+@code {
+    /// <summary><see cref="AuditEntry"/> items.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+}

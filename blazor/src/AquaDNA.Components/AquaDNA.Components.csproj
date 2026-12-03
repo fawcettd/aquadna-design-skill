@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!-- EXPERIMENTAL. Not supported for production yet. See ../../README.md. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AquaDNA.Components</RootNamespace>
+    <Version>0.2.0-experimental</Version>
+    <PackageId>AquaDNA.Components</PackageId>
+    <Description>EXPERIMENTAL. Razor components that write the AquaDNA design system markup (Bootstrap 5.3.8 + AquaDNA tokens). Source of truth: aquadna-design/.</Description>
+    <PackageTags>aquadna;bootstrap;design-system;experimental</PackageTags>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- The design-system files live in aquadna-design/. They are linked, not copied, so they cannot drift. -->
+    <AquaDnaRoot>$(MSBuildThisFileDirectory)../../../aquadna-design/</AquaDnaRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.11" />
+  </ItemGroup>
+
+  <!-- Static web assets, served at _content/AquaDNA.Components/…
+       The design-system files live in aquadna-design/. The build copies them into wwwroot/css and
+       wwwroot/logos (git-ignored), so there is one source and the copies cannot drift. -->
+  <ItemGroup>
+    <AquaDnaCss Include="$(AquaDnaRoot)vendor/aquadna-bootstrap.min.css;$(AquaDnaRoot)assets/tokens.css;$(AquaDnaRoot)assets/aquadna-bs5.css" />
+    <AquaDnaLogo Include="$(AquaDnaRoot)assets/logos/*.svg" />
+  </ItemGroup>
+
+  <Target Name="CopyAquaDnaAssets" BeforeTargets="BeforeBuild;ResolveStaticWebAssetsInputs">
+    <Copy SourceFiles="@(AquaDnaCss)" DestinationFolder="wwwroot/css" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(AquaDnaLogo)" DestinationFolder="wwwroot/logos" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <Content Remove="wwwroot/css/**;wwwroot/logos/**" />
+      <Content Include="wwwroot/css/*.css;wwwroot/logos/*.svg" />
+    </ItemGroup>
+  </Target>
+
+</Project>

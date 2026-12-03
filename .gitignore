@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Proprietary brand fonts (Jacobs Chronos, Dalton Maag EULA). Never commit.
+aquadna-design/vendor/brand-fonts/*
+!aquadna-design/vendor/brand-fonts/README.md
+*.ttf
+*.otf
+*.woff
+*.woff2

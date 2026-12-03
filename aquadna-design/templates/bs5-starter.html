@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  AquaDNA Bootstrap 5 starter.  Copy this file to start a screen.
+  1. Fix the two asset paths below if you move the file. They point to
+     aquadna-design/assets/ (tokens.css, then aquadna-bs5.css).
+  2. Write the screen brief in the comment block (SKILL.md, Section 1).
+  3. Replace the <main> content. Keep the shell.
+  4. Run:  python3 -I scripts/lint.py <this file>
+  The Bootstrap CSS is the AquaDNA build (vendor/aquadna-bootstrap.min.css,
+  from assets/scss/aquadna-bootstrap.scss). Never load stock Bootstrap CSS:
+  it has the utilities that AquaDNA removes (shadows, large radius, bold).
+-->
+<html lang="en-GB" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/aquadna-symbol.svg">
+  <title>Screen name · AquaDNA</title>
+
+  <!--
+  SCREEN BRIEF (AQ-BRF-01)
+  Platform:   Bootstrap 5
+  Archetype:  ___
+  User:       ___ (one role, references/philosophy.md Section 2)
+  Answers:    "This screen answers ___."
+  Evidence:   ___
+  Provenance: ___
+  States:     ___
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
+  <link rel="stylesheet" href="../vendor/aquadna-bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/aquadna-bs5.css">
+</head>
+<body>
+  <div class="aq-shell">
+    <header class="aq-shell-header">
+      <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="#">Home</a></li><li class="breadcrumb-item active" aria-current="page">Screen name</li></ol></nav>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
+          <span class="aq-icon" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="aq-shell-nav" aria-label="Main">
+      <div class="nav nav-shell">
+      <a class="aq-shell-brand" href="#"><img class="aq-logo aq-logo-lockup" src="../assets/logos/aquadna-logo-reversed.svg" alt="AquaDNA by Jacobs"><img class="aq-logo aq-logo-symbol" src="../assets/logos/aquadna-symbol.svg" alt="AquaDNA"></a>
+      <a class="nav-link" href="#" aria-current="page"><span class="aq-icon" aria-hidden="true">dashboard</span><span class="aq-nav-label">Dashboard</span></a>
+      <a class="nav-link" href="#"><span class="aq-icon" aria-hidden="true">location_on</span><span class="aq-nav-label">Assets</span></a>
+      <a class="nav-link" href="#"><span class="aq-icon" aria-hidden="true">search_insights</span><span class="aq-nav-label">Investigations</span></a>
+      <a class="nav-link" href="#"><span class="aq-icon" aria-hidden="true">download</span><span class="aq-nav-label">Reports</span></a>
+      </div>
+    </nav>
+
+    <main class="aq-shell-main" id="main">
+      <div class="aq-page-header">
+        <h1 class="aq-page-title">Screen name</h1>
+        <button type="button" class="btn btn-primary">Primary action</button>
+      </div>
+
+      <!-- Workspace. Copy the structure of the nearest example in examples/. -->
+
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Theme toggle. Stores the choice for this viewer only.
+    (function () {
+      const html = document.documentElement, btn = document.getElementById('themeToggle');
+      function apply(t) {
+        html.setAttribute('data-bs-theme', t);
+        btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        btn.querySelector('.aq-icon').textContent = t === 'dark' ? 'light_mode' : 'dark_mode';
+      }
+      try { const s = localStorage.getItem('aq-theme'); if (s) apply(s); } catch (e) {}
+      btn.addEventListener('click', function () {
+        const t = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        apply(t); try { localStorage.setItem('aq-theme', t); } catch (e) {}
+      });
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => bootstrap.Tooltip.getOrCreateInstance(el));
+      document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => bootstrap.Popover.getOrCreateInstance(el));
+    })();
+  </script>
+</body>
+</html>

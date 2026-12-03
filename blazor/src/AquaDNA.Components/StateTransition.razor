@@ -1,0 +1,8 @@
+@* Before → after (AQ-AUD). Layout only: Bootstrap utilities. *@
+<div class="@AqAttributes.Class("d-flex flex-wrap align-items-center gap-2", Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)">@From<span class="aq-icon text-body-secondary" aria-hidden="true">arrow_forward</span>@To</div>
+
+@code {
+    [Parameter, EditorRequired] public RenderFragment From { get; set; } = default!;
+    [Parameter, EditorRequired] public RenderFragment To { get; set; } = default!;
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+}

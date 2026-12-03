@@ -1,0 +1,44 @@
+@* Bootstrap .card. Flat: no shadow (AQ-CMP-03). Primary = the one promoted block on a screen (AQ-LAY-01). *@
+<section class="@AqAttributes.Class(CssClass, Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)">
+    @if (!string.IsNullOrEmpty(Title) || HeaderContent is not null)
+    {
+        <div class="card-header">
+            @if (!string.IsNullOrEmpty(Title))
+            {
+                @TitleMarkup
+            }
+            @if (!string.IsNullOrEmpty(Meta))
+            {
+                <span class="aq-meta">@Meta</span>
+            }
+            @HeaderContent
+        </div>
+    }
+    <div class="card-body">@ChildContent</div>
+    @if (Footer is not null)
+    {
+        <div class="card-footer">@Footer</div>
+    }
+</section>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    /// <summary>The heading level for the title (2–6). Follow the page outline.</summary>
+    [Parameter] public int TitleLevel { get; set; } = 2;
+    /// <summary>Mono meta text in the header, for example an ID or a period.</summary>
+    [Parameter] public string? Meta { get; set; }
+    [Parameter] public bool Primary { get; set; }
+    [Parameter] public RenderFragment? HeaderContent { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? Footer { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+
+    string CssClass => Primary ? "card aq-card-primary" : "card";
+
+    RenderFragment TitleMarkup => b =>
+    {
+        b.OpenElement(0, "h" + Math.Clamp(TitleLevel, 2, 6));
+        b.AddContent(1, Title);
+        b.CloseElement();
+    };
+}

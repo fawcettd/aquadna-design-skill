@@ -1,0 +1,8 @@
+@* Bootstrap .badge.badge-chip + .btn-close. *@
+<span class="badge badge-chip">@Label <button type="button" class="btn-close" aria-label="@($"Remove filter {Label}")" @onclick="OnRemove"></button></span>
+
+@code {
+    /// <summary>The filter, for example <c>State: Breach</c>.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public EventCallback OnRemove { get; set; }
+}

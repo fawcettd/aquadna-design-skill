@@ -1,0 +1,10 @@
+@* Bootstrap textarea.form-control (AQ-CMP-02). For a reason or a comment. *@
+@inherits AqFieldBase<string>
+<AqFieldShell TValue="string" Field="this">
+    @* aq-lint-ignore AQ-A11Y-01: the label is in AqFieldShell *@<textarea id="@FieldId" class="@(Invalid ? "form-control is-invalid" : "form-control")" rows="@Rows" disabled="@Disabled" aria-required="@(Required ? "true" : null)"
+              aria-invalid="@(Invalid ? "true" : null)" aria-describedby="@DescribedBy" @onchange="e => SetValueAsync(e.Value?.ToString())">@Value</textarea>
+</AqFieldShell>
+
+@code {
+    [Parameter] public int Rows { get; set; } = 3;
+}

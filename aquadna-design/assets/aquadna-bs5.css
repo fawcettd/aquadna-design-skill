@@ -1,0 +1,971 @@
+/* ============================================================
+   AquaDNA theme for Bootstrap 5.3 — LAYER 3 (component mapping)
+
+   Load order (all three are required):
+     1. bootstrap.min.css   5.3.x
+     2. assets/tokens.css   primitives, foundation, semantic roles
+     3. assets/aquadna-bs5.css   this file
+
+   This file maps the semantic roles (Layer 2) to Bootstrap.
+   It contains no hex value. The only literal colour numbers are the
+   -rgb triplets in the GENERATED block, because Bootstrap builds its
+   alpha utilities from them. Do not edit that block by hand. Run:
+     python3 -I scripts/build_theme.py
+   Component classes that AquaDNA adds use the prefix  .aq-
+   ============================================================ */
+
+
+/* ---------- 1. Bootstrap root variables ----------
+   Declared on every theme selector, not on :root only. A custom
+   property resolves where it is declared, so a mapping on :root alone
+   keeps the light value inside a [data-bs-theme="dark"] panel. */
+
+:root,
+[data-bs-theme="light"],
+[data-bs-theme="dark"] {
+  /* type */
+  --bs-font-sans-serif: var(--font-sans);
+  --bs-font-monospace:  var(--font-mono);
+  --bs-body-font-family: var(--font-sans);
+  --bs-body-font-size:   var(--font-size-body);
+  --bs-body-font-weight: var(--font-weight-regular);
+  --bs-body-line-height: var(--line-height-body);
+
+  /* text and surfaces */
+  --bs-body-color:      var(--text-primary);
+  --bs-body-bg:         var(--surface-page);
+  --bs-emphasis-color:  var(--text-primary);
+  --bs-heading-color:   var(--text-primary);
+  --bs-secondary-color: var(--text-secondary);
+  --bs-tertiary-color:  var(--text-secondary);
+  --bs-secondary-bg:    var(--surface-sunken);
+  --bs-tertiary-bg:     var(--surface-sunken);
+  --bs-link-color:       var(--action-primary-text);
+  --bs-link-hover-color: var(--action-primary-text);
+  --bs-code-color:      var(--text-primary);
+  --bs-highlight-color: var(--text-primary);
+  --bs-highlight-bg:    var(--state-warning-bg);
+
+  /* borders and shape */
+  --bs-border-width:   var(--border-width);
+  --bs-border-color:   var(--border-subtle);
+  --bs-border-color-translucent: var(--border-subtle);
+  --bs-border-radius:     var(--radius);
+  --bs-border-radius-sm:  var(--radius);
+  --bs-border-radius-lg:  var(--radius);
+  --bs-border-radius-xl:  var(--radius);
+  --bs-border-radius-xxl: var(--radius);
+  --bs-border-radius-pill: var(--radius-pill);
+
+  /* elevation: overlays only */
+  --bs-box-shadow:       var(--shadow-overlay);
+  --bs-box-shadow-sm:    var(--shadow-overlay);
+  --bs-box-shadow-lg:    var(--shadow-overlay);
+  --bs-box-shadow-inset: none;
+
+  /* focus */
+  --bs-focus-ring-width:   var(--focus-ring-width);
+  --bs-focus-ring-opacity: 1;
+  --bs-focus-ring-color:   var(--border-focus);
+
+  /* theme colours -> semantic roles */
+  --bs-primary:   var(--action-primary);
+  --bs-secondary: var(--text-secondary);
+  --bs-success:   var(--state-compliant);
+  --bs-info:      var(--state-info);
+  --bs-warning:   var(--state-warning);
+  --bs-danger:    var(--state-breach);
+  --bs-light:     var(--surface-page);      /* the prototype uses --bs-light as the page and active-tab fill */
+  --bs-dark:      var(--surface-inverse);
+
+  --bs-primary-text-emphasis:   var(--action-primary-text);
+  --bs-secondary-text-emphasis: var(--text-secondary);
+  --bs-success-text-emphasis:   var(--state-compliant-text);
+  --bs-info-text-emphasis:      var(--state-info-text);
+  --bs-warning-text-emphasis:   var(--state-warning-text);
+  --bs-danger-text-emphasis:    var(--state-breach-text);
+
+  --bs-primary-bg-subtle:   var(--action-primary-bg);
+  --bs-secondary-bg-subtle: var(--surface-sunken);
+  --bs-success-bg-subtle:   var(--state-compliant-bg);
+  --bs-info-bg-subtle:      var(--state-info-bg);
+  --bs-warning-bg-subtle:   var(--state-warning-bg);
+  --bs-danger-bg-subtle:    var(--state-breach-bg);
+
+  --bs-primary-border-subtle:   var(--action-primary);
+  --bs-secondary-border-subtle: var(--border-strong);
+  --bs-success-border-subtle:   var(--state-compliant);
+  --bs-info-border-subtle:      var(--state-info);
+  --bs-warning-border-subtle:   var(--state-warning);
+  --bs-danger-border-subtle:    var(--state-breach);
+
+  /* forms */
+  --bs-form-valid-color:          var(--state-compliant-text);
+  --bs-form-valid-border-color:   var(--state-compliant);
+  --bs-form-invalid-color:        var(--state-breach-text);
+  --bs-form-invalid-border-color: var(--state-breach);
+}
+
+/* @generated rgb start — scripts/build_theme.py. Do not edit. */
+:root,
+[data-bs-theme="light"] {
+  --bs-primary-rgb: 35, 30, 220;
+  --bs-secondary-rgb: 102, 102, 102;
+  --bs-success-rgb: 0, 125, 85;
+  --bs-info-rgb: 45, 82, 210;
+  --bs-warning-rgb: 225, 90, 0;
+  --bs-danger-rgb: 215, 40, 80;
+  --bs-light-rgb: 247, 247, 247;
+  --bs-dark-rgb: 51, 51, 51;
+  --bs-body-color-rgb: 51, 51, 51;
+  --bs-body-bg-rgb: 247, 247, 247;
+  --bs-emphasis-color-rgb: 51, 51, 51;
+  --bs-secondary-color-rgb: 102, 102, 102;
+  --bs-secondary-bg-rgb: 243, 243, 243;
+  --bs-tertiary-color-rgb: 102, 102, 102;
+  --bs-tertiary-bg-rgb: 243, 243, 243;
+  --bs-link-color-rgb: 35, 30, 220;
+  --bs-link-hover-color-rgb: 35, 30, 220;
+  --aq-raised-rgb: 255, 255, 255;
+}
+[data-bs-theme="dark"] {
+  --bs-primary-rgb: 206, 139, 228;
+  --bs-secondary-rgb: 182, 182, 182;
+  --bs-success-rgb: 60, 202, 144;
+  --bs-info-rgb: 79, 168, 251;
+  --bs-warning-rgb: 254, 126, 0;
+  --bs-danger-rgb: 243, 90, 105;
+  --bs-light-rgb: 39, 39, 39;
+  --bs-dark-rgb: 198, 198, 198;
+  --bs-body-color-rgb: 198, 198, 198;
+  --bs-body-bg-rgb: 39, 39, 39;
+  --bs-emphasis-color-rgb: 198, 198, 198;
+  --bs-secondary-color-rgb: 182, 182, 182;
+  --bs-secondary-bg-rgb: 59, 59, 59;
+  --bs-tertiary-color-rgb: 182, 182, 182;
+  --bs-tertiary-bg-rgb: 59, 59, 59;
+  --bs-link-color-rgb: 217, 166, 236;
+  --bs-link-hover-color-rgb: 217, 166, 236;
+  --aq-raised-rgb: 45, 45, 45;
+}
+/* @generated rgb end */
+
+
+/* ---------- 2. Base ---------- */
+
+/* Root size 14px, as in the prototype. A percentage keeps the user's browser
+   text-size setting. The type tokens in tokens.css are calculated for this root. */
+html { font-size: 87.5%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--text-primary);
+  background-color: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Never bold (AQ-TYP-03). Bootstrap uses 700 in several places. */
+b, strong, th, .fw-bold, .fw-bolder { font-weight: var(--font-weight-semibold) !important; }
+.fw-medium { font-weight: var(--font-weight-medium) !important; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+h1, .h1 { font-size: var(--font-size-h1);   line-height: var(--line-height-h1); }
+h2, .h2 { font-size: var(--font-size-h2);   line-height: var(--line-height-h2); }
+h3, .h3 { font-size: var(--font-size-h3);   line-height: var(--line-height-h3); }
+h4, .h4, h5, .h5, h6, .h6 { font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); }
+small, .small { font-size: var(--font-size-caption); line-height: var(--line-height-caption); }
+code, kbd, pre, samp, .font-monospace { font-family: var(--font-mono) !important; }
+
+/* Type roles (AQ-TYP-02) */
+.aq-display { font-size: var(--font-size-display); line-height: var(--line-height-display); font-weight: var(--font-weight-semibold); }
+.aq-h1      { font-size: var(--font-size-h1);      line-height: var(--line-height-h1);      font-weight: var(--font-weight-semibold); }
+.aq-h2      { font-size: var(--font-size-h2);      line-height: var(--line-height-h2);      font-weight: var(--font-weight-semibold); }
+.aq-h3      { font-size: var(--font-size-h3);      line-height: var(--line-height-h3);      font-weight: var(--font-weight-semibold); }
+.aq-card-title { font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold); }
+.aq-meta-text  { font-size: var(--font-size-caption); line-height: var(--line-height-caption); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
+.aq-body    { font-size: var(--font-size-body);    line-height: var(--line-height-body); }
+.aq-data    { font-family: var(--font-mono); font-size: var(--font-size-body); line-height: var(--line-height-body); font-variant-numeric: tabular-nums; }
+.aq-caption { font-size: var(--font-size-caption); line-height: var(--line-height-caption); color: var(--text-secondary); }
+.aq-label   { font-size: var(--font-size-label);   line-height: var(--line-height-label);   font-weight: var(--font-weight-medium); color: var(--text-secondary); }
+.aq-mono    { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }  /* IDs and timestamps never wrap */
+.aq-num     { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.aq-unit    { color: var(--text-secondary); margin-left: 0.25em; }
+.aq-tag     { font-family: var(--font-mono); font-size: var(--font-size-caption); letter-spacing: var(--letter-spacing-tag); text-transform: uppercase; }
+.aq-provenance {
+  font-family: var(--font-mono); font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption); color: var(--text-secondary);
+}
+
+/* Focus (AQ-A11Y-02): one visible ring for every control */
+:focus-visible { outline: var(--focus-ring-width) solid var(--border-focus); outline-offset: var(--focus-ring-offset); }
+.btn:focus-visible, .form-control:focus-visible, .form-select:focus-visible,
+.form-check-input:focus-visible, .nav-link:focus-visible, .page-link:focus-visible,
+.dropdown-item:focus-visible, .btn-close:focus-visible, .accordion-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--border-focus);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: none;
+}
+
+/* Motion (AQ-MOT-01) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+
+/* ---------- 3. Icons — Material Symbols Sharp (AQ-ICN-01) ---------- */
+
+.aq-icon, .material-symbols-sharp {
+  font-family: var(--font-icon);
+  font-weight: normal; font-style: normal;
+  font-size: var(--icon-size-md);
+  line-height: 1; letter-spacing: normal; text-transform: none;
+  display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+.aq-icon-sm { font-size: var(--icon-size-sm); font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20; }
+.aq-icon-lg { font-size: var(--icon-size-lg); font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24; }
+.aq-icon-fill { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 20; }
+
+
+/* ---------- 4. Buttons (AQ-CMP-01) ---------- */
+
+.btn {
+  --bs-btn-font-family: var(--font-sans);
+  --bs-btn-font-size: var(--font-size-body);
+  --bs-btn-font-weight: var(--font-weight-medium);
+  --bs-btn-line-height: var(--line-height-body);
+  /* Sizes from the AquaDNA component library (Button): regular 0.25rem 0.5rem */
+  --bs-btn-padding-y: 0.25rem;
+  --bs-btn-padding-x: 0.5rem;
+  --bs-btn-border-radius: var(--radius);
+  --bs-btn-box-shadow: none;
+  --bs-btn-disabled-opacity: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  transition: background-color var(--motion-fast) var(--motion-ease),
+              border-color var(--motion-fast) var(--motion-ease),
+              color var(--motion-fast) var(--motion-ease);
+}
+/* Small: 0.125rem 0.25rem */
+.btn-sm {
+  --bs-btn-padding-y: 0.125rem; --bs-btn-padding-x: 0.25rem;
+  --bs-btn-font-size: var(--font-size-caption);
+}
+.btn-lg { --bs-btn-font-size: var(--font-size-body); --bs-btn-padding-y: var(--space-2); --bs-btn-padding-x: var(--space-4); }
+
+.btn-primary {
+  --bs-btn-color: var(--text-on-primary);
+  --bs-btn-bg: var(--action-primary);
+  --bs-btn-border-color: var(--action-primary);
+  --bs-btn-hover-color: var(--text-on-primary);
+  --bs-btn-hover-bg: var(--action-primary-hover);
+  --bs-btn-hover-border-color: var(--action-primary-hover);
+  --bs-btn-active-color: var(--text-on-primary);
+  --bs-btn-active-bg: var(--action-primary-active);
+  --bs-btn-active-border-color: var(--action-primary-active);
+  --bs-btn-active-shadow: none;
+  --bs-btn-disabled-color: var(--text-disabled);
+  --bs-btn-disabled-bg: var(--surface-sunken);
+  --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-secondary, .btn-secondary {
+  --bs-btn-color: var(--text-primary);
+  --bs-btn-bg: var(--surface-raised);
+  --bs-btn-border-color: var(--border-strong);
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-bg: var(--surface-sunken);
+  --bs-btn-hover-border-color: var(--border-strong);
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-bg: var(--surface-sunken);
+  --bs-btn-active-border-color: var(--text-secondary);
+  --bs-btn-active-shadow: none;
+  --bs-btn-disabled-color: var(--text-disabled);
+  --bs-btn-disabled-bg: var(--surface-sunken);
+  --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-danger {
+  --bs-btn-color: var(--text-on-action);
+  --bs-btn-bg: var(--action-danger);
+  --bs-btn-border-color: var(--action-danger);
+  --bs-btn-hover-color: var(--text-on-action);
+  --bs-btn-hover-bg: var(--action-danger-hover);
+  --bs-btn-hover-border-color: var(--action-danger-hover);
+  --bs-btn-active-color: var(--text-on-action);
+  --bs-btn-active-bg: var(--action-danger-active);
+  --bs-btn-active-border-color: var(--action-danger-active);
+  --bs-btn-active-shadow: none;
+  --bs-btn-disabled-color: var(--text-disabled);
+  --bs-btn-disabled-bg: var(--surface-sunken);
+  --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-link {
+  --bs-btn-font-weight: var(--font-weight-regular);
+  --bs-btn-color: var(--action-primary-text);
+  --bs-btn-hover-color: var(--action-primary-text);
+  --bs-btn-active-color: var(--action-primary-text);
+  --bs-btn-disabled-color: var(--text-disabled);
+  text-decoration: none;
+}
+.btn-link:hover { text-decoration: underline; }
+/* Icon-only button. It must have an aria-label. */
+/* Icon button: the same padding on every side, so it is square */
+.aq-btn-icon { --bs-btn-padding-x: var(--bs-btn-padding-y); }
+
+/* Ghost: a subordinate action next to the primary (Cancel, Back), or where a
+   subtle button is needed. Bootstrap has no ghost variant; this adds one. */
+.btn-ghost {
+  --bs-btn-color: var(--text-primary);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-bg: var(--surface-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-bg: var(--surface-active);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-active-shadow: none;
+  --bs-btn-disabled-color: var(--text-disabled);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+}
+
+.btn-close {
+  --bs-btn-close-opacity: 0.7;
+  --bs-btn-close-focus-shadow: none;
+  border-radius: var(--radius);
+}
+
+
+/* ---------- 5. Forms (AQ-CMP-02) ---------- */
+
+.form-label, .col-form-label {
+  font-size: var(--font-size-label); line-height: var(--line-height-label);
+  font-weight: var(--font-weight-medium); color: var(--text-secondary);
+  margin-bottom: var(--space-1);
+}
+.form-text { font-size: var(--font-size-caption); color: var(--text-secondary); margin-top: var(--space-1); }
+.form-control, .form-select {
+  font-size: var(--font-size-body); line-height: var(--line-height-body);
+  min-height: var(--control-height);
+  padding: 4px var(--space-2);
+  color: var(--text-primary);
+  background-color: var(--surface-raised);
+  border-color: var(--border-strong);
+  border-radius: var(--radius);
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+.form-select { padding-right: var(--space-8); }
+.form-control-sm, .form-select-sm { min-height: var(--control-height-sm); font-size: var(--font-size-caption); padding-top: 0; padding-bottom: 0; }
+.form-control::placeholder { color: var(--text-secondary); opacity: 1; }
+.form-control:focus, .form-select:focus { border-color: var(--border-focus); box-shadow: none; background-color: var(--surface-raised); color: var(--text-primary); }
+.form-control:disabled, .form-select:disabled, .form-control[readonly] {
+  background-color: var(--surface-sunken); color: var(--text-secondary); border-color: var(--border-subtle);
+}
+.form-control.is-invalid, .form-select.is-invalid { border-color: var(--state-breach); }
+.form-control.is-invalid:focus, .form-select.is-invalid:focus { box-shadow: none; }
+.invalid-feedback { font-size: var(--font-size-caption); color: var(--state-breach-text); }
+.input-group-text {
+  font-family: var(--font-mono); font-size: var(--font-size-caption);
+  color: var(--text-secondary); background-color: var(--surface-sunken);
+  border-color: var(--border-strong); border-radius: var(--radius);
+}
+.form-check-input { border-color: var(--border-strong); background-color: var(--surface-raised); }
+.form-check-input:checked { background-color: var(--action-primary); border-color: var(--action-primary); }
+.form-check-input:focus { box-shadow: none; border-color: var(--border-focus); }
+.form-check-input[type="checkbox"] { border-radius: var(--radius); }
+.form-switch .form-check-input { border-radius: var(--radius-pill); }
+.aq-required::after { content: " *"; color: var(--state-breach-text); }
+
+
+/* ---------- 6. Cards (AQ-CMP-03) ---------- */
+
+.card {
+  --bs-card-border-color: var(--border-subtle);
+  --bs-card-border-radius: var(--radius);
+  --bs-card-inner-border-radius: 1px;
+  --bs-card-bg: var(--surface-raised);
+  --bs-card-cap-bg: var(--surface-raised);
+  --bs-card-cap-padding-y: var(--space-3);
+  --bs-card-cap-padding-x: var(--space-4);
+  --bs-card-spacer-y: var(--space-4);
+  --bs-card-spacer-x: var(--space-4);
+  --bs-card-box-shadow: none;
+  box-shadow: none;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  border-bottom-color: var(--border-subtle);
+}
+.card-header > :is(h1, h2, h3, h4, h5, h6, .card-title) {
+  margin: 0; font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold);
+}
+.card-header .aq-meta { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); }
+.card-footer { background-color: var(--surface-raised); border-top-color: var(--border-subtle); }
+/* The one promoted card on a screen (AQ-LAY-01) */
+.aq-card-primary { border-top: var(--border-width-emphasis) solid var(--text-primary); }
+
+
+/* ---------- 7. Tables (AQ-CMP-04) ---------- */
+
+.table {
+  --bs-table-color: var(--text-primary);
+  --bs-table-bg: var(--surface-raised);
+  --bs-table-border-color: var(--border-subtle);
+  --bs-table-hover-bg: var(--surface-hover);
+  --bs-table-hover-color: var(--text-primary);
+  --bs-table-active-bg: var(--surface-active);
+  --bs-table-active-color: var(--text-primary);
+  --bs-table-striped-bg: transparent;   /* AQ-CMP-04: never striped */
+  /* Every cell in Mono 13px, names included, as in the prototype (AQ-CMP-04) */
+  font-family: var(--font-mono);
+  font-size: var(--font-size-table);
+  line-height: var(--line-height-table);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0;
+}
+.table > :not(caption) > * > * {
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  height: var(--table-row-height);
+  vertical-align: middle;
+}
+.table-sm > :not(caption) > * > * { padding: var(--space-1) var(--space-2); height: var(--table-row-height-dense); }
+.table > thead > tr > th {
+  font-size: var(--font-size-table); line-height: var(--line-height-table);
+  font-weight: var(--font-weight-semibold); color: var(--text-primary);
+  background-color: var(--surface-raised);
+  border-bottom-color: var(--border-strong);
+  white-space: nowrap;
+}
+.table > thead .aq-unit { margin-left: 0; font-weight: var(--font-weight-regular); }
+/* Sticky header: a border, not a shadow */
+.aq-table-sticky > thead > tr > th { position: sticky; top: 0; z-index: 2; }
+/* Selected row: a 2px inset rule on the first cell, and the active fill */
+.table > tbody > tr.aq-row-selected > * { background-color: var(--surface-active); }
+.table > tbody > tr.aq-row-selected > :first-child { box-shadow: inset var(--border-width-emphasis) 0 0 var(--action-primary-mark); }
+.table-bordered > :not(caption) > * > * { border-width: 0 0 var(--border-width); } /* AQ-CMP-04: no vertical rules */
+.aq-table-wrap { border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius); overflow: auto; background: var(--surface-raised); }
+.aq-table-wrap > .table > :last-child > tr:last-child > * { border-bottom-width: 0; }
+
+
+/* ---------- 8. Status badge (AQ-CMP-05, AQ-COL-03) ----------
+   Text label + icon + colour. Never colour alone.
+   Built from Bootstrap .badge + .badge-state-{state} in the Sass build (section 9). */
+
+/* DEPRECATED (AQ-GOV-04): .aq-badge and .aq-badge-* are aliases kept for migration.
+   Use <span class="badge badge-state-{state}"> (assets/scss/aquadna-bootstrap.scss, section 9). */
+.aq-badge {
+  --aq-badge-color: var(--text-secondary);
+  --aq-badge-bg: var(--surface-sunken);
+  --aq-badge-mark: var(--border-strong);
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  height: 22px; padding: 0 var(--space-2) 0 6px;
+  font-family: inherit; font-size: var(--font-size-caption); line-height: 1;
+  font-weight: var(--font-weight-medium); white-space: nowrap;
+  color: var(--aq-badge-color); background-color: var(--aq-badge-bg);
+  border: var(--border-width) solid var(--aq-badge-mark);
+  border-radius: var(--radius-pill);
+}
+.aq-badge > .aq-icon { color: var(--aq-badge-mark); font-size: var(--icon-size-sm); }
+.aq-badge-compliant { --aq-badge-color: var(--state-compliant-text); --aq-badge-bg: var(--state-compliant-bg); --aq-badge-mark: var(--state-compliant); }
+.aq-badge-warning   { --aq-badge-color: var(--state-warning-text);   --aq-badge-bg: var(--state-warning-bg);   --aq-badge-mark: var(--state-warning); }
+.aq-badge-breach    { --aq-badge-color: var(--state-breach-text);    --aq-badge-bg: var(--state-breach-bg);    --aq-badge-mark: var(--state-breach); }
+.aq-badge-info      { --aq-badge-color: var(--state-info-text);      --aq-badge-bg: var(--state-info-bg);      --aq-badge-mark: var(--state-info); }
+.aq-badge-modelled  { --aq-badge-color: var(--state-modelled-text);  --aq-badge-bg: var(--state-modelled-bg);  --aq-badge-mark: var(--state-modelled); }
+.aq-badge-inactive  { --aq-badge-color: var(--state-inactive-text);  --aq-badge-bg: var(--state-inactive-bg);  --aq-badge-mark: var(--state-inactive); }
+.aq-badge-unknown   { --aq-badge-color: var(--state-unknown-text);   --aq-badge-bg: var(--state-unknown-bg);   --aq-badge-mark: var(--state-unknown); }
+.aq-badge-excluded  { --aq-badge-color: var(--text-primary);         --aq-badge-bg: var(--state-excluded-bg);  --aq-badge-mark: var(--state-excluded); }
+
+/* DEPRECATED in 2.10.0: use the utilities .text-state-* from the AquaDNA
+   Bootstrap build. These aliases are removed in 3.0.
+   A coloured value in a table or a stat (AQ-COL-02: colour the value).
+   !important, as for a Bootstrap utility: a table cell and a stat set their own colour. */
+.aq-value-compliant { color: var(--state-compliant-text) !important; }
+.aq-value-warning   { color: var(--state-warning-text) !important; }
+.aq-value-breach    { color: var(--state-breach-text) !important; }
+.aq-value-modelled  { color: var(--state-modelled-text) !important; }
+
+
+/* ---------- 9. Typed absence (AQ-ABS-01..04) ---------- */
+
+.aq-null    { color: var(--text-secondary) !important; }
+.aq-null::before { content: "\2013"; }   /* en dash */
+.aq-missing {
+  background-image: var(--pattern-missing);
+  background-color: var(--state-missing-bg);
+  color: var(--state-missing-text) !important;
+  font-family: var(--font-mono); font-size: var(--font-size-caption);
+  letter-spacing: var(--letter-spacing-tag);
+  white-space: nowrap;
+}
+td.aq-missing:empty::before, span.aq-missing:empty::before { content: "NO DATA"; }
+span.aq-missing { display: inline-block; padding: 0 var(--space-1); border-radius: var(--radius); }
+.aq-excluded,
+.table > :not(caption) > * > .aq-excluded {
+  box-shadow: inset var(--border-width-emphasis) 0 0 var(--state-excluded),
+              inset 0 0 0 9999px var(--bs-table-bg-state, var(--bs-table-bg-type, var(--bs-table-accent-bg, transparent)));
+  color: var(--state-excluded-text) !important;
+  text-decoration: line-through;
+  text-decoration-color: var(--state-excluded);
+}
+span.aq-excluded { padding-left: var(--space-2); }
+.aq-unknown { font-family: var(--font-mono); color: var(--state-unknown-text) !important; }
+.aq-unknown:empty::before { content: "?"; }
+/* The reason trigger. Every typed absence has one (AQ-ABS-05). */
+.aq-absence-reason { cursor: help; text-decoration: underline dotted var(--text-secondary); text-underline-offset: 3px; }
+button.aq-absence-reason { background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+
+
+/* ---------- 10. Overlays: modal, popover, dropdown, tooltip (AQ-SHP-02) ---------- */
+
+.modal {
+  --bs-modal-border-color: var(--border-subtle);
+  --bs-modal-border-radius: var(--radius);
+  --bs-modal-inner-border-radius: 1px;
+  --bs-modal-bg: var(--surface-raised);
+  --bs-modal-box-shadow: var(--shadow-overlay);
+  --bs-modal-header-padding: var(--space-4) var(--space-6);
+  --bs-modal-padding: var(--space-6);
+  --bs-modal-header-border-color: var(--border-subtle);
+  --bs-modal-footer-border-color: var(--border-subtle);
+  --bs-modal-footer-gap: var(--space-2);
+}
+.modal-content { box-shadow: var(--shadow-overlay); }
+.modal-title { font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold); }
+.modal-footer { padding: var(--space-3) var(--space-6); }
+.modal-backdrop { --bs-backdrop-bg: var(--surface-inverse); --bs-backdrop-opacity: 0.4; }
+.modal.fade .modal-dialog { transition: transform var(--motion-base) var(--motion-ease); }
+
+.popover {
+  --bs-popover-bg: var(--surface-raised);
+  --bs-popover-border-color: var(--border-subtle);
+  --bs-popover-border-radius: var(--radius);
+  --bs-popover-inner-border-radius: 1px;
+  --bs-popover-box-shadow: var(--shadow-overlay);
+  --bs-popover-font-size: var(--font-size-body);
+  --bs-popover-header-bg: var(--surface-raised);
+  --bs-popover-header-font-size: var(--font-size-body);
+  --bs-popover-header-padding-x: var(--space-3);
+  --bs-popover-header-padding-y: var(--space-2);
+  --bs-popover-body-padding-x: var(--space-3);
+  --bs-popover-body-padding-y: var(--space-3);
+  --bs-popover-max-width: 320px;
+  box-shadow: var(--shadow-overlay);
+}
+.popover-header { font-weight: var(--font-weight-semibold); border-bottom-color: var(--border-subtle); }
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--surface-raised);
+  --bs-dropdown-border-color: var(--border-subtle);
+  --bs-dropdown-border-radius: var(--radius);
+  --bs-dropdown-font-size: var(--font-size-body);
+  --bs-dropdown-padding-y: var(--space-1);
+  --bs-dropdown-item-padding-x: var(--space-3);
+  --bs-dropdown-item-padding-y: 6px;
+  --bs-dropdown-link-color: var(--text-primary);
+  --bs-dropdown-link-hover-color: var(--text-primary);
+  --bs-dropdown-link-hover-bg: var(--surface-hover);
+  --bs-dropdown-link-active-color: var(--text-primary);
+  --bs-dropdown-link-active-bg: var(--surface-active);
+  --bs-dropdown-link-disabled-color: var(--text-disabled);
+  --bs-dropdown-header-color: var(--text-secondary);
+  --bs-dropdown-divider-bg: var(--border-subtle);
+  box-shadow: var(--shadow-overlay);
+}
+
+.tooltip {
+  --bs-tooltip-bg: var(--surface-inverse);
+  --bs-tooltip-color: var(--text-inverse);
+  --bs-tooltip-font-size: var(--font-size-caption);
+  --bs-tooltip-border-radius: var(--radius);
+  --bs-tooltip-opacity: 1;
+}
+
+
+/* ---------- 11. Navigation: tabs, pagination, breadcrumb ---------- */
+
+/* Tabs: folder style, as in the prototype (bootstrap-custom.scss).
+   Active = 2px top rule in the primary mark + page fill + side borders + text
+   colour. The weight does not change, so the labels do not move (AQ-TYP-06). */
+.nav-tabs {
+  --bs-nav-tabs-border-width: 0;
+  --bs-nav-tabs-border-radius: var(--radius);
+  --bs-nav-tabs-link-hover-border-color: transparent;
+  --bs-nav-tabs-link-active-color: var(--text-primary);
+  --bs-nav-tabs-link-active-bg: var(--surface-page);
+  --bs-nav-tabs-link-active-border-color: transparent;
+  --bs-nav-link-color: var(--text-secondary);
+  --bs-nav-link-hover-color: var(--text-primary);
+  --bs-nav-link-padding-x: var(--space-4);
+  --bs-nav-link-padding-y: var(--space-2);
+  --bs-nav-link-font-size: var(--font-size-body);
+  --bs-nav-link-font-weight: var(--font-weight-regular);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+.nav-tabs .nav-link {
+  border-top: var(--border-width-emphasis) solid transparent;
+  border-right: var(--border-width) solid transparent;
+  border-left: var(--border-width) solid transparent;
+  border-bottom: 0;
+  margin-bottom: -1px;
+  transition: color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.nav-tabs .nav-link.active {
+  background-color: var(--surface-page);
+  border-top-color: var(--action-primary-mark);
+  border-right-color: var(--border-subtle);
+  border-left-color: var(--border-subtle);
+}
+
+.pagination {
+  --bs-pagination-font-size: var(--font-size-body);
+  --bs-pagination-padding-x: var(--space-3);
+  --bs-pagination-padding-y: 4px;
+  --bs-pagination-color: var(--text-primary);
+  --bs-pagination-bg: var(--surface-raised);
+  --bs-pagination-border-color: var(--border-subtle);
+  --bs-pagination-border-radius: var(--radius);
+  --bs-pagination-hover-color: var(--text-primary);
+  --bs-pagination-hover-bg: var(--surface-hover);
+  --bs-pagination-hover-border-color: var(--border-subtle);
+  --bs-pagination-focus-color: var(--text-primary);
+  --bs-pagination-focus-bg: var(--surface-raised);
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-active-color: var(--text-on-primary);
+  --bs-pagination-active-bg: var(--action-primary);
+  --bs-pagination-active-border-color: var(--action-primary);
+  --bs-pagination-disabled-color: var(--text-disabled);
+  --bs-pagination-disabled-bg: var(--surface-sunken);
+  --bs-pagination-disabled-border-color: var(--border-subtle);
+}
+.pagination .page-link { font-variant-numeric: tabular-nums; }
+
+.breadcrumb {
+  --bs-breadcrumb-font-size: var(--font-size-caption);
+  --bs-breadcrumb-divider-color: var(--text-secondary);
+  --bs-breadcrumb-item-active-color: var(--text-secondary);
+  --bs-breadcrumb-margin-bottom: var(--space-1);
+  --bs-breadcrumb-divider: "/";
+}
+
+
+/* ---------- 12. Feedback: alert (persistent), progress, toast ---------- */
+
+/* Errors are an alert in place. Never a toast (AQ-CMP-08). */
+.alert {
+  --bs-alert-padding-x: var(--space-4);
+  --bs-alert-padding-y: var(--space-3);
+  --bs-alert-border-radius: var(--radius);
+  display: flex; gap: var(--space-3); align-items: flex-start;
+  font-size: var(--font-size-body);
+}
+.alert > .aq-icon { flex: none; margin-top: 1px; }
+.alert-danger  { --bs-alert-color: var(--text-primary); --bs-alert-bg: var(--state-breach-bg);    --bs-alert-border-color: var(--state-breach); }
+.alert-warning { --bs-alert-color: var(--text-primary); --bs-alert-bg: var(--state-warning-bg);   --bs-alert-border-color: var(--state-warning); }
+.alert-info    { --bs-alert-color: var(--text-primary); --bs-alert-bg: var(--state-info-bg);      --bs-alert-border-color: var(--state-info); }
+.alert-success { --bs-alert-color: var(--text-primary); --bs-alert-bg: var(--state-compliant-bg); --bs-alert-border-color: var(--state-compliant); }
+.alert-danger  > .aq-icon { color: var(--state-breach); }
+.alert-warning > .aq-icon { color: var(--state-warning); }
+.alert-info    > .aq-icon { color: var(--state-info); }
+.alert-success > .aq-icon { color: var(--state-compliant); }
+.alert-heading { font-size: var(--font-size-body); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-1); }
+
+/* Loading (AQ-CMP-07): a thin bar at the top of the panel + LOADING… */
+/* Loading bar: Bootstrap .progress + .progress-indeterminate (AquaDNA variant).
+   <div class="progress progress-indeterminate" role="progressbar" aria-label="Loading channel data"><div class="progress-bar"></div></div> */
+.progress.progress-indeterminate {
+  --bs-progress-height: 2px;
+  --bs-progress-bg: var(--border-subtle);
+  --bs-progress-bar-bg: var(--action-primary-mark);
+  --bs-progress-border-radius: 0;
+  --bs-progress-font-size: inherit;
+  position: relative;
+}
+.progress-indeterminate > .progress-bar { position: absolute; inset: 0 auto 0 0; width: 30%; animation: aq-progress 1.2s var(--motion-ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .progress-indeterminate > .progress-bar { animation: none; width: 100%; opacity: 0.5; } }
+
+/* DEPRECATED (AQ-GOV-04): .aq-progress is an alias. */
+.aq-progress { position: relative; height: 2px; overflow: hidden; background: var(--border-subtle); }
+.aq-progress::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 30%;
+  background: var(--action-primary-mark);
+  animation: aq-progress 1.2s var(--motion-ease) infinite;
+}
+@keyframes aq-progress { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.progress { --bs-progress-height: 4px; --bs-progress-bg: var(--surface-sunken); --bs-progress-bar-bg: var(--action-primary); --bs-progress-border-radius: var(--radius); }
+
+/* Toast: confirmation of a non-regulatory action only. */
+.toast {
+  --bs-toast-bg: var(--surface-inverse);
+  --bs-toast-color: var(--text-inverse);
+  --bs-toast-border-color: transparent;
+  --bs-toast-border-radius: var(--radius);
+  --bs-toast-box-shadow: var(--shadow-overlay);
+  --bs-toast-font-size: var(--font-size-body);
+}
+
+
+/* ---------- 13. Domain patterns ---------- */
+
+/* Primary stat (AQ-LAY-01) */
+/* DEPRECATED (AQ-GOV-04): .aq-stat is an alias. Use <div class="d-flex flex-column gap-1"> with .aq-stat-label and .aq-stat-value. */
+.aq-stat { display: flex; flex-direction: column; gap: var(--space-1); }
+.aq-stat-label { font-size: var(--font-size-caption); line-height: var(--line-height-caption); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
+.aq-stat-value {
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-display); line-height: var(--line-height-display);
+  font-weight: var(--font-weight-semibold); color: var(--text-primary);
+}
+.aq-stat-value .aq-unit { font-size: var(--font-size-body); font-weight: var(--font-weight-regular); }
+.aq-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
+.aq-stat-row .aq-stat-value { font-size: var(--font-size-h2); line-height: var(--line-height-h2); }
+
+/* Label-value list (<dl>) */
+.aq-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; }
+.aq-dl > dt { font-size: var(--font-size-caption); line-height: var(--line-height-body); font-weight: var(--font-weight-medium); color: var(--text-secondary); }
+.aq-dl > dd { margin: 0; }
+
+/* Audit and defensible decision (AQ-AUD-01..05) */
+.aq-transition { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.aq-transition > .aq-icon { color: var(--text-secondary); }
+/* Audit log: Bootstrap .list-group.list-group-flush + .list-group-audit (AquaDNA variant).
+   <ol class="list-group list-group-flush list-group-audit"><li class="list-group-item">…<span class="aq-provenance">Who · time</span>…</li></ol> */
+.list-group-audit {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--text-primary);
+  --bs-list-group-border-color: var(--border-subtle);
+  --bs-list-group-item-padding-x: 0;
+  --bs-list-group-item-padding-y: var(--space-3);
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+.list-group-audit > .list-group-item { display: grid; gap: var(--space-1); }
+.list-group-audit.list-group-flush > .list-group-item:last-child { border-bottom-width: var(--border-width); }
+
+/* DEPRECATED (AQ-GOV-04): .aq-audit-log, .aq-audit-who, and .aq-transition are aliases.
+   A state transition is utilities: <div class="d-flex flex-wrap align-items-center gap-2">. */
+.aq-audit-log { list-style: none; margin: 0; padding: 0; border-top: var(--border-width) solid var(--border-subtle); }
+.aq-audit-log > li { padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border-subtle); display: grid; gap: var(--space-1); }
+.aq-audit-log .aq-audit-who { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); }
+
+/* Filter bar */
+.aq-filter-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+/* Filter chip: Bootstrap .badge + .badge-chip (AquaDNA variant), with Bootstrap .btn-close.
+   <span class="badge badge-chip">State: Breach <button type="button" class="btn-close" aria-label="Remove filter State: Breach"></button></span>
+   Lay chips out with utilities: <div class="d-flex flex-wrap align-items-center gap-2">. */
+.badge.badge-chip {
+  --bs-badge-color: var(--text-primary);
+  --bs-badge-border-radius: var(--radius);
+  --bs-badge-font-weight: var(--font-weight-regular);
+  --aq-badge-bg: var(--surface-sunken);
+  --aq-badge-mark: var(--border-subtle);
+  height: 24px; padding-left: var(--space-2); padding-right: var(--space-1);
+}
+.badge-chip > .btn-close { --bs-btn-close-opacity: 0.6; width: 0.75em; height: 0.75em; padding: var(--space-1); background-size: 0.625em; }
+
+/* DEPRECATED (AQ-GOV-04): .aq-filter-bar and .aq-chip are aliases. */
+.aq-chip {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  height: 24px; padding: 0 var(--space-1) 0 var(--space-2);
+  font-size: var(--font-size-caption); color: var(--text-primary);
+  background: var(--surface-sunken); border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius);
+}
+.aq-chip > button { border: 0; background: none; padding: 0; color: var(--text-secondary); display: inline-flex; border-radius: var(--radius); }
+
+/* Empty result (AQ-CMP-09): one line, one action, no illustration */
+/* Empty state (AquaDNA component library: Empty State). Title required; icon,
+   body, and actions optional. Default width 480px (6 grid columns); full
+   width inside a card, drawer, or small container. Left-aligned. */
+.aq-empty {
+  display: grid; gap: var(--space-2); justify-items: start;
+  max-width: 480px; padding: var(--space-8) var(--space-6);
+  color: var(--text-secondary);
+}
+:is(.card, .card-body, .aq-side-panel, .offcanvas, .aq-table-wrap) .aq-empty { max-width: none; }
+.aq-empty-icon { font-size: 32px; color: var(--text-secondary); font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24; }
+.aq-empty-title { margin: 0; font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); font-weight: var(--font-weight-semibold); color: var(--text-primary); }
+.aq-empty-body { margin: 0; max-width: 60ch; }
+.aq-empty-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+/* A link that leaves AquaDNA (for example to Aquasuite) shows the new-tab icon */
+.aq-link-external { display: inline-flex; align-items: center; gap: var(--space-1); }
+.aq-link-external::after { content: "open_in_new"; font-family: var(--font-icon); font-size: var(--icon-size-sm); line-height: 1; font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20; }
+
+
+/* ---------- 14. Application shell (references/layouts.md) ---------- */
+
+.aq-shell {
+  display: grid; min-height: 100vh;
+  grid-template-columns: var(--shell-sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "nav header" "nav main";   /* the navigation runs the full height, as in the prototype */
+}
+.aq-shell.is-collapsed { grid-template-columns: var(--shell-sidebar-width-collapsed) minmax(0, 1fr); }
+.aq-shell-header {
+  grid-area: header; position: sticky; top: 0; z-index: var(--z-header);
+  display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-6);
+  height: calc(var(--shell-header-height) + var(--border-width));
+  background: var(--surface-raised); border-bottom: var(--border-width) solid var(--border-subtle);
+}
+/* The brand sits at the top of the navigation, in the header row */
+.aq-shell-brand {
+  display: flex; align-items: center; gap: var(--space-2);
+  height: calc(var(--shell-header-height) + var(--border-width)); padding: 0 var(--space-4);
+  font-weight: var(--font-weight-semibold); color: var(--text-on-nav); text-decoration: none; white-space: nowrap;
+}
+.aq-shell-brand:hover { color: var(--text-on-nav); }
+/* AquaDNA logo (AQ-BRD-05). Use the files in assets/logos/ as supplied. Do not redraw, recolour, or crop. */
+.aq-logo { display: block; align-self: flex-start; height: var(--shell-logo-height); width: auto; flex: none; }
+.aq-logo-brand { height: var(--brand-logo-height); }
+.aq-shell-brand .aq-logo { align-self: center; }
+.aq-shell-brand .aq-logo-symbol { display: none; }
+.aq-shell.is-collapsed .aq-shell-brand { justify-content: center; padding: 0; }
+.aq-shell.is-collapsed .aq-shell-brand .aq-logo-lockup { display: none; }
+.aq-shell.is-collapsed .aq-shell-brand .aq-logo-symbol { display: block; }
+.aq-shell-header .breadcrumb { margin: 0; --bs-breadcrumb-font-size: var(--font-size-body); }
+.aq-shell-nav { grid-area: nav; background: var(--surface-nav); color: var(--text-on-nav); }
+/* Side navigation: Bootstrap .nav + .nav-shell (AquaDNA variant).
+   <div class="nav nav-shell"> … <a class="nav-link active" aria-current="page"><span class="aq-icon">…</span><span class="aq-nav-label">…</span></a> */
+.nav-shell {
+  --bs-nav-link-padding-x: var(--space-3);
+  --bs-nav-link-padding-y: 0;
+  --bs-nav-link-font-size: var(--font-size-body);
+  --bs-nav-link-font-weight: var(--font-weight-regular);
+  --bs-nav-link-color: var(--text-on-nav);
+  --bs-nav-link-hover-color: var(--text-on-nav);
+  flex-direction: column; flex-wrap: nowrap;
+  position: sticky; top: 0;
+  max-height: 100vh; overflow-y: auto;
+  padding: 0 0 var(--space-2);
+}
+.nav-shell .nav-link {
+  display: flex; align-items: center; gap: var(--space-3);
+  height: var(--shell-nav-item-height); margin: 0 var(--space-2) var(--space-1);
+  white-space: nowrap; border-radius: var(--radius);
+}
+.nav-shell .nav-link:hover { background: var(--surface-nav-hover); }
+.nav-shell .nav-link.active, .nav-shell .nav-link[aria-current="page"] { color: var(--text-on-primary); background: var(--action-primary); }
+.nav-shell .nav-link.active .aq-icon, .nav-shell .nav-link[aria-current="page"] .aq-icon { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.nav-shell .nav-link .aq-icon { font-size: var(--icon-size-lg); }
+.aq-shell.is-collapsed .nav-shell .nav-link { justify-content: center; padding: 0; }
+
+/* DEPRECATED (AQ-GOV-04): .aq-nav-list and .aq-nav-link are aliases. Use .nav.nav-shell and .nav-link. */
+.aq-nav-list {
+  position: sticky; top: 0;
+  max-height: 100vh; overflow-y: auto;
+  padding: 0 0 var(--space-2);
+}
+.aq-nav-link {
+  display: flex; align-items: center; gap: var(--space-3);
+  height: var(--shell-nav-item-height); margin: 0 var(--space-2) var(--space-1); padding: 0 var(--space-3);
+  color: var(--text-on-nav); text-decoration: none; white-space: nowrap;
+  border-radius: var(--radius);
+}
+.aq-nav-link:hover { background: var(--surface-nav-hover); color: var(--text-on-nav); }
+.aq-nav-link.active, .aq-nav-link[aria-current="page"] {
+  color: var(--text-on-primary);
+  background: var(--action-primary);
+}
+.aq-nav-link.active .aq-icon, .aq-nav-link[aria-current="page"] .aq-icon { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+.aq-shell.is-collapsed .aq-nav-link, .aq-nav-collapsed .aq-nav-link { justify-content: center; padding: 0; }
+.aq-nav-link .aq-icon { font-size: var(--icon-size-lg); }
+.aq-shell.is-collapsed .aq-nav-label { display: none; }
+/* The main container has the dot-matrix page background (AQ-LAY-07) */
+.aq-shell-main, .aq-page-dots {
+  background-color: var(--surface-page-dots);
+  background-image: var(--pattern-dots);
+  background-size: var(--pattern-dots-size);
+}
+.aq-shell-main { grid-area: main; padding: var(--shell-content-padding); min-width: 0; }
+/* .aq-page-dots puts the dots on another container, for example a full-page
+   empty state or a solid card that must read as "page". Do not nest it in a
+   container that already shows the dots (AQ-LAY-07). */
+
+/* Page header: the step from header to workspace is "vast" space (AQ-LAY-02) */
+.aq-page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8); }
+.aq-page-title { font-size: var(--font-size-h1); line-height: var(--line-height-h1); font-weight: var(--font-weight-semibold); margin: 0; }
+.aq-page-subtitle { font-size: var(--font-size-body); color: var(--text-secondary); margin: var(--space-1) 0 0; }
+
+/* Investigation side panel: use instead of a nested modal (AQ-CMP-06) */
+.aq-side-panel { border-left: var(--border-width) solid var(--border-subtle); background: var(--surface-raised); padding: var(--space-4); }
+
+@media (max-width: 1279.98px) {
+  .aq-shell { grid-template-columns: var(--shell-sidebar-width-collapsed) minmax(0, 1fr); }
+  .aq-shell .aq-nav-label { display: none; }
+  .aq-shell .aq-nav-link, .aq-shell .nav-shell .nav-link { justify-content: center; padding: 0; }
+  .aq-shell .aq-shell-brand { justify-content: center; padding: 0; }
+  .aq-shell .aq-shell-brand .aq-logo-lockup { display: none; }
+  .aq-shell .aq-shell-brand .aq-logo-symbol { display: block; }
+}
+
+
+/* ---------- 15. Charts (AQ-VIZ) — classes for inline SVG ---------- */
+
+/* Inline SVG scales its text with the width. Draw the viewBox at about the display width (960 units for a full-width card). */
+.aq-chart { width: 100%; height: auto; display: block; font-family: var(--font-mono); font-size: 12px; }
+.aq-chart text { fill: var(--chart-label); font-family: var(--font-mono); }
+.aq-chart .grid line { stroke: var(--chart-grid); stroke-width: 1; }
+.aq-chart .axis line, .aq-chart .axis path { stroke: var(--chart-axis); stroke-width: 1; }
+.aq-chart .series { fill: none; stroke-width: var(--chart-stroke-width); stroke-linejoin: round; stroke-linecap: round; }
+.aq-chart .series-1 { stroke: var(--dataviz-series-1); }
+.aq-chart .series-2 { stroke: var(--dataviz-series-2); }
+.aq-chart .series-3 { stroke: var(--dataviz-series-3); }
+/* Non-colour encoding (AQ-VIZ-06): add .dashed to give series N its own dash. */
+.aq-chart .series-2.dashed { stroke-dasharray: var(--chart-dash-series-2); }
+.aq-chart .series-3.dashed { stroke-dasharray: var(--chart-dash-series-3); }
+.aq-chart .modelled { stroke: var(--chart-modelled); stroke-dasharray: var(--chart-dash-modelled); }
+.aq-chart .threshold { stroke: var(--chart-threshold); stroke-width: 1; stroke-dasharray: var(--chart-dash-threshold); }
+.aq-chart .threshold-label { fill: var(--state-breach-text); }
+.aq-chart .gap-band { fill: var(--chart-gap-band); }
+.aq-chart .gap-hatch { stroke: var(--state-missing); stroke-width: 1; }
+.aq-chart .excluded-point { fill: var(--surface-raised); stroke: var(--chart-excluded); stroke-width: 1.5; }
+.aq-legend { display: flex; flex-wrap: wrap; gap: var(--space-4); font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.aq-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.aq-legend svg { flex: none; }
+.aq-legend .aq-chart { width: 24px; height: 12px; display: inline-block; }
+
+
+/* ---------- 16. Chart sizing and stacking (AQ-VIZ-08 to AQ-VIZ-11) ----------
+   Markup: .aq-chart-stack > .aq-chart-slot > .aq-chart-slot-header + .aq-chart-slot-plot
+   The chart inside .aq-chart-slot-plot is absolutely positioned and fills it;
+   re-fit it with a ResizeObserver (Highcharts: chart.reflow()).
+   The stack must have a definite height: a flex column that reaches the
+   bottom of the viewport on chart-first screens. */
+.aq-chart-stack {
+  display: flex; flex-direction: column; gap: var(--chart-stack-gap);
+  height: 100%; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;   /* the stack scrolls, not the page */
+}
+.aq-chart-slot {
+  flex: 1 1 0;                 /* share the height equally */
+  display: flex; flex-direction: column;
+  /* min-height stays auto: header + plot floor, so the slot never shrinks below the floor */
+  background: var(--surface-raised);
+  border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius);
+  transition: flex-basis var(--motion-base) var(--motion-ease);
+}
+.aq-chart-slot-header {
+  display: flex; align-items: center; gap: var(--space-3);
+  min-height: 32px; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);   /* compact: 24px icon buttons */
+  border-bottom: var(--border-width) solid var(--border-subtle);
+}
+.aq-chart-slot-title { margin: 0; font-size: var(--font-size-body); line-height: var(--line-height-body); font-weight: var(--font-weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aq-chart-slot-readout { font-family: var(--font-mono); font-size: var(--font-size-caption); color: var(--text-secondary); white-space: nowrap; }
+.aq-chart-slot-actions { margin-left: auto; display: flex; gap: var(--space-1); }
+.aq-chart-slot-plot { position: relative; flex: 1 1 auto; min-height: var(--chart-plot-min); }
+.aq-chart-slot-plot > * { position: absolute; inset: 0; }
+.aq-chart-slot-plot > svg.aq-chart { width: 100%; height: 100%; }
+/* The bottom chart carries the time labels, below its plot floor (AQ-VIZ-09) */
+.aq-chart-stack > .aq-chart-slot:last-child .aq-chart-slot-plot,
+.aq-chart-stack.has-maximised > .aq-chart-slot.is-maximised .aq-chart-slot-plot { min-height: calc(var(--chart-plot-min) + var(--chart-time-axis-height)); }
+/* One chart on a normal scrolling page (no bounded parent) */
+.aq-chart-slot.is-unbounded { flex: none; height: var(--chart-height-unbounded); }
+/* Maximise one chart: the others collapse to a strip (AQ-VIZ-11) */
+.aq-chart-stack.has-maximised > .aq-chart-slot:not(.is-maximised) { flex: 0 0 var(--chart-slot-collapsed); }
+.aq-chart-stack.has-maximised > .aq-chart-slot:not(.is-maximised) .aq-chart-slot-plot { display: none; }
+.aq-chart-stack.has-maximised > .aq-chart-slot:not(.is-maximised) .aq-chart-slot-header { border-bottom: 0; min-height: calc(var(--chart-slot-collapsed) - 2px); }
+@media (prefers-reduced-motion: reduce) { .aq-chart-slot { transition: none; } }

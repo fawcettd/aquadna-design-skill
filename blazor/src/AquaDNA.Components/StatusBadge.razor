@@ -1,0 +1,9 @@
+@* Bootstrap .badge + .badge-state-{state} (AQ-CMP-05). The state decides the icon and the colours. *@
+<span class="@AqAttributes.Class("badge badge-state-" + State.CssName(), Attributes)" @attributes="AqAttributes.WithoutClass(Attributes)"><AqIcon Name="@State.Icon()" />@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, State.DefaultLabel())))</span>
+
+@code {
+    [Parameter, EditorRequired] public AqState State { get; set; }
+    /// <summary>The label. Default: the glossary label for the state.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+}
