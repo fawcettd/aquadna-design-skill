@@ -1,0 +1,115 @@
+@* Bootstrap .modal (AQ-CMP-06). One bounded task. Never nested. Cancel on the left, the primary action on the right.
+   Bootstrap JavaScript gives the focus trap, Escape, the backdrop, and focus return. *@
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+<div class="modal fade" id="@ModalId" tabindex="-1" aria-labelledby="@($"{ModalId}-title")" aria-hidden="true"
+     data-bs-backdrop="@(StaticBackdrop ? "static" : null)" data-bs-keyboard="@(StaticBackdrop ? "false" : null)" @ref="element">
+    <div class="@(Size == AqModalSize.Large ? "modal-dialog modal-lg" : "modal-dialog")">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="@($"{ModalId}-title")">@Title</h2>
+                <button type="button" class="btn-close" aria-label="Close" @onclick="CloseAsync"></button>
+            </div>
+            <div class="modal-body">@ChildContent</div>
+            <div class="modal-footer">
+                <AqButton Variant="AqButtonVariant.Ghost" OnClick="CloseAsync">@CancelLabel</AqButton>
+                @if (!string.IsNullOrEmpty(PrimaryLabel))
+                {
+                    <AqButton Variant="PrimaryVariant" Disabled="PrimaryDisabled" OnClick="PrimaryAsync" Type="@(FormId is null ? "button" : "submit")" form="@FormId">@PrimaryLabel</AqButton>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>The task, as a verb and an object: <c>Exclude reading</c>.</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Open or closed. Use <c>@bind-Visible</c>.</summary>
+    [Parameter] public bool Visible { get; set; }
+    [Parameter] public EventCallback<bool> VisibleChanged { get; set; }
+    [Parameter] public AqModalSize Size { get; set; } = AqModalSize.Default;
+    [Parameter] public string CancelLabel { get; set; } = "Cancel";
+    /// <summary>The primary action, as a verb and an object. Usually the same words as the title.</summary>
+    [Parameter] public string? PrimaryLabel { get; set; }
+    /// <summary>Primary, or Danger for a destructive action.</summary>
+    [Parameter] public AqButtonVariant PrimaryVariant { get; set; } = AqButtonVariant.Primary;
+    [Parameter] public bool PrimaryDisabled { get; set; }
+    /// <summary>Runs on the primary button. Not used when <see cref="FormId"/> is set: the form submits.</summary>
+    [Parameter] public EventCallback OnPrimary { get; set; }
+    /// <summary>The id of a form in the body. The primary button then submits that form, so validation runs.</summary>
+    [Parameter] public string? FormId { get; set; }
+    /// <summary>A click outside or Escape does not close it. Use for a regulatory change with unsaved input.</summary>
+    [Parameter] public bool StaticBackdrop { get; set; }
+    [Parameter] public string? Id { get; set; }
+
+    readonly string generatedId = "aq-modal-" + Guid.NewGuid().ToString("N")[..8];
+    string ModalId => Id ?? generatedId;
+    ElementReference element;
+    IJSObjectReference? module;
+    DotNetObjectReference<AqModal>? self;
+    bool shown;
+
+    protected override void OnParametersSet()
+    {
+        if (PrimaryVariant is not (AqButtonVariant.Primary or AqButtonVariant.Danger))
+            throw new InvalidOperationException("AqModal: the primary action is Primary or Danger.");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/AquaDNA.Components/aquadna.js");
+            self = DotNetObjectReference.Create(this);
+            await module.InvokeVoidAsync("modalInit", element, self);
+        }
+        if (module is null || Visible == shown) return;
+        if (Visible)
+        {
+            shown = await module.InvokeAsync<bool>("modalShow", element);
+            if (!shown) await VisibleChanged.InvokeAsync(false);
+        }
+        else
+        {
+            shown = false;
+            await module.InvokeVoidAsync("modalHide", element);
+        }
+    }
+
+    /// <summary>Close the modal (Cancel, the close button, or after the primary action).</summary>
+    public async Task CloseAsync()
+    {
+        if (module is not null) await module.InvokeVoidAsync("modalHide", element);
+        else await OnModalHidden();
+    }
+
+    async Task PrimaryAsync()
+    {
+        if (FormId is null) await OnPrimary.InvokeAsync();
+    }
+
+    /// <summary>Bootstrap closed the modal (Escape, backdrop, or <see cref="CloseAsync"/>).</summary>
+    [JSInvokable]
+    public async Task OnModalHidden()
+    {
+        shown = false;
+        Visible = false;
+        await VisibleChanged.InvokeAsync(false);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("modalDispose", element);
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException) { }
+        self?.Dispose();
+    }
+}

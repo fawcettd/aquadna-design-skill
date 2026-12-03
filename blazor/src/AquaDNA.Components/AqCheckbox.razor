@@ -1,0 +1,22 @@
+@* Bootstrap .form-check (AQ-CMP-02). Switch = an immediate setting; checkbox = a choice that is saved with the form. *@
+@inherits AqFieldBase<bool>
+<div class="@(Spaced ? "mb-3" : null)">
+    <div class="@(Switch ? "form-check form-switch" : "form-check")">
+        <input class="@(Invalid ? "form-check-input is-invalid" : "form-check-input")" type="checkbox" role="@(Switch ? "switch" : null)" id="@FieldId"
+               checked="@Value" disabled="@Disabled" aria-required="@(Required ? "true" : null)" aria-invalid="@(Invalid ? "true" : null)" aria-describedby="@DescribedBy"
+               @onchange="e => SetValueAsync(e.Value is true)" />
+        <label class="@(Required ? "form-check-label aq-required" : "form-check-label")" for="@FieldId">@Label</label>
+    </div>
+    @if (!string.IsNullOrEmpty(Help))
+    {
+        <div class="form-text" id="@HelpId">@Help</div>
+    }
+    @if (Invalid)
+    {
+        <div class="invalid-feedback d-block" id="@ErrorId">@string.Join(" ", Messages)</div>
+    }
+</div>
+
+@code {
+    [Parameter] public bool Switch { get; set; }
+}

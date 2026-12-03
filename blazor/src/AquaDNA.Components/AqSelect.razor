@@ -1,0 +1,23 @@
+@* Bootstrap .form-select (AQ-CMP-02). Options: <option value="…">…</option> as child content. *@
+@typeparam TValue
+@inherits AqFieldBase<TValue>
+<AqFieldShell TValue="TValue" Field="this">
+    @* aq-lint-ignore AQ-A11Y-01: the label is in AqFieldShell *@<select id="@FieldId" class="@(Invalid ? "form-select is-invalid" : "form-select")" disabled="@Disabled" aria-required="@(Required ? "true" : null)"
+            aria-invalid="@(Invalid ? "true" : null)" aria-describedby="@DescribedBy" value="@FormatValue()"
+            @onchange="e => SetTextAsync(e.Value?.ToString(), SelectMessage)">
+        @if (!string.IsNullOrEmpty(EmptyLabel))
+        {
+            <option value="">@EmptyLabel</option>
+        }
+        @ChildContent
+    </select>
+</AqFieldShell>
+
+@code {
+    /// <summary><c>&lt;option value="…"&gt;Label&lt;/option&gt;</c> items.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>A first, empty choice, for example <c>Select a catchment</c>.</summary>
+    [Parameter] public string? EmptyLabel { get; set; }
+
+    string SelectMessage => $"Select a {Label.ToLowerInvariant()}.";
+}

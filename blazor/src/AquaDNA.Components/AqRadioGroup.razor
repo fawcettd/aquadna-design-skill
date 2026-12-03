@@ -1,0 +1,30 @@
+@* Bootstrap .form-check radios in a fieldset (AQ-CMP-02). The label is the legend. *@
+@typeparam TValue
+@inherits AqFieldBase<TValue>
+<fieldset class="@(Spaced ? "mb-3" : null)" aria-describedby="@DescribedBy">
+    <legend class="@(Required ? "form-label fs-5 aq-required" : "form-label fs-5")">@Label</legend>
+    @for (var i = 0; i < Options.Count; i++)
+    {
+        var option = Options[i];
+        var id = $"{FieldId}-{i}";
+        <div class="@(Inline ? "form-check form-check-inline" : "form-check")">
+            <input class="@(Invalid ? "form-check-input is-invalid" : "form-check-input")" type="radio" name="@FieldId" id="@id"
+                   checked="@(EqualityComparer<TValue>.Default.Equals(option.Value, Value))" disabled="@Disabled" aria-required="@(Required ? "true" : null)"
+                   @onchange="() => SetValueAsync(option.Value)" />
+            <label class="form-check-label" for="@id">@option.Label</label>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Help))
+    {
+        <div class="form-text" id="@HelpId">@Help</div>
+    }
+    @if (Invalid)
+    {
+        <div class="invalid-feedback d-block" id="@ErrorId">@string.Join(" ", Messages)</div>
+    }
+</fieldset>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<AqOption<TValue>> Options { get; set; } = Array.Empty<AqOption<TValue>>();
+    [Parameter] public bool Inline { get; set; }
+}

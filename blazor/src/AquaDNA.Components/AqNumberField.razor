@@ -1,0 +1,29 @@
+@* Bootstrap .form-control for a number (AQ-CMP-02). Mono, right-aligned, the unit in an input group. *@
+@typeparam TValue
+@inherits AqFieldBase<TValue>
+<AqFieldShell TValue="TValue" Field="this">
+    @if (string.IsNullOrEmpty(Unit))
+    {
+        @Control
+    }
+    else
+    {
+        <div class="@(Invalid ? "input-group has-validation" : "input-group")">@Control<span class="input-group-text">@Unit</span></div>
+    }
+</AqFieldShell>
+
+@code {
+    [Parameter] public string? Unit { get; set; }
+    [Parameter] public string? Step { get; set; }
+    [Parameter] public string? Min { get; set; }
+    [Parameter] public string? Max { get; set; }
+
+    RenderFragment Control => /* aq-lint-ignore AQ-A11Y-01: the label is in AqFieldShell */ @<input type="number" id="@FieldId" class="@(Invalid ? "form-control font-monospace text-end is-invalid" : "form-control font-monospace text-end")"
+        value="@FormatValue()" step="@Step" min="@Min" max="@Max" disabled="@Disabled" aria-required="@(Required ? "true" : null)"
+        aria-invalid="@(Invalid ? "true" : null)" aria-describedby="@DescribedBy"
+        @onchange="e => SetTextAsync(e.Value?.ToString(), NumberMessage)" />;
+
+    string NumberMessage => Min is not null && Max is not null
+        ? $"Enter a number between {Min} and {Max}{(string.IsNullOrEmpty(Unit) ? "" : " " + Unit)}."
+        : "Enter a number.";
+}

@@ -1,0 +1,28 @@
+@* Bootstrap .form-control for text (AQ-CMP-02). Validates on blur. *@
+@inherits AqFieldBase<string>
+<AqFieldShell TValue="string" Field="this">
+    @if (string.IsNullOrEmpty(Unit))
+    {
+        @Control
+    }
+    else
+    {
+        <div class="@(Invalid ? "input-group has-validation" : "input-group")">@Control<span class="input-group-text">@Unit</span></div>
+    }
+</AqFieldShell>
+
+@code {
+    /// <summary><c>text</c>, <c>email</c>, <c>search</c>, <c>tel</c>, <c>url</c>, or <c>password</c>.</summary>
+    [Parameter] public string Type { get; set; } = "text";
+    /// <summary>IDs, codes, and measurements use Mono (<c>.font-monospace</c>).</summary>
+    [Parameter] public bool Mono { get; set; }
+    /// <summary>The unit goes in an input group, never in the placeholder.</summary>
+    [Parameter] public string? Unit { get; set; }
+    [Parameter] public string? Autocomplete { get; set; }
+
+    RenderFragment Control => /* aq-lint-ignore AQ-A11Y-01: the label is in AqFieldShell */ @<input type="@Type" id="@FieldId" class="@ControlClass" value="@Value" disabled="@Disabled"
+        aria-required="@(Required ? "true" : null)" autocomplete="@Autocomplete" aria-invalid="@(Invalid ? "true" : null)" aria-describedby="@DescribedBy"
+        @onchange="e => SetValueAsync(e.Value?.ToString())" />;
+
+    string ControlClass => "form-control" + (Mono ? " font-monospace" : "") + (Invalid ? " is-invalid" : "");
+}

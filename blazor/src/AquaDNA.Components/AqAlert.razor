@@ -1,0 +1,51 @@
+@* Bootstrap .alert (AQ-CMP-08, AQ-CNT-02). State the cause, the affected asset or channel, and one recovery action. *@
+<div class="@AqAttributes.Class(AlertClass, Attributes)" role="@(Kind == AqAlertKind.Error ? "alert" : "status")" @attributes="AqAttributes.WithoutClass(Attributes)">
+    <AqIcon Name="@IconName" />
+    <div class="flex-grow-1">
+        <p class="alert-heading">@Title</p>
+        @if (ChildContent is not null)
+        {
+            <div class="@(Action is null ? "mb-0" : "mb-2")">@ChildContent</div>
+        }
+        @Action
+    </div>
+    @if (OnDismiss.HasDelegate)
+    {
+        <button type="button" class="btn-close" aria-label="Dismiss" @onclick="OnDismiss"></button>
+    }
+</div>
+
+@code {
+    [Parameter] public AqAlertKind Kind { get; set; } = AqAlertKind.Info;
+    /// <summary>What happened, in one line: <c>Channel data did not load</c>.</summary>
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    /// <summary>The cause and the affected asset or channel.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>One recovery action, for example a small secondary button.</summary>
+    [Parameter] public RenderFragment? Action { get; set; }
+    /// <summary>Shows a dismiss button. Not allowed for an error: an error stays until it is resolved.</summary>
+    [Parameter] public EventCallback OnDismiss { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? Attributes { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Kind == AqAlertKind.Error && OnDismiss.HasDelegate)
+            throw new InvalidOperationException("AqAlert: an error cannot be dismissed. It stays until the user resolves it (AQ-CMP-08).");
+    }
+
+    string AlertClass => "alert " + Kind switch
+    {
+        AqAlertKind.Error => "alert-danger",
+        AqAlertKind.Warning => "alert-warning",
+        AqAlertKind.Success => "alert-success",
+        _ => "alert-info",
+    };
+
+    string IconName => Kind switch
+    {
+        AqAlertKind.Error => "error",
+        AqAlertKind.Warning => "warning",
+        AqAlertKind.Success => "check_circle",
+        _ => "info",
+    };
+}

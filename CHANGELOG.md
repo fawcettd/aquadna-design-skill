@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.19.0 — 2026-12-03
+
+### Added
+
+- **AquaDNA.Components 0.2.0-experimental** (`blazor/`): the alert, the modal, and the form controls.
+  - `AqAlert`: the kind decides the class, the icon, and the role (`alert` for an error, `status` otherwise); one action; an error cannot be dismissed (AQ-CMP-08).
+  - `AqModal`: Bootstrap markup and JavaScript (focus trap, Escape, backdrop); `@bind-Visible`; ghost Cancel then a Primary or Danger action; `FormId` so the primary button submits a form in the body and validation runs; `StaticBackdrop` for a regulatory change; does not open over another modal (AQ-CMP-06); returns focus to the control that opened it (AQ-A11Y-06).
+  - `AqTextField`, `AqNumberField<T>`, `AqTextArea`, `AqSelect<T>`, `AqCheckbox` (and switch), `AqRadioGroup<T>`: a visible label, `.aq-required`, the unit in an input group, Mono right-aligned numbers, help text, and an error below the control that stays until the value is correct (AQ-CMP-02). They work with an `EditForm` and `DataAnnotationsValidator`, or alone with `Error`. No Blazor `valid`/`modified` classes.
+- 18 new bUnit tests (48 in total), including a real `EditForm` with validation and a check that every label points to its control. The sample app has an "Exclude reading" modal with a form, a warning alert, and a success alert; checked in Chromium: errors below the fields, Escape blocked by the static backdrop, focus back on the trigger, no backdrop left after closing.
+
 ## 2.18.0 — 2026-12-02
 
 ### Added

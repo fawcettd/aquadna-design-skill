@@ -31,3 +31,27 @@ public enum AqAbsence
     /// <summary>It is not known whether a value exists. Shows ?.</summary>
     Unknown,
 }
+
+/// <summary>Alert kinds (AQ-CMP-08). An error stays until the user resolves it.</summary>
+public enum AqAlertKind
+{
+    /// <summary><c>.alert-danger</c>, role="alert". Cannot be dismissed.</summary>
+    Error,
+    /// <summary><c>.alert-warning</c>.</summary>
+    Warning,
+    /// <summary><c>.alert-info</c>.</summary>
+    Info,
+    /// <summary><c>.alert-success</c>. For a confirmation that must stay on screen; otherwise use a toast.</summary>
+    Success,
+}
+
+/// <summary>Modal widths (AQ-CMP-06).</summary>
+public enum AqModalSize
+{
+    Default,
+    /// <summary><c>.modal-lg</c>: an asset selector or a complex form.</summary>
+    Large,
+}
+
+/// <summary>One choice in an <see cref="AqRadioGroup{TValue}"/>.</summary>
+public sealed record AqOption<TValue>(TValue Value, string Label);

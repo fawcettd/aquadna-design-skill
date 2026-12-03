@@ -75,6 +75,16 @@ public class ContractTests : TestContext
             yield return RenderComponent<AbsenceCell>(p => p.Add(x => x.Kind, k).Add(x => x.Reason, "Why").Add(x => x.Value, "3.02"));
         yield return RenderComponent<FolderTabs>(p => p.Add(x => x.AriaLabel, "Asset").Add(x => x.ActiveId, "a").AddChildContent<FolderTab>(t => t.Add(x => x.Id, "a").Add(x => x.Label, "Overview")));
         yield return RenderComponent<AppShell>(p => p.Add(x => x.Collapsed, true).Add(x => x.Navigation, (RenderFragment)(b => { b.OpenComponent<NavShellLink>(0); b.AddAttribute(1, "Href", "/"); b.AddAttribute(2, "Icon", "dashboard"); b.AddAttribute(3, "Label", "Dashboard"); b.CloseComponent(); })).AddChildContent("x"));
+        foreach (var k in Enum.GetValues<AqAlertKind>())
+            yield return RenderComponent<AqAlert>(p => p.Add(x => x.Kind, k).Add(x => x.Title, "Title").AddChildContent("Body").Add(x => x.Action, "Try again"));
+        yield return RenderComponent<AqAlert>(p => p.Add(x => x.Kind, AqAlertKind.Info).Add(x => x.Title, "Title").Add(x => x.OnDismiss, () => { }));
+        foreach (var size in Enum.GetValues<AqModalSize>())
+            yield return RenderComponent<AqModal>(p => p.Add(x => x.Title, "Exclude reading").Add(x => x.Size, size).Add(x => x.PrimaryLabel, "Exclude reading").AddChildContent("x"));
+        yield return RenderComponent<ExclusionForm>();
+        yield return RenderComponent<AqTextField>(p => p.Add(x => x.Label, "Depth").Add(x => x.Unit, "m").Add(x => x.Error, "Enter a depth."));
+        yield return RenderComponent<AqRadioGroup<string>>(p => p.Add(x => x.Label, "Quality").Add(x => x.Inline, true).Add(x => x.Required, true).Add(x => x.Error, "Select one.")
+            .Add(x => x.Options, new[] { new AqOption<string>("a", "A") }));
+        yield return RenderComponent<AqCheckbox>(p => p.Add(x => x.Label, "Agree").Add(x => x.Required, true).Add(x => x.Error, "Tick the box."));
         yield return RenderComponent<PageHeader>(p => p.Add(x => x.Title, "Mill Lane CSO").Add(x => x.Subtitle, "CSO-00418").Add(x => x.Actions, "a"));
     }
 }

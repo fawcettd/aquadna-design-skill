@@ -1,0 +1,38 @@
+@* Test harness: an EditForm with DataAnnotations, as a Blazor page would use it. *@
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Components.Forms
+<EditForm Model="model" OnValidSubmit="() => Submitted = true" id="exclusion-form">
+    <DataAnnotationsValidator />
+    <AqTextField Label="Sensor ID" Id="sensor" Mono="true" Required="true" Help="Format: SEN-#####" @bind-Value="model.SensorId" />
+    <AqNumberField TValue="decimal?" Label="Weir depth" Id="depth" Unit="m" Step="0.01" Min="0" Max="10" @bind-Value="model.Depth" />
+    <AqTextArea Label="Reason" Id="reason" Required="true" @bind-Value="model.Reason" />
+    <AqSelect TValue="string" Label="Catchment" Id="catchment" EmptyLabel="Select a catchment" @bind-Value="model.Catchment">
+        <option value="upper-mill">Upper Mill</option>
+        <option value="lower-mill">Lower Mill</option>
+    </AqSelect>
+    <AqCheckbox Label="Include modelled data" Id="modelled" @bind-Value="model.IncludeModelled" />
+    <AqCheckbox Label="Show excluded readings" Id="excluded" Switch="true" @bind-Value="model.ShowExcluded" />
+    <AqRadioGroup TValue="string" Label="Data quality" Id="quality" Options="qualities" @bind-Value="model.Quality" />
+    <button type="submit" class="btn btn-primary">Exclude reading</button>
+</EditForm>
+
+@code {
+    public bool Submitted { get; private set; }
+    public ExclusionModel model = new();
+    readonly IReadOnlyList<AqOption<string>> qualities = new[] { new AqOption<string>("validated", "Validated"), new AqOption<string>("provisional", "Provisional") };
+
+    public class ExclusionModel
+    {
+        [Required(ErrorMessage = "Enter the sensor ID, for example SEN-12345.")]
+        [RegularExpression(@"^SEN-\d{5}$", ErrorMessage = "Enter the sensor ID as SEN- and five digits.")]
+        public string? SensorId { get; set; }
+        [Range(0, 10, ErrorMessage = "Enter a depth between 0 and 10 m.")]
+        public decimal? Depth { get; set; }
+        [Required(ErrorMessage = "Enter a reason. The regulator sees this text.")]
+        public string? Reason { get; set; }
+        public string? Catchment { get; set; }
+        public bool IncludeModelled { get; set; }
+        public bool ShowExcluded { get; set; }
+        public string? Quality { get; set; } = "validated";
+    }
+}

@@ -160,7 +160,7 @@ Only for an existing Tailwind part. Point Tailwind at the CSS variables with `@t
 
 ## 3.2 Blazor (.NET) — production
 
-**Experimental library:** [`blazor/`](../../blazor/README.md) has `AquaDNA.Components` (0.1.0-experimental), a Razor Class Library that follows these rules: 20 components, the `AqState` enum, bUnit tests that fail on drift from the Sass build and the approved CSS, and a sample app. Every use raises diagnostic AQDNA001 until a project opts in.
+**Experimental library:** [`blazor/`](../../blazor/README.md) has `AquaDNA.Components` (0.2.0-experimental), a Razor Class Library that follows these rules: 28 components, including the alert, the modal, and the form controls, the `AqState` enum, bUnit tests that fail on drift from the Sass build and the approved CSS, and a sample app. Every use raises diagnostic AQDNA001 until a project opts in.
 
 The CSS contract is the same as for Bootstrap 5.3 (Section 1): load `vendor/aquadna-bootstrap.min.css` (or compile `assets/scss/aquadna-bootstrap.scss` in the build), then `tokens.css`, then `aquadna-bs5.css`, in `App.razor` (or `_Host.cshtml`). Load the Bootstrap 5.3.8 JavaScript bundle once.
 
@@ -198,6 +198,7 @@ The CSS contract is the same as for Bootstrap 5.3 (Section 1): load `vendor/aqua
 - **One component per library part.** Wrap the Bootstrap component with the AquaDNA variant, for example `<NavShell>`/`<NavShellLink>` for `.nav.nav-shell`, `<FilterChip OnRemove="…">` for `.badge.badge-chip`, `<AuditLog>` for `.list-group-audit`, `<LoadingBar>` for `.progress-indeterminate`. A new component needs approval first (AQ-GOV-03).
 - **Bootstrap JavaScript.** Blazor re-renders the DOM. Create tooltips and popovers with JS interop in `OnAfterRenderAsync`, and dispose them in `DisposeAsync`. Prefer `data-bs-*` attributes for modals and dropdowns that Blazor does not re-render.
 - **A third-party Blazor UI kit** is allowed only if it writes Bootstrap 5.3 markup that takes the AquaDNA classes. It must not bring its own CSS.
+- **Forms:** validate with the model (`[Required]` and `DataAnnotationsValidator`), not the browser. The controls mark a required field with `aria-required="true"`, so the AquaDNA error below the control shows, not the browser's pop-up.
 - **Lint the Razor files.** `scripts/lint.py` checks `.razor` and `.cshtml` files. In CI, run it with `--baseline`, so that old markup is recorded and new drift fails the build.
 
 ---

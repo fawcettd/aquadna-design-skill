@@ -6,9 +6,33 @@
 <PageHeader Title="Mill Lane CSO" Subtitle="CSO-00418 · Upper Mill catchment">
     <Actions>
         <AqButton Variant="AqButtonVariant.Ghost" Icon="history">Show history</AqButton>
-        <AqButton Variant="AqButtonVariant.Primary" Icon="check">Confirm exclusion</AqButton>
+        <AqButton Variant="AqButtonVariant.Danger" Icon="block" OnClick="() => excludeOpen = true">Exclude reading</AqButton>
     </Actions>
 </PageHeader>
+
+@if (saved is not null)
+{
+    <AqAlert Kind="AqAlertKind.Success" Title="Reading excluded" OnDismiss="() => saved = null" class="mb-4">
+        Flow, 2026-11-27T14:00Z. It does not count towards the annual spill total. The decision is in the audit history.
+    </AqAlert>
+}
+<AqAlert Kind="AqAlertKind.Warning" Title="Level F2 has no data from 02:00 to 05:15" class="mb-4">
+    <ChildContent>The spill duration for 2026-11-27 may be too short. <span class="aq-mono">CH-00418-F2</span> reported again at 05:15Z.</ChildContent>
+    <Action><AqButton Size="AqSize.Small">Open channel</AqButton></Action>
+</AqAlert>
+
+<AqModal Title="Exclude reading" @bind-Visible="excludeOpen" PrimaryLabel="Exclude reading" PrimaryVariant="AqButtonVariant.Danger" FormId="exclude-form" StaticBackdrop="true">
+    <p>Flow <span class="aq-mono">3.02</span> at 2026-11-27T14:00Z will not count towards the annual spill total.</p>
+    <EditForm Model="exclusion" OnValidSubmit="ExcludeAsync" id="exclude-form">
+        <DataAnnotationsValidator />
+        <AqSelect TValue="string" Label="Rule that failed" Id="rule" Required="true" EmptyLabel="Select a rule" @bind-Value="exclusion.Rule">
+            <option value="DQ-02">DQ-02 Rate of change</option>
+            <option value="DQ-04">DQ-04 Calibration</option>
+        </AqSelect>
+        <AqTextArea Label="Reason" Id="reason" Required="true" Help="The regulator sees this text." @bind-Value="exclusion.Reason" />
+        <AqCheckbox Label="Also exclude the backup channel" Id="backup" Spaced="false" @bind-Value="exclusion.Backup" />
+    </EditForm>
+</AqModal>
 
 <div class="row g-4">
     <div class="col-12 col-xl-5">
@@ -62,6 +86,12 @@
     <div class="col-12">
         <AqCard Title="Decisions" Meta="Audit history">
             <AuditLog>
+                @foreach (var e in decisions)
+                {
+                    <AuditEntry Who="@e.Who" When="@e.When" Reason="@e.Reason">
+                        <Change><StateTransition><From><StatusBadge State="AqState.Compliant">Validated</StatusBadge></From><To><StatusBadge State="AqState.Excluded" /></To></StateTransition></Change>
+                    </AuditEntry>
+                }
                 <AuditEntry Who="A. Okafor" When="@(new DateTimeOffset(2026, 11, 27, 9, 12, 0, TimeSpan.Zero))" Reason="Backup sensor fouled. Rate of change is not physical.">
                     <Change><StateTransition><From><StatusBadge State="AqState.Compliant">Validated</StatusBadge></From><To><StatusBadge State="AqState.Excluded" /></To></StateTransition></Change>
                 </AuditEntry>
@@ -74,6 +104,29 @@
 </div>
 
 @code {
+    bool excludeOpen;
+    string? saved;
+    ExclusionModel exclusion = new();
+    readonly List<(string Who, DateTimeOffset When, string Reason)> decisions = new();
+
+    async Task ExcludeAsync()
+    {
+        decisions.Insert(0, ("D. User", new DateTimeOffset(2026, 12, 3, 10, 30, 0, TimeSpan.Zero), $"{exclusion.Rule}: {exclusion.Reason}"));
+        saved = exclusion.Reason;
+        exclusion = new();
+        excludeOpen = false;
+        await Task.CompletedTask;
+    }
+
+    public class ExclusionModel
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Select the rule that failed.")]
+        public string? Rule { get; set; }
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Enter a reason. The regulator sees this text.")]
+        public string? Reason { get; set; }
+        public bool Backup { get; set; }
+    }
+
     string? tab = "readings";
     readonly List<string> filters = new() { "State: Breach", "Updated: last 24 h" };
 }
