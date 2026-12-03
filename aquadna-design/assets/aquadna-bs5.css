@@ -139,19 +139,19 @@
 }
 [data-bs-theme="dark"] {
   --bs-primary-rgb: 206, 139, 228;
-  --bs-secondary-rgb: 182, 182, 182;
+  --bs-secondary-rgb: 188, 188, 188;
   --bs-success-rgb: 60, 202, 144;
   --bs-info-rgb: 79, 168, 251;
   --bs-warning-rgb: 254, 126, 0;
   --bs-danger-rgb: 243, 90, 105;
-  --bs-light-rgb: 39, 39, 39;
-  --bs-dark-rgb: 198, 198, 198;
-  --bs-body-color-rgb: 198, 198, 198;
-  --bs-body-bg-rgb: 39, 39, 39;
-  --bs-emphasis-color-rgb: 198, 198, 198;
-  --bs-secondary-color-rgb: 182, 182, 182;
+  --bs-light-rgb: 34, 34, 34;
+  --bs-dark-rgb: 200, 200, 200;
+  --bs-body-color-rgb: 200, 200, 200;
+  --bs-body-bg-rgb: 34, 34, 34;
+  --bs-emphasis-color-rgb: 200, 200, 200;
+  --bs-secondary-color-rgb: 188, 188, 188;
   --bs-secondary-bg-rgb: 59, 59, 59;
-  --bs-tertiary-color-rgb: 182, 182, 182;
+  --bs-tertiary-color-rgb: 188, 188, 188;
   --bs-tertiary-bg-rgb: 59, 59, 59;
   --bs-link-color-rgb: 217, 166, 236;
   --bs-link-hover-color-rgb: 217, 166, 236;
