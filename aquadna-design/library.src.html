@@ -1,6 +1,6 @@
 <title>AquaDNA Design System</title>
 <!--
-  AquaDNA Design System (the component library). Version 2.21.1.
+  AquaDNA Design System (the component library). Version 2.22.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -107,7 +107,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Design System</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.21.1</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.22.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -1182,7 +1182,7 @@ python3 -I scripts/lint.py .</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.21.1 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.22.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -1236,7 +1236,7 @@ const GAPS = [
   { id: "GAP-050", type: "Decision", area: "Icons", status: "Deferred", text: "Flood Intelligence uses its own icon family, Flood Icons (16x16 grid, 1.5px mono line, its own export tool), and forbids Material and Lucide. AquaDNA uses Material Symbols Sharp. The owner wants the Flood precision and one family feel.", next: "Owner: keep Material Symbols Sharp. It is easier for the team to implement and maintain. Revisit a shared icon family later." },
   { id: "GAP-052", type: "Issue", area: "Content", status: "Open", text: "The team swaps domain terms. In the prototype's UI text (approximate counts): site 419 / asset 829; overflow 212, discharge 54 / spill 188; area 350 / catchment 45; device 82, monitor 72 / sensor 299; alarm 31 / alert 754; incident 20 / event 228.", next: "Agree the final glossary with the product and compliance teams. Until then, the glossary in references/voice.md is the reference. Then rename the prototype strings." },
   { id: "GAP-055", type: "Gap", area: "Illustration", status: "Open", text: "There are no AquaDNA UI illustrations, and no guidance for them. Empty states can hold an illustration, but today use an icon or nothing (AQ-ICN-02).", next: "Work up examples of brand UI illustrations. Then add rules and assets to the skill." },
-  { id: "GAP-056", type: "Discrepancy", area: "Foundations", status: "Open", text: "The prototype's dark dot matrix is white at 6%. The nearest primitive is 4% (--ui-light-neutral-alpha-200), so the skill's dark dots are fainter.", next: "Add a 6% white alpha stop to the Experience Library, or accept 4%." },
+  { id: "GAP-056", type: "Discrepancy", area: "Foundations", status: "Open", text: "The prototype's dark dot matrix is white at 6%. The nearest primitive is 4% (--ui-neutral-alpha-200), so the skill's dark dots are fainter.", next: "Add a 6% white alpha stop to the Experience Library, or accept 4%." },
   { id: "GAP-057", type: "Discrepancy", area: "Buttons", status: "Open", text: "The button rules have a ghost variant (Cancel, Back). The prototype has no ghost class: Cancel uses .btn-outline-secondary (309 uses of that class) or .btn-link (90). The skill adds .btn-ghost.", next: "Add .btn-ghost to the prototype, and move Cancel and Back buttons to it." },
   { id: "GAP-058", type: "Discrepancy", area: "Charts", status: "Open", text: "The prototype sizes chart slots with 16 different fixed floors (120px to 440px, .chart-slot-min-*) on the whole slot, and the stacked time series use 400px. The skill uses one floor, 240px, on the plot area only (AQ-VIZ-08). With 400px, a laptop shows one chart before the stack scrolls; with the skill's floor, it shows two.", next: "Move ChartSlot to one plot floor (--chart-plot-min). Keep the fill, share, then scroll behaviour that ChartSlot already has." },
   { id: "GAP-059", type: "Discrepancy", area: "Charts", status: "Open", text: "The prototype's chart stack shares the zoom (useChartSlots). The skill also asks for one crosshair across the stack, time labels on the bottom chart only, a fixed value-axis label width, and a maximise option (AQ-VIZ-09, AQ-VIZ-11). These are not yet confirmed in the prototype.", next: "Check the stack in the prototype, then add what is missing." },
@@ -1244,6 +1244,7 @@ const GAPS = [
   { id: "GAP-061", type: "Issue", area: "Governance", status: "Open", text: "The prototype has 13,488 lines of custom CSS, 1,594 custom classes in its stylesheets, 1,336 distinct custom classes in its markup (about 2 uses each), and 20 <style> blocks in components. 88% of class uses are already Bootstrap. It also uses utilities that the AquaDNA build removes: .shadow/.shadow-sm/.shadow-lg 152 times, .fw-bold 33, .rounded-3 9.", next: "Adopt the AquaDNA Sass build. Record a lint baseline (lint.py --write-baseline), then add --baseline to CI so that the count can only go down. Move .fw-bold to .fw-semibold, and overlay shadows to .shadow-overlay." },
   { id: "GAP-062", type: "Issue", area: "Brand", status: "Needs access", text: "The logo files in assets/logos/ are made from one supplied SVG (the lockup with \"by Jacobs\"). The black, reversed, and symbol-only files are separations of that artwork. No paths are changed. The official clear space for the AquaDNA lockup is not confirmed.", next: "Ask the Jacobs Brand Team for the official AquaDNA variants (lockup, reversed, symbol, favicon) and the clear-space rule. Replace the files if they differ." },
   { id: "GAP-063", type: "Decision", area: "Content", status: "Needs decision", text: "The action that quiets an alert has many names. Production uses \"snooze\". In the prototype source: mute (about 168 files), subdue (22), snooze (22), acknowledge (13), suppress (6); some of these may be other uses. The owner prefers \"subdue\" (more professional). The voice glossary lists it as proposed.", next: "Agree one term with the product team, as part of GAP-052. Then add it to the glossary as final and rename the strings." },
+  { id: "GAP-064", type: "Issue", area: "Foundations", status: "Open", text: "The Experience Library neutrals of 2026-12 have no black alpha ramp. The old --ui-dark-neutral-alpha-* (black 4–72%) gave the light-theme hover and active fills, the dot matrix, and the overlay shadow. The semantic layer now mixes --brand-core-black with transparent (color-mix), which gives the same values.", next: "Ask the Experience Library owners to add a black alpha ramp, or to confirm color-mix. Then replace the color-mix() values in tokens.css with the primitives." },
   // Closed (fixed, decided, or accepted) — kept as a record
   { id: "GAP-001", type: "Discrepancy", area: "Source of truth", status: "Fixed 2.1.0", text: "The skill was not compared with the current prototype (Krakenproto).", next: "Compared on 2026-11-30 with Kraken 0.7 (code and a running build). Differences are GAP-026 to GAP-043." },
   { id: "GAP-002", type: "Discrepancy", area: "Layout", status: "Fixed 2.1.0", text: "Shell dimensions were defaults (header 48px, navigation 240px / 56px).", next: "Measured from the prototype: header 40px + 1px border, dark navigation 280px / 80px, 34px items, brand at the top of the navigation, breadcrumb in the header." },
@@ -1482,11 +1483,11 @@ const VIZ = [
 ];
 function renderRamps() {
   const ui = $("#uiRamps"); ui.innerHTML = "";
-  strip(ui, "--ui-light-neutral-100…1200", STOPS.map(s => `--ui-light-neutral-${s}`), STOPS);
-  strip(ui, "--ui-dark-neutral-n100…1200", ["n100", "0", ...STOPS].map(s => `--ui-dark-neutral-${s}`), ["n100", "0", ...STOPS]);
+  strip(ui, "--ui-neutral-100…1200", STOPS.map(s => `--ui-neutral-${s}`), STOPS, null, "the light-theme ramp");
+  strip(ui, "--ui-light-neutral-100…1200", STOPS.map(s => `--ui-light-neutral-${s}`), STOPS, null, "light greys for the dark theme: text and marks");
+  strip(ui, "--ui-dark-neutral-100…1200", STOPS.map(s => `--ui-dark-neutral-${s}`), STOPS, null, "dark-theme surfaces and greys");
   const AL = [200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200];
-  strip(ui, "--ui-light-neutral-alpha-200…1200", AL.map(s => `--ui-light-neutral-alpha-${s}`), AL, null, "white alpha, for a dark surface");
-  strip(ui, "--ui-dark-neutral-alpha-200…1200", AL.map(s => `--ui-dark-neutral-alpha-${s}`), AL, null, "black alpha, for a light surface");
+  strip(ui, "--ui-neutral-alpha-200…1200", AL.map(s => `--ui-neutral-alpha-${s}`), AL, null, "white alpha, for a dark surface. No black alpha ramp: the semantic layer mixes --brand-core-black with transparent (GAP-064)");
   ["blue", "green", "yellow", "orange", "red", "purple"].forEach(h => strip(ui, `--ui-${h}-100…1200`, STOPS.map(s => `--ui-${h}-${s}`), STOPS));
   const br = $("#brandRamps"); br.innerHTML = "";
   strip(br, "--brand-core", ["--brand-core-black", "--brand-core-white"], ["black", "white"]);

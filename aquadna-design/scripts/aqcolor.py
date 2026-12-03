@@ -30,9 +30,13 @@ def resolve_tokens(css, theme="light"):
 
 def parse(c):
     c = c.strip()
+    if c == "transparent":
+        return (0, 0, 0, 0.0)
     m = re.match(r"color-mix\(in srgb,\s*(.+?)\s+([\d.]+)%\s*,\s*(.+)\)$", c)
     if m:
         a, p, b = parse(m.group(1)), float(m.group(2)) / 100, parse(m.group(3))
+        if m.group(3).strip() == "transparent":     # colour at p% opacity
+            return a[:3] + (round(a[3] * p, 4),)
         return tuple(round(a[i] * p + b[i] * (1 - p)) for i in range(3)) + (1.0,)
     if c.startswith("#"):
         h = c[1:]

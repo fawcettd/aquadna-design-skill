@@ -238,16 +238,19 @@ Two families. They come from the Figma export. Do not edit them by hand.
 
 | Namespace | Stops |
 | --- | --- |
-| `--ui-light-neutral-*` | 100-1200 |
-| `--ui-dark-neutral-*` | n100, 0, 100-1200 |
+| `--ui-neutral-*` | 100-1200: the light-theme ramp, #FDFDFD to #333333 |
+| `--ui-light-neutral-*` | 100-1200: light greys for the **dark** theme (text and marks), #FDFDFD to #B1B1B1 |
+| `--ui-dark-neutral-*` | 100-1200: the **dark**-theme surfaces and greys, #161616 to #999999 |
 | `--ui-blue-*`, `green`, `red`, `orange`, `yellow`, `purple` | 100-1200 |
 
 **Alpha ramps.** The name states the surface the alpha sits on, not the colour of the alpha.
 
 | Namespace | Contains | Put it on |
 | --- | --- | --- |
-| `--ui-light-neutral-alpha-*` | White at 4% to 72% | A **dark** surface |
-| `--ui-dark-neutral-alpha-*` | Black at 4% to 72% | A **light** surface |
+| `--ui-neutral-alpha-*` | White at 4% to 72% | A **dark** surface |
+| — (no primitive) | Black at a percentage: `color-mix(in srgb, var(--brand-core-black) 8%, transparent)` in the semantic layer | A **light** surface (GAP-064) |
+
+**Neutrals changed in 2026-12** (Experience Library). The old `--ui-light-neutral-*` is now `--ui-neutral-*` with the same values. The dark theme moved to the new `--ui-dark-neutral-*` and `--ui-light-neutral-*` ramps at the nearest stop (page #272727 → #222222, primary text #C6C6C6 → #C8C8C8). `assets/compat-prototype.css` keeps the old names and the Experience Library export names (`--color-interface-*`) working.
 
 ### 3.2 Semantic roles — use these
 
@@ -327,7 +330,7 @@ Two patterns only (AQ-SHP-03).
 
 | Token | Use | Light | Dark |
 | --- | --- | --- | --- |
-| `--pattern-dots` + `--pattern-dots-size` on `--surface-page-dots` | The main container's page background (AQ-LAY-07). From the prototype's `.hub-solid-bg`. | 1px dot, black 8%, 12px grid, on light neutral 200 | 1px dot, white 4%, on dark neutral n100 |
+| `--pattern-dots` + `--pattern-dots-size` on `--surface-page-dots` | The main container's page background (AQ-LAY-07). From the prototype's `.hub-solid-bg`. | 1px dot, black 8%, 12px grid, on light neutral 200 | 1px dot, white 4%, on dark neutral 300 |
 | `--pattern-missing` | Missing data (AQ-ABS) | hatch on `--state-missing-bg` | the same, dark values |
 
 The prototype's dark dot is white at 6%. The nearest primitive is 4% (GAP-056).

@@ -70,61 +70,63 @@
      12-stop ramps. Low stop = light. High stop = dark.
      Use these to build the semantic layer, not components. */
 
-  /* ui/light-neutral */
+  /* ui/neutral  —  the light-theme ramp (was ui/light-neutral before 2026-12; same values). */
+  --ui-neutral-100: #FDFDFD;
+  --ui-neutral-200: #FAFAFA;
+  --ui-neutral-300: #F7F7F7;
+  --ui-neutral-400: #F3F3F3;
+  --ui-neutral-500: #ECECEC;
+  --ui-neutral-600: #E5E5E5;
+  --ui-neutral-700: #D7D7D7;
+  --ui-neutral-800: #C8C8C8;
+  --ui-neutral-900: #B1B1B1;
+  --ui-neutral-1000: #999999;
+  --ui-neutral-1100: #666666;
+  --ui-neutral-1200: #333333;
+
+  /* ui/neutral/alpha  —  WHITE alpha. Use on a DARK surface. */
+  --ui-neutral-alpha-200: rgba(255, 255, 255, 0.04);
+  --ui-neutral-alpha-300: rgba(255, 255, 255, 0.08);
+  --ui-neutral-alpha-400: rgba(255, 255, 255, 0.12);
+  --ui-neutral-alpha-500: rgba(255, 255, 255, 0.16);
+  --ui-neutral-alpha-600: rgba(255, 255, 255, 0.24);
+  --ui-neutral-alpha-700: rgba(255, 255, 255, 0.32);
+  --ui-neutral-alpha-800: rgba(255, 255, 255, 0.40);
+  --ui-neutral-alpha-900: rgba(255, 255, 255, 0.48);
+  --ui-neutral-alpha-1000: rgba(255, 255, 255, 0.56);
+  --ui-neutral-alpha-1100: rgba(255, 255, 255, 0.64);
+  --ui-neutral-alpha-1200: rgba(255, 255, 255, 0.72);
+
+  /* ui/light-neutral  —  light greys for the dark theme: text and marks on dark surfaces. */
   --ui-light-neutral-100: #FDFDFD;
   --ui-light-neutral-200: #FAFAFA;
   --ui-light-neutral-300: #F7F7F7;
   --ui-light-neutral-400: #F3F3F3;
   --ui-light-neutral-500: #ECECEC;
   --ui-light-neutral-600: #E5E5E5;
-  --ui-light-neutral-700: #D7D7D7;
-  --ui-light-neutral-800: #C8C8C8;
-  --ui-light-neutral-900: #B1B1B1;
-  --ui-light-neutral-1000: #999999;
-  --ui-light-neutral-1100: #666666;
-  --ui-light-neutral-1200: #333333;
+  --ui-light-neutral-700: #DEDEDE;
+  --ui-light-neutral-800: #D7D7D7;
+  --ui-light-neutral-900: #CFCFCF;
+  --ui-light-neutral-1000: #C8C8C8;
+  --ui-light-neutral-1100: #BCBCBC;
+  --ui-light-neutral-1200: #B1B1B1;
 
-  /* ui/light-neutral/alpha  —  WHITE alpha. Use on a DARK surface. */
-  --ui-light-neutral-alpha-200: rgba(255, 255, 255, 0.04);
-  --ui-light-neutral-alpha-300: rgba(255, 255, 255, 0.08);
-  --ui-light-neutral-alpha-400: rgba(255, 255, 255, 0.12);
-  --ui-light-neutral-alpha-500: rgba(255, 255, 255, 0.16);
-  --ui-light-neutral-alpha-600: rgba(255, 255, 255, 0.24);
-  --ui-light-neutral-alpha-700: rgba(255, 255, 255, 0.32);
-  --ui-light-neutral-alpha-800: rgba(255, 255, 255, 0.40);
-  --ui-light-neutral-alpha-900: rgba(255, 255, 255, 0.48);
-  --ui-light-neutral-alpha-1000: rgba(255, 255, 255, 0.56);
-  --ui-light-neutral-alpha-1100: rgba(255, 255, 255, 0.64);
-  --ui-light-neutral-alpha-1200: rgba(255, 255, 255, 0.72);
+  /* ui/dark-neutral  —  the dark-theme surfaces and greys. 100 is the darkest. */
+  --ui-dark-neutral-100: #161616;
+  --ui-dark-neutral-200: #1C1C1C;
+  --ui-dark-neutral-300: #222222;
+  --ui-dark-neutral-400: #2D2D2D;
+  --ui-dark-neutral-500: #333333;
+  --ui-dark-neutral-600: #3B3B3B;
+  --ui-dark-neutral-700: #434343;
+  --ui-dark-neutral-800: #4B4B4B;
+  --ui-dark-neutral-900: #545454;
+  --ui-dark-neutral-1000: #666666;
+  --ui-dark-neutral-1100: #7F7F7F;
+  --ui-dark-neutral-1200: #999999;
 
-  /* ui/dark-neutral  —  Figma stop -100 is renamed n100 here, because a double dash is hard to read. Stop n100 is the darkest page surface. */
-  --ui-dark-neutral-n100: #272727;
-  --ui-dark-neutral-0: #2D2D2D;
-  --ui-dark-neutral-100: #333333;
-  --ui-dark-neutral-200: #3B3B3B;
-  --ui-dark-neutral-300: #434343;
-  --ui-dark-neutral-400: #4B4B4B;
-  --ui-dark-neutral-500: #545454;
-  --ui-dark-neutral-600: #646464;
-  --ui-dark-neutral-700: #747474;
-  --ui-dark-neutral-800: #858585;
-  --ui-dark-neutral-900: #959595;
-  --ui-dark-neutral-1000: #A5A5A5;
-  --ui-dark-neutral-1100: #B6B6B6;
-  --ui-dark-neutral-1200: #C6C6C6;
-
-  /* ui/dark-neutral/alpha  —  BLACK alpha. Use on a LIGHT surface. */
-  --ui-dark-neutral-alpha-200: rgba(0, 0, 0, 0.04);
-  --ui-dark-neutral-alpha-300: rgba(0, 0, 0, 0.08);
-  --ui-dark-neutral-alpha-400: rgba(0, 0, 0, 0.12);
-  --ui-dark-neutral-alpha-500: rgba(0, 0, 0, 0.16);
-  --ui-dark-neutral-alpha-600: rgba(0, 0, 0, 0.24);
-  --ui-dark-neutral-alpha-700: rgba(0, 0, 0, 0.32);
-  --ui-dark-neutral-alpha-800: rgba(0, 0, 0, 0.40);
-  --ui-dark-neutral-alpha-900: rgba(0, 0, 0, 0.48);
-  --ui-dark-neutral-alpha-1000: rgba(0, 0, 0, 0.56);
-  --ui-dark-neutral-alpha-1100: rgba(0, 0, 0, 0.64);
-  --ui-dark-neutral-alpha-1200: rgba(0, 0, 0, 0.72);
+  /* There is no black alpha ramp in the Experience Library (2026-12). The semantic layer mixes
+     --brand-core-black with transparent instead (GAP-064). */
 
   /* ui/blue */
   --ui-blue-100: #DEF8FF;
@@ -405,7 +407,7 @@
   --dataviz-divBlueRed-2: var(--ui-blue-700);
   --dataviz-divBlueRed-3: var(--ui-blue-400);
   --dataviz-divBlueRed-4: var(--ui-blue-100);
-  --dataviz-divBlueRed-5: var(--ui-light-neutral-600);
+  --dataviz-divBlueRed-5: var(--ui-neutral-600);
   --dataviz-divBlueRed-6: var(--ui-red-200);
   --dataviz-divBlueRed-7: var(--ui-red-600);
   --dataviz-divBlueRed-8: var(--ui-red-800);
@@ -415,7 +417,7 @@
   --dataviz-divGreenRed-2: var(--ui-green-700);
   --dataviz-divGreenRed-3: var(--ui-green-500);
   --dataviz-divGreenRed-4: var(--ui-green-200);
-  --dataviz-divGreenRed-5: var(--ui-light-neutral-600);
+  --dataviz-divGreenRed-5: var(--ui-neutral-600);
   --dataviz-divGreenRed-6: var(--ui-red-200);
   --dataviz-divGreenRed-7: var(--ui-red-600);
   --dataviz-divGreenRed-8: var(--ui-red-800);
@@ -425,7 +427,7 @@
   --dataviz-divBlueOrange-2: var(--ui-blue-700);
   --dataviz-divBlueOrange-3: var(--ui-blue-400);
   --dataviz-divBlueOrange-4: var(--ui-blue-100);
-  --dataviz-divBlueOrange-5: var(--ui-light-neutral-600);
+  --dataviz-divBlueOrange-5: var(--ui-neutral-600);
   --dataviz-divBlueOrange-6: var(--ui-orange-200);
   --dataviz-divBlueOrange-7: var(--ui-orange-500);
   --dataviz-divBlueOrange-8: var(--ui-orange-700);
@@ -435,7 +437,7 @@
   --dataviz-divPurpleGreen-2: var(--ui-purple-900);
   --dataviz-divPurpleGreen-3: var(--ui-purple-500);
   --dataviz-divPurpleGreen-4: var(--ui-purple-200);
-  --dataviz-divPurpleGreen-5: var(--ui-light-neutral-600);
+  --dataviz-divPurpleGreen-5: var(--ui-neutral-600);
   --dataviz-divPurpleGreen-6: var(--ui-green-200);
   --dataviz-divPurpleGreen-7: var(--ui-green-500);
   --dataviz-divPurpleGreen-8: var(--ui-green-700);
@@ -445,7 +447,7 @@
   --dataviz-divOrangeBlue-2: var(--ui-orange-700);
   --dataviz-divOrangeBlue-3: var(--ui-orange-500);
   --dataviz-divOrangeBlue-4: var(--ui-orange-200);
-  --dataviz-divOrangeBlue-5: var(--ui-light-neutral-600);
+  --dataviz-divOrangeBlue-5: var(--ui-neutral-600);
   --dataviz-divOrangeBlue-6: var(--ui-blue-200);
   --dataviz-divOrangeBlue-7: var(--ui-blue-600);
   --dataviz-divOrangeBlue-8: var(--ui-blue-900);
@@ -660,28 +662,28 @@
 [data-bs-theme="light"] {
 
   /* text */
-  --text-primary:    var(--ui-light-neutral-1200);
-  --text-secondary:  var(--ui-light-neutral-1100);
-  --text-disabled:   var(--ui-light-neutral-1000);  /* exempt from contrast (WCAG 1.4.3) */
+  --text-primary:    var(--ui-neutral-1200);
+  --text-secondary:  var(--ui-neutral-1100);
+  --text-disabled:   var(--ui-neutral-1000);  /* exempt from contrast (WCAG 1.4.3) */
   --text-inverse:    var(--brand-core-white);
   --text-on-action:  var(--brand-core-white);   /* on danger and other solid fills */
   --text-on-primary: var(--brand-core-white);   /* on --action-primary */
-  --text-on-nav:     var(--ui-light-neutral-700);
+  --text-on-nav:     var(--ui-neutral-700);
 
   /* surface — page and card values measured from the prototype */
-  --surface-page:    var(--ui-light-neutral-300);
+  --surface-page:    var(--ui-neutral-300);
   --surface-raised:  var(--brand-core-white);
-  --surface-sunken:  var(--ui-light-neutral-400);
-  --surface-hover:   var(--ui-dark-neutral-alpha-200);
-  --surface-active:  var(--ui-dark-neutral-alpha-300);
-  --surface-inverse: var(--ui-light-neutral-1200);
+  --surface-sunken:  var(--ui-neutral-400);
+  --surface-hover:   color-mix(in srgb, var(--brand-core-black) 4%, transparent);
+  --surface-active:  color-mix(in srgb, var(--brand-core-black) 8%, transparent);
+  --surface-inverse: var(--ui-neutral-1200);
   /* side navigation: always dark. Blue 1100 under 52% black, as in the prototype. */
   --surface-nav:     color-mix(in srgb, var(--ui-blue-1100) 48%, var(--brand-core-black));
-  --surface-nav-hover: var(--ui-light-neutral-alpha-300);   /* white 8%: the nav is dark in both themes */
+  --surface-nav-hover: var(--ui-neutral-alpha-300);   /* white 8%: the nav is dark in both themes */
 
   /* border */
-  --border-subtle:   var(--ui-light-neutral-600);
-  --border-strong:   var(--ui-light-neutral-800);
+  --border-subtle:   var(--ui-neutral-600);
+  --border-strong:   var(--ui-neutral-800);
   --border-focus:    var(--brand-blue-p1);
 
   /* action */
@@ -727,26 +729,26 @@
   --state-excluded-bg:    var(--ui-yellow-100);
 
   /* absence — missing: expected, did not arrive. Shown with a hatch. */
-  --state-missing:        var(--ui-light-neutral-1000);
-  --state-missing-text:   var(--ui-light-neutral-1100);
-  --state-missing-bg:     var(--ui-light-neutral-400);
+  --state-missing:        var(--ui-neutral-1000);
+  --state-missing-text:   var(--ui-neutral-1100);
+  --state-missing-bg:     var(--ui-neutral-400);
 
   /* absence — unknown: state not resolved */
-  --state-unknown:        var(--ui-light-neutral-1100);
-  --state-unknown-text:   var(--ui-light-neutral-1100);
-  --state-unknown-bg:     var(--ui-light-neutral-400);
+  --state-unknown:        var(--ui-neutral-1100);
+  --state-unknown-text:   var(--ui-neutral-1100);
+  --state-unknown-bg:     var(--ui-neutral-400);
 
   /* state — out of service. Neutral by decision (GAP-004): no chromatic colour.
      It is not a compliance state; the label and the icon carry the meaning. */
-  --state-inactive:       var(--ui-light-neutral-1100);
-  --state-inactive-text:  var(--ui-light-neutral-1200);
-  --state-inactive-bg:    var(--ui-light-neutral-500);
+  --state-inactive:       var(--ui-neutral-1100);
+  --state-inactive-text:  var(--ui-neutral-1200);
+  --state-inactive-bg:    var(--ui-neutral-500);
 
   /* page background: the dot matrix (from the prototype's .hub-solid-bg).
      1px dot on a 12px grid, black 8% on light. AQ-LAY-07. */
-  --pattern-dots: radial-gradient(circle, var(--ui-dark-neutral-alpha-300) 1px, transparent 1px);
+  --pattern-dots: radial-gradient(circle, color-mix(in srgb, var(--brand-core-black) 8%, transparent) 1px, transparent 1px);
   --pattern-dots-size: 12px 12px;
-  --surface-page-dots: var(--ui-light-neutral-200);
+  --surface-page-dots: var(--ui-neutral-200);
 
   /* patterns */
   --pattern-missing: repeating-linear-gradient(135deg,
@@ -769,33 +771,33 @@
   --dataviz-series-4: var(--dataviz-cat6-6);
   --dataviz-series-5: var(--dataviz-cat6-2);
   --dataviz-series-6: var(--dataviz-cat6-4);
-  --dataviz-midpoint: var(--ui-light-neutral-600);
+  --dataviz-midpoint: var(--ui-neutral-600);
 
   /* elevation — overlays only (AQ-SHP-02) */
-  --shadow-overlay: 0 2px 8px var(--ui-dark-neutral-alpha-400);
+  --shadow-overlay: 0 2px 8px color-mix(in srgb, var(--brand-core-black) 12%, transparent);
 }
 
 [data-bs-theme="dark"] {
 
-  --text-primary:    var(--ui-dark-neutral-1200);
-  --text-secondary:  var(--ui-dark-neutral-1100);   /* was 1000 */
-  --text-disabled:   var(--ui-dark-neutral-700);
-  --text-inverse:    var(--ui-light-neutral-1200);
+  --text-primary:    var(--ui-light-neutral-1000);
+  --text-secondary:  var(--ui-light-neutral-1100);   /* was 1000 */
+  --text-disabled:   var(--ui-dark-neutral-1100);
+  --text-inverse:    var(--ui-neutral-1200);
   --text-on-action:  var(--brand-core-white);
-  --text-on-primary: var(--ui-dark-neutral-n100);   /* dark text on the purple primary */
-  --text-on-nav:     var(--ui-dark-neutral-1100);
+  --text-on-primary: var(--ui-dark-neutral-300);   /* dark text on the purple primary */
+  --text-on-nav:     var(--ui-light-neutral-1100);
 
-  --surface-page:    var(--ui-dark-neutral-n100);
-  --surface-raised:  var(--ui-dark-neutral-0);      /* card, header — as in the prototype */
-  --surface-sunken:  var(--ui-dark-neutral-200);
-  --surface-hover:   var(--ui-light-neutral-alpha-200);
-  --surface-active:  var(--ui-light-neutral-alpha-300);
-  --surface-inverse: var(--ui-dark-neutral-1200);
-  --surface-nav:     color-mix(in srgb, var(--ui-dark-neutral-n100) 48%, var(--brand-core-black));
-  --surface-nav-hover: var(--ui-light-neutral-alpha-300);
+  --surface-page:    var(--ui-dark-neutral-300);
+  --surface-raised:  var(--ui-dark-neutral-400);      /* card, header — as in the prototype */
+  --surface-sunken:  var(--ui-dark-neutral-600);
+  --surface-hover:   var(--ui-neutral-alpha-200);
+  --surface-active:  var(--ui-neutral-alpha-300);
+  --surface-inverse: var(--ui-light-neutral-1000);
+  --surface-nav:     color-mix(in srgb, var(--ui-dark-neutral-300) 48%, var(--brand-core-black));
+  --surface-nav-hover: var(--ui-neutral-alpha-300);
 
-  --border-subtle:   var(--ui-dark-neutral-300);
-  --border-strong:   var(--ui-dark-neutral-500);
+  --border-subtle:   var(--ui-dark-neutral-700);
+  --border-strong:   var(--ui-dark-neutral-900);
   --border-focus:    var(--ui-purple-500);
 
   /* Dark primary is purple, as in the prototype: brand blue p1 reads as near
@@ -833,23 +835,23 @@
 
   --state-excluded:       var(--ui-yellow-600);
   --state-excluded-text:  var(--text-secondary);
-  --state-excluded-bg:    color-mix(in srgb, var(--ui-yellow-1200) 24%, var(--ui-dark-neutral-100));
+  --state-excluded-bg:    color-mix(in srgb, var(--ui-yellow-1200) 24%, var(--ui-dark-neutral-500));
 
-  --state-missing:        var(--ui-dark-neutral-700);
-  --state-missing-text:   var(--ui-dark-neutral-1000);
-  --state-missing-bg:     var(--ui-dark-neutral-200);
+  --state-missing:        var(--ui-dark-neutral-1100);
+  --state-missing-text:   var(--ui-light-neutral-1200);
+  --state-missing-bg:     var(--ui-dark-neutral-600);
 
-  --state-unknown:        var(--ui-dark-neutral-800);
-  --state-unknown-text:   var(--ui-dark-neutral-1000);
-  --state-unknown-bg:     var(--ui-dark-neutral-200);
+  --state-unknown:        var(--ui-dark-neutral-1100);
+  --state-unknown-text:   var(--ui-light-neutral-1200);
+  --state-unknown-bg:     var(--ui-dark-neutral-600);
 
-  --state-inactive:       var(--ui-dark-neutral-900);
-  --state-inactive-text:  var(--ui-dark-neutral-1200);
-  --state-inactive-bg:    var(--ui-dark-neutral-300);
+  --state-inactive:       var(--ui-dark-neutral-1200);
+  --state-inactive-text:  var(--ui-light-neutral-1000);
+  --state-inactive-bg:    var(--ui-dark-neutral-700);
 
   /* dot matrix on dark: white dot (prototype: 6%; nearest primitive 4%) */
-  --pattern-dots: radial-gradient(circle, var(--ui-light-neutral-alpha-200) 1px, transparent 1px);
-  --surface-page-dots: var(--ui-dark-neutral-n100);
+  --pattern-dots: radial-gradient(circle, var(--ui-neutral-alpha-200) 1px, transparent 1px);
+  --surface-page-dots: var(--ui-dark-neutral-300);
 
   --pattern-missing: repeating-linear-gradient(135deg,
       var(--state-missing) 0 1px, transparent 1px 6px);
@@ -868,7 +870,7 @@
   --dataviz-series-4: var(--dataviz-cat6-6);   /* cat6 has dark values below */
   --dataviz-series-5: var(--dataviz-cat6-2);   /* cat6 has dark values below */
   --dataviz-series-6: var(--dataviz-cat6-4);   /* cat6 has dark values below */
-  --dataviz-midpoint: var(--ui-dark-neutral-500);
+  --dataviz-midpoint: var(--ui-dark-neutral-900);
 
   /* Dark-theme ramp values, from the prototype (src/styles/dataviz.css, .dark). */
   --dataviz-cat6-1: var(--ui-blue-600);
@@ -980,25 +982,25 @@
   --dataviz-purpleOrange-9: var(--ui-orange-900);
   --dataviz-divBlueRed-1: var(--ui-blue-700);
   --dataviz-divBlueRed-2: var(--ui-blue-600);
-  --dataviz-divBlueRed-5: var(--ui-dark-neutral-800);
+  --dataviz-divBlueRed-5: var(--ui-dark-neutral-1100);
   --dataviz-divBlueRed-7: var(--ui-red-500);
   --dataviz-divBlueRed-8: var(--ui-red-600);
   --dataviz-divBlueRed-9: var(--ui-red-700);
   --dataviz-divGreenRed-1: var(--ui-green-800);
-  --dataviz-divGreenRed-5: var(--ui-dark-neutral-800);
+  --dataviz-divGreenRed-5: var(--ui-dark-neutral-1100);
   --dataviz-divGreenRed-7: var(--ui-red-500);
   --dataviz-divGreenRed-8: var(--ui-red-600);
   --dataviz-divGreenRed-9: var(--ui-red-700);
   --dataviz-divBlueOrange-1: var(--ui-blue-700);
   --dataviz-divBlueOrange-2: var(--ui-blue-600);
-  --dataviz-divBlueOrange-5: var(--ui-dark-neutral-800);
+  --dataviz-divBlueOrange-5: var(--ui-dark-neutral-1100);
   --dataviz-divBlueOrange-9: var(--ui-orange-900);
   --dataviz-divPurpleGreen-1: var(--ui-purple-700);
   --dataviz-divPurpleGreen-2: var(--ui-purple-600);
-  --dataviz-divPurpleGreen-5: var(--ui-dark-neutral-800);
+  --dataviz-divPurpleGreen-5: var(--ui-dark-neutral-1100);
   --dataviz-divPurpleGreen-9: var(--ui-green-800);
   --dataviz-divOrangeBlue-1: var(--ui-orange-900);
-  --dataviz-divOrangeBlue-5: var(--ui-dark-neutral-800);
+  --dataviz-divOrangeBlue-5: var(--ui-dark-neutral-1100);
   --dataviz-divOrangeBlue-7: var(--ui-blue-500);
   --dataviz-divOrangeBlue-8: var(--ui-blue-600);
   --dataviz-divOrangeBlue-9: var(--ui-blue-700);
@@ -1013,5 +1015,5 @@
   --dataviz-divPurpleGreen-5: var(--dataviz-midpoint);
   --dataviz-divOrangeBlue-5:  var(--dataviz-midpoint);
 
-  --shadow-overlay: 0 2px 8px var(--ui-dark-neutral-alpha-700);
+  --shadow-overlay: 0 2px 8px color-mix(in srgb, var(--brand-core-black) 32%, transparent);
 }

@@ -1,50 +1,92 @@
 #!/usr/bin/env python3
-"""Map the prototype's primitive token names to the skill's names (GAP-031).
+"""Map other primitive token names to the skill's names (GAP-031, GAP-064).
 
-The values are the same (152 primitives). Only the names differ:
-  prototype (production)                  skill (canonical)
-  --color-ui-blue-1100                    --ui-blue-1100
-  --color-ui-dark-neutral--100            --ui-dark-neutral-n100
-  --color-brand-blue-p1-blue              --brand-blue-p1
-  --color-brand-core-white                --brand-core-white
+Two sets of names are mapped to the canonical names in assets/tokens.css:
+
+  1. The Jacobs Experience Library export (2026-12), 1:1:
+       --color-interface-blue-1100             --ui-blue-1100
+       --color-interface-neutral-700           --ui-neutral-700
+       --color-brand-blue-p1-blue              --brand-blue-p1
+  2. The prototype's older names (the export before 2026-12):
+       --color-ui-blue-1100                    --ui-blue-1100           (1:1)
+       --color-ui-light-neutral-700            --ui-neutral-700         (renamed ramp, same value)
+       --color-ui-dark-neutral--100            --ui-dark-neutral-300    (nearest new stop: the dark ramp changed)
+       --color-ui-dark-neutral-alpha-300       color-mix(black 8%)      (no black alpha ramp any more)
 
 Usage:
   python3 -I scripts/token_aliases.py --css > assets/compat-prototype.css
       Write alias declarations, so old names keep working during a migration.
   python3 -I scripts/token_aliases.py --rename <folder>            (dry run)
   python3 -I scripts/token_aliases.py --rename <folder> --write
-      Rename old names to canonical names in .css/.scss/.ts/.tsx/.js/.jsx files.
-      The rename is 1:1 and safe: each old name has exactly one new name.
+      Rename old names to canonical names in .css/.scss/.ts/.tsx/.js/.jsx/.html files.
+      Names whose target is a color-mix() (the old black alpha ramp) are reported, not renamed:
+      replace them with a semantic token by hand.
 """
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOKENS = os.path.join(os.path.dirname(HERE), "assets", "tokens.css")
-EXT = (".css", ".scss", ".ts", ".tsx", ".js", ".jsx", ".html", ".mjs")
+EXT = (".css", ".scss", ".ts", ".tsx", ".js", ".jsx", ".html", ".mjs", ".razor", ".cshtml")
+STOPS = [str(i * 100) for i in range(1, 13)]
+ALPHA = ["4", "8", "12", "16", "24", "32", "40", "48", "56", "64", "72"]
+
+# The prototype's old neutral names -> the new primitives (see the 2.22.0 CHANGELOG entry).
+LEGACY_NEUTRALS = {f"--color-ui-light-neutral-{s}": f"var(--ui-neutral-{s})" for s in STOPS}
+LEGACY_NEUTRALS.update({f"--color-ui-light-neutral-alpha-{s}": f"var(--ui-neutral-alpha-{s})" for s in STOPS[1:]})
+LEGACY_NEUTRALS.update({
+    "--color-ui-dark-neutral--100": "var(--ui-dark-neutral-300)",
+    "--color-ui-dark-neutral-0": "var(--ui-dark-neutral-400)",
+    "--color-ui-dark-neutral-100": "var(--ui-dark-neutral-500)",
+    "--color-ui-dark-neutral-200": "var(--ui-dark-neutral-600)",
+    "--color-ui-dark-neutral-300": "var(--ui-dark-neutral-700)",
+    "--color-ui-dark-neutral-400": "var(--ui-dark-neutral-800)",
+    "--color-ui-dark-neutral-500": "var(--ui-dark-neutral-900)",
+    "--color-ui-dark-neutral-600": "var(--ui-dark-neutral-1000)",
+    "--color-ui-dark-neutral-700": "var(--ui-dark-neutral-1100)",
+    "--color-ui-dark-neutral-800": "var(--ui-dark-neutral-1100)",
+    "--color-ui-dark-neutral-900": "var(--ui-dark-neutral-1200)",
+    "--color-ui-dark-neutral-1000": "var(--ui-light-neutral-1200)",
+    "--color-ui-dark-neutral-1100": "var(--ui-light-neutral-1100)",
+    "--color-ui-dark-neutral-1200": "var(--ui-light-neutral-1000)",
+})
+LEGACY_NEUTRALS.update({f"--color-ui-dark-neutral-alpha-{s}": f"color-mix(in srgb, var(--brand-core-black) {a}%, transparent)"
+                        for s, a in zip(STOPS[1:], ALPHA)})
 
 def canonical_names():
     return re.findall(r"^\s*(--(?:ui|brand)-[\w-]+)\s*:", open(TOKENS).read(), re.M)
 
-def old_name(new):
-    """The prototype's name for a canonical primitive."""
-    n = new[2:]                                       # ui-blue-1100
-    n = n.replace("dark-neutral-n100", "dark-neutral--100")
+def brand_suffix(n):
     m = re.match(r"brand-(blue|green|purple|red|yellow|orange)-(p\d)$", n)
-    if m:
-        n = f"brand-{m.group(1)}-{m.group(2)}-{m.group(1)}"
-    return "--color-" + n
+    return f"brand-{m.group(1)}-{m.group(2)}-{m.group(1)}" if m else n
+
+def library_name(new):
+    """The Experience Library export name for a canonical primitive (2026-12)."""
+    n = brand_suffix(new[2:])
+    return "--color-" + re.sub(r"^ui-", "interface-", n)
+
+def legacy_name(new):
+    """The prototype's older name for a canonical primitive that kept its name and value."""
+    return "--color-" + brand_suffix(new[2:])
 
 def mapping():
-    return {old_name(n): n for n in canonical_names()}
+    """Old name -> CSS value (var(--canonical) or an expression)."""
+    m = {}
+    for n in canonical_names():
+        m[library_name(n)] = f"var({n})"
+        if "neutral" not in n or n.startswith("--brand-"):
+            m[legacy_name(n)] = f"var({n})"
+    m.update(LEGACY_NEUTRALS)
+    return m
 
 def css():
     lines = ["/* GENERATED by scripts/token_aliases.py --css. Do not edit.",
-             "   Compatibility aliases: the prototype's primitive names -> the skill's names.",
-             "   Load after tokens.css while code still uses the old names. Delete it when",
-             "   the rename is complete (GAP-031). New code must not use these names. */",
+             "   Compatibility aliases -> the skill's names, for two older sets of names:",
+             "   the Jacobs Experience Library export (--color-interface-*, --color-brand-*-pN-*), and the",
+             "   prototype's names before 2026-12 (--color-ui-*). Load after tokens.css while code still",
+             "   uses them. Delete it when the rename is complete (GAP-031). New code must not use these. */",
              ":root {"]
-    for old, new in sorted(mapping().items()):
-        lines.append(f"  {old}: var({new});")
+    for old, value in sorted(mapping().items()):
+        lines.append(f"  {old}: {value};")
     lines.append("}")
     return "\n".join(lines) + "\n"
 
@@ -52,20 +94,26 @@ def rename(folder, write):
     m = mapping()
     rx = re.compile("|".join(re.escape(k) for k in sorted(m, key=len, reverse=True)) + r"(?![\w-])")
     files = changes = 0
+    manual = set()
     for root, dirs, fs in os.walk(folder):
-        dirs[:] = [d for d in dirs if d not in {"node_modules", ".git", "dist", "build"}]
+        dirs[:] = [d for d in dirs if d not in {"node_modules", ".git", "dist", "build", "bin", "obj"}]
         for f in fs:
             if not f.endswith(EXT):
                 continue
             p = os.path.join(root, f)
             s = open(p, encoding="utf-8", errors="replace").read()
-            n = len(rx.findall(s))
-            if n:
-                files += 1; changes += n
-                print(f"{n:5}  {os.path.relpath(p, folder)}")
+            found = rx.findall(s)
+            names = [x for x in found if m[x].startswith("var(")]
+            manual |= {x for x in found if not m[x].startswith("var(")}
+            if names:
+                files += 1; changes += len(names)
+                print(f"{len(names):5}  {os.path.relpath(p, folder)}")
                 if write:
-                    open(p, "w", encoding="utf-8").write(rx.sub(lambda x: m[x.group(0)], s))
+                    s = rx.sub(lambda x: m[x.group(0)][4:-1] if m[x.group(0)].startswith("var(") else x.group(0), s)
+                    open(p, "w", encoding="utf-8").write(s)
     print(f"\n{changes} name(s) in {files} file(s) {'renamed' if write else 'would be renamed (dry run; add --write)'}.")
+    if manual:
+        print("Replace by hand with a semantic token (no primitive any more): " + ", ".join(sorted(manual)))
 
 if __name__ == "__main__":
     a = sys.argv[1:]

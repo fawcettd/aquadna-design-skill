@@ -2,10 +2,10 @@
 // Bootstrap's Sass theme colours = the light value of each AquaDNA token. Bootstrap computes
 // shades and contrast from them at build time; aquadna-bs5.css maps the run-time values (both themes).
 $primary:   $brand-blue-p1;   // --action-primary
-$secondary: $ui-light-neutral-1100;   // --text-secondary
+$secondary: $ui-neutral-1100;   // --text-secondary
 $success:   $brand-green-p1;   // --state-compliant
 $info:      $ui-blue-900;   // --state-info
 $warning:   $ui-orange-800;   // --state-warning
 $danger:    $brand-red-p1;   // --state-breach
-$light:     $ui-light-neutral-300;   // --surface-page
-$dark:      $ui-light-neutral-1200;   // --surface-inverse
+$light:     $ui-neutral-300;   // --surface-page
+$dark:      $ui-neutral-1200;   // --surface-inverse

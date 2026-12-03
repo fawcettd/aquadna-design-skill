@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.22.0 — 2026-12-03
+
+The Experience Library neutrals of 2026-12.
+
+### Changed
+
+- **New neutral ramps** in `assets/tokens.css`, from the Jacobs Experience Library export:
+  - `--ui-neutral-100…1200` (#FDFDFD → #333333): the light-theme ramp. Same values as the old `--ui-light-neutral-*`.
+  - `--ui-neutral-alpha-200…1200`: white 4–72%. Same values as the old `--ui-light-neutral-alpha-*`.
+  - `--ui-light-neutral-100…1200` (#FDFDFD → #B1B1B1): **new values**, light greys for the dark theme (text and marks).
+  - `--ui-dark-neutral-100…1200` (#161616 → #999999): **new values**, the dark-theme surfaces and greys. The old `n100` and `0` stops are gone.
+  - The old black alpha ramp (`--ui-dark-neutral-alpha-*`) is gone. The semantic layer mixes `--brand-core-black` with transparent instead (`color-mix(in srgb, var(--brand-core-black) 8%, transparent)`): same values. GAP-064.
+- **Light theme: no visible change.** Every light-theme semantic token keeps its value.
+- **Dark theme: kept the look.** Each dark token moved to the nearest new stop; 6 values are identical, the rest move by a few shades: page and on-primary text #272727 → #222222; primary text #C6C6C6 → #C8C8C8; secondary text #B6B6B6 → #BCBCBC; disabled and missing #747474 → #7F7F7F; unknown #858585 → #7F7F7F; inactive #959595 → #999999; missing/unknown text #A5A5A5 → #B1B1B1; nav #131313 → #101010. Every contrast pair still passes.
+- **`assets/compat-prototype.css` / `scripts/token_aliases.py`:** aliases for the Experience Library export names (`--color-interface-*`, `--color-brand-*-pN-*`, 151 names, values checked) and for the prototype's older names. Old neutral names point to the new primitive at the same mapping; old black alpha names to the `color-mix()` value. `--rename` reports the black alpha names instead of renaming them.
+- `scripts/aqcolor.py` reads `transparent` and `color-mix(…, transparent)`.
+- Generated again: the Sass primitives and theme colours (`$secondary: $ui-neutral-1100` …; the compiled CSS is unchanged), the Bootstrap mapping, and the DTCG exports.
+
 ## 2.21.1 — 2026-12-03
 
 ### Fixed
