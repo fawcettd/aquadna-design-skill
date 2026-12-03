@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.19.1 — 2026-12-03
+
+### Added
+
+- **The component library on GitHub Pages** (`.github/workflows/pages.yml`): on each push to `main` that changes the library or its files, the workflow publishes `library.html` with `assets/`, `vendor/`, `examples/`, and `templates/` to https://fawcettd.github.io/aquadna-design-skill/. It never publishes font files (AQ-BRD-02): the Jacobs Chronos files are git-ignored, and the workflow deletes any font file it finds. One-time setup: Settings → Pages → Source: GitHub Actions.
+
 ## 2.19.0 — 2026-12-03
 
 ### Added

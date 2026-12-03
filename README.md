@@ -15,7 +15,7 @@ The skill is in [`aquadna-design/`](aquadna-design/). An agent loads [`aquadna-d
 | `aquadna-design/assets/brand.css` | The brand typeface (Jacobs Chronos) for splash, sign-in, and start pages. The font files are not in this repository. |
 | `aquadna-design/templates/bs5-starter.html` | The file to start every Bootstrap 5 screen from |
 | `aquadna-design/examples/` | Golden example screens. Agents copy their structure. |
-| `aquadna-design/library.html` | The component library: every part in every state, live contrast, status, and the gap log |
+| `aquadna-design/library.html` | The component library: every part in every state, live contrast, status, and the gap log. Published at **https://fawcettd.github.io/aquadna-design-skill/** by `.github/workflows/pages.yml`. |
 | `aquadna-design/scripts/` | `lint.py`, `check_tokens.py`, `build_theme.py`, `build_library.py` |
 | `blazor/` | **Experimental.** `AquaDNA.Components`, a Razor Class Library for Blazor (.NET 8) that writes the library markup, with bUnit tests and a sample app. See `blazor/README.md`. |
 | `docs/decisions.md` | Why the less obvious rules exist |

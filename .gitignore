@@ -9,3 +9,6 @@ aquadna-design/vendor/brand-fonts/*
 *.otf
 *.woff
 *.woff2
+
+# GitHub Pages staging folder (.github/workflows/pages.yml)
+_site/
