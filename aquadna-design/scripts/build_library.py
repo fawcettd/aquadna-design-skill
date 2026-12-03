@@ -8,7 +8,7 @@ the artifact host wraps the page itself. This script writes:
 
 Usage:  python3 -I scripts/build_library.py [--fragment <path>]
 """
-import math, os, re, sys
+import json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def make(idp="hg", W=960, H=260):
@@ -68,10 +68,23 @@ def aliases():
                         out[theme].pop(k, None)
     return json.dumps(out, separators=(",", ":"))
 
+def bootstrap_map():
+    """assets/bootstrap-map.json plus the generated Sass theme values, for the Bootstrap mapping section."""
+    m = json.load(open(os.path.join(ROOT, "assets", "bootstrap-map.json"), encoding="utf-8"))
+    sass = {}
+    for line in open(os.path.join(ROOT, "assets", "scss", "_aquadna-theme.scss")):
+        mm = re.match(r"\$([\w-]+):\s*([^;]+);", line)
+        if mm:
+            sass[mm.group(1)] = mm.group(2).strip()
+    m["sass"] = sass
+    m.pop("$description", None)
+    return json.dumps(m, separators=(",", ":"), ensure_ascii=False)
+
 def main():
     src = open(os.path.join(ROOT, "library.src.html")).read()
     body = src.replace("<!-- @hydrograph -->", make("lib"))
     body = body.replace("/* @token-aliases */", "const TOKEN_ALIASES = " + aliases() + ";")
+    body = body.replace("/* @bootstrap-map */", "const BOOTSTRAP_MAP = " + bootstrap_map() + ";")
     title = re.search(r"<title>.*?</title>", body).group(0)
     rest = body.replace(title, "", 1)
     doc = ("<!doctype html>\n<!-- GENERATED from library.src.html by scripts/build_library.py. Do not edit. -->\n"

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.21.0 — 2026-12-03
+
+### Added
+
+- **Design System: "Bootstrap mapping" section**, built from `assets/bootstrap-map.json` at build time (`build_library.py` injects the map and the generated Sass values):
+  - "One map, two layers": the source, the Sass layer (build time), and the CSS layer (run time).
+  - Theme colours: for each Bootstrap colour, the Sass value, the token, light and dark swatches, and the measured contrast of the text on the fill and of the text on the subtle fill, in both themes.
+  - Live samples in a light and a dark panel: `.text-bg-*`, `.btn-*`, `.btn-outline-*`, `.link-*`, `.alert-*`.
+  - Root variables by group, with light and dark chips; component variables; every `-rgb` triplet with its light and dark values.
+
 ## 2.20.0 — 2026-12-03
 
 One mapping between Bootstrap and the tokens; exports for other stacks.
