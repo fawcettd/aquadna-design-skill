@@ -1,0 +1,69 @@
+name: Component library (GitHub Pages)
+
+# Publishes aquadna-design/library.html and the files it needs to GitHub Pages.
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# The Jacobs Chronos font files are git-ignored, so they are never in the checkout and never published;
+# the brand pages show the IBM Plex Sans fallback (AQ-BRD-02, AQ-BRD-03).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "aquadna-design/library.html"
+      - "aquadna-design/assets/**"
+      - "aquadna-design/vendor/**"
+      - "aquadna-design/examples/**"
+      - "aquadna-design/templates/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage the library
+        run: |
+          mkdir -p _site
+          cp aquadna-design/library.html _site/library.html
+          cp -r aquadna-design/assets aquadna-design/vendor aquadna-design/examples aquadna-design/templates _site/
+          # Never publish font files, even if one is committed by mistake.
+          find _site -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.woff' -o -iname '*.woff2' \) -print -delete
+          rm -rf _site/assets/scss
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en-GB">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>AquaDNA Component Library</title>
+            <meta http-equiv="refresh" content="0; url=library.html">
+            <link rel="canonical" href="library.html">
+          </head>
+          <body><p><a href="library.html">Open the AquaDNA component library</a></p></body>
+          </html>
+          HTML
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
