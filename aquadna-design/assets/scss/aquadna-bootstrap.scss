@@ -23,15 +23,10 @@ $enable-negative-margins: false;
 $enable-dark-mode:        true;
 $color-mode-type:         data;
 
-// ---------- 2. Colours (build-time; run-time values come from aquadna-bs5.css) ----------
-$primary:   $brand-blue-p1;
-$secondary: $ui-light-neutral-1100;
-$success:   $brand-green-p1;
-$info:      $ui-blue-900;
-$warning:   $ui-orange-800;
-$danger:    $brand-red-p1;
-$light:     $ui-light-neutral-300;
-$dark:      $ui-light-neutral-1200;
+// ---------- 2. Colours ----------
+// $primary, $secondary, $success, $info, $warning, $danger, $light, $dark are GENERATED from
+// assets/bootstrap-map.json (scripts/build_scss.py). Change the map, not this file.
+@import "aquadna-theme";
 
 // ---------- 3. Type ----------
 $font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;

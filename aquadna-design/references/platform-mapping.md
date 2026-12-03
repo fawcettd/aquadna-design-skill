@@ -203,6 +203,17 @@ The CSS contract is the same as for Bootstrap 5.3 (Section 1): load `vendor/aqua
 
 ---
 
+## 3.3 Any other stack
+
+Read `docs/architecture.md` first. In short:
+
+- **With CSS:** load `assets/tokens.css` and use the semantic custom properties. `data-bs-theme="dark"` on an ancestor switches the theme.
+- **With a token pipeline** (Style Dictionary, a Tailwind config, iOS, Android): use `dist/tokens.light.json` and `dist/tokens.dark.json` (W3C Design Tokens). Semantic roles are aliases to primitives, and every token has its CSS name in `$extensions`. Do not copy values by hand.
+- **With Tailwind:** point the theme at the CSS variables (Section 3.1), or generate the theme from the DTCG files.
+- **On Bootstrap with another framework** (React, Vue, Svelte): load the three CSS files; the class names in `components.md` are the API.
+
+---
+
 ## 4. Plain HTML/CSS
 
 - One file. Link `tokens.css`, or paste it into a `<style>` element at the top.

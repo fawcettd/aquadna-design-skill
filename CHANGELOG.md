@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.20.0 — 2026-12-03
+
+One mapping between Bootstrap and the tokens; exports for other stacks.
+
+### Added
+
+- **`assets/bootstrap-map.json`** — the one mapping from Bootstrap names to AquaDNA tokens (theme colours with their text, subtle fill, and border; root variables; `-rgb` triplets; component variables). Rule **AQ-TOK-10**.
+- **Sass side generated:** `build_scss.py` writes `assets/scss/_aquadna-theme.scss` (`$primary: $brand-blue-p1; // --action-primary` …), imported by `aquadna-bootstrap.scss`. The compiled CSS is unchanged.
+- **Run-time side generated:** `build_theme.py` now writes all Bootstrap root variables, both themes' `-rgb`, and theme-aware rules for `.text-bg-*`, `.link-*`, `.btn-*`, `.btn-outline-*`, `.table-*`, nav pills, and list-group (hover and active shades with `color-mix()`). Before, these were compiled with fixed light-theme colours, for example white text on the purple dark-theme primary.
+- **`check_tokens.py`:** every token in the map must exist; every text-on-fill pair in the map is checked in both themes. In a browser, all 50 theme-colour elements (8 colours × 6 families, nav pills, list-group) reach 4.5:1 in light and dark.
+- **`dist/tokens.light.json`, `dist/tokens.dark.json`** — W3C Design Tokens (DTCG) from `tokens.css` by `scripts/export_tokens.py`, for stacks without Bootstrap; 576 tokens each, semantic roles as aliases. Published with the Pages site. CI checks they are current.
+- **`docs/architecture.md`** — sources, generators, outputs, consumers; how to change a value or a mapping; how to use the design system on another stack. `references/platform-mapping.md` 3.3 "Any other stack".
+
+### Changed
+
+- **Warning:** `.text-bg-warning` and `.btn-warning` use the subtle fill with the warning text colour, because no text colour reaches 4.5:1 on the light-theme orange. `.link-*` and outline buttons use the text colour, not the fill.
+- **The artifact is renamed "AquaDNA Design System"** (page title and header, the Pages workflow, the README). The file is still `library.html`.
+
 ## 2.19.1 — 2026-12-03
 
 ### Added

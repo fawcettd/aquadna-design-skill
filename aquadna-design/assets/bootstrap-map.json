@@ -1,0 +1,140 @@
+{
+  "$description": "The ONE mapping between Bootstrap 5.3 and the AquaDNA tokens. scripts/build_theme.py writes the runtime CSS (assets/aquadna-bs5.css, generated block); scripts/build_scss.py writes the Sass theme colours (assets/scss/_aquadna-theme.scss); scripts/check_tokens.py checks the contrast of every pair. Values are AquaDNA token names (or a literal when no token applies). Change the mapping here, never in the generated files.",
+  "theme": {
+    "primary": {
+      "token": "--action-primary",
+      "on": "--text-on-primary",
+      "emphasis": "--action-primary-text",
+      "bgSubtle": "--action-primary-bg",
+      "borderSubtle": "--action-primary"
+    },
+    "secondary": {
+      "token": "--text-secondary",
+      "on": "--text-on-primary",
+      "emphasis": "--text-secondary",
+      "bgSubtle": "--surface-sunken",
+      "borderSubtle": "--border-strong"
+    },
+    "success": {
+      "token": "--state-compliant",
+      "on": "--text-on-primary",
+      "emphasis": "--state-compliant-text",
+      "bgSubtle": "--state-compliant-bg",
+      "borderSubtle": "--state-compliant"
+    },
+    "info": {
+      "token": "--state-info",
+      "on": "--text-on-primary",
+      "emphasis": "--state-info-text",
+      "bgSubtle": "--state-info-bg",
+      "borderSubtle": "--state-info"
+    },
+    "warning": {
+      "token": "--state-warning",
+      "on": "--state-warning-text",
+      "emphasis": "--state-warning-text",
+      "bgSubtle": "--state-warning-bg",
+      "borderSubtle": "--state-warning",
+      "solid": false,
+      "note": "No text colour reaches 4.5:1 on the light-theme orange (best 3.7:1). Solid uses (text-bg-warning, btn-warning) use the subtle fill with the warning text colour."
+    },
+    "danger": {
+      "token": "--state-breach",
+      "on": "--text-on-primary",
+      "emphasis": "--state-breach-text",
+      "bgSubtle": "--state-breach-bg",
+      "borderSubtle": "--state-breach"
+    },
+    "light": {
+      "token": "--surface-page",
+      "on": "--text-primary",
+      "emphasis": "--text-primary",
+      "bgSubtle": "--surface-page",
+      "borderSubtle": "--border-subtle",
+      "note": "The prototype uses --bs-light as the page and active-tab fill."
+    },
+    "dark": {
+      "token": "--surface-inverse",
+      "on": "--text-on-primary",
+      "emphasis": "--text-primary",
+      "bgSubtle": "--surface-sunken",
+      "borderSubtle": "--border-strong"
+    }
+  },
+  "root": {
+    "type": {
+      "--bs-font-sans-serif": "var(--font-sans)",
+      "--bs-font-monospace": "var(--font-mono)",
+      "--bs-body-font-family": "var(--font-sans)",
+      "--bs-body-font-size": "var(--font-size-body)",
+      "--bs-body-font-weight": "var(--font-weight-regular)",
+      "--bs-body-line-height": "var(--line-height-body)"
+    },
+    "text and surfaces": {
+      "--bs-body-color": "var(--text-primary)",
+      "--bs-body-bg": "var(--surface-page)",
+      "--bs-emphasis-color": "var(--text-primary)",
+      "--bs-heading-color": "var(--text-primary)",
+      "--bs-secondary-color": "var(--text-secondary)",
+      "--bs-tertiary-color": "var(--text-secondary)",
+      "--bs-secondary-bg": "var(--surface-sunken)",
+      "--bs-tertiary-bg": "var(--surface-sunken)",
+      "--bs-link-color": "var(--action-primary-text)",
+      "--bs-link-hover-color": "var(--action-primary-text)",
+      "--bs-code-color": "var(--text-primary)",
+      "--bs-highlight-color": "var(--text-primary)",
+      "--bs-highlight-bg": "var(--state-warning-bg)"
+    },
+    "borders and shape": {
+      "--bs-border-width": "var(--border-width)",
+      "--bs-border-color": "var(--border-subtle)",
+      "--bs-border-color-translucent": "var(--border-subtle)",
+      "--bs-border-radius": "var(--radius)",
+      "--bs-border-radius-sm": "var(--radius)",
+      "--bs-border-radius-lg": "var(--radius)",
+      "--bs-border-radius-xl": "var(--radius)",
+      "--bs-border-radius-xxl": "var(--radius)",
+      "--bs-border-radius-pill": "var(--radius-pill)"
+    },
+    "elevation: overlays only": {
+      "--bs-box-shadow": "var(--shadow-overlay)",
+      "--bs-box-shadow-sm": "var(--shadow-overlay)",
+      "--bs-box-shadow-lg": "var(--shadow-overlay)",
+      "--bs-box-shadow-inset": "none"
+    },
+    "focus": {
+      "--bs-focus-ring-width": "var(--focus-ring-width)",
+      "--bs-focus-ring-opacity": "1",
+      "--bs-focus-ring-color": "var(--border-focus)"
+    },
+    "forms": {
+      "--bs-form-valid-color": "var(--state-compliant-text)",
+      "--bs-form-valid-border-color": "var(--state-compliant)",
+      "--bs-form-invalid-color": "var(--state-breach-text)",
+      "--bs-form-invalid-border-color": "var(--state-breach)"
+    }
+  },
+  "rgb": {
+    "--bs-body-color-rgb": "--text-primary",
+    "--bs-body-bg-rgb": "--surface-page",
+    "--bs-emphasis-color-rgb": "--text-primary",
+    "--bs-secondary-color-rgb": "--text-secondary",
+    "--bs-secondary-bg-rgb": "--surface-sunken",
+    "--bs-tertiary-color-rgb": "--text-secondary",
+    "--bs-tertiary-bg-rgb": "--surface-sunken",
+    "--bs-link-color-rgb": "--action-primary-text",
+    "--bs-link-hover-color-rgb": "--action-primary-text",
+    "--aq-raised-rgb": "--surface-raised"
+  },
+  "components": {
+    ".nav-pills": {
+      "--bs-nav-pills-link-active-color": "--text-on-primary",
+      "--bs-nav-pills-link-active-bg": "--action-primary"
+    },
+    ".list-group": {
+      "--bs-list-group-active-color": "--text-on-primary",
+      "--bs-list-group-active-bg": "--action-primary",
+      "--bs-list-group-active-border-color": "--action-primary"
+    }
+  }
+}

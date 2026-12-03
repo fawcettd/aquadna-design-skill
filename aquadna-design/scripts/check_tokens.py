@@ -4,6 +4,7 @@
 1. Every var(--x) used in assets/ and the HTML files resolves to a defined token.
 2. The -rgb block in aquadna-bs5.css is current (scripts/build_theme.py).
 3. Contrast of each semantic pair, in both themes, meets its target.
+5. Every token in assets/bootstrap-map.json exists; its text-on-fill pairs are in check 3.
 4. Names (AQ-TOK-06 to AQ-TOK-09): every token in tokens.css starts with an
    approved group; every state has its three suffixes; every state in the
    Sass $aq-states list exists; Sass utility values use var(--token), never
@@ -28,7 +29,37 @@ SURFACES = ["--surface-raised", "--surface-page", "--surface-sunken"]
 TEXT = ["--text-primary", "--text-secondary"]
 STATES = ["compliant", "warning", "breach", "info", "modelled", "missing", "unknown", "inactive"]
 
+MAP = os.path.join(ROOT, "assets", "bootstrap-map.json")
+
+def map_pairs():
+    """Text-on-fill pairs from assets/bootstrap-map.json: .text-bg-*, .btn-*, and .alert-* in both themes."""
+    import json
+    m = json.load(open(MAP, encoding="utf-8"))
+    for name, t in m["theme"].items():
+        fill = t["token"] if t.get("solid", True) else t["bgSubtle"]
+        on = t["on"] if t.get("solid", True) else t["emphasis"]
+        yield on, fill, "text"
+        if name not in ("light", "dark"):
+            yield t["emphasis"], t["bgSubtle"], "text"      # .alert-*, .table-*
+            yield t["emphasis"], "--surface-raised", "text"  # .link-*, .btn-outline-*
+            yield t["emphasis"], "--surface-page", "text"
+
+def map_tokens():
+    import json
+    m = json.load(open(MAP, encoding="utf-8"))
+    names = set()
+    for t in m["theme"].values():
+        names |= {t[k] for k in ("token", "on", "emphasis", "bgSubtle", "borderSubtle")}
+    names |= set(m["rgb"].values())
+    for entries in m["components"].values():
+        names |= set(entries.values())
+    for entries in m["root"].values():
+        for e in entries.values():
+            names |= set(re.findall(r"var\((--[\w-]+)\)", e["value"] if isinstance(e, dict) else e))
+    return names
+
 def pairs():
+    yield from map_pairs()
     for t in TEXT:
         for s in SURFACES:
             yield t, s, "text"
@@ -140,6 +171,12 @@ def main():
 
     # 4. names and the Sass map
     fails += check_names(css)
+
+    # 5. every token in assets/bootstrap-map.json exists
+    defined = defined_names()
+    for n in sorted(map_tokens()):
+        if n not in defined:
+            print(f"FAIL  bootstrap-map.json uses {n}, which no file in assets/ defines"); fails += 1
 
     # 3. contrast
     for theme in ("light", "dark"):

@@ -7,10 +7,12 @@
      3. assets/aquadna-bs5.css   this file
 
    This file maps the semantic roles (Layer 2) to Bootstrap.
-   It contains no hex value. The only literal colour numbers are the
-   -rgb triplets in the GENERATED block, because Bootstrap builds its
-   alpha utilities from them. Do not edit that block by hand. Run:
+   It contains no hex value. The Bootstrap mapping (section 1) is
+   GENERATED from assets/bootstrap-map.json, the one place where Bootstrap
+   names meet AquaDNA tokens. Change the map, then run:
      python3 -I scripts/build_theme.py
+   The only literal colour numbers are the -rgb triplets in that block,
+   because Bootstrap builds its alpha utilities from them.
    Component classes that AquaDNA adds use the prefix  .aq-
    ============================================================ */
 
@@ -20,93 +22,100 @@
    property resolves where it is declared, so a mapping on :root alone
    keeps the light value inside a [data-bs-theme="dark"] panel. */
 
+/* @generated bootstrap-map start — scripts/build_theme.py from assets/bootstrap-map.json. Do not edit; change the map. */
+
 :root,
 [data-bs-theme="light"],
 [data-bs-theme="dark"] {
   /* type */
   --bs-font-sans-serif: var(--font-sans);
-  --bs-font-monospace:  var(--font-mono);
+  --bs-font-monospace: var(--font-mono);
   --bs-body-font-family: var(--font-sans);
-  --bs-body-font-size:   var(--font-size-body);
+  --bs-body-font-size: var(--font-size-body);
   --bs-body-font-weight: var(--font-weight-regular);
   --bs-body-line-height: var(--line-height-body);
 
   /* text and surfaces */
-  --bs-body-color:      var(--text-primary);
-  --bs-body-bg:         var(--surface-page);
-  --bs-emphasis-color:  var(--text-primary);
-  --bs-heading-color:   var(--text-primary);
+  --bs-body-color: var(--text-primary);
+  --bs-body-bg: var(--surface-page);
+  --bs-emphasis-color: var(--text-primary);
+  --bs-heading-color: var(--text-primary);
   --bs-secondary-color: var(--text-secondary);
-  --bs-tertiary-color:  var(--text-secondary);
-  --bs-secondary-bg:    var(--surface-sunken);
-  --bs-tertiary-bg:     var(--surface-sunken);
-  --bs-link-color:       var(--action-primary-text);
+  --bs-tertiary-color: var(--text-secondary);
+  --bs-secondary-bg: var(--surface-sunken);
+  --bs-tertiary-bg: var(--surface-sunken);
+  --bs-link-color: var(--action-primary-text);
   --bs-link-hover-color: var(--action-primary-text);
-  --bs-code-color:      var(--text-primary);
+  --bs-code-color: var(--text-primary);
   --bs-highlight-color: var(--text-primary);
-  --bs-highlight-bg:    var(--state-warning-bg);
+  --bs-highlight-bg: var(--state-warning-bg);
 
   /* borders and shape */
-  --bs-border-width:   var(--border-width);
-  --bs-border-color:   var(--border-subtle);
+  --bs-border-width: var(--border-width);
+  --bs-border-color: var(--border-subtle);
   --bs-border-color-translucent: var(--border-subtle);
-  --bs-border-radius:     var(--radius);
-  --bs-border-radius-sm:  var(--radius);
-  --bs-border-radius-lg:  var(--radius);
-  --bs-border-radius-xl:  var(--radius);
+  --bs-border-radius: var(--radius);
+  --bs-border-radius-sm: var(--radius);
+  --bs-border-radius-lg: var(--radius);
+  --bs-border-radius-xl: var(--radius);
   --bs-border-radius-xxl: var(--radius);
   --bs-border-radius-pill: var(--radius-pill);
 
   /* elevation: overlays only */
-  --bs-box-shadow:       var(--shadow-overlay);
-  --bs-box-shadow-sm:    var(--shadow-overlay);
-  --bs-box-shadow-lg:    var(--shadow-overlay);
+  --bs-box-shadow: var(--shadow-overlay);
+  --bs-box-shadow-sm: var(--shadow-overlay);
+  --bs-box-shadow-lg: var(--shadow-overlay);
   --bs-box-shadow-inset: none;
 
   /* focus */
-  --bs-focus-ring-width:   var(--focus-ring-width);
+  --bs-focus-ring-width: var(--focus-ring-width);
   --bs-focus-ring-opacity: 1;
-  --bs-focus-ring-color:   var(--border-focus);
-
-  /* theme colours -> semantic roles */
-  --bs-primary:   var(--action-primary);
-  --bs-secondary: var(--text-secondary);
-  --bs-success:   var(--state-compliant);
-  --bs-info:      var(--state-info);
-  --bs-warning:   var(--state-warning);
-  --bs-danger:    var(--state-breach);
-  --bs-light:     var(--surface-page);      /* the prototype uses --bs-light as the page and active-tab fill */
-  --bs-dark:      var(--surface-inverse);
-
-  --bs-primary-text-emphasis:   var(--action-primary-text);
-  --bs-secondary-text-emphasis: var(--text-secondary);
-  --bs-success-text-emphasis:   var(--state-compliant-text);
-  --bs-info-text-emphasis:      var(--state-info-text);
-  --bs-warning-text-emphasis:   var(--state-warning-text);
-  --bs-danger-text-emphasis:    var(--state-breach-text);
-
-  --bs-primary-bg-subtle:   var(--action-primary-bg);
-  --bs-secondary-bg-subtle: var(--surface-sunken);
-  --bs-success-bg-subtle:   var(--state-compliant-bg);
-  --bs-info-bg-subtle:      var(--state-info-bg);
-  --bs-warning-bg-subtle:   var(--state-warning-bg);
-  --bs-danger-bg-subtle:    var(--state-breach-bg);
-
-  --bs-primary-border-subtle:   var(--action-primary);
-  --bs-secondary-border-subtle: var(--border-strong);
-  --bs-success-border-subtle:   var(--state-compliant);
-  --bs-info-border-subtle:      var(--state-info);
-  --bs-warning-border-subtle:   var(--state-warning);
-  --bs-danger-border-subtle:    var(--state-breach);
+  --bs-focus-ring-color: var(--border-focus);
 
   /* forms */
-  --bs-form-valid-color:          var(--state-compliant-text);
-  --bs-form-valid-border-color:   var(--state-compliant);
-  --bs-form-invalid-color:        var(--state-breach-text);
+  --bs-form-valid-color: var(--state-compliant-text);
+  --bs-form-valid-border-color: var(--state-compliant);
+  --bs-form-invalid-color: var(--state-breach-text);
   --bs-form-invalid-border-color: var(--state-breach);
+
+  /* theme colours -> semantic roles */
+  --bs-primary: var(--action-primary);
+  --bs-secondary: var(--text-secondary);
+  --bs-success: var(--state-compliant);
+  --bs-info: var(--state-info);
+  --bs-warning: var(--state-warning);
+  --bs-danger: var(--state-breach);
+  --bs-light: var(--surface-page);
+  --bs-dark: var(--surface-inverse);
+
+  --bs-primary-text-emphasis: var(--action-primary-text);
+  --bs-secondary-text-emphasis: var(--text-secondary);
+  --bs-success-text-emphasis: var(--state-compliant-text);
+  --bs-info-text-emphasis: var(--state-info-text);
+  --bs-warning-text-emphasis: var(--state-warning-text);
+  --bs-danger-text-emphasis: var(--state-breach-text);
+  --bs-light-text-emphasis: var(--text-primary);
+  --bs-dark-text-emphasis: var(--text-primary);
+
+  --bs-primary-bg-subtle: var(--action-primary-bg);
+  --bs-secondary-bg-subtle: var(--surface-sunken);
+  --bs-success-bg-subtle: var(--state-compliant-bg);
+  --bs-info-bg-subtle: var(--state-info-bg);
+  --bs-warning-bg-subtle: var(--state-warning-bg);
+  --bs-danger-bg-subtle: var(--state-breach-bg);
+  --bs-light-bg-subtle: var(--surface-page);
+  --bs-dark-bg-subtle: var(--surface-sunken);
+
+  --bs-primary-border-subtle: var(--action-primary);
+  --bs-secondary-border-subtle: var(--border-strong);
+  --bs-success-border-subtle: var(--state-compliant);
+  --bs-info-border-subtle: var(--state-info);
+  --bs-warning-border-subtle: var(--state-warning);
+  --bs-danger-border-subtle: var(--state-breach);
+  --bs-light-border-subtle: var(--border-subtle);
+  --bs-dark-border-subtle: var(--border-strong);
 }
 
-/* @generated rgb start — scripts/build_theme.py. Do not edit. */
 :root,
 [data-bs-theme="light"] {
   --bs-primary-rgb: 35, 30, 220;
@@ -148,7 +157,197 @@
   --bs-link-hover-color-rgb: 217, 166, 236;
   --aq-raised-rgb: 45, 45, 45;
 }
-/* @generated rgb end */
+
+/* Theme-colour families. Bootstrap compiles these with fixed colours from the Sass build;
+   these rules make them follow the tokens in both themes. */
+.text-bg-primary { color: var(--text-on-primary) !important; background-color: RGBA(var(--bs-primary-rgb), var(--bs-bg-opacity, 1)) !important; }
+.link-primary, .link-primary:hover, .link-primary:focus { color: var(--action-primary-text) !important; text-decoration-color: var(--action-primary-text) !important; }
+.btn-primary {
+  --bs-btn-color: var(--text-on-primary); --bs-btn-bg: var(--action-primary); --bs-btn-border-color: var(--action-primary);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: color-mix(in srgb, var(--action-primary) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--action-primary) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--action-primary) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--action-primary) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--action-primary-text); --bs-btn-border-color: var(--action-primary);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: var(--action-primary); --bs-btn-hover-border-color: var(--action-primary);
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--action-primary) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--action-primary);
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-primary {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--action-primary-bg); --bs-table-border-color: var(--action-primary);
+  --bs-table-striped-bg: color-mix(in srgb, var(--action-primary-bg) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--action-primary-bg) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--action-primary-bg) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+.text-bg-secondary { color: var(--text-on-primary) !important; background-color: RGBA(var(--bs-secondary-rgb), var(--bs-bg-opacity, 1)) !important; }
+.link-secondary, .link-secondary:hover, .link-secondary:focus { color: var(--text-secondary) !important; text-decoration-color: var(--text-secondary) !important; }
+.btn-secondary {
+  --bs-btn-color: var(--text-on-primary); --bs-btn-bg: var(--text-secondary); --bs-btn-border-color: var(--text-secondary);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: color-mix(in srgb, var(--text-secondary) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--text-secondary) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--text-secondary) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--text-secondary) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-secondary-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-secondary {
+  --bs-btn-color: var(--text-secondary); --bs-btn-border-color: var(--text-secondary);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: var(--text-secondary); --bs-btn-hover-border-color: var(--text-secondary);
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--text-secondary) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--text-secondary);
+  --bs-btn-focus-shadow-rgb: var(--bs-secondary-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-secondary {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--surface-sunken); --bs-table-border-color: var(--border-strong);
+  --bs-table-striped-bg: color-mix(in srgb, var(--surface-sunken) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--surface-sunken) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--surface-sunken) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+.text-bg-success { color: var(--text-on-primary) !important; background-color: RGBA(var(--bs-success-rgb), var(--bs-bg-opacity, 1)) !important; }
+.link-success, .link-success:hover, .link-success:focus { color: var(--state-compliant-text) !important; text-decoration-color: var(--state-compliant-text) !important; }
+.btn-success {
+  --bs-btn-color: var(--text-on-primary); --bs-btn-bg: var(--state-compliant); --bs-btn-border-color: var(--state-compliant);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: color-mix(in srgb, var(--state-compliant) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--state-compliant) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--state-compliant) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--state-compliant) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-success-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-success {
+  --bs-btn-color: var(--state-compliant-text); --bs-btn-border-color: var(--state-compliant);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: var(--state-compliant); --bs-btn-hover-border-color: var(--state-compliant);
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--state-compliant) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--state-compliant);
+  --bs-btn-focus-shadow-rgb: var(--bs-success-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-success {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--state-compliant-bg); --bs-table-border-color: var(--state-compliant);
+  --bs-table-striped-bg: color-mix(in srgb, var(--state-compliant-bg) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--state-compliant-bg) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--state-compliant-bg) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+.text-bg-info { color: var(--text-on-primary) !important; background-color: RGBA(var(--bs-info-rgb), var(--bs-bg-opacity, 1)) !important; }
+.link-info, .link-info:hover, .link-info:focus { color: var(--state-info-text) !important; text-decoration-color: var(--state-info-text) !important; }
+.btn-info {
+  --bs-btn-color: var(--text-on-primary); --bs-btn-bg: var(--state-info); --bs-btn-border-color: var(--state-info);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: color-mix(in srgb, var(--state-info) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--state-info) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--state-info) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--state-info) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-info-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-info {
+  --bs-btn-color: var(--state-info-text); --bs-btn-border-color: var(--state-info);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: var(--state-info); --bs-btn-hover-border-color: var(--state-info);
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--state-info) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--state-info);
+  --bs-btn-focus-shadow-rgb: var(--bs-info-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-info {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--state-info-bg); --bs-table-border-color: var(--state-info);
+  --bs-table-striped-bg: color-mix(in srgb, var(--state-info-bg) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--state-info-bg) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--state-info-bg) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+.text-bg-warning { color: var(--state-warning-text) !important; background-color: var(--state-warning-bg) !important; }
+.link-warning, .link-warning:hover, .link-warning:focus { color: var(--state-warning-text) !important; text-decoration-color: var(--state-warning-text) !important; }
+.btn-warning {
+  --bs-btn-color: var(--state-warning-text); --bs-btn-bg: var(--state-warning-bg); --bs-btn-border-color: var(--state-warning);
+  --bs-btn-hover-color: var(--state-warning-text); --bs-btn-hover-bg: color-mix(in srgb, var(--state-warning-bg) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--state-warning) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--state-warning-text); --bs-btn-active-bg: color-mix(in srgb, var(--state-warning-bg) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--state-warning) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-warning-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-warning {
+  --bs-btn-color: var(--state-warning-text); --bs-btn-border-color: var(--state-warning);
+  --bs-btn-hover-color: var(--state-warning-text); --bs-btn-hover-bg: var(--state-warning-bg); --bs-btn-hover-border-color: var(--state-warning);
+  --bs-btn-active-color: var(--state-warning-text); --bs-btn-active-bg: color-mix(in srgb, var(--state-warning-bg) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--state-warning);
+  --bs-btn-focus-shadow-rgb: var(--bs-warning-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-warning {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--state-warning-bg); --bs-table-border-color: var(--state-warning);
+  --bs-table-striped-bg: color-mix(in srgb, var(--state-warning-bg) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--state-warning-bg) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--state-warning-bg) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+.text-bg-danger { color: var(--text-on-primary) !important; background-color: RGBA(var(--bs-danger-rgb), var(--bs-bg-opacity, 1)) !important; }
+.link-danger, .link-danger:hover, .link-danger:focus { color: var(--state-breach-text) !important; text-decoration-color: var(--state-breach-text) !important; }
+.btn-danger {
+  --bs-btn-color: var(--text-on-primary); --bs-btn-bg: var(--state-breach); --bs-btn-border-color: var(--state-breach);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: color-mix(in srgb, var(--state-breach) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--state-breach) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--state-breach) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--state-breach) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-danger {
+  --bs-btn-color: var(--state-breach-text); --bs-btn-border-color: var(--state-breach);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: var(--state-breach); --bs-btn-hover-border-color: var(--state-breach);
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--state-breach) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--state-breach);
+  --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-danger {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--state-breach-bg); --bs-table-border-color: var(--state-breach);
+  --bs-table-striped-bg: color-mix(in srgb, var(--state-breach-bg) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--state-breach-bg) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--state-breach-bg) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+.text-bg-light { color: var(--text-primary) !important; background-color: RGBA(var(--bs-light-rgb), var(--bs-bg-opacity, 1)) !important; }
+.link-light, .link-light:hover, .link-light:focus { color: var(--text-primary) !important; text-decoration-color: var(--text-primary) !important; }
+.btn-light {
+  --bs-btn-color: var(--text-primary); --bs-btn-bg: var(--surface-page); --bs-btn-border-color: var(--surface-page);
+  --bs-btn-hover-color: var(--text-primary); --bs-btn-hover-bg: color-mix(in srgb, var(--surface-page) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--surface-page) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--text-primary); --bs-btn-active-bg: color-mix(in srgb, var(--surface-page) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--surface-page) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-light-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-light {
+  --bs-btn-color: var(--text-primary); --bs-btn-border-color: var(--surface-page);
+  --bs-btn-hover-color: var(--text-primary); --bs-btn-hover-bg: var(--surface-page); --bs-btn-hover-border-color: var(--surface-page);
+  --bs-btn-active-color: var(--text-primary); --bs-btn-active-bg: color-mix(in srgb, var(--surface-page) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--surface-page);
+  --bs-btn-focus-shadow-rgb: var(--bs-light-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-light {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--surface-page); --bs-table-border-color: var(--border-subtle);
+  --bs-table-striped-bg: color-mix(in srgb, var(--surface-page) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--surface-page) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--surface-page) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+.text-bg-dark { color: var(--text-on-primary) !important; background-color: RGBA(var(--bs-dark-rgb), var(--bs-bg-opacity, 1)) !important; }
+.link-dark, .link-dark:hover, .link-dark:focus { color: var(--text-primary) !important; text-decoration-color: var(--text-primary) !important; }
+.btn-dark {
+  --bs-btn-color: var(--text-on-primary); --bs-btn-bg: var(--surface-inverse); --bs-btn-border-color: var(--surface-inverse);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: color-mix(in srgb, var(--surface-inverse) 84%, var(--text-primary)); --bs-btn-hover-border-color: color-mix(in srgb, var(--surface-inverse) 84%, var(--text-primary));
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--surface-inverse) 72%, var(--text-primary)); --bs-btn-active-border-color: color-mix(in srgb, var(--surface-inverse) 72%, var(--text-primary));
+  --bs-btn-focus-shadow-rgb: var(--bs-dark-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: var(--surface-sunken); --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.btn-outline-dark {
+  --bs-btn-color: var(--text-primary); --bs-btn-border-color: var(--surface-inverse);
+  --bs-btn-hover-color: var(--text-on-primary); --bs-btn-hover-bg: var(--surface-inverse); --bs-btn-hover-border-color: var(--surface-inverse);
+  --bs-btn-active-color: var(--text-on-primary); --bs-btn-active-bg: color-mix(in srgb, var(--surface-inverse) 84%, var(--text-primary)); --bs-btn-active-border-color: var(--surface-inverse);
+  --bs-btn-focus-shadow-rgb: var(--bs-dark-rgb);
+  --bs-btn-disabled-color: var(--text-disabled); --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: var(--border-subtle);
+}
+.table-dark {
+  --bs-table-color: var(--text-primary); --bs-table-bg: var(--surface-sunken); --bs-table-border-color: var(--border-strong);
+  --bs-table-striped-bg: color-mix(in srgb, var(--surface-sunken) 95%, var(--text-primary)); --bs-table-striped-color: var(--text-primary);
+  --bs-table-active-bg: color-mix(in srgb, var(--surface-sunken) 90%, var(--text-primary)); --bs-table-active-color: var(--text-primary);
+  --bs-table-hover-bg: color-mix(in srgb, var(--surface-sunken) 92%, var(--text-primary)); --bs-table-hover-color: var(--text-primary);
+  color: var(--bs-table-color); border-color: var(--bs-table-border-color);
+}
+/* Component variables that Bootstrap compiles from $component-active-bg and similar. */
+.nav-pills { --bs-nav-pills-link-active-color: var(--text-on-primary); --bs-nav-pills-link-active-bg: var(--action-primary); }
+.list-group { --bs-list-group-active-color: var(--text-on-primary); --bs-list-group-active-bg: var(--action-primary); --bs-list-group-active-border-color: var(--action-primary); }
+/* @generated bootstrap-map end */
 
 
 /* ---------- 2. Base ---------- */
