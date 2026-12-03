@@ -1,0 +1,5412 @@
+{
+  "$description": "AquaDNA design tokens, light theme. GENERATED from aquadna-design/assets/tokens.css by scripts/export_tokens.py. Do not edit.",
+  "brand": {
+    "blue": {
+      "p1": {
+        "$type": "color",
+        "$value": "#231EDC",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-blue-p1)"
+          }
+        }
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "#0A7DFF",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-blue-p2)"
+          }
+        }
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "#5AE6FF",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-blue-p3)"
+          }
+        }
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "#001E55",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-blue-p4)"
+          }
+        }
+      }
+    },
+    "core": {
+      "black": {
+        "$type": "color",
+        "$value": "#000000",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-core-black)"
+          }
+        }
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-core-white)"
+          }
+        }
+      }
+    },
+    "green": {
+      "p1": {
+        "$type": "color",
+        "$value": "#007D55",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-green-p1)"
+          }
+        }
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "#0AD287",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-green-p2)"
+          }
+        }
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "#78FAC8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-green-p3)"
+          }
+        }
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "#036949",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-green-p4)"
+          }
+        }
+      }
+    },
+    "logo": {
+      "height": {
+        "$type": "dimension",
+        "$value": "48px",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-logo-height)"
+          }
+        }
+      }
+    },
+    "neutral": {
+      "n1": {
+        "$type": "color",
+        "$value": "#333333",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-neutral-n1)"
+          }
+        }
+      },
+      "n2": {
+        "$type": "color",
+        "$value": "#999999",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-neutral-n2)"
+          }
+        }
+      },
+      "n3": {
+        "$type": "color",
+        "$value": "#C8C8C8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-neutral-n3)"
+          }
+        }
+      },
+      "n4": {
+        "$type": "color",
+        "$value": "#E5E5E5",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-neutral-n4)"
+          }
+        }
+      },
+      "n5": {
+        "$type": "color",
+        "$value": "#F3F3F3",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-neutral-n5)"
+          }
+        }
+      },
+      "n6": {
+        "$type": "color",
+        "$value": "#FAFAFA",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-neutral-n6)"
+          }
+        }
+      }
+    },
+    "orange": {
+      "p1": {
+        "$type": "color",
+        "$value": "#FF6100",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-orange-p1)"
+          }
+        }
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "#FF8600",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-orange-p2)"
+          }
+        }
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "#FFCA8F",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-orange-p3)"
+          }
+        }
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "#922700",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-orange-p4)"
+          }
+        }
+      }
+    },
+    "purple": {
+      "p1": {
+        "$type": "color",
+        "$value": "#6F006E",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-purple-p1)"
+          }
+        }
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "#A800A8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-purple-p2)"
+          }
+        }
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "#D7A5F5",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-purple-p3)"
+          }
+        }
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "#460F32",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-purple-p4)"
+          }
+        }
+      }
+    },
+    "red": {
+      "p1": {
+        "$type": "color",
+        "$value": "#D72850",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-red-p1)"
+          }
+        }
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "#FF465F",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-red-p2)"
+          }
+        }
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "#FF9191",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-red-p3)"
+          }
+        }
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "#690A28",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-red-p4)"
+          }
+        }
+      }
+    },
+    "yellow": {
+      "p1": {
+        "$type": "color",
+        "$value": "#FFA014",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-yellow-p1)"
+          }
+        }
+      },
+      "p2": {
+        "$type": "color",
+        "$value": "#FFB41E",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-yellow-p2)"
+          }
+        }
+      },
+      "p3": {
+        "$type": "color",
+        "$value": "#FFDC78",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-yellow-p3)"
+          }
+        }
+      },
+      "p4": {
+        "$type": "color",
+        "$value": "#C05C27",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--brand-yellow-p4)"
+          }
+        }
+      }
+    }
+  },
+  "ui": {
+    "blue": {
+      "100": {
+        "$type": "color",
+        "$value": "#DEF8FF",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#1F3AB5",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#10288C",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#001E55",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#BFEFFF",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#A4E5FF",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#8BDBFE",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#55C7FF",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#4FA8FB",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#468AF3",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#3B6DE6",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#2D52D2",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-blue-900)"
+          }
+        }
+      }
+    },
+    "dark-neutral": {
+      "0": {
+        "$type": "color",
+        "$value": "#2D2D2D",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-0)"
+          }
+        }
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#333333",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#A5A5A5",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#B6B6B6",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#C6C6C6",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#3B3B3B",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#434343",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#4B4B4B",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#545454",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#646464",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#747474",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#858585",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#959595",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-900)"
+          }
+        }
+      },
+      "n100": {
+        "$type": "color",
+        "$value": "#272727",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-n100)"
+          }
+        }
+      }
+    },
+    "dark-neutral-alpha": {
+      "1000": {
+        "$type": "color",
+        "$value": "#0000008F",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#000000A3",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#000000B8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#0000000A",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#00000014",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#0000001F",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#00000029",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#0000003D",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#00000052",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#00000066",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0000007A",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-dark-neutral-alpha-900)"
+          }
+        }
+      }
+    },
+    "green": {
+      "100": {
+        "$type": "color",
+        "$value": "#DBFDED",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#036949",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#01523B",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#003C2D",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#BBF9DD",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#9FF3CE",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#87ECC0",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#56E2A8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#3CCA90",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#27B17B",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#179869",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0A8058",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-green-900)"
+          }
+        }
+      }
+    },
+    "light-neutral": {
+      "100": {
+        "$type": "color",
+        "$value": "#FDFDFD",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#999999",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#666666",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#333333",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FAFAFA",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#F7F7F7",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#F3F3F3",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ECECEC",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#E5E5E5",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#D7D7D7",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#C8C8C8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#B1B1B1",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-900)"
+          }
+        }
+      }
+    },
+    "light-neutral-alpha": {
+      "1000": {
+        "$type": "color",
+        "$value": "#FFFFFF8F",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#FFFFFFA3",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#FFFFFFB8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFFFFF0A",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFFFFF14",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FFFFFF1F",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FFFFFF29",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#FFFFFF3D",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#FFFFFF52",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#FFFFFF66",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#FFFFFF7A",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-light-neutral-alpha-900)"
+          }
+        }
+      }
+    },
+    "orange": {
+      "100": {
+        "$type": "color",
+        "$value": "#FFECD8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#BA3F00",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#A63200",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#922700",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFD9B1",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFC48A",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FFAF62",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FF9735",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#FE7E00",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#F26A00",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#E15A00",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#CE4C00",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-orange-900)"
+          }
+        }
+      }
+    },
+    "purple": {
+      "100": {
+        "$type": "color",
+        "$value": "#F8EDFD",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#7B1876",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#620E57",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#460F32",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#F0DBFA",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#E9C9F6",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#D9A6EC",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#CE8BE4",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#C271D1",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#B458BE",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#A440A8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#912A91",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-purple-900)"
+          }
+        }
+      }
+    },
+    "red": {
+      "100": {
+        "$type": "color",
+        "$value": "#FFE9E8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#9B1A3B",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#821131",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#690A28",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFD3D2",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFBCBB",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FEA5A5",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FD747B",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#F35A69",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#E1455B",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#CC334F",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#B42545",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-red-900)"
+          }
+        }
+      }
+    },
+    "yellow": {
+      "100": {
+        "$type": "color",
+        "$value": "#FFF7E3",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-100)"
+          }
+        }
+      },
+      "1000": {
+        "$type": "color",
+        "$value": "#D97824",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-1000)"
+          }
+        }
+      },
+      "1100": {
+        "$type": "color",
+        "$value": "#CD6A26",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-1100)"
+          }
+        }
+      },
+      "1200": {
+        "$type": "color",
+        "$value": "#C05C27",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-1200)"
+          }
+        }
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#FFEFC8",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-200)"
+          }
+        }
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#FFE7AE",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-300)"
+          }
+        }
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#FFDE94",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-400)"
+          }
+        }
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#FFCA57",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-500)"
+          }
+        }
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#FEB83C",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-600)"
+          }
+        }
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#F8A62C",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-700)"
+          }
+        }
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#EF9625",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-800)"
+          }
+        }
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#E58723",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--ui-yellow-900)"
+          }
+        }
+      }
+    }
+  },
+  "action": {
+    "danger": {
+      "$type": "color",
+      "$value": "{brand.red.p1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-danger)"
+        }
+      }
+    },
+    "danger-active": {
+      "$type": "color",
+      "$value": "#9B1D3A",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-danger-active)",
+          "computed": "color-mix(in srgb, var(--brand-red-p1) 72%, var(--brand-core-black))"
+        }
+      }
+    },
+    "danger-hover": {
+      "$type": "color",
+      "$value": "#B52243",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-danger-hover)",
+          "computed": "color-mix(in srgb, var(--brand-red-p1) 84%, var(--brand-core-black))"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{brand.blue.p2}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-info)"
+        }
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{brand.blue.p1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-primary)"
+        }
+      }
+    },
+    "primary-active": {
+      "$type": "color",
+      "$value": "#19169E",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-primary-active)",
+          "computed": "color-mix(in srgb, var(--brand-blue-p1) 72%, var(--brand-core-black))"
+        }
+      }
+    },
+    "primary-bg": {
+      "$type": "color",
+      "$value": "{ui.blue.100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-primary-bg)"
+        }
+      }
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "#1D19B9",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-primary-hover)",
+          "computed": "color-mix(in srgb, var(--brand-blue-p1) 84%, var(--brand-core-black))"
+        }
+      }
+    },
+    "primary-mark": {
+      "$type": "color",
+      "$value": "{brand.blue.p1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-primary-mark)"
+        }
+      }
+    },
+    "primary-text": {
+      "$type": "color",
+      "$value": "{brand.blue.p1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--action-primary-text)"
+        }
+      }
+    }
+  },
+  "border": {
+    "focus": {
+      "$type": "color",
+      "$value": "{brand.blue.p1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--border-focus)"
+        }
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.800}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--border-strong)"
+        }
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.600}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--border-subtle)"
+        }
+      }
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--border-width)"
+        }
+      }
+    },
+    "width-emphasis": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--border-width-emphasis)"
+        }
+      }
+    }
+  },
+  "chart": {
+    "axis": {
+      "$type": "color",
+      "$value": "{border.strong}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-axis)"
+        }
+      }
+    },
+    "axis-label-width": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-axis-label-width)"
+        }
+      }
+    },
+    "dash-modelled": {
+      "$type": "string",
+      "$value": "2 3",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-modelled)",
+          "css-value": "2 3"
+        }
+      }
+    },
+    "dash-series-1": {
+      "$type": "string",
+      "$value": "none",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-series-1)",
+          "css-value": "none"
+        }
+      }
+    },
+    "dash-series-2": {
+      "$type": "string",
+      "$value": "8 4",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-series-2)",
+          "css-value": "8 4"
+        }
+      }
+    },
+    "dash-series-3": {
+      "$type": "string",
+      "$value": "2 3",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-series-3)",
+          "css-value": "2 3"
+        }
+      }
+    },
+    "dash-series-4": {
+      "$type": "string",
+      "$value": "10 3 2 3",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-series-4)",
+          "css-value": "10 3 2 3"
+        }
+      }
+    },
+    "dash-series-5": {
+      "$type": "string",
+      "$value": "14 4",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-series-5)",
+          "css-value": "14 4"
+        }
+      }
+    },
+    "dash-series-6": {
+      "$type": "string",
+      "$value": "4 4",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-series-6)",
+          "css-value": "4 4"
+        }
+      }
+    },
+    "dash-threshold": {
+      "$type": "string",
+      "$value": "6 3",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-dash-threshold)",
+          "css-value": "6 3"
+        }
+      }
+    },
+    "excluded": {
+      "$type": "color",
+      "$value": "{state.excluded}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-excluded)"
+        }
+      }
+    },
+    "gap-band": {
+      "$type": "color",
+      "$value": "{state.missing-bg}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-gap-band)"
+        }
+      }
+    },
+    "grid": {
+      "$type": "color",
+      "$value": "{border.subtle}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-grid)"
+        }
+      }
+    },
+    "height-unbounded": {
+      "$type": "string",
+      "$value": "clamp(320px, 60vh, 720px)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-height-unbounded)",
+          "css-value": "clamp(320px, 60vh, 720px)"
+        }
+      }
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{text.secondary}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-label)"
+        }
+      }
+    },
+    "modelled": {
+      "$type": "color",
+      "$value": "{state.modelled}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-modelled)"
+        }
+      }
+    },
+    "plot-min": {
+      "$type": "dimension",
+      "$value": "240px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-plot-min)"
+        }
+      }
+    },
+    "slot-collapsed": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-slot-collapsed)"
+        }
+      }
+    },
+    "stack-gap": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-stack-gap)"
+        }
+      }
+    },
+    "stack-max": {
+      "$type": "number",
+      "$value": 4,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-stack-max)"
+        }
+      }
+    },
+    "stroke-width": {
+      "$type": "dimension",
+      "$value": "1.5px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-stroke-width)"
+        }
+      }
+    },
+    "threshold": {
+      "$type": "color",
+      "$value": "{state.breach}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-threshold)"
+        }
+      }
+    },
+    "time-axis-height": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--chart-time-axis-height)"
+        }
+      }
+    }
+  },
+  "control": {
+    "height": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--control-height)"
+        }
+      }
+    },
+    "height-sm": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--control-height-sm)"
+        }
+      }
+    }
+  },
+  "dataviz": {
+    "blueGreen": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.green.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.green.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.green.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen-9)"
+          }
+        }
+      }
+    },
+    "blueGreen5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.green.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.green.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueGreen5-5)"
+          }
+        }
+      }
+    },
+    "blueOrange": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.orange.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.orange.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange-9)"
+          }
+        }
+      }
+    },
+    "blueOrange5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.orange.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-blueOrange5-5)"
+          }
+        }
+      }
+    },
+    "cat6": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.red.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.purple.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6-6)"
+          }
+        }
+      }
+    },
+    "cat6dark": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6dark-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6dark-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6dark-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.red.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6dark-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.purple.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6dark-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6dark-6)"
+          }
+        }
+      }
+    },
+    "cat6light": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6light-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6light-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6light-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.red.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6light-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.purple.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6light-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat6light-6)"
+          }
+        }
+      }
+    },
+    "cat8": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.red.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.purple.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-cat8-8)"
+          }
+        }
+      }
+    },
+    "divBlueOrange": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.light-neutral.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.orange.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.orange.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueOrange-9)"
+          }
+        }
+      }
+    },
+    "divBlueRed": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.light-neutral.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.red.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.red.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.red.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.red.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divBlueRed-9)"
+          }
+        }
+      }
+    },
+    "divGreenRed": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.green.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.green.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.light-neutral.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.red.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.red.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.red.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.red.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divGreenRed-9)"
+          }
+        }
+      }
+    },
+    "divOrangeBlue": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.orange.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.orange.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.orange.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.light-neutral.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.blue.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.blue.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divOrangeBlue-9)"
+          }
+        }
+      }
+    },
+    "divPurpleGreen": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.purple.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.purple.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.purple.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.purple.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.light-neutral.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.green.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.green.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.green.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-divPurpleGreen-9)"
+          }
+        }
+      }
+    },
+    "greenPurple": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.green.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.blue.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.purple.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.purple.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.purple.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.purple.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-greenPurple-9)"
+          }
+        }
+      }
+    },
+    "midpoint": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.600}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-midpoint)"
+        }
+      }
+    },
+    "pastel6": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-pastel6-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-pastel6-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-pastel6-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.red.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-pastel6-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.purple.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-pastel6-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-pastel6-6)"
+          }
+        }
+      }
+    },
+    "purpleGold": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.yellow.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.yellow.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold-9)"
+          }
+        }
+      }
+    },
+    "purpleGold5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.yellow.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleGold5-5)"
+          }
+        }
+      }
+    },
+    "purpleOrange": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.orange.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.orange.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-purpleOrange-9)"
+          }
+        }
+      }
+    },
+    "rag3": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag3-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag3-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.red.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag3-3)"
+          }
+        }
+      }
+    },
+    "rag5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.red.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag5-5)"
+          }
+        }
+      }
+    },
+    "rag7": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag7-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag7-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag7-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag7-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag7-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.red.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag7-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.red.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag7-7)"
+          }
+        }
+      }
+    },
+    "rag9": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.green.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.red.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.red.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.red.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-rag9-9)"
+          }
+        }
+      }
+    },
+    "semantic-amber": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.3}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-amber)"
+        }
+      }
+    },
+    "semantic-blue": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-blue)"
+        }
+      }
+    },
+    "semantic-caution": {
+      "$type": "color",
+      "$value": "{dataviz.rag3.2}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-caution)"
+        }
+      }
+    },
+    "semantic-critical": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.5}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-critical)"
+        }
+      }
+    },
+    "semantic-cyan": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.7}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-cyan)"
+        }
+      }
+    },
+    "semantic-danger": {
+      "$type": "color",
+      "$value": "{dataviz.rag3.3}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-danger)"
+        }
+      }
+    },
+    "semantic-excellent": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-excellent)"
+        }
+      }
+    },
+    "semantic-good": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.2}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-good)"
+        }
+      }
+    },
+    "semantic-green": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.2}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-green)"
+        }
+      }
+    },
+    "semantic-moderate": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.3}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-moderate)"
+        }
+      }
+    },
+    "semantic-navy": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.8}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-navy)"
+        }
+      }
+    },
+    "semantic-orange": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.6}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-orange)"
+        }
+      }
+    },
+    "semantic-poor": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.4}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-poor)"
+        }
+      }
+    },
+    "semantic-purple": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.5}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-purple)"
+        }
+      }
+    },
+    "semantic-red": {
+      "$type": "color",
+      "$value": "{dataviz.cat8.4}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-red)"
+        }
+      }
+    },
+    "semantic-success": {
+      "$type": "color",
+      "$value": "{dataviz.rag3.1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-semantic-success)"
+        }
+      }
+    },
+    "seqBlue5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.blue.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue5-5)"
+          }
+        }
+      }
+    },
+    "seqBlue9": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.blue.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.blue.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.blue.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.blue.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqBlue9-9)"
+          }
+        }
+      }
+    },
+    "seqGreen5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.green.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.green.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen5-5)"
+          }
+        }
+      }
+    },
+    "seqGreen9": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.green.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.green.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.green.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.green.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.green.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.green.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqGreen9-9)"
+          }
+        }
+      }
+    },
+    "seqOrange5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.orange.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqOrange5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.orange.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqOrange5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqOrange5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.orange.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqOrange5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.orange.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqOrange5-5)"
+          }
+        }
+      }
+    },
+    "seqPurple5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.purple.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.purple.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.purple.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.purple.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.purple.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple5-5)"
+          }
+        }
+      }
+    },
+    "seqPurple9": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.purple.100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.purple.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.purple.400}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.purple.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.purple.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.purple.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.purple.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.purple.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.purple.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqPurple9-9)"
+          }
+        }
+      }
+    },
+    "seqRed5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.red.200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqRed5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.red.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqRed5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.red.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqRed5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.red.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqRed5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.red.1200}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-seqRed5-5)"
+          }
+        }
+      }
+    },
+    "series": {
+      "1": {
+        "$type": "color",
+        "$value": "{dataviz.cat6.1}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-series-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{dataviz.cat6.5}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-series-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{dataviz.cat6.3}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-series-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{dataviz.cat6.6}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-series-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{dataviz.cat6.2}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-series-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{dataviz.cat6.4}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-series-6)"
+          }
+        }
+      }
+    },
+    "severity-critical": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.5}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-severity-critical)"
+        }
+      }
+    },
+    "severity-high": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.4}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-severity-high)"
+        }
+      }
+    },
+    "severity-low": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-severity-low)"
+        }
+      }
+    },
+    "severity-moderate": {
+      "$type": "color",
+      "$value": "{dataviz.rag5.3}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--dataviz-severity-moderate)"
+        }
+      }
+    },
+    "tealRed": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.green.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.green.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.green.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.orange.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.red.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.red.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.red.1100}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-tealRed-9)"
+          }
+        }
+      }
+    },
+    "yellowBlue": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.yellow.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.yellow.800}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.yellow.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-5)"
+          }
+        }
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{ui.blue.600}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-6)"
+          }
+        }
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{ui.blue.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-7)"
+          }
+        }
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-8)"
+          }
+        }
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue-9)"
+          }
+        }
+      }
+    },
+    "yellowBlue5": {
+      "1": {
+        "$type": "color",
+        "$value": "{ui.yellow.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue5-1)"
+          }
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{ui.yellow.700}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue5-2)"
+          }
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{ui.blue.500}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue5-3)"
+          }
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{ui.blue.900}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue5-4)"
+          }
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{ui.blue.1000}",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--dataviz-yellowBlue5-5)"
+          }
+        }
+      }
+    }
+  },
+  "focus": {
+    "ring-offset": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--focus-ring-offset)"
+        }
+      }
+    },
+    "ring-width": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--focus-ring-width)"
+        }
+      }
+    }
+  },
+  "font": {
+    "brand": {
+      "$type": "fontFamily",
+      "$value": [
+        "AquaDNA Brand",
+        "Jacobs Chronos",
+        "IBM Plex Sans",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-brand)"
+        }
+      }
+    },
+    "brand-condensed": {
+      "$type": "fontFamily",
+      "$value": [
+        "AquaDNA Brand Condensed",
+        "Jacobs Chronos Cd",
+        "IBM Plex Sans",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-brand-condensed)"
+        }
+      }
+    },
+    "icon": {
+      "$type": "string",
+      "$value": "\"Material Symbols Sharp\"",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-icon)",
+          "css-value": "\"Material Symbols Sharp\""
+        }
+      }
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "IBM Plex Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ],
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-mono)"
+        }
+      }
+    },
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "IBM Plex Sans",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-sans)"
+        }
+      }
+    },
+    "size-body": {
+      "$type": "string",
+      "$value": "{step.0}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-body)"
+        }
+      }
+    },
+    "size-caption": {
+      "$type": "string",
+      "$value": "{font.size-small}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-caption)"
+        }
+      }
+    },
+    "size-card-title": {
+      "$type": "string",
+      "$value": "{step.1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-card-title)"
+        }
+      }
+    },
+    "size-display": {
+      "$type": "string",
+      "$value": "{step.5}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-display)"
+        }
+      }
+    },
+    "size-h1": {
+      "$type": "string",
+      "$value": "{step.4}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-h1)"
+        }
+      }
+    },
+    "size-h2": {
+      "$type": "string",
+      "$value": "{step.3}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-h2)"
+        }
+      }
+    },
+    "size-h3": {
+      "$type": "string",
+      "$value": "{step.2}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-h3)"
+        }
+      }
+    },
+    "size-label": {
+      "$type": "string",
+      "$value": "{step.0}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-label)"
+        }
+      }
+    },
+    "size-small": {
+      "$type": "fontFamily",
+      "$value": [
+        "max(0.8571rem",
+        "var(--step--1))"
+      ],
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-small)"
+        }
+      }
+    },
+    "size-table": {
+      "$type": "string",
+      "$value": "{font.size-small}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-size-table)"
+        }
+      }
+    },
+    "weight-medium": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-weight-medium)"
+        }
+      }
+    },
+    "weight-regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-weight-regular)"
+        }
+      }
+    },
+    "weight-semibold": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--font-weight-semibold)"
+        }
+      }
+    }
+  },
+  "icon": {
+    "size-lg": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--icon-size-lg)"
+        }
+      }
+    },
+    "size-md": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--icon-size-md)"
+        }
+      }
+    },
+    "size-sm": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--icon-size-sm)"
+        }
+      }
+    }
+  },
+  "letter": {
+    "spacing-tag": {
+      "$type": "string",
+      "$value": "0.04em",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--letter-spacing-tag)",
+          "css-value": "0.04em"
+        }
+      }
+    }
+  },
+  "line": {
+    "height-body": {
+      "$type": "number",
+      "$value": 1.5,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-body)"
+        }
+      }
+    },
+    "height-caption": {
+      "$type": "number",
+      "$value": 1.4,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-caption)"
+        }
+      }
+    },
+    "height-card-title": {
+      "$type": "number",
+      "$value": 1.4,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-card-title)"
+        }
+      }
+    },
+    "height-display": {
+      "$type": "number",
+      "$value": 1.2,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-display)"
+        }
+      }
+    },
+    "height-h1": {
+      "$type": "number",
+      "$value": 1.2,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-h1)"
+        }
+      }
+    },
+    "height-h2": {
+      "$type": "number",
+      "$value": 1.3,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-h2)"
+        }
+      }
+    },
+    "height-h3": {
+      "$type": "number",
+      "$value": 1.3,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-h3)"
+        }
+      }
+    },
+    "height-label": {
+      "$type": "number",
+      "$value": 1.4,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-label)"
+        }
+      }
+    },
+    "height-table": {
+      "$type": "number",
+      "$value": 1.5,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--line-height-table)"
+        }
+      }
+    }
+  },
+  "motion": {
+    "base": {
+      "$type": "duration",
+      "$value": "200ms",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--motion-base)"
+        }
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--motion-ease)"
+        }
+      }
+    },
+    "fast": {
+      "$type": "duration",
+      "$value": "120ms",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--motion-fast)"
+        }
+      }
+    }
+  },
+  "pattern": {
+    "dots": {
+      "$type": "string",
+      "$value": "radial-gradient(circle, var(--ui-dark-neutral-alpha-300) 1px, transparent 1px)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--pattern-dots)",
+          "css-value": "radial-gradient(circle, var(--ui-dark-neutral-alpha-300) 1px, transparent 1px)"
+        }
+      }
+    },
+    "dots-size": {
+      "$type": "string",
+      "$value": "12px 12px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--pattern-dots-size)",
+          "css-value": "12px 12px"
+        }
+      }
+    },
+    "missing": {
+      "$type": "string",
+      "$value": "repeating-linear-gradient(135deg, var(--state-missing) 0 1px, transparent 1px 6px)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--pattern-missing)",
+          "css-value": "repeating-linear-gradient(135deg, var(--state-missing) 0 1px, transparent 1px 6px)"
+        }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$value": "2px",
+    "$extensions": {
+      "com.jacobs.aquadna": {
+        "css": "var(--radius)"
+      }
+    },
+    "_": {
+      "pill": {
+        "$type": "dimension",
+        "$value": "999px",
+        "$extensions": {
+          "com.jacobs.aquadna": {
+            "css": "var(--radius-pill)"
+          }
+        }
+      }
+    }
+  },
+  "shadow": {
+    "overlay": {
+      "$type": "string",
+      "$value": "0 2px 8px var(--ui-dark-neutral-alpha-400)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--shadow-overlay)",
+          "css-value": "0 2px 8px var(--ui-dark-neutral-alpha-400)"
+        }
+      }
+    }
+  },
+  "shell": {
+    "content-padding": {
+      "$type": "string",
+      "$value": "{space.6}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--shell-content-padding)"
+        }
+      }
+    },
+    "header-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--shell-header-height)"
+        }
+      }
+    },
+    "logo-height": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--shell-logo-height)"
+        }
+      }
+    },
+    "nav-item-height": {
+      "$type": "dimension",
+      "$value": "34px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--shell-nav-item-height)"
+        }
+      }
+    },
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "280px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--shell-sidebar-width)"
+        }
+      }
+    },
+    "sidebar-width-collapsed": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--shell-sidebar-width-collapsed)"
+        }
+      }
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-1)"
+        }
+      }
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-12)"
+        }
+      }
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-16)"
+        }
+      }
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-2)"
+        }
+      }
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-3)"
+        }
+      }
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-4)"
+        }
+      }
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-6)"
+        }
+      }
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--space-8)"
+        }
+      }
+    }
+  },
+  "state": {
+    "breach": {
+      "$type": "color",
+      "$value": "{brand.red.p1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-breach)"
+        }
+      }
+    },
+    "breach-bg": {
+      "$type": "color",
+      "$value": "{ui.red.100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-breach-bg)"
+        }
+      }
+    },
+    "breach-text": {
+      "$type": "color",
+      "$value": "{ui.red.900}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-breach-text)"
+        }
+      }
+    },
+    "compliant": {
+      "$type": "color",
+      "$value": "{brand.green.p1}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-compliant)"
+        }
+      }
+    },
+    "compliant-bg": {
+      "$type": "color",
+      "$value": "{ui.green.100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-compliant-bg)"
+        }
+      }
+    },
+    "compliant-text": {
+      "$type": "color",
+      "$value": "{ui.green.1000}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-compliant-text)"
+        }
+      }
+    },
+    "excluded": {
+      "$type": "color",
+      "$value": "{ui.yellow.1100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-excluded)"
+        }
+      }
+    },
+    "excluded-bg": {
+      "$type": "color",
+      "$value": "{ui.yellow.100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-excluded-bg)"
+        }
+      }
+    },
+    "excluded-text": {
+      "$type": "color",
+      "$value": "{text.secondary}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-excluded-text)"
+        }
+      }
+    },
+    "inactive": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-inactive)"
+        }
+      }
+    },
+    "inactive-bg": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.500}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-inactive-bg)"
+        }
+      }
+    },
+    "inactive-text": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1200}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-inactive-text)"
+        }
+      }
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{ui.blue.900}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-info)"
+        }
+      }
+    },
+    "info-bg": {
+      "$type": "color",
+      "$value": "{ui.blue.100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-info-bg)"
+        }
+      }
+    },
+    "info-text": {
+      "$type": "color",
+      "$value": "{ui.blue.1000}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-info-text)"
+        }
+      }
+    },
+    "missing": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1000}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-missing)"
+        }
+      }
+    },
+    "missing-bg": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.400}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-missing-bg)"
+        }
+      }
+    },
+    "missing-text": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-missing-text)"
+        }
+      }
+    },
+    "modelled": {
+      "$type": "color",
+      "$value": "{ui.purple.800}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-modelled)"
+        }
+      }
+    },
+    "modelled-bg": {
+      "$type": "color",
+      "$value": "{ui.purple.100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-modelled-bg)"
+        }
+      }
+    },
+    "modelled-text": {
+      "$type": "color",
+      "$value": "{ui.purple.900}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-modelled-text)"
+        }
+      }
+    },
+    "unknown": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-unknown)"
+        }
+      }
+    },
+    "unknown-bg": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.400}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-unknown-bg)"
+        }
+      }
+    },
+    "unknown-text": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-unknown-text)"
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{ui.orange.800}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-warning)"
+        }
+      }
+    },
+    "warning-bg": {
+      "$type": "color",
+      "$value": "{ui.orange.100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-warning-bg)"
+        }
+      }
+    },
+    "warning-text": {
+      "$type": "color",
+      "$value": "{ui.orange.1000}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--state-warning-text)"
+        }
+      }
+    }
+  },
+  "step": {
+    "-1": {
+      "$type": "string",
+      "$value": "clamp(0.8333rem, 0.9048rem - 0.0694vw, 0.8889rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step--1)",
+          "css-value": "clamp(0.8333rem, 0.9048rem - 0.0694vw, 0.8889rem)"
+        }
+      }
+    },
+    "-2": {
+      "$type": "string",
+      "$value": "clamp(0.6944rem, 0.8175rem - 0.1196vw, 0.7901rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step--2)",
+          "css-value": "clamp(0.6944rem, 0.8175rem - 0.1196vw, 0.7901rem)"
+        }
+      }
+    },
+    "0": {
+      "$type": "string",
+      "$value": "clamp(1.0000rem, 1.0000rem + 0.0000vw, 1.0000rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-0)",
+          "css-value": "clamp(1.0000rem, 1.0000rem + 0.0000vw, 1.0000rem)"
+        }
+      }
+    },
+    "1": {
+      "$type": "string",
+      "$value": "clamp(1.1250rem, 1.1036rem + 0.0938vw, 1.2000rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-1)",
+          "css-value": "clamp(1.1250rem, 1.1036rem + 0.0938vw, 1.2000rem)"
+        }
+      }
+    },
+    "2": {
+      "$type": "string",
+      "$value": "clamp(1.2656rem, 1.2158rem + 0.2180vw, 1.4400rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-2)",
+          "css-value": "clamp(1.2656rem, 1.2158rem + 0.2180vw, 1.4400rem)"
+        }
+      }
+    },
+    "3": {
+      "$type": "string",
+      "$value": "clamp(1.4238rem, 1.3369rem + 0.3802vw, 1.7280rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-3)",
+          "css-value": "clamp(1.4238rem, 1.3369rem + 0.3802vw, 1.7280rem)"
+        }
+      }
+    },
+    "4": {
+      "$type": "string",
+      "$value": "clamp(1.6018rem, 1.4670rem + 0.5897vw, 2.0736rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-4)",
+          "css-value": "clamp(1.6018rem, 1.4670rem + 0.5897vw, 2.0736rem)"
+        }
+      }
+    },
+    "5": {
+      "$type": "string",
+      "$value": "clamp(1.8020rem, 1.6060rem + 0.8579vw, 2.4883rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-5)",
+          "css-value": "clamp(1.8020rem, 1.6060rem + 0.8579vw, 2.4883rem)"
+        }
+      }
+    },
+    "6": {
+      "$type": "string",
+      "$value": "clamp(2.0273rem, 1.7534rem + 1.1984vw, 2.9860rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-6)",
+          "css-value": "clamp(2.0273rem, 1.7534rem + 1.1984vw, 2.9860rem)"
+        }
+      }
+    },
+    "7": {
+      "$type": "string",
+      "$value": "clamp(2.2807rem, 1.9086rem + 1.6281vw, 3.5832rem)",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--step-7)",
+          "css-value": "clamp(2.2807rem, 1.9086rem + 1.6281vw, 3.5832rem)"
+        }
+      }
+    }
+  },
+  "surface": {
+    "active": {
+      "$type": "color",
+      "$value": "{ui.dark-neutral-alpha.300}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-active)"
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "{ui.dark-neutral-alpha.200}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-hover)"
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1200}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-inverse)"
+        }
+      }
+    },
+    "nav": {
+      "$type": "color",
+      "$value": "#081343",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-nav)",
+          "computed": "color-mix(in srgb, var(--ui-blue-1100) 48%, var(--brand-core-black))"
+        }
+      }
+    },
+    "nav-hover": {
+      "$type": "color",
+      "$value": "{ui.light-neutral-alpha.300}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-nav-hover)"
+        }
+      }
+    },
+    "page": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.300}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-page)"
+        }
+      }
+    },
+    "page-dots": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.200}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-page-dots)"
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{brand.core.white}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-raised)"
+        }
+      }
+    },
+    "sunken": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.400}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--surface-sunken)"
+        }
+      }
+    }
+  },
+  "table": {
+    "cell-padding-x": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--table-cell-padding-x)"
+        }
+      }
+    },
+    "cell-padding-y": {
+      "$type": "dimension",
+      "$value": "7px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--table-cell-padding-y)"
+        }
+      }
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--table-row-height)"
+        }
+      }
+    },
+    "row-height-dense": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--table-row-height-dense)"
+        }
+      }
+    }
+  },
+  "text": {
+    "disabled": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1000}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--text-disabled)"
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{brand.core.white}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--text-inverse)"
+        }
+      }
+    },
+    "on-action": {
+      "$type": "color",
+      "$value": "{brand.core.white}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--text-on-action)"
+        }
+      }
+    },
+    "on-nav": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.700}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--text-on-nav)"
+        }
+      }
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{brand.core.white}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--text-on-primary)"
+        }
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1200}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--text-primary)"
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{ui.light-neutral.1100}",
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--text-secondary)"
+        }
+      }
+    }
+  },
+  "z": {
+    "dropdown": {
+      "$type": "number",
+      "$value": 1000,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-dropdown)"
+        }
+      }
+    },
+    "header": {
+      "$type": "number",
+      "$value": 1030,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-header)"
+        }
+      }
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 1055,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-modal)"
+        }
+      }
+    },
+    "offcanvas": {
+      "$type": "number",
+      "$value": 1045,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-offcanvas)"
+        }
+      }
+    },
+    "popover": {
+      "$type": "number",
+      "$value": 1070,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-popover)"
+        }
+      }
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 1020,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-sticky)"
+        }
+      }
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 1090,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-toast)"
+        }
+      }
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": 1080,
+      "$extensions": {
+        "com.jacobs.aquadna": {
+          "css": "var(--z-tooltip)"
+        }
+      }
+    }
+  }
+}

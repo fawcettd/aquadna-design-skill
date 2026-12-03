@@ -1,6 +1,7 @@
-name: Component library (GitHub Pages)
+name: Design System (GitHub Pages)
 
-# Publishes aquadna-design/library.html and the files it needs to GitHub Pages.
+# Publishes the AquaDNA Design System (aquadna-design/library.html), the files it needs, and the
+# DTCG token exports (aquadna-design/dist/) to GitHub Pages.
 # One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
 # The Jacobs Chronos font files are git-ignored, so they are never in the checkout and never published;
 # the brand pages show the IBM Plex Sans fallback (AQ-BRD-02, AQ-BRD-03).
@@ -14,6 +15,7 @@ on:
       - "aquadna-design/vendor/**"
       - "aquadna-design/examples/**"
       - "aquadna-design/templates/**"
+      - "aquadna-design/dist/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -35,7 +37,7 @@ jobs:
         run: |
           mkdir -p _site
           cp aquadna-design/library.html _site/library.html
-          cp -r aquadna-design/assets aquadna-design/vendor aquadna-design/examples aquadna-design/templates _site/
+          cp -r aquadna-design/assets aquadna-design/vendor aquadna-design/examples aquadna-design/templates aquadna-design/dist _site/
           # Never publish font files, even if one is committed by mistake.
           find _site -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.woff' -o -iname '*.woff2' \) -print -delete
           rm -rf _site/assets/scss
@@ -45,11 +47,12 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>AquaDNA Component Library</title>
+            <title>AquaDNA Design System</title>
+            <link rel="icon" type="image/png" sizes="24x24" href="assets/favicon/design-system.png">
             <meta http-equiv="refresh" content="0; url=library.html">
             <link rel="canonical" href="library.html">
           </head>
-          <body><p><a href="library.html">Open the AquaDNA component library</a></p></body>
+          <body><p><a href="library.html">Open the AquaDNA Design System</a></p></body>
           </html>
           HTML
           touch _site/.nojekyll
