@@ -17,6 +17,7 @@ One mapping between Bootstrap and the tokens; exports for other stacks.
 
 - **Warning:** `.text-bg-warning` and `.btn-warning` use the subtle fill with the warning text colour, because no text colour reaches 4.5:1 on the light-theme orange. `.link-*` and outline buttons use the text colour, not the fill.
 - **The artifact is renamed "AquaDNA Design System"** (page title and header, the Pages workflow, the README). The file is still `library.html`.
+- **Design System favicon:** `assets/favicon/design-system.png` (24×24) for the Design System page and the Pages site. Product pages keep the AquaDNA symbol (`assets/logos/aquadna-symbol.svg`).
 
 ## 2.19.1 — 2026-12-03
 
