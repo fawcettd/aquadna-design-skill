@@ -298,7 +298,7 @@ Every role has a value for the light theme and for the dark theme. A component t
 
 `scripts/check_tokens.py` checks every pair in the map (text 4.5:1, both themes). **Warning:** no text colour reaches 4.5:1 on the light-theme orange (best 3.7:1), so `.text-bg-warning` and `.btn-warning` use the subtle fill with the warning text colour. Links (`.link-*`) and outline buttons use the text colour, not the fill.
 
-Never edit the generated files. Change the map, then run the scripts.
+Never edit the generated files. Change the map, then run the scripts. The Design System page shows the whole map live, with measured contrast in both themes (section "Bootstrap mapping").
 
 ---
 

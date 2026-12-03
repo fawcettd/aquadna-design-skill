@@ -1,6 +1,6 @@
 <title>AquaDNA Design System</title>
 <!--
-  AquaDNA Design System (the component library). Version 2.20.0.
+  AquaDNA Design System (the component library). Version 2.21.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -105,7 +105,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Design System</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.20.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.21.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -124,6 +124,7 @@
       <div class="lib-toc-group">Foundations</div>
       <a class="nav-link" href="#utilities"><span class="aq-icon" aria-hidden="true">construction</span><span class="aq-nav-label">Utilities first</span></a>
       <a class="nav-link" href="#tokens"><span class="aq-icon" aria-hidden="true">account_tree</span><span class="aq-nav-label">Tokens</span></a>
+      <a class="nav-link" href="#bootstrap"><span class="aq-icon" aria-hidden="true">swap_horiz</span><span class="aq-nav-label">Bootstrap mapping</span></a>
       <a class="nav-link" href="#colour"><span class="aq-icon" aria-hidden="true">palette</span><span class="aq-nav-label">Colour</span></a>
       <a class="nav-link" href="#contrast"><span class="aq-icon" aria-hidden="true">contrast</span><span class="aq-nav-label">Contrast</span></a>
       <a class="nav-link" href="#type"><span class="aq-icon" aria-hidden="true">text_fields</span><span class="aq-nav-label">Type</span></a>
@@ -418,6 +419,48 @@ python3 -I scripts/lint.py .</pre>
             <tr><td>Make a utility from the Sass map, with var() of a semantic token.</td><td>Write a utility class by hand, or use $ui-* or a hex value in the map.</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- ================= BOOTSTRAP MAPPING ================= -->
+    <section class="lib-section" id="bootstrap" aria-labelledby="bootstrapH">
+      <header><h2 id="bootstrapH">Bootstrap mapping</h2><span class="lib-pill" data-status="built">Built</span><span class="lib-pill" data-status="built">Generated</span></header>
+      <p class="lib-lede">Bootstrap meets the AquaDNA tokens in one file: <span class="aq-mono">assets/bootstrap-map.json</span> (AQ-TOK-10). Two scripts generate both Bootstrap layers from it, so they cannot drift. This section is built from the same file. Source: <span class="aq-mono">docs/architecture.md</span>, <span class="aq-mono">references/tokens.md</span> 3.5.</p>
+      <div class="lib-block">
+        <h3>One map, two layers</h3>
+        <div class="row g-3 align-items-stretch">
+          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>Source</h4><span class="aq-meta">edit</span></div><div class="card-body d-grid gap-2"><span class="aq-mono">assets/tokens.css</span><span class="aq-caption">--action-primary: var(--brand-blue-p1) · dark: var(--ui-purple-500)</span><span class="aq-mono">assets/bootstrap-map.json</span><span class="aq-caption">"primary": { "token": "--action-primary", … }</span></div></section></div><!-- aq-lint-ignore AQ-TOK-02 example text in documentation -->
+          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>Sass · build time</h4><span class="aq-meta">build_scss.py</span></div><div class="card-body d-grid gap-2"><span class="aq-mono">_aquadna-theme.scss</span><span class="aq-mono">$primary: $brand-blue-p1;</span><span class="aq-caption">The light value. Bootstrap computes shades and contrast from real colours, so var() cannot be used here.</span></div></section></div>
+          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>CSS · run time</h4><span class="aq-meta">build_theme.py</span></div><div class="card-body d-grid gap-2"><span class="aq-mono">aquadna-bs5.css (generated)</span><span class="aq-mono">--bs-primary: var(--action-primary);</span><span class="aq-caption">Both themes. Also the -rgb triplets and the .text-bg, .btn, .btn-outline, .link, and .table families.</span></div></section></div>
+        </div>
+      </div>
+      <div class="lib-block">
+        <h3>Theme colours</h3>
+        <p class="lib-caption">Each row is live: the swatches and samples use the generated CSS, in a light and a dark container. The ratios are measured in the page. Target 4.5:1 for text.</p>
+        <div class="aq-table-wrap">
+          <table class="table table-sm mb-0" id="bsMapTable">
+            <thead><tr><th scope="col">Bootstrap</th><th scope="col">Sass (build)</th><th scope="col">Token (run time)</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Text on fill</th><th scope="col">Subtle fill</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="lib-caption mt-2" id="bsMapNotes"></p>
+      </div>
+      <div class="lib-block">
+        <h3>Live samples</h3>
+        <p class="lib-caption">Plain Bootstrap classes with the generated mapping: <span class="aq-mono">.text-bg-*</span>, <span class="aq-mono">.btn-*</span>, <span class="aq-mono">.btn-outline-*</span>, <span class="aq-mono">.link-*</span>, <span class="aq-mono">.alert-*</span>. For AquaDNA screens, use the AquaDNA classes first (AQ-TOK-03).</p>
+        <div class="row g-3" id="bsLive"></div>
+      </div>
+      <div class="lib-block">
+        <h3>Root variables</h3>
+        <p class="lib-caption">Bootstrap's root variables, declared on every theme selector, so they follow the light and dark tokens.</p>
+        <div class="row g-3" id="bsRootGroups"></div>
+      </div>
+      <div class="lib-block">
+        <h3>Component variables and -rgb triplets</h3>
+        <div class="row g-3">
+          <div class="col-12 col-lg-6"><div class="aq-table-wrap"><table class="table table-sm mb-0" id="bsComponents"><thead><tr><th scope="col">Selector</th><th scope="col">Bootstrap variable</th><th scope="col">Token</th></tr></thead><tbody></tbody></table></div></div>
+          <div class="col-12 col-lg-6"><div class="aq-table-wrap"><table class="table table-sm mb-0" id="bsRgb"><thead><tr><th scope="col">-rgb triplet</th><th scope="col">From token</th><th scope="col" class="text-end">Light</th><th scope="col" class="text-end">Dark</th></tr></thead><tbody></tbody></table></div></div>
+        </div>
       </div>
     </section>
 
@@ -1137,7 +1180,7 @@ python3 -I scripts/lint.py .</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.20.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.21.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
@@ -1249,6 +1292,7 @@ const PARTS = [
   ["AquaDNA Bootstrap build (utilities)", "Foundations", "built", "vendor/aquadna-bootstrap.min.css", "AQ-TOK-05, AQ-GOV-03", "GAP-060"],
   ["Logo", "Foundations", "built", "assets/logos/, .aq-logo", "AQ-BRD-05..07", "GAP-062"],
   ["Token architecture", "Foundations", "built", "references/tokens.md Section 0", "AQ-TOK-01..05, AQ-GOV-03", ""],
+  ["Bootstrap mapping", "Foundations", "built", "assets/bootstrap-map.json (generated: _aquadna-theme.scss, aquadna-bs5.css)", "AQ-TOK-10", ""],
   ["Colour tokens", "Foundations", "built", "tokens.css", "AQ-TOK-01..04", ""],
   ["Contrast checks", "Foundations", "built", "check_tokens.py", "AQ-COL-05", "GAP-012"],
   ["Token naming and adoption", "Foundations", "built", "compat-prototype.css, token_aliases.py", "AQ-TOK-02", "GAP-031"],
@@ -1543,6 +1587,56 @@ function renderOrigins() {
     head.insertAdjacentElement("afterend", row);
   }
 }
+
+/* ---------- Bootstrap mapping (from assets/bootstrap-map.json) ---------- */
+/* @bootstrap-map */
+function themedProbe(theme) {
+  const box = el("div", { "data-bs-theme": theme, "aria-hidden": "true", style: "position:absolute;width:0;height:0;overflow:hidden" });
+  const p = el("span", {}); box.appendChild(p); document.body.appendChild(box);
+  return token => { p.style.color = ""; p.style.color = `var(${token})`; return parseColor(getComputedStyle(p).color); };
+}
+function ratioWith(rgbFn, fgTok, bgTok) {
+  const base = rgbFn("--surface-raised"), bg = over(rgbFn(bgTok), base), fg = over(rgbFn(fgTok), bg);
+  const a = lum(fg), b = lum(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+function renderBootstrapMap() {
+  const L = themedProbe("light"), D = themedProbe("dark");
+  const verdict = r => r >= 4.5 ? "text-state-compliant" : "text-state-breach";
+  const pair = (fg, bg) => {
+    const l = ratioWith(L, fg, bg), d = ratioWith(D, fg, bg);
+    return `<span class="aq-num ${verdict(l)}">${l.toFixed(2)}</span> / <span class="aq-num ${verdict(d)}">${d.toFixed(2)}</span>`;
+  };
+  const sw = (theme, tok) => `<span class="d-inline-flex align-items-center gap-2 aq-mono text-nowrap"><span data-bs-theme="${theme}" class="d-inline-block rounded border" style="width:20px;height:20px;background:var(${tok})"></span>${hex(theme === "dark" ? D(tok) : L(tok))}</span>`;
+  const notes = [];
+  $("#bsMapTable tbody").innerHTML = Object.entries(BOOTSTRAP_MAP.theme).map(([n, t]) => {
+    const solid = t.solid !== false, fill = solid ? t.token : t.bgSubtle, on = solid ? t.on : t.emphasis;
+    if (t.note) notes.push(`<strong>${n}:</strong> ${esc(t.note)}`);
+    return `<tr>
+      <td class="aq-mono">$${n}<br><span class="text-body-secondary">--bs-${n}</span></td>
+      <td class="aq-mono">${esc(BOOTSTRAP_MAP.sass[n] || "")}</td>
+      <td class="aq-mono">${t.token}${solid ? "" : '<br><span class="badge badge-state-warning mt-1"><span class="aq-icon" aria-hidden="true">warning</span>Subtle when solid</span>'}</td>
+      <td>${sw("light", t.token)}</td><td>${sw("dark", t.token)}</td>
+      <td class="aq-mono">${on}<br>${pair(on, fill)}</td>
+      <td class="aq-mono">${t.emphasis}<br>on ${t.bgSubtle}<br>${pair(t.emphasis, t.bgSubtle)}</td></tr>`;
+  }).join("");
+  $("#bsLive").innerHTML = ["light", "dark"].map(th => `<div class="col-12 col-xl-6"><div data-bs-theme="${th}" class="border rounded p-3 h-100" style="background:var(--surface-raised);color:var(--text-primary)">
+    <p class="aq-label mb-2">${th === "light" ? "Light" : "Dark"}</p>
+    <div class="d-grid gap-2">${Object.keys(BOOTSTRAP_MAP.theme).map(n => `<div class="d-flex flex-wrap align-items-center gap-2"><span class="aq-mono" style="width:6rem">${n}</span><span class="text-bg-${n} px-1 rounded">text-bg</span><button type="button" class="btn btn-sm btn-${n}">Button</button><button type="button" class="btn btn-sm btn-outline-${n}">Outline</button><a class="link-${n}" href="#bootstrap">Link</a>${["light", "dark"].includes(n) ? "" : `<span class="alert alert-${n} py-0 px-2 mb-0 d-inline-flex">Alert</span>`}</div>`).join("")}</div></div></div>`).join("");
+  $("#bsMapNotes").innerHTML = notes.join(" · ") + (notes.length ? " · " : "") + "Ratios: light / dark. Links and outline buttons use the text colour (emphasis), not the fill.";
+  $("#bsRootGroups").innerHTML = Object.entries(BOOTSTRAP_MAP.root).map(([group, entries]) => {
+    const rows = Object.entries(entries).map(([k, e]) => {
+      const val = typeof e === "string" ? e : e.value, tok = (val.match(/var\((--[\w-]+)\)/) || [])[1];
+      const isColour = tok && /^--(text|surface|border|action|state)/.test(tok);
+      const chip = isColour ? ["light", "dark"].map(th => `<span data-bs-theme="${th}" class="d-inline-block rounded border align-middle" style="width:14px;height:14px;background:var(${tok})"></span>`).join(" ") : "";
+      return `<tr><td class="aq-mono">${k}</td><td class="aq-mono">${esc(val)}</td><td class="text-end text-nowrap">${chip}</td></tr>`;
+    }).join("");
+    return `<div class="col-12 col-xl-6"><div class="aq-table-wrap"><table class="table table-sm mb-0"><thead><tr><th scope="col" colspan="3">${esc(group)}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }).join("");
+  $("#bsComponents tbody").innerHTML = Object.entries(BOOTSTRAP_MAP.components).flatMap(([sel, e]) => Object.entries(e).map(([k, tok]) => `<tr><td class="aq-mono">${sel}</td><td class="aq-mono">${k}</td><td class="aq-mono">${tok}</td></tr>`)).join("");
+  const rgbs = Object.entries(BOOTSTRAP_MAP.theme).map(([n, t]) => [`--bs-${n}-rgb`, t.token]).concat(Object.entries(BOOTSTRAP_MAP.rgb));
+  const trip = c => c.slice(0, 3).map(Math.round).join(", ");
+  $("#bsRgb tbody").innerHTML = rgbs.map(([k, tok]) => `<tr><td class="aq-mono">${k}</td><td class="aq-mono">${tok}</td><td class="aq-num">${trip(L(tok))}</td><td class="aq-num">${trip(D(tok))}</td></tr>`).join("");
+}
 function renderStatus() {
   const counts = {}; PARTS.forEach(p => counts[p[2]] = (counts[p[2]] || 0) + 1);
   const open = GAPS.filter(g => !isClosed(g.status)).length, decide = GAPS.filter(g => g.status === "Needs decision").length, fixed = GAPS.length - open;
@@ -1680,7 +1774,7 @@ $("#chartStack").addEventListener("pointerleave", () => { crossT = null; drawSta
 $("#stackHeight").addEventListener("change", e => { $("#stackFrame").style.height = e.target.value + "px"; setTimeout(() => renderStack(), 220); });
 
 function renderLive() { renderSemantic(); renderContrast(); renderRamps(); if (typeof drawStack === "function") drawStack(); }
-renderOrigins(); renderStatus(); renderGaps(); renderRamps(); renderSpace(); renderIcons(); renderAssets(); renderType(); checkBrandFont(); renderStack();
+renderOrigins(); renderStatus(); renderGaps(); renderBootstrapMap(); renderRamps(); renderSpace(); renderIcons(); renderAssets(); renderType(); checkBrandFont(); renderStack();
 document.fonts.ready.then(renderType);
 applyTheme();
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(x => bootstrap.Tooltip.getOrCreateInstance(x));
