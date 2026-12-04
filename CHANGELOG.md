@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.22.1 — 2026-12-04
+
+### Removed
+
+- **The priority order of the principles** ("when two principles disagree, the higher one wins"), from `SKILL.md`, `references/philosophy.md` (old Section 4; Patterns to avoid is now Section 4, The family Section 5), and the Design System philosophy section. The five principles and their tests stay.
+
 ## 2.22.0 — 2026-12-03
 
 The Experience Library neutrals of 2026-12.

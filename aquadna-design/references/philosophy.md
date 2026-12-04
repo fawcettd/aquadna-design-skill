@@ -108,24 +108,7 @@ Rules: AQ-TOK, AQ-SHP, AQ-MOT, AQ-A11Y, AQ-GOV-01.
 
 ---
 
-## 4. Priority order
-
-When two principles disagree, the higher one wins.
-
-1. **Accuracy first.** Do not trade accuracy for speed, density, or looks.
-   A reading arrives 40 minutes late: show its timestamp and mark it stale.
-2. **Record state changes. Keep everything else fast.**
-   Excluding a reading needs a reason, also during an incident. Saving a filter needs no confirmation.
-3. **Calm primary layer, dense secondary layer.**
-   One large compliance status, with a dense channel table below it.
-4. **Library parts over local solutions.** If a local solution is better, propose it to the library (AQ-GOV-01).
-   Use the library date picker on the report page, and propose the faster one.
-5. **Accessibility rules over the prototype. The prototype sets the look** (D-010).
-   Warning text stays at 4.5:1. Folder tabs follow the prototype.
-
----
-
-## 5. Patterns to avoid
+## 4. Patterns to avoid
 
 | Pattern | Looks like | Do instead |
 | --- | --- | --- |
@@ -137,7 +120,7 @@ When two principles disagree, the higher one wins.
 
 ---
 
-## 6. The family
+## 5. The family
 
 ```
 Jacobs brand                     black and white, neutrals, six colour families,
