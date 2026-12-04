@@ -21,15 +21,17 @@ Two consequences follow for every screen:
 
 ## 2. Users
 
-- Control-room operator
-- Network engineer
-- Wastewater analyst
-- Compliance officer
-- Manager
-- Regulator
-- Field staff (tablet, 1024px)
+| Role | In one line |
+| --- | --- |
+| Control-room operator | Triages telemetry alarms on a 24/7 shift and sends work to field teams; must not miss a pollution risk in a storm. |
+| Network engineer | Models and improves the sewer network to cut floods and spills; needs spill history next to rainfall and monitor uptime. |
+| Wastewater analyst | Checks EDM, flow and permit data, and counts spills with the 12/24 method; needs gaps shown as gaps. |
+| Compliance officer | Owns permit compliance, self-reporting and the annual PIRP; needs who, when and why for every event. |
+| Manager | Accountable for EPA metrics and Ofwat performance commitments; needs one primary answer and the evidence under it. |
+| Regulator | Environment Agency officer who inspects assets and writes compliance assessment reports; needs the record as the company saw it. |
+| Field staff (tablet, 1024px) | Works alone outdoors at pumping stations and overflows; needs the job and the asset on one screen. |
 
-The screen brief names one of these roles (AQ-BRF-01).
+The screen brief names one of these roles (AQ-BRF-01). The mini personas, with their sources, are in `references/personas.md`.
 
 ---
 

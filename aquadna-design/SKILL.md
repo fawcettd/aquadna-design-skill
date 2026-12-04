@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.22.1
+version: 2.23.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -272,6 +272,7 @@ Each item breaks the rule in brackets.
 | `references/components.md` | You build a part. Markup for each component, and the final checklist. |
 | `references/tokens.md` | You need an exact value or a chart ramp, or you think a new token is necessary (Section 0). |
 | `references/philosophy.md` | A rule does not decide the question, two rules conflict, or you design a new pattern. |
+| `references/personas.md` | The brief names a role (AQ-BRF-01), or you decide what a role sees first. UK wastewater, with sources. |
 | `references/voice.md` | You write any text: a label, a button, an error, an empty state, a confirmation. |
 | `references/content.md` | You write a date, a number, a unit, or an ID. |
 | `references/platform-mapping.md` | The target is not Bootstrap 5, or you edit a legacy 4.6 screen. |

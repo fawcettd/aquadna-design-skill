@@ -1,6 +1,6 @@
 <title>AquaDNA Design System</title>
 <!--
-  AquaDNA Design System (the component library). Version 2.22.1.
+  AquaDNA Design System (the component library). Version 2.23.0.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -107,7 +107,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Design System</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.22.1</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.23.0</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -170,14 +170,15 @@
       </div>
       <div class="lib-block">
         <h3>Users</h3>
+        <p class="lib-caption">Mini personas for UK wastewater (England and Wales), December 2026. The facts and their sources are in <span class="aq-mono">references/personas.md</span>. The needs are design inferences: test them with real users.</p>
         <div class="row g-3">
-          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Control-room operator</h4></div></section></div>
-          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Network engineer</h4></div></section></div>
-          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Wastewater analyst</h4></div></section></div>
-          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Compliance officer</h4></div></section></div>
-          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Manager</h4></div></section></div>
-          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Regulator</h4></div></section></div>
-          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-0">Field staff (tablet)</h4></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-2">Control-room operator</h4><p class="mb-2">Triages telemetry alarms on a 24/7 shift and sends work to field teams. Storms bring many alarms at once.</p><p class="lib-caption mb-0">Needs: alarms ranked by risk with the cause beside them; one next action; a shift handover.</p></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-2">Network engineer</h4><p class="mb-2">Models and improves the sewer network to cut floods and spills. Works on the DWMP and overflow investigations.</p><p class="lib-caption mb-0">Needs: spill history next to rainfall and monitor uptime; before-and-after comparisons.</p></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-2">Wastewater analyst</h4><p class="mb-2">Checks EDM, flow and permit data, and counts spills with the 12/24 method.</p><p class="lib-caption mb-0">Needs: gaps shown as gaps; raw and validated values; who changed what.</p></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-2">Compliance officer</h4><p class="mb-2">Owns permit compliance, self-reporting and the annual Pollution Incident Reduction Plan.</p><p class="lib-caption mb-0">Needs: who, when and why for every event; deadlines with time remaining; exports a regulator can read.</p></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-2">Manager</h4><p class="mb-2">Accountable for EPA metrics and Ofwat performance commitments in an area or a function.</p><p class="lib-caption mb-0">Needs: one primary answer; trend against target; the evidence under each number.</p></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-2">Regulator</h4><p class="mb-2">Environment Agency officer. Inspects works, pumping stations and overflows, and writes compliance assessment reports.</p><p class="lib-caption mb-0">Needs: the record as the company saw it, with time stamps; no silent corrections.</p></div></section></div>
+          <div class="col-12 col-sm-6 col-lg-3"><section class="card h-100"><div class="card-body"><h4 class="mb-2">Field staff (tablet)</h4><p class="mb-2">Works outdoors, often alone, at pumping stations and overflows. Records work on a hand-held device.</p><p class="lib-caption mb-0">Needs: the job and the asset on one screen; large targets; work saved if the signal drops.</p></div></section></div>
         </div>
       </div>
       <div class="lib-block">
@@ -1166,7 +1167,7 @@ python3 -I scripts/lint.py .</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.22.1 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.23.0 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 
