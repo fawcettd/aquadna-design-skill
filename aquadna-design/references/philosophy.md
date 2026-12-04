@@ -21,15 +21,17 @@ Two consequences follow for every screen:
 
 ## 2. Users
 
-- Control-room operator
-- Network engineer
-- Wastewater analyst
-- Compliance officer
-- Manager
-- Regulator
-- Field staff (tablet, 1024px)
+| Role | In one line |
+| --- | --- |
+| Control-room operator | Triages telemetry alarms on a 24/7 shift and sends work to field teams; must not miss a pollution risk in a storm. |
+| Network engineer | Models and improves the sewer network to cut floods and spills; needs spill history next to rainfall and monitor uptime. |
+| Wastewater analyst | Checks EDM, flow and permit data, and counts spills with the 12/24 method; needs gaps shown as gaps. |
+| Compliance officer | Owns permit compliance, self-reporting and the annual PIRP; needs who, when and why for every event. |
+| Manager | Accountable for EPA metrics and Ofwat performance commitments; needs one primary answer and the evidence under it. |
+| Regulator | Environment Agency officer who inspects assets and writes compliance assessment reports; needs the record as the company saw it. |
+| Field staff (tablet, 1024px) | Works alone outdoors at pumping stations and overflows; needs the job and the asset on one screen. |
 
-The screen brief names one of these roles (AQ-BRF-01).
+The screen brief names one of these roles (AQ-BRF-01). The mini personas, with their sources, are in `references/personas.md`.
 
 ---
 
@@ -108,24 +110,7 @@ Rules: AQ-TOK, AQ-SHP, AQ-MOT, AQ-A11Y, AQ-GOV-01.
 
 ---
 
-## 4. Priority order
-
-When two principles disagree, the higher one wins.
-
-1. **Accuracy first.** Do not trade accuracy for speed, density, or looks.
-   A reading arrives 40 minutes late: show its timestamp and mark it stale.
-2. **Record state changes. Keep everything else fast.**
-   Excluding a reading needs a reason, also during an incident. Saving a filter needs no confirmation.
-3. **Calm primary layer, dense secondary layer.**
-   One large compliance status, with a dense channel table below it.
-4. **Library parts over local solutions.** If a local solution is better, propose it to the library (AQ-GOV-01).
-   Use the library date picker on the report page, and propose the faster one.
-5. **Accessibility rules over the prototype. The prototype sets the look** (D-010).
-   Warning text stays at 4.5:1. Folder tabs follow the prototype.
-
----
-
-## 5. Patterns to avoid
+## 4. Patterns to avoid
 
 | Pattern | Looks like | Do instead |
 | --- | --- | --- |
@@ -137,7 +122,7 @@ When two principles disagree, the higher one wins.
 
 ---
 
-## 6. The family
+## 5. The family
 
 ```
 Jacobs brand                     black and white, neutrals, six colour families,

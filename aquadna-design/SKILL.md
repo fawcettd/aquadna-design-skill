@@ -1,7 +1,7 @@
 ---
 name: aquadna-design
 description: This skill should be used when the user says "AquaDNA", "AquaDNA style", "/aquadna-design", or asks for UI work on asset pages, compliance dashboards, sensor and channel views, investigation workflows, hydrographs, spill or permit reporting, or any AquaDNA screen or component. Use it for Bootstrap 5 (the target stack), React with Bootstrap 5 (the prototype), legacy Bootstrap 4.6, and plain HTML/CSS output. Do NOT trigger for generic UI or design tasks with no AquaDNA context.
-version: 2.22.0
+version: 2.23.0
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -58,14 +58,6 @@ The reasons, the users, and the patterns to avoid are in `references/philosophy.
 | **Density with calm.** Dense data, one obvious primary answer. | A register shows 200 assets and one is in overflow. A new user finds the overflow in five seconds. |
 | **Serve the task.** The next action is next to the evidence. | Can the user decide and act without leaving the screen? |
 | **Precision you can see.** Every state designed, no layout shift, aligned to the grid, library parts only. Responsive, for every desk setup: field tablet, laptop, control-room monitors. | Load the screen on a slow connection, switch to dark mode, and resize from a 1024px tablet to a 1920px control-room screen. Nothing moves, jumps, overlaps, scrolls sideways, or loses contrast. |
-
-**Priority order.** When two principles disagree, the higher one wins:
-
-1. Accuracy first. *A late reading shows its timestamp and a stale state.*
-2. Record state changes; keep everything else fast. *Excluding a reading needs a reason. Saving a filter needs no confirmation.*
-3. Calm primary layer, dense secondary layer. *One large compliance status, a dense channel table below.*
-4. Library parts over local solutions. *Propose the better part to the library.*
-5. Accessibility rules over the prototype; the prototype sets the look. *Warning text stays at 4.5:1; folder tabs follow the prototype.*
 
 **The family.** AquaDNA follows the Jacobs brand: monochrome chrome, sharp corners, structural lines, informative data visualisation, sentence case. Its primitives come from the Jacobs Experience Library (AQ-GOV-02).
 
@@ -280,6 +272,7 @@ Each item breaks the rule in brackets.
 | `references/components.md` | You build a part. Markup for each component, and the final checklist. |
 | `references/tokens.md` | You need an exact value or a chart ramp, or you think a new token is necessary (Section 0). |
 | `references/philosophy.md` | A rule does not decide the question, two rules conflict, or you design a new pattern. |
+| `references/personas.md` | The brief names a role (AQ-BRF-01), or you decide what a role sees first. UK wastewater, with sources. |
 | `references/voice.md` | You write any text: a label, a button, an error, an empty state, a confirmation. |
 | `references/content.md` | You write a date, a number, a unit, or an ID. |
 | `references/platform-mapping.md` | The target is not Bootstrap 5, or you edit a legacy 4.6 screen. |
