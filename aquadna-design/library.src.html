@@ -1,6 +1,6 @@
 <title>AquaDNA Design System</title>
 <!--
-  AquaDNA Design System (the component library). Version 2.23.0.
+  AquaDNA Design System (the component library). Version 2.23.1.
   This page uses only assets/tokens.css and assets/aquadna-bs5.css, plus the
   local styles prefixed .lib- (for the page frame, never for a component).
   If a component looks wrong here, it is wrong in the skill. Fix it in assets/,
@@ -76,9 +76,19 @@
   .lib-force-hover.btn-outline-secondary { background-color: var(--surface-sunken); }
   .lib-table-sample { font-size: var(--font-size-table); line-height: var(--line-height-table); }
   .lib-type-sample { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--space-4); align-items: baseline; padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--border-subtle); }
-  .lib-toc-group { font-size: var(--font-size-label); font-weight: var(--font-weight-semibold); color: var(--text-on-nav); opacity: 0.8; padding: var(--space-4) var(--space-4) var(--space-1); text-transform: none; }
+  .lib-toc-group { font-size: var(--font-size-label); font-weight: var(--font-weight-semibold); color: var(--text-on-nav); opacity: 0.8; padding: var(--space-4) var(--space-4) var(--space-1) calc(var(--space-2) + var(--space-3)); text-transform: none; }
   .aq-shell.is-collapsed .lib-toc-group, .lib-narrow .lib-toc-group { display: none; }
-  @media (max-width: 1279.98px) { .lib-toc-group { display: none; } }
+  /* Library navigation: text only, logo centred. Full width from 992px; below 992px it is hidden,
+     because the specimens need about 500px. The product shell (.nav-shell) keeps its icons and its collapsed rail. */
+  .aq-shell-nav .aq-shell-brand { justify-content: center; }
+  @media (max-width: 991.98px) { .aq-shell { grid-template-columns: 0 minmax(0, 1fr); } .aq-shell-nav { display: none; } }
+  @media (min-width: 992px) and (max-width: 1279.98px) {
+    .aq-shell { grid-template-columns: var(--shell-sidebar-width) minmax(0, 1fr); }
+    .aq-shell .nav-shell .nav-link { justify-content: flex-start; padding: 0 var(--bs-nav-link-padding-x); }
+    .aq-shell .aq-shell-brand .aq-logo-lockup { display: block; }
+    .aq-shell .aq-shell-brand .aq-logo-symbol { display: none; }
+    .aq-shell .aq-nav-label, .lib-toc-group { display: block; }
+  }
   .lib-filter .btn-group { flex-wrap: wrap; }
   .lib-row .btn-group { flex-wrap: wrap; }
   .lib-filter .btn.active { background: var(--surface-active); border-color: var(--text-secondary); }
@@ -107,7 +117,7 @@
 <div class="aq-shell" data-aq-surface="specimen">
   <header class="aq-shell-header">
     <span class="fw-semibold">Design System</span>
-    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.23.0</span>
+    <span class="aq-mono text-body-secondary d-none d-md-inline">v2.23.1</span>
     <div class="ms-auto d-flex align-items-center gap-2">
       <span class="aq-provenance d-none d-lg-inline" id="themeLabel"></span>
       <button type="button" class="btn btn-outline-secondary aq-btn-icon" id="themeToggle" aria-label="Switch to dark theme">
@@ -120,33 +130,33 @@
     <div class="nav nav-shell">
       <a class="aq-shell-brand" href="#top"><img class="aq-logo aq-logo-lockup" src="assets/logos/aquadna-logo-reversed.svg" alt="AquaDNA by Jacobs"><img class="aq-logo aq-logo-symbol" src="assets/logos/aquadna-symbol.svg" alt="AquaDNA"></a>
       <div class="lib-toc-group">Overview</div>
-      <a class="nav-link" href="#philosophy"><span class="aq-icon" aria-hidden="true">explore</span><span class="aq-nav-label">Philosophy</span></a>
-      <a class="nav-link" href="#status"><span class="aq-icon" aria-hidden="true">fact_check</span><span class="aq-nav-label">Status</span></a>
-      <a class="nav-link" href="#gaps"><span class="aq-icon" aria-hidden="true">report</span><span class="aq-nav-label">Gap log</span></a>
+      <a class="nav-link" href="#philosophy"><span class="aq-nav-label">Philosophy</span></a>
+      <a class="nav-link" href="#status"><span class="aq-nav-label">Status</span></a>
+      <a class="nav-link" href="#gaps"><span class="aq-nav-label">Gap log</span></a>
       <div class="lib-toc-group">Foundations</div>
-      <a class="nav-link" href="#utilities"><span class="aq-icon" aria-hidden="true">construction</span><span class="aq-nav-label">Utilities first</span></a>
-      <a class="nav-link" href="#tokens"><span class="aq-icon" aria-hidden="true">account_tree</span><span class="aq-nav-label">Tokens</span></a>
-      <a class="nav-link" href="#bootstrap"><span class="aq-icon" aria-hidden="true">swap_horiz</span><span class="aq-nav-label">Bootstrap mapping</span></a>
-      <a class="nav-link" href="#colour"><span class="aq-icon" aria-hidden="true">palette</span><span class="aq-nav-label">Colour</span></a>
-      <a class="nav-link" href="#contrast"><span class="aq-icon" aria-hidden="true">contrast</span><span class="aq-nav-label">Contrast</span></a>
-      <a class="nav-link" href="#type"><span class="aq-icon" aria-hidden="true">text_fields</span><span class="aq-nav-label">Type</span></a>
-      <a class="nav-link" href="#logo"><span class="aq-icon" aria-hidden="true">verified</span><span class="aq-nav-label">Logo</span></a>
-      <a class="nav-link" href="#brand"><span class="aq-icon" aria-hidden="true">format_shapes</span><span class="aq-nav-label">Brand typeface</span></a>
-      <a class="nav-link" href="#space"><span class="aq-icon" aria-hidden="true">straighten</span><span class="aq-nav-label">Space and shape</span></a>
-      <a class="nav-link" href="#icons"><span class="aq-icon" aria-hidden="true">interests</span><span class="aq-nav-label">Icons</span></a>
+      <a class="nav-link" href="#utilities"><span class="aq-nav-label">Utilities first</span></a>
+      <a class="nav-link" href="#tokens"><span class="aq-nav-label">Tokens</span></a>
+      <a class="nav-link" href="#bootstrap"><span class="aq-nav-label">Bootstrap mapping</span></a>
+      <a class="nav-link" href="#colour"><span class="aq-nav-label">Colour</span></a>
+      <a class="nav-link" href="#contrast"><span class="aq-nav-label">Contrast</span></a>
+      <a class="nav-link" href="#type"><span class="aq-nav-label">Type</span></a>
+      <a class="nav-link" href="#logo"><span class="aq-nav-label">Logo</span></a>
+      <a class="nav-link" href="#brand"><span class="aq-nav-label">Brand typeface</span></a>
+      <a class="nav-link" href="#space"><span class="aq-nav-label">Space and shape</span></a>
+      <a class="nav-link" href="#icons"><span class="aq-nav-label">Icons</span></a>
       <div class="lib-toc-group">Components</div>
-      <a class="nav-link" href="#buttons"><span class="aq-icon" aria-hidden="true">smart_button</span><span class="aq-nav-label">Buttons</span></a>
-      <a class="nav-link" href="#forms"><span class="aq-icon" aria-hidden="true">edit_note</span><span class="aq-nav-label">Forms</span></a>
-      <a class="nav-link" href="#badges"><span class="aq-icon" aria-hidden="true">label</span><span class="aq-nav-label">Status badges</span></a>
-      <a class="nav-link" href="#display"><span class="aq-icon" aria-hidden="true">table</span><span class="aq-nav-label">Cards and tables</span></a>
-      <a class="nav-link" href="#absence"><span class="aq-icon" aria-hidden="true">signal_disconnected</span><span class="aq-nav-label">Typed absence</span></a>
-      <a class="nav-link" href="#navigation"><span class="aq-icon" aria-hidden="true">tab</span><span class="aq-nav-label">Navigation</span></a>
-      <a class="nav-link" href="#feedback"><span class="aq-icon" aria-hidden="true">notifications</span><span class="aq-nav-label">Feedback</span></a>
-      <a class="nav-link" href="#overlays"><span class="aq-icon" aria-hidden="true">layers</span><span class="aq-nav-label">Overlays</span></a>
+      <a class="nav-link" href="#buttons"><span class="aq-nav-label">Buttons</span></a>
+      <a class="nav-link" href="#forms"><span class="aq-nav-label">Forms</span></a>
+      <a class="nav-link" href="#badges"><span class="aq-nav-label">Status badges</span></a>
+      <a class="nav-link" href="#display"><span class="aq-nav-label">Cards and tables</span></a>
+      <a class="nav-link" href="#absence"><span class="aq-nav-label">Typed absence</span></a>
+      <a class="nav-link" href="#navigation"><span class="aq-nav-label">Navigation</span></a>
+      <a class="nav-link" href="#feedback"><span class="aq-nav-label">Feedback</span></a>
+      <a class="nav-link" href="#overlays"><span class="aq-nav-label">Overlays</span></a>
       <div class="lib-toc-group">Domain</div>
-      <a class="nav-link" href="#domain"><span class="aq-icon" aria-hidden="true">water</span><span class="aq-nav-label">Domain patterns</span></a>
-      <a class="nav-link" href="#charts"><span class="aq-icon" aria-hidden="true">show_chart</span><span class="aq-nav-label">Charts</span></a>
-      <a class="nav-link" href="#layouts"><span class="aq-icon" aria-hidden="true">dashboard</span><span class="aq-nav-label">Layouts</span></a>
+      <a class="nav-link" href="#domain"><span class="aq-nav-label">Domain patterns</span></a>
+      <a class="nav-link" href="#charts"><span class="aq-nav-label">Charts</span></a>
+      <a class="nav-link" href="#layouts"><span class="aq-nav-label">Layouts</span></a>
     </div>
   </nav>
 
@@ -416,9 +426,9 @@ python3 -I scripts/lint.py .</pre>
       <div class="lib-block">
         <h3>One map, two layers</h3>
         <div class="row g-3 align-items-stretch">
-          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>Source</h4><span class="aq-meta">edit</span></div><div class="card-body d-grid gap-2"><span class="aq-mono">assets/tokens.css</span><span class="aq-caption">--action-primary: var(--brand-blue-p1) · dark: var(--ui-purple-500)</span><span class="aq-mono">assets/bootstrap-map.json</span><span class="aq-caption">"primary": { "token": "--action-primary", … }</span></div></section></div><!-- aq-lint-ignore AQ-TOK-02 example text in documentation -->
-          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>Sass · build time</h4><span class="aq-meta">build_scss.py</span></div><div class="card-body d-grid gap-2"><span class="aq-mono">_aquadna-theme.scss</span><span class="aq-mono">$primary: $brand-blue-p1;</span><span class="aq-caption">The light value. Bootstrap computes shades and contrast from real colours, so var() cannot be used here.</span></div></section></div>
-          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>CSS · run time</h4><span class="aq-meta">build_theme.py</span></div><div class="card-body d-grid gap-2"><span class="aq-mono">aquadna-bs5.css (generated)</span><span class="aq-mono">--bs-primary: var(--action-primary);</span><span class="aq-caption">Both themes. Also the -rgb triplets and the .text-bg, .btn, .btn-outline, .link, and .table families.</span></div></section></div>
+          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>Source</h4><span class="aq-meta">edit</span></div><div class="card-body d-grid gap-2"><span class="aq-mono text-wrap text-break">assets/tokens.css</span><span class="aq-caption">--action-primary: var(--brand-blue-p1) · dark: var(--ui-purple-500)</span><span class="aq-mono text-wrap text-break">assets/bootstrap-map.json</span><span class="aq-caption">"primary": { "token": "--action-primary", … }</span></div></section></div><!-- aq-lint-ignore AQ-TOK-02 example text in documentation -->
+          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>Sass · build time</h4><span class="aq-meta">build_scss.py</span></div><div class="card-body d-grid gap-2"><span class="aq-mono text-wrap text-break">_aquadna-theme.scss</span><span class="aq-mono text-wrap text-break">$primary: $brand-blue-p1;</span><span class="aq-caption">The light value. Bootstrap computes shades and contrast from real colours, so var() cannot be used here.</span></div></section></div>
+          <div class="col-12 col-lg-4"><section class="card h-100"><div class="card-header"><h4>CSS · run time</h4><span class="aq-meta">build_theme.py</span></div><div class="card-body d-grid gap-2"><span class="aq-mono text-wrap text-break">aquadna-bs5.css (generated)</span><span class="aq-mono text-wrap text-break">--bs-primary: var(--action-primary);</span><span class="aq-caption">Both themes. Also the -rgb triplets and the .text-bg, .btn, .btn-outline, .link, and .table families.</span></div></section></div>
         </div>
       </div>
       <div class="lib-block">
@@ -1167,7 +1177,7 @@ python3 -I scripts/lint.py .</pre>
       </div>
     </section>
 
-    <p class="aq-provenance">AquaDNA design skill v2.23.0 · tokens from the Figma variable export · generated from library.src.html</p>
+    <p class="aq-provenance">AquaDNA design skill v2.23.1 · tokens from the Figma variable export · generated from library.src.html</p>
   </main>
 </div>
 

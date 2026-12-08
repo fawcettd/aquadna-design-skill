@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.23.1 — 2026-12-08
+
+### Changed
+
+- **Design System site navigation:** text only (no icons), and the logo is centred horizontally. The navigation shows at full width from 992px. Below 992px it is hidden, because the specimens need about 500px. The group headings align with the links. This changes the library page only: the product shell (`.nav-shell`) keeps its icons and its collapsed rail.
+- Bootstrap mapping cards: long monospace lines wrap (`text-wrap text-break`), so the page does not scroll sideways at 1024px.
+
 ## 2.23.0 — 2026-12-04
 
 ### Added
