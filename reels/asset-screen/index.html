@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Screen: new layout reel</title>
+<meta name="claude:search" content="An animated reel, about three minutes long, that introduces a proposed new layout for the Asset page in the Alert view. It compares the current screens with the proposed regions one at a time: top bar, header, asset context sidebar, tabs, alert summary, alert notes and workflow sidebar. It ends by showing how the parts can be built and released separately. Play, pause and chapter controls, like a video player.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..24,400,0..1,0&display=block">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<div id="viewport"><div id="stage" aria-live="polite">
+
+<!-- 1 · Title -->
+<section class="scene" data-dur="7" data-title="Introduction">
+  <img src="aquadna-logo.svg" alt="AquaDNA" style="position:absolute;left:96px;top:80px;height:64px" data-at="0">
+  <div style="position:absolute;left:96px;top:330px;width:760px;display:flex;flex-direction:column;gap:28px">
+    <div class="kicker" data-at="200">Asset page · Alert and Overflows template</div>
+    <h1 class="ttl up" style="font-size:72px" data-at="500">A new layout for the Asset page</h1>
+    <p class="lede up" data-at="1200">Same data. A clearer structure to investigate an alert and act on it.</p>
+  </div>
+  <div class="frame" style="position:absolute;left:960px;top:200px;width:880px;height:560px;background:var(--surface-sunken);border:0"><div class="sc" id="m-title" style="transform:scale(.6);left:8px;top:10px"></div></div>
+  <p style="position:absolute;left:96px;bottom:70px;font-size:20px;color:var(--text-secondary);margin:0" data-at="2000">Proposal for review · All data in this reel is invented</p>
+</section>
+
+<!-- 2 · Today: Alert tab -->
+<section class="scene" data-dur="15" data-title="Today: the Alert tab">
+  <div class="head"><span class="tag" style="margin-left:0">Today</span><h2 class="ttl">The Alert tab today</h2></div>
+  <div class="frame" style="position:absolute;left:80px;top:170px;width:1152px;height:720px"><div class="sc" id="m-old1" style="transform:scale(.8)"></div></div>
+  <div class="finds">
+    <div class="find up" data-at="1500"><span class="badge">1</span><span>Asset facts are one long line. More facts are in a different tab.</span></div>
+    <div class="find up" data-at="3800"><span class="badge">2</span><span>The stage and the actions are far from the alert details. The assignee is not shown.</span></div>
+    <div class="find up" data-at="6100"><span class="badge">3</span><span>The summary is a short table. It does not help users decide if the alert is genuine.</span></div>
+    <div class="find up" data-at="8400"><span class="badge">4</span><span>Comments, events, status changes and assignments are in four separate tabs.</span></div>
+    <div class="find up" data-at="10700"><span class="badge">5</span><span>For context, users go to the Asset and Sensor Data tabs, then search and filter.</span></div>
+  </div>
+</section>
+
+<!-- 3 · Today: Asset tab -->
+<section class="scene" data-dur="10" data-title="Today: context in the Asset tab">
+  <div class="head"><span class="tag" style="margin-left:0">Today</span><h2 class="ttl">The context is in a different tab</h2></div>
+  <div class="frame" style="position:absolute;left:80px;top:170px;width:1152px;height:720px"><div class="sc" id="m-old2" style="transform:scale(.8)"></div></div>
+  <div class="finds">
+    <div class="find up" data-at="1200"><span class="badge">6</span><span>Site information, related assets and alert history are in the Asset tab.</span></div>
+    <div class="find up" data-at="3400"><span class="badge">7</span><span>This information helps the investigation, but it is not visible from the alert.</span></div>
+    <div class="find up" data-at="5600"><span class="badge">8</span><span>Users go between tabs and lose their place in the alert.</span></div>
+  </div>
+</section>
+
+<!-- 4 · The proposed layout -->
+<section class="scene" data-dur="16" data-title="The proposed layout">
+  <div class="head"><span class="tag new" style="margin-left:0">Proposed</span><h2 class="ttl">One Asset page layout. One question per region.</h2></div>
+  <div style="position:absolute;left:80px;top:170px;width:1124px;height:703px"><div class="sc" id="m-wire" style="transform:scale(.78)"></div></div>
+  <div style="position:absolute;left:1260px;top:180px;width:580px;display:flex;flex-direction:column;gap:22px">
+    <p class="lede up" data-at="10200" style="color:var(--text-primary);font-weight:600">Rules that make it scale</p>
+    <div class="pt up" data-at="10800">The header and the context sidebar stay on every primary tab.</div>
+    <div class="pt up" data-at="12000">Alert controls show only in an alert context.</div>
+    <div class="pt up" data-at="13200">Overflows is a primary tab, not an Alert subtab. An overflow report has its own views.</div>
+  </div>
+</section>
+
+<!-- 5 · A + B -->
+<section class="scene" data-dur="12" data-title="A · B  Top bar and header">
+  <div class="head"><span class="badge">A</span><span class="badge">B</span><h2 class="ttl">Top bar and asset header</h2><span class="tag">Mostly unchanged</span></div>
+  <div style="position:absolute;left:80px;top:160px" data-at="300" class="up"><div class="plabel"><b class="old">Today</b> Breadcrumb, title and one line of asset facts</div><div id="m-ab-old"></div></div>
+  <div style="position:absolute;left:80px;top:470px" data-at="2200" class="up"><div class="plabel"><b class="nw">Proposed</b> Top bar (A) and header (B) — visible on every tab</div><div id="m-ab-new"></div></div>
+  <div class="pts">
+    <div class="pt up" data-at="4000"><b>A · Where am I?</b>Breadcrumbs back to the Alert List. Wayfinding only.</div>
+    <div class="pt up" data-at="5600"><b>B1 · B2 · Identity and status</b>Site risk, sensor health and active alerts. The facts that change decisions.</div>
+    <div class="pt up" data-at="7200"><b>B3 · New: asset-level actions</b>Workflow sidebar toggle and asset settings, in the header.</div>
+  </div>
+</section>
+
+<!-- 6 · C -->
+<section class="scene" data-dur="14" data-title="C  Asset context sidebar">
+  <div class="head"><span class="badge">C</span><h2 class="ttl">Left sidebar: asset context</h2><span class="tag new">Major change</span></div>
+  <div class="dev" data-at="600"><span>Source: <em>Asset tab</em></span><span>Needs: <em>Shell sidebar slot</em></span><span>Ships alone: <em>Yes</em></span></div>
+  <div style="position:absolute;left:80px;top:180px"><div class="plabel"><b class="old">Today</b> In the Asset tab</div><div id="m-c-old"></div></div>
+  <div class="arrow zm" data-at="1800" style="left:756px;top:380px"><span class="ms">arrow_forward</span></div>
+  <div style="position:absolute;left:870px;top:180px"><div class="plabel"><b class="nw">Proposed</b> 296 px · collapsible</div><div id="m-c-new"></div></div>
+  <div style="position:absolute;left:1330px;top:226px;width:510px;display:flex;flex-direction:column;gap:20px;font-size:22px;line-height:1.35">
+    <div class="pt lt" data-at="2400"><b>About this site — first</b>Site notes and known behaviours</div>
+    <div class="pt lt" data-at="3600"><b>Location</b>Sensor map, expandable</div>
+    <div class="pt lt" data-at="4800"><b>Identification</b>From the Site Information card</div>
+    <div class="pt lt" data-at="6000"><b>Permit and related assets</b>Collapsed until needed</div>
+    <div class="pt lt" data-at="8000" style="border-color:var(--surface-inverse)"><b>The same on every tab</b>Users do not leave the alert to find the site facts.</div>
+  </div>
+</section>
+
+<!-- 7 · D, E, D2 -->
+<section class="scene" data-dur="14" data-title="D · E · D2  Tabs and alert context">
+  <div class="head"><span class="badge">D</span><span class="badge">E</span><span class="badge">D2</span><h2 class="ttl">Tabs and alert context</h2></div>
+  <div class="dev" data-at="600"><span>Source: <em>Alert tab</em></span><span>To validate: <em>D2 tabs or one container</em></span></div>
+  <div style="position:absolute;left:80px;top:170px" data-at="300" class="up"><div class="plabel"><b class="old">Today</b> Asset tabs, then the stage and actions</div><div id="m-d-old"></div></div>
+  <div style="position:absolute;left:80px;top:420px" data-at="2000" class="up"><div class="plabel"><b class="nw">Proposed</b></div><div id="m-d-new"></div></div>
+  <div style="position:absolute;left:1310px;top:470px;width:530px;display:flex;flex-direction:column;gap:22px">
+    <div class="pt lt" data-at="3400"><b>D · Asset view or alert view?</b>Alert and Overflows are primary tabs at the same level.</div>
+    <div class="pt lt" data-at="5600"><b>E · Which alert am I working on?</b>ID, severity and response stay in view. A switcher when several alerts are active.</div>
+    <div class="pt lt" data-at="7800"><b>D2 · Selected alert</b>Summary, Alert Notes and Timeline. The key alert information, easy to find.</div>
+  </div>
+</section>
+
+<!-- 8 · F Summary -->
+<section class="scene" data-dur="16" data-title="F  Alert Summary">
+  <div class="head"><span class="badge">F</span><h2 class="ttl">Alert Summary: the context before the sensor data</h2><span class="tag new">New</span></div>
+  <div class="dev" data-at="600"><span>Source: <em>Alert, Asset and Sensor data</em></span><span>Ships alone: <em>Yes</em></span></div>
+  <div style="position:absolute;left:80px;top:180px"><div class="plabel"><b class="old">Today</b> A short table</div><div id="m-f-old"></div>
+    <div class="up" data-at="11000" style="margin-top:28px;width:640px;padding:18px 20px;background:var(--action-primary-bg);border-radius:var(--radius);font-size:21px;line-height:1.4;color:var(--action-primary-text)">Devised with UU colleagues in the Automation of Manual Checks workshop.</div></div>
+  <div class="arrow zm" data-at="1200" style="left:770px;top:330px"><span class="ms">arrow_forward</span></div>
+  <div style="position:absolute;left:880px;top:180px"><div class="plabel"><b class="nw">Proposed</b> Summary selected · fluid, min 760 px</div><div id="m-f-new"></div></div>
+  <div style="position:absolute;left:80px;bottom:56px;width:700px;display:flex;flex-direction:column;gap:14px">
+    <div class="pt up" data-at="12400"><b>A dashboard for the selected alert</b>Users understand urgency and evidence quickly, then open the sensor data.</div>
+  </div>
+</section>
+
+<!-- 9 · F Alert Notes -->
+<section class="scene" data-dur="15" data-title="F  Alert Notes">
+  <div class="head"><span class="badge">F</span><h2 class="ttl">Alert Notes: one searchable timeline</h2><span class="tag new">Major change</span></div>
+  <div class="dev" data-at="600"><span>Source: <em>Comments, Events, Status Changes, Assignments</em></span><span>Ships alone: <em>Yes</em></span></div>
+  <div style="position:absolute;left:80px;top:180px"><div class="plabel"><b class="old">Today</b> Four tabs. Comments without context</div><div id="m-n-old"></div></div>
+  <div class="arrow zm" data-at="1200" style="left:778px;top:330px"><span class="ms">arrow_forward</span></div>
+  <div style="position:absolute;left:880px;top:180px"><div class="plabel"><b class="nw">Proposed</b> Alert Notes — a closed alert, from raised to closed</div><div id="m-n-new"></div></div>
+  <div style="position:absolute;left:80px;top:600px;width:690px;display:flex;flex-direction:column;gap:22px">
+    <div class="pt up" data-at="4200"><b>One vertical timeline</b>Comments, status changes, assignments and stage notes together.</div>
+    <div class="pt up" data-at="7000"><b>Each entry shows its stage</b>Users see when a comment or change was made.</div>
+    <div class="pt up" data-at="9800"><b>Trace historic alerts</b>Search, filter and follow the full life cycle.</div>
+  </div>
+</section>
+
+<!-- 10 · G -->
+<section class="scene" data-dur="15" data-title="G  Alert workflow sidebar">
+  <div class="head"><span class="badge">G</span><h2 class="ttl">Right sidebar: the alert workflow</h2><span class="tag new">Major change</span></div>
+  <div class="dev" data-at="600"><span>Source: <em>Alert tab</em></span><span>Needs: <em>Shell sidebar slot</em></span><span>Ships alone: <em>Yes</em></span></div>
+  <div style="position:absolute;left:80px;top:180px;display:flex;flex-direction:column;gap:26px">
+    <div><div class="plabel"><b class="old">Today</b> Stage stepper</div><div id="m-g-old1"></div></div>
+    <div><div class="plabel"><b class="old">Today</b> Action buttons, far to the right</div><div id="m-g-old2"></div></div>
+    <div class="pt up" data-at="9600" style="width:640px;margin-top:20px"><b>One source of truth for the alert state</b>The stage changes only here.</div>
+    <div class="pt up" data-at="11400" style="width:640px"><b>Ready for other workflows</b>The same pattern can serve Overflows and other staged work.</div>
+  </div>
+  <div class="arrow zm" data-at="1200" style="left:778px;top:330px"><span class="ms">arrow_forward</span></div>
+  <div style="position:absolute;left:880px;top:180px"><div class="plabel"><b class="nw">Proposed</b> 320 px · collapsible</div><div id="m-g-new"></div></div>
+  <div style="position:absolute;left:1340px;top:226px;width:500px;display:flex;flex-direction:column;gap:22px">
+    <div class="pt lt" data-at="2000"><b>Current alert</b>ID and type</div>
+    <div class="pt lt" data-at="3400"><b>Owner</b>Assigned to, in view</div>
+    <div class="pt lt" data-at="4800"><b>Stage</b>Pending → Triage → Action → Review → Closed</div>
+    <div class="pt lt" data-at="6200"><b>Activity</b>Recent preview. Full record in Timeline</div>
+    <div class="pt lt" data-at="7600"><b>Actions pinned at the bottom</b>Start triage, Snooze, Close alert</div>
+  </div>
+</section>
+
+<!-- 11 · Other states -->
+<section class="scene" data-dur="12" data-title="Other tabs and states">
+  <div class="head"><span class="tag new" style="margin-left:0">Proposed</span><h2 class="ttl">The same layout serves other views</h2></div>
+  <div id="m-states" style="position:absolute;left:80px;right:80px;top:180px;height:560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px"></div>
+  <div class="pts">
+    <div class="pt up" data-at="7000"><b>Sensors from an alert</b>The alert window is a filter that users can remove.</div>
+    <div class="pt up" data-at="8200"><b>Two kinds of notes</b>Asset notes in the Notes tab. Alert notes in the Alert tab.</div>
+    <div class="pt up" data-at="9400"><b>No active alert</b>The alert band hides. The page opens on Dashboard.</div>
+  </div>
+</section>
+
+<!-- 12 · Full new screen -->
+<section class="scene" data-dur="10" data-title="The proposed Alert view">
+  <div class="head"><span class="tag new" style="margin-left:0">Proposed</span><h2 class="ttl">All regions together</h2></div>
+  <div class="frame" style="position:absolute;left:316px;top:160px;width:1289px;height:806px"><div class="sc" id="m-full1" style="transform:scale(.895)"></div>
+    <div data-at="5000" style="position:absolute;inset:0;transition:opacity .8s"><div class="sc" id="m-full2" style="transform:scale(.895)"></div></div></div>
+  <p class="lede up" data-at="5200" style="position:absolute;left:316px;top:986px">Same alert, Alert Notes selected. The header, sidebars and alert band stay.</p>
+</section>
+
+<!-- 13 · Modular delivery -->
+<section class="scene" data-dur="22" data-title="Build and release in parts">
+  <div class="head"><h2 class="ttl">Build and release in parts — not one large update</h2></div>
+  <div class="mods">
+    <div class="mod up" data-at="600"><h3><span class="badge">A·B</span>Shell and header</h3><div class="mini"><i class="h" style="left:6%;top:6%;width:88%;height:8%"></i><i class="h" style="left:6%;top:17%;width:88%;height:14%"></i><i style="left:6%;top:35%;width:20%;height:58%"></i><i style="left:28%;top:35%;width:44%;height:58%"></i><i style="left:74%;top:35%;width:20%;height:58%"></i></div>
+      <p>Mostly unchanged. Adds asset-level actions. Gives the sidebar slots.</p><dl><dt>From</dt><dd>Current header</dd><dt>Size</dt><dd>Small</dd></dl></div>
+    <div class="mod up" data-at="1600"><h3><span class="badge">C</span>Asset context</h3><div class="mini"><i style="left:6%;top:6%;width:88%;height:8%"></i><i style="left:6%;top:17%;width:88%;height:14%"></i><i class="h" style="left:6%;top:35%;width:20%;height:58%"></i><i style="left:28%;top:35%;width:44%;height:58%"></i><i style="left:74%;top:35%;width:20%;height:58%"></i></div>
+      <p>Asset metadata and data from the Asset tab, in the left sidebar.</p><dl><dt>From</dt><dd>Asset tab</dd><dt>Size</dt><dd>Medium</dd></dl></div>
+    <div class="mod up" data-at="2600"><h3><span class="badge">F</span>Alert content</h3><div class="mini"><i style="left:6%;top:6%;width:88%;height:8%"></i><i style="left:6%;top:17%;width:88%;height:14%"></i><i style="left:6%;top:35%;width:20%;height:58%"></i><i class="h" style="left:28%;top:35%;width:44%;height:58%"></i><i style="left:74%;top:35%;width:20%;height:58%"></i></div>
+      <p>Summary (new), Alert Notes and Timeline for the selected alert, with D2 and E.</p><dl><dt>From</dt><dd>Alert tab, Comments, Events</dd><dt>Size</dt><dd>Large · can split by subtab</dd></dl></div>
+    <div class="mod up" data-at="3600"><h3><span class="badge">G</span>Alert workflow</h3><div class="mini"><i style="left:6%;top:6%;width:88%;height:8%"></i><i style="left:6%;top:17%;width:88%;height:14%"></i><i style="left:6%;top:35%;width:20%;height:58%"></i><i style="left:28%;top:35%;width:44%;height:58%"></i><i class="h" style="left:74%;top:35%;width:20%;height:58%"></i></div>
+      <p>Stage, owner, activity and actions, compact in the right sidebar.</p><dl><dt>From</dt><dd>Alert tab workflow row</dd><dt>Size</dt><dd>Medium</dd></dl></div>
+  </div>
+  <div class="lanes">
+    <div class="legend up" data-at="5400"><span><i style="width:28px;height:14px;background:var(--action-primary)"></i>Build</span><span><i style="width:28px;height:14px;border:1px dashed var(--border-strong)"></i>Validate</span><span><i style="width:4px;height:22px;background:var(--state-compliant)"></i>Release</span><span>Example order only</span></div>
+    <div class="lane up" data-at="5600"><span>A·B  Shell and header</span><div class="trk"><div class="blk b wipe" data-at="6000" style="left:0;width:16%">Build</div><i class="rel zm" data-at="7000" style="left:16.5%"></i></div></div>
+    <div class="lane up" data-at="5900"><span>C  Asset context</span><div class="trk"><div class="blk b wipe" data-at="7600" style="left:18%;width:24%">Build</div><i class="rel zm" data-at="8800" style="left:42.5%"></i></div></div>
+    <div class="lane up" data-at="6200"><span>F  Alert content</span><div class="trk"><div class="blk d wipe" data-at="7600" style="left:18%;width:14%">Validate D2</div><div class="blk b wipe" data-at="8600" style="left:33%;width:20%">Summary</div><i class="rel zm" data-at="9600" style="left:53.5%"></i><div class="blk b wipe" data-at="10000" style="left:55%;width:20%">Alert Notes</div><i class="rel zm" data-at="11000" style="left:75.5%"></i></div></div>
+    <div class="lane up" data-at="6500"><span>G  Alert workflow</span><div class="trk"><div class="blk b wipe" data-at="9200" style="left:44%;width:24%">Build</div><i class="rel zm" data-at="10400" style="left:68.5%"></i></div></div>
+  </div>
+  <div style="position:absolute;left:80px;right:80px;bottom:54px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px">
+    <div class="pt up" data-at="12400"><b>C, F and G are independent</b>Each needs only the shell. The order above is an example.</div>
+    <div class="pt up" data-at="14000"><b>Small, safe releases</b>Each release is reviewed, tested and adopted on its own.</div>
+    <div class="pt up" data-at="15600"><b>No new data</b>A new presentation of the data we have, for better discovery.</div>
+  </div>
+</section>
+
+<!-- 14 · End -->
+<section class="scene" data-dur="10" data-title="Summary and next steps">
+  <img src="aquadna-logo.svg" alt="AquaDNA" style="position:absolute;left:96px;top:80px;height:56px" data-at="0">
+  <div style="position:absolute;left:96px;top:250px;width:860px;display:flex;flex-direction:column;gap:28px">
+    <h2 class="ttl up" style="font-size:64px" data-at="300">Same data. Better discovery.</h2>
+    <div class="pt up" data-at="1200">One Asset page layout for asset-wide views and alert investigations.</div>
+    <div class="pt up" data-at="2200">The major changes are in C, F and G. Each can ship on its own.</div>
+  </div>
+  <div class="up" data-at="3400" style="position:absolute;left:1060px;top:250px;width:760px;padding:36px;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--radius)">
+    <p class="lede" style="color:var(--text-primary);font-weight:600;margin-bottom:20px">Proposed next steps</p>
+    <ol style="margin:0;padding-left:30px;font-size:26px;line-height:1.5;display:flex;flex-direction:column;gap:12px">
+      <li>Validate D2: subtabs or one container.</li>
+      <li>Choose the first module to build.</li>
+      <li>Test the Alert Summary with users.</li>
+    </ol>
+  </div>
+</section>
+
+</div></div>
+
+<div id="bar">
+  <button id="prev" aria-label="Previous chapter"><span class="ms">skip_previous</span></button>
+  <button id="play" aria-label="Play"><span class="ms">play_arrow</span></button>
+  <button id="next" aria-label="Next chapter"><span class="ms">skip_next</span></button>
+  <div id="track"><div id="ticks"></div><input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the reel"></div>
+  <span id="time">0:00 / 0:00</span>
+  <span id="chap"></span>
+</div>
+
+<script src="ui.js"></script>
+<script src="reel.js"></script>
+</body>
+</html>

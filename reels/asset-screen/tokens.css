@@ -1,0 +1,1019 @@
+/* ============================================================
+   AquaDNA design tokens
+   Layer 1: primitives  (this file — raw values, no meaning)
+   Layer 2: semantic    (roles — see the end of this file)
+   Layer 3: component   (framework mapping — assets/aquadna-bs5.css)
+
+   Rule AQ-TOK-02: a component references Layer 2 or Layer 3. Never Layer 1.
+   Source: the Jacobs Experience Library (Figma variable export, collection
+   `color`). Do not edit the primitive values by hand. Change them in the
+   Experience Library, then export again (AQ-GOV-02).
+   After any change here, run:  python3 -I scripts/check_tokens.py
+   ============================================================ */
+
+:root {
+
+  /* ---------- 1. BRAND PRIMITIVES ----------
+     Use for logo, marketing, and the brand action colours only.
+     The brand blues are NOT on the --ui-blue ramp. */
+
+  /* brand/core */
+  --brand-core-black: #000000;
+  --brand-core-white: #FFFFFF;
+
+  /* brand/neutral */
+  --brand-neutral-n1: #333333;
+  --brand-neutral-n2: #999999;
+  --brand-neutral-n3: #C8C8C8;
+  --brand-neutral-n4: #E5E5E5;
+  --brand-neutral-n5: #F3F3F3;
+  --brand-neutral-n6: #FAFAFA;
+
+  /* brand/blue */
+  --brand-blue-p1: #231EDC;
+  --brand-blue-p2: #0A7DFF;
+  --brand-blue-p3: #5AE6FF;
+  --brand-blue-p4: #001E55;
+
+  /* brand/green */
+  --brand-green-p1: #007D55;
+  --brand-green-p2: #0AD287;
+  --brand-green-p3: #78FAC8;
+  --brand-green-p4: #036949;
+
+  /* brand/purple */
+  --brand-purple-p1: #6F006E;
+  --brand-purple-p2: #A800A8;
+  --brand-purple-p3: #D7A5F5;
+  --brand-purple-p4: #460F32;
+
+  /* brand/red */
+  --brand-red-p1: #D72850;
+  --brand-red-p2: #FF465F;
+  --brand-red-p3: #FF9191;
+  --brand-red-p4: #690A28;
+
+  /* brand/yellow */
+  --brand-yellow-p1: #FFA014;
+  --brand-yellow-p2: #FFB41E;
+  --brand-yellow-p3: #FFDC78;
+  --brand-yellow-p4: #C05C27;
+
+  /* brand/orange */
+  --brand-orange-p1: #FF6100;
+  --brand-orange-p2: #FF8600;
+  --brand-orange-p3: #FFCA8F;
+  --brand-orange-p4: #922700;
+
+
+  /* ---------- 2. UI PRIMITIVES ----------
+     12-stop ramps. Low stop = light. High stop = dark.
+     Use these to build the semantic layer, not components. */
+
+  /* ui/neutral  —  the light-theme ramp (was ui/light-neutral before 2026-12; same values). */
+  --ui-neutral-100: #FDFDFD;
+  --ui-neutral-200: #FAFAFA;
+  --ui-neutral-300: #F7F7F7;
+  --ui-neutral-400: #F3F3F3;
+  --ui-neutral-500: #ECECEC;
+  --ui-neutral-600: #E5E5E5;
+  --ui-neutral-700: #D7D7D7;
+  --ui-neutral-800: #C8C8C8;
+  --ui-neutral-900: #B1B1B1;
+  --ui-neutral-1000: #999999;
+  --ui-neutral-1100: #666666;
+  --ui-neutral-1200: #333333;
+
+  /* ui/neutral/alpha  —  WHITE alpha. Use on a DARK surface. */
+  --ui-neutral-alpha-200: rgba(255, 255, 255, 0.04);
+  --ui-neutral-alpha-300: rgba(255, 255, 255, 0.08);
+  --ui-neutral-alpha-400: rgba(255, 255, 255, 0.12);
+  --ui-neutral-alpha-500: rgba(255, 255, 255, 0.16);
+  --ui-neutral-alpha-600: rgba(255, 255, 255, 0.24);
+  --ui-neutral-alpha-700: rgba(255, 255, 255, 0.32);
+  --ui-neutral-alpha-800: rgba(255, 255, 255, 0.40);
+  --ui-neutral-alpha-900: rgba(255, 255, 255, 0.48);
+  --ui-neutral-alpha-1000: rgba(255, 255, 255, 0.56);
+  --ui-neutral-alpha-1100: rgba(255, 255, 255, 0.64);
+  --ui-neutral-alpha-1200: rgba(255, 255, 255, 0.72);
+
+  /* ui/light-neutral  —  light greys for the dark theme: text and marks on dark surfaces. */
+  --ui-light-neutral-100: #FDFDFD;
+  --ui-light-neutral-200: #FAFAFA;
+  --ui-light-neutral-300: #F7F7F7;
+  --ui-light-neutral-400: #F3F3F3;
+  --ui-light-neutral-500: #ECECEC;
+  --ui-light-neutral-600: #E5E5E5;
+  --ui-light-neutral-700: #DEDEDE;
+  --ui-light-neutral-800: #D7D7D7;
+  --ui-light-neutral-900: #CFCFCF;
+  --ui-light-neutral-1000: #C8C8C8;
+  --ui-light-neutral-1100: #BCBCBC;
+  --ui-light-neutral-1200: #B1B1B1;
+
+  /* ui/dark-neutral  —  the dark-theme surfaces and greys. 100 is the darkest. */
+  --ui-dark-neutral-100: #161616;
+  --ui-dark-neutral-200: #1C1C1C;
+  --ui-dark-neutral-300: #222222;
+  --ui-dark-neutral-400: #2D2D2D;
+  --ui-dark-neutral-500: #333333;
+  --ui-dark-neutral-600: #3B3B3B;
+  --ui-dark-neutral-700: #434343;
+  --ui-dark-neutral-800: #4B4B4B;
+  --ui-dark-neutral-900: #545454;
+  --ui-dark-neutral-1000: #666666;
+  --ui-dark-neutral-1100: #7F7F7F;
+  --ui-dark-neutral-1200: #999999;
+
+  /* There is no black alpha ramp in the Experience Library (2026-12). The semantic layer mixes
+     --brand-core-black with transparent instead (GAP-064). */
+
+  /* ui/blue */
+  --ui-blue-100: #DEF8FF;
+  --ui-blue-200: #BFEFFF;
+  --ui-blue-300: #A4E5FF;
+  --ui-blue-400: #8BDBFE;
+  --ui-blue-500: #55C7FF;
+  --ui-blue-600: #4FA8FB;
+  --ui-blue-700: #468AF3;
+  --ui-blue-800: #3B6DE6;
+  --ui-blue-900: #2D52D2;
+  --ui-blue-1000: #1F3AB5;
+  --ui-blue-1100: #10288C;
+  --ui-blue-1200: #001E55;
+
+  /* ui/green */
+  --ui-green-100: #DBFDED;
+  --ui-green-200: #BBF9DD;
+  --ui-green-300: #9FF3CE;
+  --ui-green-400: #87ECC0;
+  --ui-green-500: #56E2A8;
+  --ui-green-600: #3CCA90;
+  --ui-green-700: #27B17B;
+  --ui-green-800: #179869;
+  --ui-green-900: #0A8058;
+  --ui-green-1000: #036949;
+  --ui-green-1100: #01523B;
+  --ui-green-1200: #003C2D;
+
+  /* ui/yellow */
+  --ui-yellow-100: #FFF7E3;
+  --ui-yellow-200: #FFEFC8;
+  --ui-yellow-300: #FFE7AE;
+  --ui-yellow-400: #FFDE94;
+  --ui-yellow-500: #FFCA57;
+  --ui-yellow-600: #FEB83C;
+  --ui-yellow-700: #F8A62C;
+  --ui-yellow-800: #EF9625;
+  --ui-yellow-900: #E58723;
+  --ui-yellow-1000: #D97824;
+  --ui-yellow-1100: #CD6A26;
+  --ui-yellow-1200: #C05C27;
+
+  /* ui/orange */
+  --ui-orange-100: #FFECD8;
+  --ui-orange-200: #FFD9B1;
+  --ui-orange-300: #FFC48A;
+  --ui-orange-400: #FFAF62;
+  --ui-orange-500: #FF9735;
+  --ui-orange-600: #FE7E00;
+  --ui-orange-700: #F26A00;
+  --ui-orange-800: #E15A00;
+  --ui-orange-900: #CE4C00;
+  --ui-orange-1000: #BA3F00;
+  --ui-orange-1100: #A63200;
+  --ui-orange-1200: #922700;
+
+  /* ui/red */
+  --ui-red-100: #FFE9E8;
+  --ui-red-200: #FFD3D2;
+  --ui-red-300: #FFBCBB;
+  --ui-red-400: #FEA5A5;
+  --ui-red-500: #FD747B;
+  --ui-red-600: #F35A69;
+  --ui-red-700: #E1455B;
+  --ui-red-800: #CC334F;
+  --ui-red-900: #B42545;
+  --ui-red-1000: #9B1A3B;
+  --ui-red-1100: #821131;
+  --ui-red-1200: #690A28;
+
+  /* ui/purple */
+  --ui-purple-100: #F8EDFD;
+  --ui-purple-200: #F0DBFA;
+  --ui-purple-300: #E9C9F6;
+  --ui-purple-400: #D9A6EC;
+  --ui-purple-500: #CE8BE4;
+  --ui-purple-600: #C271D1;
+  --ui-purple-700: #B458BE;
+  --ui-purple-800: #A440A8;
+  --ui-purple-900: #912A91;
+  --ui-purple-1000: #7B1876;
+  --ui-purple-1100: #620E57;
+  --ui-purple-1200: #460F32;
+
+
+  /* ---------- 3. DATA VISUALISATION RAMPS ----------
+     Every value chains to a UI primitive. Select a ramp by the
+     data type, not by preference. See references/tokens.md, Section 6. */
+
+  /* RAG */
+  --dataviz-rag3-1: var(--ui-green-700); /* Pass */
+  --dataviz-rag3-2: var(--ui-yellow-700); /* Caution */
+  --dataviz-rag3-3: var(--ui-red-700); /* Fail */
+
+  --dataviz-rag5-1: var(--ui-green-700); /* Excellent */
+  --dataviz-rag5-2: var(--ui-yellow-500); /* Good */
+  --dataviz-rag5-3: var(--ui-yellow-700); /* Moderate */
+  --dataviz-rag5-4: var(--ui-orange-700); /* Poor */
+  --dataviz-rag5-5: var(--ui-red-700); /* Critical */
+
+  --dataviz-rag7-1: var(--ui-green-900); /* Excellent */
+  --dataviz-rag7-2: var(--ui-green-700); /* Very good */
+  --dataviz-rag7-3: var(--ui-yellow-500); /* Good */
+  --dataviz-rag7-4: var(--ui-yellow-700); /* Moderate */
+  --dataviz-rag7-5: var(--ui-orange-700); /* Poor */
+  --dataviz-rag7-6: var(--ui-red-700); /* Critical */
+  --dataviz-rag7-7: var(--ui-red-1100); /* Failing */
+
+  --dataviz-rag9-1: var(--ui-green-1000); /* Excellent */
+  --dataviz-rag9-2: var(--ui-green-700); /* Very good */
+  --dataviz-rag9-3: var(--ui-green-500); /* Good */
+  --dataviz-rag9-4: var(--ui-yellow-500); /* Adequate */
+  --dataviz-rag9-5: var(--ui-yellow-700); /* Moderate */
+  --dataviz-rag9-6: var(--ui-orange-600); /* Poor */
+  --dataviz-rag9-7: var(--ui-red-600); /* Bad */
+  --dataviz-rag9-8: var(--ui-red-800); /* Critical */
+  --dataviz-rag9-9: var(--ui-red-1100); /* Failing */
+
+  /* Single-hue sequential */
+  --dataviz-seqBlue5-1: var(--ui-blue-200);
+  --dataviz-seqBlue5-2: var(--ui-blue-600);
+  --dataviz-seqBlue5-3: var(--ui-blue-800);
+  --dataviz-seqBlue5-4: var(--ui-blue-1000);
+  --dataviz-seqBlue5-5: var(--ui-blue-1100);
+
+  --dataviz-seqBlue9-1: var(--ui-blue-100);
+  --dataviz-seqBlue9-2: var(--ui-blue-200);
+  --dataviz-seqBlue9-3: var(--ui-blue-400);
+  --dataviz-seqBlue9-4: var(--ui-blue-500);
+  --dataviz-seqBlue9-5: var(--ui-blue-600);
+  --dataviz-seqBlue9-6: var(--ui-blue-700);
+  --dataviz-seqBlue9-7: var(--ui-blue-900);
+  --dataviz-seqBlue9-8: var(--ui-blue-1000);
+  --dataviz-seqBlue9-9: var(--ui-blue-1200);
+
+  --dataviz-seqGreen5-1: var(--ui-green-200);
+  --dataviz-seqGreen5-2: var(--ui-green-500);
+  --dataviz-seqGreen5-3: var(--ui-green-700);
+  --dataviz-seqGreen5-4: var(--ui-green-900);
+  --dataviz-seqGreen5-5: var(--ui-green-1100);
+
+  --dataviz-seqGreen9-1: var(--ui-green-100);
+  --dataviz-seqGreen9-2: var(--ui-green-200);
+  --dataviz-seqGreen9-3: var(--ui-green-400);
+  --dataviz-seqGreen9-4: var(--ui-green-500);
+  --dataviz-seqGreen9-5: var(--ui-green-600);
+  --dataviz-seqGreen9-6: var(--ui-green-700);
+  --dataviz-seqGreen9-7: var(--ui-green-900);
+  --dataviz-seqGreen9-8: var(--ui-green-1000);
+  --dataviz-seqGreen9-9: var(--ui-green-1200);
+
+  --dataviz-seqPurple5-1: var(--ui-purple-200);
+  --dataviz-seqPurple5-2: var(--ui-purple-500);
+  --dataviz-seqPurple5-3: var(--ui-purple-700);
+  --dataviz-seqPurple5-4: var(--ui-purple-1000);
+  --dataviz-seqPurple5-5: var(--ui-purple-1200);
+
+  --dataviz-seqPurple9-1: var(--ui-purple-100);
+  --dataviz-seqPurple9-2: var(--ui-purple-200);
+  --dataviz-seqPurple9-3: var(--ui-purple-400);
+  --dataviz-seqPurple9-4: var(--ui-purple-500);
+  --dataviz-seqPurple9-5: var(--ui-purple-600);
+  --dataviz-seqPurple9-6: var(--ui-purple-700);
+  --dataviz-seqPurple9-7: var(--ui-purple-900);
+  --dataviz-seqPurple9-8: var(--ui-purple-1000);
+  --dataviz-seqPurple9-9: var(--ui-purple-1200);
+
+  --dataviz-seqOrange5-1: var(--ui-orange-200);
+  --dataviz-seqOrange5-2: var(--ui-orange-500);
+  --dataviz-seqOrange5-3: var(--ui-orange-700);
+  --dataviz-seqOrange5-4: var(--ui-orange-1000);
+  --dataviz-seqOrange5-5: var(--ui-orange-1200);
+
+  --dataviz-seqRed5-1: var(--ui-red-200);
+  --dataviz-seqRed5-2: var(--ui-red-500);
+  --dataviz-seqRed5-3: var(--ui-red-700);
+  --dataviz-seqRed5-4: var(--ui-red-1000);
+  --dataviz-seqRed5-5: var(--ui-red-1200);
+
+  /* Multi-hue sequential */
+  --dataviz-blueGreen-1: var(--ui-blue-1000);
+  --dataviz-blueGreen-2: var(--ui-blue-900);
+  --dataviz-blueGreen-3: var(--ui-blue-700);
+  --dataviz-blueGreen-4: var(--ui-blue-600);
+  --dataviz-blueGreen-5: var(--ui-blue-500);
+  --dataviz-blueGreen-6: var(--ui-green-600);
+  --dataviz-blueGreen-7: var(--ui-green-700);
+  --dataviz-blueGreen-8: var(--ui-green-800);
+  --dataviz-blueGreen-9: var(--ui-green-900);
+
+  --dataviz-blueGreen5-1: var(--ui-blue-900);
+  --dataviz-blueGreen5-2: var(--ui-blue-700);
+  --dataviz-blueGreen5-3: var(--ui-blue-500);
+  --dataviz-blueGreen5-4: var(--ui-green-600);
+  --dataviz-blueGreen5-5: var(--ui-green-900);
+
+  --dataviz-yellowBlue-1: var(--ui-yellow-500);
+  --dataviz-yellowBlue-2: var(--ui-yellow-600);
+  --dataviz-yellowBlue-3: var(--ui-yellow-700);
+  --dataviz-yellowBlue-4: var(--ui-yellow-800);
+  --dataviz-yellowBlue-5: var(--ui-yellow-900);
+  --dataviz-yellowBlue-6: var(--ui-blue-600);
+  --dataviz-yellowBlue-7: var(--ui-blue-700);
+  --dataviz-yellowBlue-8: var(--ui-blue-900);
+  --dataviz-yellowBlue-9: var(--ui-blue-1000);
+
+  --dataviz-yellowBlue5-1: var(--ui-yellow-500);
+  --dataviz-yellowBlue5-2: var(--ui-yellow-700);
+  --dataviz-yellowBlue5-3: var(--ui-blue-500);
+  --dataviz-yellowBlue5-4: var(--ui-blue-900);
+  --dataviz-yellowBlue5-5: var(--ui-blue-1000);
+
+  --dataviz-purpleGold-1: var(--ui-blue-1100);
+  --dataviz-purpleGold-2: var(--ui-blue-1000);
+  --dataviz-purpleGold-3: var(--ui-blue-800);
+  --dataviz-purpleGold-4: var(--ui-blue-700);
+  --dataviz-purpleGold-5: var(--ui-blue-500);
+  --dataviz-purpleGold-6: var(--ui-yellow-500);
+  --dataviz-purpleGold-7: var(--ui-yellow-600);
+  --dataviz-purpleGold-8: var(--ui-yellow-700);
+  --dataviz-purpleGold-9: var(--ui-yellow-1100);
+
+  --dataviz-purpleGold5-1: var(--ui-blue-1000);
+  --dataviz-purpleGold5-2: var(--ui-blue-700);
+  --dataviz-purpleGold5-3: var(--ui-blue-500);
+  --dataviz-purpleGold5-4: var(--ui-yellow-700);
+  --dataviz-purpleGold5-5: var(--ui-yellow-1100);
+
+  --dataviz-greenPurple-1: var(--ui-green-1000);
+  --dataviz-greenPurple-2: var(--ui-green-700);
+  --dataviz-greenPurple-3: var(--ui-green-500);
+  --dataviz-greenPurple-4: var(--ui-blue-500);
+  --dataviz-greenPurple-5: var(--ui-blue-600);
+  --dataviz-greenPurple-6: var(--ui-purple-700);
+  --dataviz-greenPurple-7: var(--ui-purple-900);
+  --dataviz-greenPurple-8: var(--ui-purple-1000);
+  --dataviz-greenPurple-9: var(--ui-purple-1200);
+
+  --dataviz-blueOrange-1: var(--ui-blue-1000);
+  --dataviz-blueOrange-2: var(--ui-blue-900);
+  --dataviz-blueOrange-3: var(--ui-blue-700);
+  --dataviz-blueOrange-4: var(--ui-blue-500);
+  --dataviz-blueOrange-5: var(--ui-yellow-500);
+  --dataviz-blueOrange-6: var(--ui-orange-500);
+  --dataviz-blueOrange-7: var(--ui-orange-700);
+  --dataviz-blueOrange-8: var(--ui-orange-1000);
+  --dataviz-blueOrange-9: var(--ui-orange-1200);
+
+  --dataviz-blueOrange5-1: var(--ui-blue-900);
+  --dataviz-blueOrange5-2: var(--ui-blue-700);
+  --dataviz-blueOrange5-3: var(--ui-yellow-500);
+  --dataviz-blueOrange5-4: var(--ui-orange-700);
+  --dataviz-blueOrange5-5: var(--ui-orange-1000);
+
+  --dataviz-tealRed-1: var(--ui-green-900);
+  --dataviz-tealRed-2: var(--ui-green-700);
+  --dataviz-tealRed-3: var(--ui-green-500);
+  --dataviz-tealRed-4: var(--ui-yellow-500);
+  --dataviz-tealRed-5: var(--ui-yellow-700);
+  --dataviz-tealRed-6: var(--ui-orange-700);
+  --dataviz-tealRed-7: var(--ui-red-600);
+  --dataviz-tealRed-8: var(--ui-red-800);
+  --dataviz-tealRed-9: var(--ui-red-1100);
+
+  --dataviz-purpleOrange-1: var(--ui-blue-1100);
+  --dataviz-purpleOrange-2: var(--ui-blue-900);
+  --dataviz-purpleOrange-3: var(--ui-blue-700);
+  --dataviz-purpleOrange-4: var(--ui-blue-500);
+  --dataviz-purpleOrange-5: var(--ui-yellow-500);
+  --dataviz-purpleOrange-6: var(--ui-orange-500);
+  --dataviz-purpleOrange-7: var(--ui-orange-700);
+  --dataviz-purpleOrange-8: var(--ui-orange-1000);
+  --dataviz-purpleOrange-9: var(--ui-orange-1200);
+
+  /* Diverging */
+  --dataviz-divBlueRed-1: var(--ui-blue-1000);
+  --dataviz-divBlueRed-2: var(--ui-blue-700);
+  --dataviz-divBlueRed-3: var(--ui-blue-400);
+  --dataviz-divBlueRed-4: var(--ui-blue-100);
+  --dataviz-divBlueRed-5: var(--ui-neutral-600);
+  --dataviz-divBlueRed-6: var(--ui-red-200);
+  --dataviz-divBlueRed-7: var(--ui-red-600);
+  --dataviz-divBlueRed-8: var(--ui-red-800);
+  --dataviz-divBlueRed-9: var(--ui-red-1100);
+
+  --dataviz-divGreenRed-1: var(--ui-green-1000);
+  --dataviz-divGreenRed-2: var(--ui-green-700);
+  --dataviz-divGreenRed-3: var(--ui-green-500);
+  --dataviz-divGreenRed-4: var(--ui-green-200);
+  --dataviz-divGreenRed-5: var(--ui-neutral-600);
+  --dataviz-divGreenRed-6: var(--ui-red-200);
+  --dataviz-divGreenRed-7: var(--ui-red-600);
+  --dataviz-divGreenRed-8: var(--ui-red-800);
+  --dataviz-divGreenRed-9: var(--ui-red-1100);
+
+  --dataviz-divBlueOrange-1: var(--ui-blue-1000);
+  --dataviz-divBlueOrange-2: var(--ui-blue-700);
+  --dataviz-divBlueOrange-3: var(--ui-blue-400);
+  --dataviz-divBlueOrange-4: var(--ui-blue-100);
+  --dataviz-divBlueOrange-5: var(--ui-neutral-600);
+  --dataviz-divBlueOrange-6: var(--ui-orange-200);
+  --dataviz-divBlueOrange-7: var(--ui-orange-500);
+  --dataviz-divBlueOrange-8: var(--ui-orange-700);
+  --dataviz-divBlueOrange-9: var(--ui-orange-1200);
+
+  --dataviz-divPurpleGreen-1: var(--ui-purple-1200);
+  --dataviz-divPurpleGreen-2: var(--ui-purple-900);
+  --dataviz-divPurpleGreen-3: var(--ui-purple-500);
+  --dataviz-divPurpleGreen-4: var(--ui-purple-200);
+  --dataviz-divPurpleGreen-5: var(--ui-neutral-600);
+  --dataviz-divPurpleGreen-6: var(--ui-green-200);
+  --dataviz-divPurpleGreen-7: var(--ui-green-500);
+  --dataviz-divPurpleGreen-8: var(--ui-green-700);
+  --dataviz-divPurpleGreen-9: var(--ui-green-1000);
+
+  --dataviz-divOrangeBlue-1: var(--ui-orange-1200);
+  --dataviz-divOrangeBlue-2: var(--ui-orange-700);
+  --dataviz-divOrangeBlue-3: var(--ui-orange-500);
+  --dataviz-divOrangeBlue-4: var(--ui-orange-200);
+  --dataviz-divOrangeBlue-5: var(--ui-neutral-600);
+  --dataviz-divOrangeBlue-6: var(--ui-blue-200);
+  --dataviz-divOrangeBlue-7: var(--ui-blue-600);
+  --dataviz-divOrangeBlue-8: var(--ui-blue-900);
+  --dataviz-divOrangeBlue-9: var(--ui-blue-1000);
+
+  /* Categorical */
+  --dataviz-cat6-1: var(--ui-blue-700);
+  --dataviz-cat6-2: var(--ui-green-700);
+  --dataviz-cat6-3: var(--ui-yellow-700);
+  --dataviz-cat6-4: var(--ui-red-700);
+  --dataviz-cat6-5: var(--ui-purple-700);
+  --dataviz-cat6-6: var(--ui-orange-700);
+
+  --dataviz-cat8-1: var(--ui-blue-700);
+  --dataviz-cat8-2: var(--ui-green-700);
+  --dataviz-cat8-3: var(--ui-yellow-700);
+  --dataviz-cat8-4: var(--ui-red-700);
+  --dataviz-cat8-5: var(--ui-purple-700);
+  --dataviz-cat8-6: var(--ui-orange-700);
+  --dataviz-cat8-7: var(--ui-blue-500);
+  --dataviz-cat8-8: var(--ui-blue-1000);
+
+  --dataviz-cat6dark-1: var(--ui-blue-1000);
+  --dataviz-cat6dark-2: var(--ui-green-1000);
+  --dataviz-cat6dark-3: var(--ui-yellow-1100);
+  --dataviz-cat6dark-4: var(--ui-red-1200);
+  --dataviz-cat6dark-5: var(--ui-purple-1200);
+  --dataviz-cat6dark-6: var(--ui-orange-1200);
+
+  --dataviz-cat6light-1: var(--ui-blue-400);
+  --dataviz-cat6light-2: var(--ui-green-400);
+  --dataviz-cat6light-3: var(--ui-yellow-400);
+  --dataviz-cat6light-4: var(--ui-red-400);
+  --dataviz-cat6light-5: var(--ui-purple-400);
+  --dataviz-cat6light-6: var(--ui-orange-400);
+
+  --dataviz-pastel6-1: var(--ui-blue-100);
+  --dataviz-pastel6-2: var(--ui-green-100);
+  --dataviz-pastel6-3: var(--ui-yellow-100);
+  --dataviz-pastel6-4: var(--ui-red-100);
+  --dataviz-pastel6-5: var(--ui-purple-100);
+  --dataviz-pastel6-6: var(--ui-orange-100);
+
+  /* Named chart colours, as in the prototype (datavizPalette.ts DATAVIZ_SEMANTIC).
+     For a chart whose colours have fixed meanings. Not for UI state. */
+  --dataviz-semantic-success:   var(--dataviz-rag3-1);
+  --dataviz-semantic-caution:   var(--dataviz-rag3-2);
+  --dataviz-semantic-danger:    var(--dataviz-rag3-3);
+  --dataviz-semantic-excellent: var(--dataviz-rag5-1);
+  --dataviz-semantic-good:      var(--dataviz-rag5-2);
+  --dataviz-semantic-moderate:  var(--dataviz-rag5-3);
+  --dataviz-semantic-poor:      var(--dataviz-rag5-4);
+  --dataviz-semantic-critical:  var(--dataviz-rag5-5);
+  --dataviz-semantic-blue:      var(--dataviz-cat8-1);
+  --dataviz-semantic-green:     var(--dataviz-cat8-2);
+  --dataviz-semantic-amber:     var(--dataviz-cat8-3);
+  --dataviz-semantic-red:       var(--dataviz-cat8-4);
+  --dataviz-semantic-purple:    var(--dataviz-cat8-5);
+  --dataviz-semantic-orange:    var(--dataviz-cat8-6);
+  --dataviz-semantic-cyan:      var(--dataviz-cat8-7);
+  --dataviz-semantic-navy:      var(--dataviz-cat8-8);
+
+  /* Severity heatmap (prototype DATAVIZ_SEVERITY_HEATMAP) */
+  --dataviz-severity-low:      var(--dataviz-rag5-1);
+  --dataviz-severity-moderate: var(--dataviz-rag5-3);
+  --dataviz-severity-high:     var(--dataviz-rag5-4);
+  --dataviz-severity-critical: var(--dataviz-rag5-5);
+
+}
+
+/* ============================================================
+   FOUNDATION — type, space, shape, motion, layers, layout
+   These values do not change with the theme.
+   ============================================================ */
+
+:root {
+
+  /* font families (AQ-TYP-01) */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-icon: "Material Symbols Sharp";
+  /* Brand typeface (AQ-BRD-01..04). Splash, sign-in, start pages and marketing
+     only. Never in working UI, never for data. The faces are declared in
+     assets/brand.css. The IBM Plex Sans fallback is part of the design. */
+  --font-brand: "AquaDNA Brand", "Jacobs Chronos", "IBM Plex Sans", system-ui, sans-serif;
+  --font-brand-condensed: "AquaDNA Brand Condensed", "Jacobs Chronos Cd", "IBM Plex Sans", system-ui, sans-serif;
+
+  /* font weights — three, as in the prototype (AQ-TYP-03). Never 700. */
+  --font-weight-regular:  400;   /* body, input, data */
+  --font-weight-medium:   500;   /* label, button, badge, meta */
+  --font-weight-semibold: 600;   /* titles, table header */
+
+  /* Fluid type scale (AQ-TYP-02). Designed with Utopia:
+     https://utopia.fyi/type/calculator?c=320,14,1.125,1440,14,1.2,5,2,1200-992-768-576
+     14px at a 320px viewport (ratio 1.125) to 14px at 1440px (ratio 1.2).
+     The rem values are calculated for a 14px root, as in the prototype
+     (assets/aquadna-bs5.css sets html { font-size: 87.5% }). Do not paste the
+     Utopia output directly: it assumes a 16px root.
+     Recalculate with:  python3 -I scripts/type_scale.py                     */
+  --step--2: clamp(0.6944rem, 0.8175rem - 0.1196vw, 0.7901rem);  /*  9.7-11.1px  NOT for text */
+  --step--1: clamp(0.8333rem, 0.9048rem - 0.0694vw, 0.8889rem);  /* 11.7-12.4px  use --font-size-small */
+  --step-0:  clamp(1.0000rem, 1.0000rem + 0.0000vw, 1.0000rem);  /* 14px */
+  --step-1:  clamp(1.1250rem, 1.1036rem + 0.0938vw, 1.2000rem);  /* 15.8-16.8px */
+  --step-2:  clamp(1.2656rem, 1.2158rem + 0.2180vw, 1.4400rem);  /* 17.7-20.2px */
+  --step-3:  clamp(1.4238rem, 1.3369rem + 0.3802vw, 1.7280rem);  /* 19.9-24.2px */
+  --step-4:  clamp(1.6018rem, 1.4670rem + 0.5897vw, 2.0736rem);  /* 22.4-29.0px */
+  --step-5:  clamp(1.8020rem, 1.6060rem + 0.8579vw, 2.4883rem);  /* 25.2-34.8px */
+
+  /* Brand pages only (splash, sign-in, start, marketing). AQ-BRD-01. */
+  --step-6: clamp(2.0273rem, 1.7534rem + 1.1984vw, 2.9860rem);  /* 28.4-41.8px */
+  --step-7: clamp(2.2807rem, 1.9086rem + 1.6281vw, 3.5832rem);  /* 31.9-50.2px */
+
+  /* The smallest text size: --step--1 with a 12px floor (AQ-TYP-05).
+     At 1280px and wider, --step--1 alone is 11.7px. */
+  --font-size-small: max(0.8571rem, var(--step--1));             /* 12-12.4px */
+
+  /* Roles -> steps. Line heights are unitless, so they follow the size. */
+  --font-size-display:    var(--step-5);   --line-height-display:    1.2;   /* primary value (Mono) */
+  --font-size-h1:         var(--step-4);   --line-height-h1:         1.2;   /* page title */
+  --font-size-h2:         var(--step-3);   --line-height-h2:         1.3;   /* section title */
+  --font-size-h3:         var(--step-2);   --line-height-h3:         1.3;   /* subsection title */
+  --font-size-card-title: var(--step-1);   --line-height-card-title: 1.4;   /* card and modal title */
+  --font-size-body:       var(--step-0);   --line-height-body:       1.5;   /* body, input, button, data */
+  --font-size-label:      var(--step-0);   --line-height-label:      1.4;   /* label (500) */
+  --font-size-table:      var(--font-size-small); --line-height-table: 1.5; /* every table cell, Mono */
+  --font-size-caption:    var(--font-size-small); --line-height-caption: 1.4; /* meta, help, badge, provenance */
+  --letter-spacing-tag: 0.04em;   /* system tags: NO DATA, LOADING… */
+
+  /* icon sizes — Material Symbols Sharp (AQ-ICN-01) */
+  --icon-size-sm: 16px;   /* inline with caption text, inside a badge */
+  --icon-size-md: 20px;   /* inline with body text, buttons, table cells */
+  --icon-size-lg: 24px;   /* navigation, page header */
+
+  /* space — 4px base (AQ-LAY-02) */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-6: 24px;  --space-8: 32px;  --space-12: 48px; --space-16: 64px;
+
+  /* shape (AQ-SHP-01) — 2px everywhere, pill for a status badge only */
+  --radius:       2px;
+  --radius-pill:  999px;
+  --border-width: 1px;
+  --border-width-emphasis: 2px;   /* selected row, excluded cell, active nav */
+
+  /* focus (AQ-A11Y-02) */
+  --focus-ring-width:  2px;
+  --focus-ring-offset: 2px;
+
+  /* motion (AQ-MOT-01) — ease-out, 120 to 200 ms, no spring */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* layers — the same order as Bootstrap 5.3 */
+  --z-dropdown: 1000;  --z-sticky: 1020;  --z-header: 1030;
+  --z-offcanvas: 1045; --z-modal: 1055;   --z-popover: 1070;
+  --z-tooltip: 1080;   --z-toast: 1090;
+
+  /* application shell (references/layouts.md) — measured from the prototype */
+  --shell-header-height: 40px;            /* + 1px bottom border = 41px */
+  --shell-sidebar-width: 280px;
+  --shell-sidebar-width-collapsed: 80px;
+  --shell-nav-item-height: 34px;
+  --shell-logo-height: 28px;          /* logo in the nav brand row; Jacobs lockup minimum is 20px */
+  --brand-logo-height: 48px;          /* logo on brand pages */
+  --shell-content-padding: var(--space-6);
+  --control-height: 32px;         /* buttons, inputs, selects */
+  --control-height-sm: 24px;      /* controls inside a dense table row */
+  --table-row-height: 48px;          /* measured in the prototype asset list */
+  --table-row-height-dense: 32px;
+  --table-cell-padding-y: 7px;
+  --table-cell-padding-x: 14px;
+
+  /* chart line patterns (AQ-VIZ-03) — stroke-dasharray values */
+  --chart-dash-threshold: 6 3;
+  --chart-dash-modelled:  2 3;
+  --chart-stroke-width:   1.5px;
+
+  /* Chart sizing and stacking (AQ-VIZ-08 to AQ-VIZ-11).
+     A chart never sets its own height. One chart fills its parent; stacked
+     charts share the parent equally; below the floor, the stack scrolls. */
+  --chart-plot-min: 240px;               /* the floor, on the PLOT AREA only */
+  --chart-stack-gap: 8px;
+  --chart-stack-max: 4;                  /* documentation; enforce in code */
+  --chart-axis-label-width: 56px;        /* fixed value-axis label width: plots line up */
+  --chart-time-axis-height: 24px;        /* time labels: on the bottom chart only */
+  --chart-slot-collapsed: 48px;          /* a collapsed chart while another is maximised */
+  --chart-height-unbounded: clamp(320px, 60vh, 720px);  /* one chart on a normal scrolling page */
+  /* non-colour series encoding (from the prototype, datavizAccessibility.ts).
+     Series N uses dash N. Series 1 is solid. AQ-VIZ-06. */
+  --chart-dash-series-1: none;
+  --chart-dash-series-2: 8 4;
+  --chart-dash-series-3: 2 3;
+  --chart-dash-series-4: 10 3 2 3;
+  --chart-dash-series-5: 14 4;
+  --chart-dash-series-6: 4 4;
+}
+
+
+/* ============================================================
+   LAYER 2 — SEMANTIC ROLES
+   A component uses these names. This is the only colour layer a
+   component may reference directly (AQ-TOK-02).
+
+   Naming:
+     --state-X        mark: icon, border, chart mark, left rule.  >= 3:1
+     --state-X-text   text in the state colour.                   >= 4.5:1
+     --state-X-bg     fill behind --state-X-text (badge, banner).
+   Contrast targets are checked by scripts/check_tokens.py.
+   ============================================================ */
+
+:root,
+[data-bs-theme="light"] {
+
+  /* text */
+  --text-primary:    var(--ui-neutral-1200);
+  --text-secondary:  var(--ui-neutral-1100);
+  --text-disabled:   var(--ui-neutral-1000);  /* exempt from contrast (WCAG 1.4.3) */
+  --text-inverse:    var(--brand-core-white);
+  --text-on-action:  var(--brand-core-white);   /* on danger and other solid fills */
+  --text-on-primary: var(--brand-core-white);   /* on --action-primary */
+  --text-on-nav:     var(--ui-neutral-700);
+
+  /* surface — page and card values measured from the prototype */
+  --surface-page:    var(--ui-neutral-300);
+  --surface-raised:  var(--brand-core-white);
+  --surface-sunken:  var(--ui-neutral-400);
+  --surface-hover:   color-mix(in srgb, var(--brand-core-black) 4%, transparent);
+  --surface-active:  color-mix(in srgb, var(--brand-core-black) 8%, transparent);
+  --surface-inverse: var(--ui-neutral-1200);
+  /* side navigation: always dark. Blue 1100 under 52% black, as in the prototype. */
+  --surface-nav:     color-mix(in srgb, var(--ui-blue-1100) 48%, var(--brand-core-black));
+  --surface-nav-hover: var(--ui-neutral-alpha-300);   /* white 8%: the nav is dark in both themes */
+
+  /* border */
+  --border-subtle:   var(--ui-neutral-600);
+  --border-strong:   var(--ui-neutral-800);
+  --border-focus:    var(--brand-blue-p1);
+
+  /* action */
+  --action-primary:        var(--brand-blue-p1);
+  --action-primary-hover:  color-mix(in srgb, var(--brand-blue-p1) 84%, var(--brand-core-black));
+  --action-primary-active: color-mix(in srgb, var(--brand-blue-p1) 72%, var(--brand-core-black));
+  --action-primary-text:   var(--brand-blue-p1);
+  --action-primary-mark:   var(--brand-blue-p1);   /* tab rule, selected row, active nav */
+  --action-primary-bg:     var(--ui-blue-100);
+  --action-danger:         var(--brand-red-p1);
+  --action-danger-hover:   color-mix(in srgb, var(--brand-red-p1) 84%, var(--brand-core-black));
+  --action-danger-active:  color-mix(in srgb, var(--brand-red-p1) 72%, var(--brand-core-black));
+  --action-info:           var(--brand-blue-p2);
+
+  /* state — compliant, in service, validated */
+  --state-compliant:      var(--brand-green-p1);
+  --state-compliant-text: var(--ui-green-1000);
+  --state-compliant-bg:   var(--ui-green-100);
+
+  /* state — warning, degraded, near a limit, review required */
+  --state-warning:        var(--ui-orange-800);      /* was brand-orange-p1 (2.9:1) */
+  --state-warning-text:   var(--ui-orange-1000);
+  --state-warning-bg:     var(--ui-orange-100);
+
+  /* state — breach, alarm, failed validation */
+  --state-breach:         var(--brand-red-p1);
+  --state-breach-text:    var(--ui-red-900);
+  --state-breach-bg:      var(--ui-red-100);
+
+  /* state — information, selected, in progress */
+  --state-info:           var(--ui-blue-900);
+  --state-info-text:      var(--ui-blue-1000);
+  --state-info-bg:        var(--ui-blue-100);
+
+  /* state — modelled or derived (not measured) */
+  --state-modelled:       var(--ui-purple-800);
+  --state-modelled-text:  var(--ui-purple-900);
+  --state-modelled-bg:    var(--ui-purple-100);
+
+  /* absence — excluded: arrived, failed validation. "Amber" = yellow ramp. */
+  --state-excluded:       var(--ui-yellow-1100);     /* was orange-700 (2.9:1) */
+  --state-excluded-text:  var(--text-secondary);     /* the struck-through value */
+  --state-excluded-bg:    var(--ui-yellow-100);
+
+  /* absence — missing: expected, did not arrive. Shown with a hatch. */
+  --state-missing:        var(--ui-neutral-1000);
+  --state-missing-text:   var(--ui-neutral-1100);
+  --state-missing-bg:     var(--ui-neutral-400);
+
+  /* absence — unknown: state not resolved */
+  --state-unknown:        var(--ui-neutral-1100);
+  --state-unknown-text:   var(--ui-neutral-1100);
+  --state-unknown-bg:     var(--ui-neutral-400);
+
+  /* state — out of service. Neutral by decision (GAP-004): no chromatic colour.
+     It is not a compliance state; the label and the icon carry the meaning. */
+  --state-inactive:       var(--ui-neutral-1100);
+  --state-inactive-text:  var(--ui-neutral-1200);
+  --state-inactive-bg:    var(--ui-neutral-500);
+
+  /* page background: the dot matrix (from the prototype's .hub-solid-bg).
+     1px dot on a 12px grid, black 8% on light. AQ-LAY-07. */
+  --pattern-dots: radial-gradient(circle, color-mix(in srgb, var(--brand-core-black) 8%, transparent) 1px, transparent 1px);
+  --pattern-dots-size: 12px 12px;
+  --surface-page-dots: var(--ui-neutral-200);
+
+  /* patterns */
+  --pattern-missing: repeating-linear-gradient(135deg,
+      var(--state-missing) 0 1px, transparent 1px 6px);
+
+  /* chart chrome (AQ-VIZ) */
+  --chart-grid:      var(--border-subtle);
+  --chart-axis:      var(--border-strong);
+  --chart-label:     var(--text-secondary);
+  --chart-threshold: var(--state-breach);
+  --chart-modelled:  var(--state-modelled);
+  --chart-excluded:  var(--state-excluded);
+  --chart-gap-band:  var(--state-missing-bg);
+
+  /* chart series — theme-aware alias of cat6. Use these, not cat6 directly.
+     Order puts green and red last, because they also mean a state (AQ-VIZ-05). */
+  --dataviz-series-1: var(--dataviz-cat6-1);
+  --dataviz-series-2: var(--dataviz-cat6-5);
+  --dataviz-series-3: var(--dataviz-cat6-3);
+  --dataviz-series-4: var(--dataviz-cat6-6);
+  --dataviz-series-5: var(--dataviz-cat6-2);
+  --dataviz-series-6: var(--dataviz-cat6-4);
+  --dataviz-midpoint: var(--ui-neutral-600);
+
+  /* elevation — overlays only (AQ-SHP-02) */
+  --shadow-overlay: 0 2px 8px color-mix(in srgb, var(--brand-core-black) 12%, transparent);
+}
+
+[data-bs-theme="dark"] {
+
+  --text-primary:    var(--ui-light-neutral-1000);
+  --text-secondary:  var(--ui-light-neutral-1100);   /* was 1000 */
+  --text-disabled:   var(--ui-dark-neutral-1100);
+  --text-inverse:    var(--ui-neutral-1200);
+  --text-on-action:  var(--brand-core-white);
+  --text-on-primary: var(--ui-dark-neutral-300);   /* dark text on the purple primary */
+  --text-on-nav:     var(--ui-light-neutral-1100);
+
+  --surface-page:    var(--ui-dark-neutral-300);
+  --surface-raised:  var(--ui-dark-neutral-400);      /* card, header — as in the prototype */
+  --surface-sunken:  var(--ui-dark-neutral-600);
+  --surface-hover:   var(--ui-neutral-alpha-200);
+  --surface-active:  var(--ui-neutral-alpha-300);
+  --surface-inverse: var(--ui-light-neutral-1000);
+  --surface-nav:     color-mix(in srgb, var(--ui-dark-neutral-300) 48%, var(--brand-core-black));
+  --surface-nav-hover: var(--ui-neutral-alpha-300);
+
+  --border-subtle:   var(--ui-dark-neutral-700);
+  --border-strong:   var(--ui-dark-neutral-900);
+  --border-focus:    var(--ui-purple-500);
+
+  /* Dark primary is purple, as in the prototype: brand blue p1 reads as near
+     black on a dark surface. Text on it is dark (--text-on-primary). */
+  --action-primary:        var(--ui-purple-500);
+  --action-primary-hover:  var(--ui-purple-400);   /* lighter, not darker: dark text must keep 4.5:1 */
+  --action-primary-active: var(--ui-purple-300);
+  --action-primary-text:   var(--ui-purple-400);
+  --action-primary-mark:   var(--ui-purple-500);
+  --action-primary-bg:     var(--ui-purple-1200);
+  --action-danger:         var(--ui-red-900);
+  --action-danger-hover:   var(--ui-red-1000);
+  --action-danger-active:  var(--ui-red-1100);
+  --action-info:           var(--ui-blue-600);
+
+  --state-compliant:      var(--ui-green-600);
+  --state-compliant-text: var(--ui-green-500);
+  --state-compliant-bg:   var(--ui-green-1200);
+
+  --state-warning:        var(--ui-orange-600);
+  --state-warning-text:   var(--ui-orange-400);
+  --state-warning-bg:     var(--ui-orange-1200);
+
+  --state-breach:         var(--ui-red-600);
+  --state-breach-text:    var(--ui-red-400);
+  --state-breach-bg:      var(--ui-red-1200);
+
+  --state-info:           var(--ui-blue-600);
+  --state-info-text:      var(--ui-blue-400);
+  --state-info-bg:        var(--ui-blue-1200);
+
+  --state-modelled:       var(--ui-purple-500);
+  --state-modelled-text:  var(--ui-purple-400);
+  --state-modelled-bg:    var(--ui-purple-1200);
+
+  --state-excluded:       var(--ui-yellow-600);
+  --state-excluded-text:  var(--text-secondary);
+  --state-excluded-bg:    color-mix(in srgb, var(--ui-yellow-1200) 24%, var(--ui-dark-neutral-500));
+
+  --state-missing:        var(--ui-dark-neutral-1100);
+  --state-missing-text:   var(--ui-light-neutral-1200);
+  --state-missing-bg:     var(--ui-dark-neutral-600);
+
+  --state-unknown:        var(--ui-dark-neutral-1100);
+  --state-unknown-text:   var(--ui-light-neutral-1200);
+  --state-unknown-bg:     var(--ui-dark-neutral-600);
+
+  --state-inactive:       var(--ui-dark-neutral-1200);
+  --state-inactive-text:  var(--ui-light-neutral-1000);
+  --state-inactive-bg:    var(--ui-dark-neutral-700);
+
+  /* dot matrix on dark: white dot (prototype: 6%; nearest primitive 4%) */
+  --pattern-dots: radial-gradient(circle, var(--ui-neutral-alpha-200) 1px, transparent 1px);
+  --surface-page-dots: var(--ui-dark-neutral-300);
+
+  --pattern-missing: repeating-linear-gradient(135deg,
+      var(--state-missing) 0 1px, transparent 1px 6px);
+
+  --chart-grid:      var(--border-subtle);
+  --chart-axis:      var(--border-strong);
+  --chart-label:     var(--text-secondary);
+  --chart-threshold: var(--state-breach);
+  --chart-modelled:  var(--state-modelled);
+  --chart-excluded:  var(--state-excluded);
+  --chart-gap-band:  var(--state-missing-bg);
+
+  --dataviz-series-1: var(--dataviz-cat6-1);   /* cat6 has dark values below */
+  --dataviz-series-2: var(--dataviz-cat6-5);   /* cat6 has dark values below */
+  --dataviz-series-3: var(--dataviz-cat6-3);   /* cat6 has dark values below */
+  --dataviz-series-4: var(--dataviz-cat6-6);   /* cat6 has dark values below */
+  --dataviz-series-5: var(--dataviz-cat6-2);   /* cat6 has dark values below */
+  --dataviz-series-6: var(--dataviz-cat6-4);   /* cat6 has dark values below */
+  --dataviz-midpoint: var(--ui-dark-neutral-900);
+
+  /* Dark-theme ramp values, from the prototype (src/styles/dataviz.css, .dark). */
+  --dataviz-cat6-1: var(--ui-blue-600);
+  --dataviz-cat6-2: var(--ui-green-600);
+  --dataviz-cat6-3: var(--ui-yellow-500);
+  --dataviz-cat6-4: var(--ui-red-500);
+  --dataviz-cat6-5: var(--ui-purple-600);
+  --dataviz-cat6-6: var(--ui-orange-500);
+  --dataviz-cat8-1: var(--ui-blue-600);
+  --dataviz-cat8-2: var(--ui-green-600);
+  --dataviz-cat8-3: var(--ui-yellow-500);
+  --dataviz-cat8-4: var(--ui-red-500);
+  --dataviz-cat8-5: var(--ui-purple-600);
+  --dataviz-cat8-6: var(--ui-orange-500);
+  --dataviz-cat8-8: var(--ui-blue-800);
+  --dataviz-rag7-1: var(--ui-green-800);
+  --dataviz-rag7-6: var(--ui-red-600);
+  --dataviz-rag7-7: var(--ui-red-700);
+  --dataviz-rag9-1: var(--ui-green-800);
+  --dataviz-rag9-7: var(--ui-red-500);
+  --dataviz-rag9-8: var(--ui-red-600);
+  --dataviz-rag9-9: var(--ui-red-700);
+  --dataviz-seqBlue5-2: var(--ui-blue-400);
+  --dataviz-seqBlue5-3: var(--ui-blue-500);
+  --dataviz-seqBlue5-4: var(--ui-blue-600);
+  --dataviz-seqBlue5-5: var(--ui-blue-700);
+  --dataviz-seqBlue9-3: var(--ui-blue-300);
+  --dataviz-seqBlue9-4: var(--ui-blue-400);
+  --dataviz-seqBlue9-5: var(--ui-blue-500);
+  --dataviz-seqBlue9-6: var(--ui-blue-600);
+  --dataviz-seqBlue9-7: var(--ui-blue-700);
+  --dataviz-seqBlue9-8: var(--ui-blue-800);
+  --dataviz-seqBlue9-9: var(--ui-blue-900);
+  --dataviz-seqGreen5-3: var(--ui-green-600);
+  --dataviz-seqGreen5-4: var(--ui-green-700);
+  --dataviz-seqGreen5-5: var(--ui-green-800);
+  --dataviz-seqGreen9-3: var(--ui-green-300);
+  --dataviz-seqGreen9-4: var(--ui-green-400);
+  --dataviz-seqGreen9-5: var(--ui-green-500);
+  --dataviz-seqGreen9-6: var(--ui-green-600);
+  --dataviz-seqGreen9-7: var(--ui-green-700);
+  --dataviz-seqGreen9-8: var(--ui-green-800);
+  --dataviz-seqGreen9-9: var(--ui-green-900);
+  --dataviz-seqPurple5-2: var(--ui-purple-400);
+  --dataviz-seqPurple5-3: var(--ui-purple-500);
+  --dataviz-seqPurple5-4: var(--ui-purple-600);
+  --dataviz-seqPurple5-5: var(--ui-purple-700);
+  --dataviz-seqPurple9-3: var(--ui-purple-300);
+  --dataviz-seqPurple9-4: var(--ui-purple-400);
+  --dataviz-seqPurple9-5: var(--ui-purple-500);
+  --dataviz-seqPurple9-6: var(--ui-purple-600);
+  --dataviz-seqPurple9-7: var(--ui-purple-700);
+  --dataviz-seqPurple9-8: var(--ui-purple-800);
+  --dataviz-seqPurple9-9: var(--ui-purple-900);
+  --dataviz-seqOrange5-4: var(--ui-orange-800);
+  --dataviz-seqOrange5-5: var(--ui-orange-900);
+  --dataviz-seqRed5-2: var(--ui-red-400);
+  --dataviz-seqRed5-3: var(--ui-red-500);
+  --dataviz-seqRed5-4: var(--ui-red-600);
+  --dataviz-seqRed5-5: var(--ui-red-700);
+  --dataviz-blueGreen-1: var(--ui-blue-700);
+  --dataviz-blueGreen-2: var(--ui-blue-600);
+  --dataviz-blueGreen-3: var(--ui-blue-500);
+  --dataviz-blueGreen-4: var(--ui-blue-400);
+  --dataviz-blueGreen-5: var(--ui-blue-300);
+  --dataviz-blueGreen-6: var(--ui-green-500);
+  --dataviz-blueGreen-7: var(--ui-green-600);
+  --dataviz-blueGreen-8: var(--ui-green-700);
+  --dataviz-blueGreen-9: var(--ui-green-800);
+  --dataviz-blueGreen5-1: var(--ui-blue-700);
+  --dataviz-blueGreen5-2: var(--ui-blue-600);
+  --dataviz-blueGreen5-5: var(--ui-green-800);
+  --dataviz-yellowBlue-6: var(--ui-blue-400);
+  --dataviz-yellowBlue-7: var(--ui-blue-500);
+  --dataviz-yellowBlue-8: var(--ui-blue-600);
+  --dataviz-yellowBlue-9: var(--ui-blue-700);
+  --dataviz-yellowBlue5-4: var(--ui-blue-600);
+  --dataviz-yellowBlue5-5: var(--ui-blue-700);
+  --dataviz-purpleGold-1: var(--ui-blue-700);
+  --dataviz-purpleGold-2: var(--ui-blue-600);
+  --dataviz-purpleGold-3: var(--ui-blue-500);
+  --dataviz-purpleGold-4: var(--ui-blue-400);
+  --dataviz-purpleGold-5: var(--ui-blue-300);
+  --dataviz-purpleGold5-1: var(--ui-blue-700);
+  --dataviz-purpleGold5-2: var(--ui-blue-600);
+  --dataviz-greenPurple-1: var(--ui-green-800);
+  --dataviz-greenPurple-6: var(--ui-purple-400);
+  --dataviz-greenPurple-7: var(--ui-purple-500);
+  --dataviz-greenPurple-8: var(--ui-purple-600);
+  --dataviz-greenPurple-9: var(--ui-purple-700);
+  --dataviz-blueOrange-1: var(--ui-blue-700);
+  --dataviz-blueOrange-2: var(--ui-blue-600);
+  --dataviz-blueOrange-3: var(--ui-blue-500);
+  --dataviz-blueOrange-4: var(--ui-blue-400);
+  --dataviz-blueOrange-8: var(--ui-orange-800);
+  --dataviz-blueOrange-9: var(--ui-orange-900);
+  --dataviz-blueOrange5-1: var(--ui-blue-700);
+  --dataviz-blueOrange5-2: var(--ui-blue-600);
+  --dataviz-blueOrange5-5: var(--ui-orange-900);
+  --dataviz-tealRed-1: var(--ui-green-800);
+  --dataviz-tealRed-7: var(--ui-red-500);
+  --dataviz-tealRed-8: var(--ui-red-600);
+  --dataviz-tealRed-9: var(--ui-red-700);
+  --dataviz-purpleOrange-1: var(--ui-blue-700);
+  --dataviz-purpleOrange-2: var(--ui-blue-600);
+  --dataviz-purpleOrange-3: var(--ui-blue-500);
+  --dataviz-purpleOrange-4: var(--ui-blue-400);
+  --dataviz-purpleOrange-8: var(--ui-orange-800);
+  --dataviz-purpleOrange-9: var(--ui-orange-900);
+  --dataviz-divBlueRed-1: var(--ui-blue-700);
+  --dataviz-divBlueRed-2: var(--ui-blue-600);
+  --dataviz-divBlueRed-5: var(--ui-dark-neutral-1100);
+  --dataviz-divBlueRed-7: var(--ui-red-500);
+  --dataviz-divBlueRed-8: var(--ui-red-600);
+  --dataviz-divBlueRed-9: var(--ui-red-700);
+  --dataviz-divGreenRed-1: var(--ui-green-800);
+  --dataviz-divGreenRed-5: var(--ui-dark-neutral-1100);
+  --dataviz-divGreenRed-7: var(--ui-red-500);
+  --dataviz-divGreenRed-8: var(--ui-red-600);
+  --dataviz-divGreenRed-9: var(--ui-red-700);
+  --dataviz-divBlueOrange-1: var(--ui-blue-700);
+  --dataviz-divBlueOrange-2: var(--ui-blue-600);
+  --dataviz-divBlueOrange-5: var(--ui-dark-neutral-1100);
+  --dataviz-divBlueOrange-9: var(--ui-orange-900);
+  --dataviz-divPurpleGreen-1: var(--ui-purple-700);
+  --dataviz-divPurpleGreen-2: var(--ui-purple-600);
+  --dataviz-divPurpleGreen-5: var(--ui-dark-neutral-1100);
+  --dataviz-divPurpleGreen-9: var(--ui-green-800);
+  --dataviz-divOrangeBlue-1: var(--ui-orange-900);
+  --dataviz-divOrangeBlue-5: var(--ui-dark-neutral-1100);
+  --dataviz-divOrangeBlue-7: var(--ui-blue-500);
+  --dataviz-divOrangeBlue-8: var(--ui-blue-600);
+  --dataviz-divOrangeBlue-9: var(--ui-blue-700);
+  --dataviz-cat6dark-1: var(--ui-blue-700);
+  --dataviz-cat6dark-2: var(--ui-green-800);
+  --dataviz-cat6dark-4: var(--ui-red-700);
+  --dataviz-cat6dark-5: var(--ui-purple-700);
+  --dataviz-cat6dark-6: var(--ui-orange-900);
+  --dataviz-divBlueRed-5:     var(--dataviz-midpoint);
+  --dataviz-divGreenRed-5:    var(--dataviz-midpoint);
+  --dataviz-divBlueOrange-5:  var(--dataviz-midpoint);
+  --dataviz-divPurpleGreen-5: var(--dataviz-midpoint);
+  --dataviz-divOrangeBlue-5:  var(--dataviz-midpoint);
+
+  --shadow-overlay: 0 2px 8px color-mix(in srgb, var(--brand-core-black) 32%, transparent);
+}
