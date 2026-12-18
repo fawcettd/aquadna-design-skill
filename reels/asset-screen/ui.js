@@ -145,16 +145,15 @@ const notes = (t = {}, live = false) => `<div class="ui card" style="height:100%
     <span class="stat row muted" style="flex:1;padding:5px 8px">${ic('search',16)} Search notes and events</span>
     ${['All','Comments','Status changes','Assignments'].map((c, i) => `<span class="pill ${i ? 'p-un' : 'p-in'}" style="padding:4px 10px">${c}</span>`).join('')}</div>
   <div class="cb" style="flex:1;overflow:hidden"><div class="tl">
-    <div${atc(t.n2,'stg','lt')}><span>Pending</span></div>
-    <div${atc(t.n2,'ev a','lt')}><i></i><div class="meta"><b>Alert raised</b> 09:12 · System rule</div></div>
-    <div${atc(t.n2,'ev a','lt')}><i></i><div class="meta"><b>Assigned</b> to Network control team · 09:14</div></div>
-    <div${atc(t.n3,'ev c','lt')}><i></i><div class="meta"><b>Comment</b> · Control room analyst · 09:40 <span class="pill p-un">Pending</span></div><div class="body">Rain gauge shows 14 mm/h. Inflow is high but the pumps run normally.</div></div>
-    ${live ? '' : `    <div${atc(t.n4,'stg','lt')}><span>Triage</span></div>
-    <div${atc(t.n4,'ev s','lt')}><i></i><div class="meta"><b>Stage changed</b> Pending → Triage · 10:05</div></div>
-    <div${atc(t.n4,'ev c','lt')}><i></i><div class="meta"><b>Triage note</b> · Network analyst · 10:12 <span class="pill p-un">Triage</span></div><div class="body">Run time follows rainfall. Pump 2 current is normal. No blockage found.</div></div>
-    <div${atc(t.n5,'stg','lt')}><span>Closed</span></div>
-    <div${atc(t.n5,'ev s','lt')}><i></i><div class="meta"><b>Closed</b> · Not genuine: storm inflow · 10:31</div></div>
-`}
+    ${live ? '' : `<div${atc(t.n2,'stg','lt')}><span>Closed</span></div>
+    <div${atc(t.n2,'ev s','lt')}><i></i><div class="meta"><b>Closed</b> · Not genuine: storm inflow · 10:31</div></div>
+    <div${atc(t.n3,'stg','lt')}><span>Triage</span></div>
+    <div${atc(t.n3,'ev c','lt')}><i></i><div class="meta"><b>Triage note</b> · Network analyst · 10:12 <span class="pill p-un">Triage</span></div><div class="body">Run time follows rainfall. Pump 2 current is normal. No blockage found.</div></div>
+    <div${atc(t.n3,'ev s','lt')}><i></i><div class="meta"><b>Stage changed</b> Pending → Triage · 10:05</div></div>
+`}    <div${atc(t.n4,'stg','lt')}><span>Pending</span></div>
+    <div${atc(t.n4,'ev c','lt')}><i></i><div class="meta"><b>Comment</b> · Control room analyst · 09:40 <span class="pill p-un">Pending</span></div><div class="body">Rain gauge shows 14 mm/h. Inflow is high but the pumps run normally.</div></div>
+    <div${atc(t.n5,'ev a','lt')}><i></i><div class="meta"><b>Assigned</b> to Network control team · 09:14</div></div>
+    <div${atc(t.n5,'ev a','lt')}><i></i><div class="meta"><b>Alert raised</b> 09:12 · System rule</div></div>
   </div></div></div>`;
 
 /* ---------- full new screen ---------- */
