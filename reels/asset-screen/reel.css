@@ -36,6 +36,8 @@ body{background:var(--surface-inverse);color:var(--text-primary);font-family:var
 .wipe{clip-path:inset(0 0 0 0)}
 .wipe:not(.on){opacity:1;clip-path:inset(0 100% 0 0)}
 .keep:not(.on){opacity:1}
+.out:not(.on){opacity:1}
+.out.on{opacity:0}
 #stage.snap *, #stage.snap{transition:none!important}
 @media (prefers-reduced-motion:reduce){#stage *,.scene{transition:none!important}}
 
@@ -176,3 +178,12 @@ body{background:var(--surface-inverse);color:var(--text-primary);font-family:var
 .rgl .badge:empty{display:none}
 .legend{display:flex;gap:24px;align-items:center;font-size:17px;color:var(--text-secondary);margin-left:320px}
 .legend i{display:inline-block;vertical-align:middle;margin-right:8px}
+/* information architecture scene */
+.ia{position:absolute;left:1250px;top:206px;width:590px;display:flex;flex-direction:column;gap:18px}
+.iac{border-left:8px solid var(--c);background:var(--surface-raised);border-radius:var(--radius);padding:16px 20px;display:flex;flex-direction:column;gap:6px;font-size:20px;line-height:1.35;color:var(--text-secondary)}
+.iac b{font-size:26px;color:var(--text-primary);display:flex;align-items:center;gap:10px}
+.iac b i{width:18px;height:18px;background:var(--c)}
+.iac em{font-style:normal;color:var(--text-primary);font-weight:500}
+/* slow scroll of a tall screenshot */
+.scroll{transition:transform 8s ease-in-out}
+.scroll.on{transform:translateY(-964px)}

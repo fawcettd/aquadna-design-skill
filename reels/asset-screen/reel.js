@@ -12,6 +12,9 @@ const crop = (html, x, y, w, h, s, over = '') => `<div class="frame" style="widt
 /* a component at native width, scaled */
 const box = (html, w, h, s, frame = false) => `<div${frame ? ' class="frame"' : ''} style="position:relative;width:${w * s}px;height:${h * s}px${frame ? '' : ';overflow:visible'}">
   <div class="sc" style="width:${w}px;height:${h}px;transform:scale(${s})">${html}</div></div>`;
+/* a prototype screenshot (shots/*.webp at 2x), native size nw x nh, scaled */
+const shot = (src, nw, nh, s, over = '') => `<div style="position:relative;width:${nw * s}px;height:${nh * s}px">
+  <div class="frame" style="position:absolute;inset:0"><img src="shots/${src}.webp" alt="" style="width:${nw * s}px;display:block"></div>${over}</div>`;
 const mark = (n, x, y, w, h, t) => `<div class="mk zm" data-at="${t}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><span class="badge">${n}</span></div>`;
 const ring = (n, x, y, w, h, t) => `<div class="rgl zm" data-at="${t}" style="inset:auto;left:${x}px;top:${y}px;width:${w}px;height:${h}px"><span class="badge">${n}</span></div>`;
 
@@ -26,41 +29,31 @@ put('m-old2', U.oldAsset() +
 put('m-wire', U.wire({ A: 800, B: 1800, C: 3000, D: 4200, E: 5400, D2: 6600, F: 7800, G: 9000 }));
 
 put('m-ab-old', crop(U.oldAlert(), 64, 0, 1376, 180, 1.2));
-put('m-ab-new', box(`<div class="ui" style="position:relative">${U.nA()}${U.nB()}
-  ${ring('B1', 6, 46, 430, 80, 5600)}${ring('B2', 452, 46, 500, 80, 5600)}${ring('B3', 1100, 46, 286, 80, 7200)}</div>`, 1392, 132, 1.2, true));
+put('m-ab-new', shot('v4-header', 960, 128, 1.833,
+  ring('A', 7, 4, 656, 66, 3800) + ring('B1', 15, 84, 862, 81, 5400) + ring('B2', 15, 172, 1400, 59, 5400) + ring('B3', 1466, 84, 264, 77, 7600)));
 
 put('m-c-old', crop(U.oldAsset(), 64, 0, 1376, 880, .465,
   ring('', 536, 564, 432, 304, 1800) + ring('', 984, 564, 432, 304, 1800) + ring('', 920, 190, 120, 40, 1800)));
-put('m-c-new', box(U.nC({ c1: 2400, c2: 3600, c3: 4800, c4: 6000, c5: 6000 }), 296, 560, 1.2));
+put('m-c-new', shot('v4-sidebar', 340, 872, .9,
+  ring('', 4, 50, 299, 196, 2400) + ring('', 4, 248, 299, 310, 3600) + ring('', 4, 560, 299, 223, 4800)));
 
 put('m-d-old', crop(U.oldAlert(), 64, 128, 1376, 124, 1.25));
-put('m-d-new', box(`<div class="ui" style="display:flex;flex-direction:column;gap:8px">
-  <div data-at="2600" class="up">${U.nD()}</div><div data-at="4800" class="up">${U.nE()}</div><div data-at="7000" class="up">${U.nD2()}</div></div>`, 712, 168, 1.6));
+put('m-d-new', shot('v4-tabs', 620, 292, 1.7,
+  ring('D', 5, 5, 1044, 73, 3000) + ring('D2', 5, 83, 1044, 70, 5000) + ring('E', 14, 160, 1035, 333, 7200)));
 
 put('m-f-old', crop(U.oldAlert(), 88, 256, 664, 360, .96));
-put('m-f-new', box(U.nF({ f1: 2000, f2: 3800, f3: 5600, f4: 7400, f5: 9200 }), 712, 560, 1.1));
-
 put('m-n-old', crop(U.oldAlert(), 752, 556, 664, 300, 1));
 put('m-n-new', box(U.notes({ n1: 1800, n2: 3000, n3: 4400, n4: 6400, n5: 8600 }), 800, 620, 1.1));
 
 put('m-g-old1', crop(U.oldAlert(), 88, 186, 480, 62, 1.3));
 put('m-g-old2', crop(U.oldAlert(), 900, 190, 520, 50, 1.2));
-put('m-g-new', box(U.nG({ g1: 2000, g2: 3400, g3: 4800, g4: 6200, g5: 7600 }), 320, 600, 1.15));
+put('m-g-new', shot('v4-companion', 400, 860, .95,
+  ring('', 6, 95, 369, 163, 2000) + ring('', 6, 277, 369, 53, 3400) + ring('', 6, 353, 369, 139, 4800) + ring('', 6, 513, 369, 106, 6200) + ring('', 6, 640, 369, 61, 7600) + ring('', 6, 743, 369, 66, 9000)));
 
-const chart = `<svg viewBox="0 0 300 110" width="100%" height="170" aria-hidden="true" style="display:block"><rect x="150" y="0" width="70" height="110" fill="var(--state-breach-bg)"/><path d="M0 90 L40 80 L80 84 L120 60 L150 30 L180 20 L220 40 L260 70 L300 76" fill="none" stroke="var(--dataviz-series-1)" stroke-width="2"/><path d="M0 50 H300" stroke="var(--chart-threshold)" stroke-dasharray="6 3"/></svg>`;
-const sk = n => Array.from({ length: n }, () => `<div class="card cb"><div class="sk" style="width:40%;margin-bottom:8px"></div><div class="sk" style="width:85%"></div></div>`).join('');
 put('m-states', [
-  U.stateCard('F', 'Sensors tab, opened from an alert', ['A filter chip for the alert window, with clear (×)', 'Time range: 24 h · 7 d · 30 d · Alert window · Custom', 'The alert window is shaded on the chart'],
-    `<span class="pill p-in" style="align-self:flex-start;padding:6px 12px;font-size:17px">Alert 418027 window ×</span>${chart}`),
-  U.stateCard('F', 'Notes tab: asset notes', ['Notes about the asset, for any alert', 'Add an asset note', 'For alert notes: Alert → Alert Notes'], sk(3)),
-  U.stateCard('F', 'Overflows tab', ['Overflow investigations for this asset', 'A report opens Overview, History and Overflow Assessment', 'Replaces the alert band and subtabs'],
-    `${['OVF-2026-0142 · In review', 'OVF-2026-0117 · Closed'].map(r => `<div class="stat mono" style="font-size:17px">${r}</div>`).join('')}`),
-  U.stateCard('E·G', 'No active alert', ['E hides. The tabs open on Dashboard', 'The Alert tab has no badge, an empty state and a link to alert history', 'G shows “No active work”, or collapses to its icon'],
-    `<div class="stat" style="text-align:center;padding:16px"><b style="font-family:var(--font-sans);font-size:19px">No active alerts on this asset</b><div class="lnk" style="margin-top:6px;font-size:18px">View alert history</div></div>`)
-].map((c, i) => `<div data-at="${600 + i * 1200}" class="up" style="height:100%">${c}</div>`).join(''));
-
-put('m-full1', U.newScreen('', 'Summary'));
-put('m-full2', U.newScreen('', 'Alert Notes'));
+  U.stateCard('D', 'Overflows tab', ['Overflow investigations for this asset', 'A report opens its own views', 'Not designed in the prototype yet']),
+  U.stateCard('E·G', 'No active alert', ['E hides. The tabs open on Dashboard', 'The Alert tab shows an empty state and a link to alert history', 'G shows “No active work”, or hides'])
+].map((c, i) => `<div data-at="${3000 + i * 1400}" class="up" style="min-height:0">${c}</div>`).join(''));
 
 /* ---------- timeline ---------- */
 const stage = $('stage'), scenes = [...document.querySelectorAll('.scene')];

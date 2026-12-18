@@ -2,10 +2,10 @@
    Each function returns markup at native pixel size (screen = 1440 x 900). */
 {
 const A = {
-  id: '40217-NP3', name: 'ASHBY LANE WW NTWK PS', type: 'Pumping Station – Standard',
-  dam: 'Area 2 – North', drain: 'Kelderby', risk: 'Priority 1', why: 'Pollution risk', grid: 'SD4127088350'
+  id: '02507-NP1', name: '1 HIGH STREET, KESWICK', type: 'Pumping Station – Standard',
+  dam: 'Area 1 – Cumbria', drain: 'Keswick', risk: 'Priority 1', why: 'Pollution risk', grid: 'SD4127088350'
 };
-const AL = { id: '418027', type: 'Max Run Time Exceeded', at: '18/12/2026 09:12', el: '2 h 48 min', sla: '4 h · due 13:12' };
+const AL = { id: '327190', type: 'Level Above Expected', at: '23/09/2026 18:47', el: '85 d 22 h', sla: '28/09/2026 18:47' };
 const ic = (n, s) => `<span class="ms"${s ? ` style="font-size:${s}px"` : ''}>${n}</span>`;
 const at = (t, cls = 'up') => t == null ? '' : ` data-at="${t}" class="${cls}"`;
 const atc = (t, base, cls = 'up') => t == null ? ` class="${base}"` : ` data-at="${t}" class="${base} ${cls}"`;
@@ -42,9 +42,9 @@ const oldAlert = () => `<div class="ui" style="position:relative;width:1440px;he
     <div style="position:absolute;left:0;top:0;width:664px;bottom:0;border-right:1px solid var(--border-subtle);padding:16px">
       <div class="tabs"><span class="on">Summary</span><span>History</span></div>
       <div style="border-left:3px solid var(--state-breach);padding:14px 16px;margin:12px 0" class="row"><span style="color:var(--state-breach)">${ic('error')}</span><div><b style="font-size:14px">${AL.type}</b><div>Alert ID: ${AL.id}</div></div></div>
-      <dl class="kv" style="margin:0 0 18px">${[['Alert triggered',AL.at],['Time elapsed',AL.el],['SLA',AL.sla],['Risk','High'],['Response','Immediate'],['Status','Pending']].map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+      <dl class="kv" style="margin:0 0 18px">${[['Alert triggered',AL.at],['Time elapsed',AL.el],['SLA',AL.sla],['Risk','Low'],['Response','Proactive Investigation'],['Status','Pending']].map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
       <div style="border-top:1px solid var(--border-subtle);padding-top:14px"><b>Permit</b> <span class="lnk">EPR-KD4410</span>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;margin-top:8px;font-size:12px"><span class="lnk">40217-CO1</span><span>Storm</span><span>High Level Above Anomaly</span><b>40217-NP3</b><b>Storm</b><b>Max Run Time Exceeded</b></div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;margin-top:8px;font-size:12px"><span class="lnk">02507-CO1</span><span>Storm</span><span>High Level Above Anomaly</span><b>02507-NP1</b><b>Storm</b><b>Max Run Time Exceeded</b></div></div>
     </div>
     <div style="position:absolute;left:664px;top:0;right:0;height:280px">${map(664, 280)}</div>
     <div style="position:absolute;left:684px;right:20px;top:300px">
@@ -64,7 +64,7 @@ const oldAsset = () => `<div class="ui" style="position:relative;width:1440px;he
     ['Alert Activity', 2, 0, `<div class="tabs" style="margin-bottom:8px"><span class="on">Alerts</span><span>Events</span><span>Comments</span></div><div class="stat muted" style="margin-bottom:8px">${ic('search',16)} Search…</div>${[['Max Run Time Exceeded','18/12 09:12','High','Pending'],['Pump Unavailable','15/08 16:33','Medium','Closed'],['All Pumps Unavailable','13/08 02:19','High','Closed']].map(r => `<div style="display:grid;grid-template-columns:1.6fr 1fr .7fr .7fr;gap:6px;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border-subtle)">${r.map(c => `<span>${c}</span>`).join('')}</div>`).join('')}`],
     ['Alert Status', 0, 1, `<div style="border-left:3px solid var(--state-breach);padding:6px 12px;margin-bottom:12px"><b>${AL.type}</b><div>Alert ID: ${AL.id}</div></div><dl class="kv">${[['Alert triggered',AL.at],['Time elapsed',AL.el],['SLA',AL.sla],['Risk','High'],['Status','Pending']].map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`],
     ['Site Information', 1, 1, `<dl class="kv" style="grid-template-columns:1fr 1fr">${[['Site Risk','Priority 1'],['Site Risk Reason','Pollution Risk'],['Contract','EDM_STS'],['Sensor ID','880545'],['Level fault tag','KD.NP3.LX_FLT'],['STS level tag','KD.NP3.LX_PV_IN']].map(([k,v]) => `<dt>${k}</dt><dd style="text-align:left">${v}</dd>`).join('')}</dl>`],
-    ['Related Assets <span class="muted mono" style="font-weight:400;font-size:12px">11 assets</span>', 2, 1, `${[['40217-CO1 Ashby Lane CSO','High'],['40221-NP2 Kelder Rd','Loss of comms'],['40198-NP1 Mill Row PS','Medium'],['40230 Kelderby WwTW','No alert']].map(([n,s]) => `<div style="padding:7px 0;border-bottom:1px solid var(--border-subtle)" class="row"><span class="lnk" style="flex:1">${n}</span><span class="muted">${s}</span></div>`).join('')}`]
+    ['Related Assets <span class="muted mono" style="font-weight:400;font-size:12px">11 assets</span>', 2, 1, `${[['02507-CO1 High Street CSO','High'],['40221-NP2 Kelder Rd','Loss of comms'],['40198-NP1 Mill Row PS','Medium'],['40230 Kelderby WwTW','No alert']].map(([n,s]) => `<div style="padding:7px 0;border-bottom:1px solid var(--border-subtle)" class="row"><span class="lnk" style="flex:1">${n}</span><span class="muted">${s}</span></div>`).join('')}`]
   ].map(([t, c, r, body]) => `<div class="card" style="position:absolute;left:${88 + c * 448}px;top:${244 + r * 320}px;width:432px;height:304px;overflow:hidden"><div class="ch">${t}</div><div class="cb">${body}</div></div>`).join('')}
 </div>`;
 
@@ -124,8 +124,8 @@ const nF = (t = {}) => `<div class="ui" style="display:flex;flex-direction:colum
     <div class="cb" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       ${[['Upstream · 1 alerting',[['40198-NP1 Mill Row PS','breach','1.2 km'],['40205 Kelder Bridge CSO','compliant','2.4 km']]],['Downstream · 0 alerting',[['40221-NP2 Kelder Rd','unknown','0.8 km'],['40230 Kelderby WwTW','compliant','3.1 km']]]].map(([h, rows]) => `<div><p class="sec">${h}</p>${rows.map(([n,s,d]) => `<div class="row" style="font-size:12px;padding:2px 0"><i class="dot" style="background:var(--state-${s})"></i><span style="flex:1">${n}</span><span class="mono muted">${d}</span></div>`).join('')}</div>`).join('')}</div></div>
   <div${atc(t.f5,'card')}><div class="ch"><span class="badge sm">F5</span> Permit <span class="mono muted" style="font-weight:400">EPR-KD4410</span></div><div class="cb" style="display:flex;gap:8px">
-    <span class="stat row" style="padding:4px 8px"><i class="dot" style="background:var(--state-breach)"></i><b style="font-size:12px">40217-NP3 · this site</b></span>
-    <span class="stat row" style="padding:4px 8px"><i class="dot" style="background:var(--state-warning)"></i><span style="font-size:12px">40217-CO1 · High level anomaly</span></span></div></div>
+    <span class="stat row" style="padding:4px 8px"><i class="dot" style="background:var(--state-breach)"></i><b style="font-size:12px">02507-NP1 · this site</b></span>
+    <span class="stat row" style="padding:4px 8px"><i class="dot" style="background:var(--state-warning)"></i><span style="font-size:12px">02507-CO1 · High level anomaly</span></span></div></div>
 </div>`;
 
 const nG = (t = {}) => `<div class="ui card" style="display:flex;flex-direction:column;height:100%">
